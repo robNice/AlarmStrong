@@ -4,9 +4,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import de.robnice.alarmstrong.AppContainer
 import de.robnice.alarmstrong.core.alarmo.AlarmPanel
+import de.robnice.alarmstrong.core.alarmo.AlarmoSensor
+import de.robnice.alarmstrong.core.alarmo.Countdown
+import de.robnice.alarmstrong.core.alarmo.HistoryEntry
 import de.robnice.alarmstrong.core.alarmo.ArmMode
 import de.robnice.alarmstrong.core.alarmo.CodeFormat
 import de.robnice.alarmstrong.core.ha.HaException
+import de.robnice.alarmstrong.core.ha.HaWebSocketClient
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,6 +18,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /** What the user wants to do with a panel. */
@@ -36,6 +41,9 @@ data class OpenSensors(
     val code: String?
 )
 
+/** History of a detail page: [entries] null while loading. */
+data class PanelHistory(val entries: List<HistoryEntry>?, val failed: Boolean = false)
+
 sealed interface UserMessage {
     data object InvalidCode : UserMessage
     data object NotAllowed : UserMessage
@@ -57,6 +65,17 @@ class MainViewModel(container: AppContainer) : ViewModel() {
     private val _busy = MutableStateFlow<String?>(null)
     val busy: StateFlow<String?> = _busy.asStateFlow()
 
+    val sensors: StateFlow<Map<String, AlarmoSensor>> = alarmo.sensors
+
+    private val _history = MutableStateFlow<Map<String, PanelHistory>>(emptyMap())
+    val history: StateFlow<Map<String, PanelHistory>> = _history.asStateFlow()
+
+    // Entities whose changes belong to the history of a panel (the panel and its sensors)
+    private val historyEntities = mutableMapOf<String, Set<String>>()
+    // Panels whose history is loaded for the current connection, with the entities it covers;
+    // live changes keep it up to date, so it is only loaded again after a reconnect
+    private val historyLoaded = mutableMapOf<String, Set<String>>()
+
     private val _messages = MutableSharedFlow<UserMessage>(extraBufferCapacity = 4)
     val messages: SharedFlow<UserMessage> = _messages.asSharedFlow()
 
@@ -64,6 +83,22 @@ class MainViewModel(container: AppContainer) : ViewModel() {
     private var lastArm: Triple<String, ArmMode, String?>? = null
 
     init {
+        viewModelScope.launch {
+            container.haClient.state.collect { state ->
+                if (state == HaWebSocketClient.State.Connected) historyLoaded.clear()
+            }
+        }
+        viewModelScope.launch {
+            alarmo.stateChanges.collect { change ->
+                _history.update { all ->
+                    all.mapValues { (panelId, history) ->
+                        val entries = history.entries
+                        if (entries == null || change.entityId !in historyEntities[panelId].orEmpty()) history
+                        else history.copy(entries = (listOf(change) + entries).take(HISTORY_LIMIT))
+                    }
+                }
+            }
+        }
         viewModelScope.launch {
             alarmo.failedToArm.collect { failure ->
                 val last = lastArm
@@ -87,6 +122,41 @@ class MainViewModel(container: AppContainer) : ViewModel() {
                 lastArm = null
             }
         }
+    }
+
+    fun sensorsFor(panelId: String, all: Map<String, AlarmoSensor>): List<AlarmoSensor> =
+        alarmo.sensorsFor(panelId, all)
+
+    /** Loads the recent state changes of a panel and its sensors; live changes are added on top. */
+    fun loadHistory(panelId: String) {
+        val sensorIds = alarmo.sensorsFor(panelId).map { it.entityId }
+        val entities = (listOf(panelId) + sensorIds).toSet()
+        if (historyLoaded[panelId] == entities) return
+        historyLoaded[panelId] = entities
+        historyEntities[panelId] = entities
+        if (_history.value[panelId]?.entries == null) {
+            _history.update { it + (panelId to PanelHistory(null)) }
+        }
+        viewModelScope.launch {
+            val loaded = try {
+                PanelHistory(alarmo.history(panelId, sensorIds, limit = HISTORY_LIMIT))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                historyLoaded.remove(panelId)
+                PanelHistory(emptyList(), failed = true)
+            }
+            _history.update { it + (panelId to loaded) }
+        }
+    }
+
+    /** Alarmo's countdown while arming or pending, null if none or not available. */
+    suspend fun countdown(panelId: String): Countdown? = try {
+        alarmo.countdown(panelId)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        null
     }
 
     /** Starts an action: asks for the code first if Alarmo needs one. */
@@ -159,4 +229,8 @@ class MainViewModel(container: AppContainer) : ViewModel() {
         alarmo.panels.value[entityId]?.name ?: entityId
 
     val panels: StateFlow<Map<String, AlarmPanel>> = alarmo.panels
+
+    private companion object {
+        const val HISTORY_LIMIT = 30
+    }
 }

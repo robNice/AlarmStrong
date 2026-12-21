@@ -56,6 +56,34 @@
     <string name="open_sensors_message">%1$s cannot be armed (%2$s) because these sensors are open:</string>
     <string name="open_sensors_arm_anyway">Arm anyway</string>
 
+    <!-- Panel details -->
+    <string name="page_indicator">Page %1$d of %2$d</string>
+    <string name="detail_sensors_count">Sensors (%1$d)</string>
+    <string name="detail_no_sensors">No sensors are set up in Alarmo for this panel.</string>
+    <string name="detail_history">Recent events</string>
+    <string name="detail_no_history">No events in the last 7 days.</string>
+    <string name="detail_history_failed">The history could not be loaded.</string>
+    <string name="detail_changed_by">by %1$s</string>
+    <string name="detail_countdown">%1$s left</string>
+    <string name="history_panel_by">%1$s (%2$s)</string>
+    <string name="history_sensor">%1$s: %2$s</string>
+    <string name="time_just_now">just now</string>
+    <string name="sensor_state_since">%1$s · %2$s</string>
+    <string name="sensor_watched_in">Watched: %1$s</string>
+    <string name="sensor_always_on">Always watched</string>
+    <string name="sensor_not_watched">Not watched</string>
+    <string name="sensor_bypassed">Bypassed</string>
+    <string name="sensor_unavailable">Unavailable</string>
+    <string name="sensor_open">Open</string>
+    <string name="sensor_closed">Closed</string>
+    <string name="sensor_motion">Motion detected</string>
+    <string name="sensor_no_motion">No motion</string>
+    <string name="sensor_tamper">Tampering detected</string>
+    <string name="sensor_alarm">Alarm</string>
+    <string name="sensor_ok">OK</string>
+    <string name="sensor_active">Active</string>
+    <string name="sensor_inactive">Inactive</string>
+
     <!-- Settings -->
     <string name="settings_title">Settings</string>
     <string name="settings_title_tab" translatable="false">%1$s · %2$s</string>
@@ -96,4 +124,27 @@
     <string name="discard_message">Your changes to the settings have not been saved.</string>
     <string name="discard_confirm">Discard</string>
     <string name="discard_keep_editing">Keep editing</string>
+
+    <!-- Share -->
+    <string name="share_export_title">Export configuration</string>
+    <string name="share_export_text">Saves the Home Assistant address, the token and the panel choice in an encrypted file. Others can use it to set up Alarmstrong the same way. Only give the file and the password to people who may control your alarm system.</string>
+    <string name="share_password">Password</string>
+    <string name="share_password_repeat">Repeat password</string>
+    <string name="share_password_hint">At least %1$d characters</string>
+    <string name="share_password_mismatch">The passwords do not match.</string>
+    <string name="share_export_button">Export…</string>
+    <string name="share_export_needs_connection">Enter a connection first.</string>
+    <string name="share_import_title">Import configuration</string>
+    <string name="share_import_text">Loads an exported configuration. It replaces the current connection and is applied when you tap Save.</string>
+    <string name="share_import_button">Choose file…</string>
+    <string name="share_import_password_title">Password of the file</string>
+    <string name="share_import_confirm">Import</string>
+    <string name="share_working">Please wait…</string>
+    <string name="share_exported">Configuration exported.</string>
+    <string name="share_imported">Configuration loaded. Check the connection and tap Save.</string>
+    <string name="share_wrong_password">Wrong password.</string>
+    <string name="share_invalid_file">This is not an Alarmstrong configuration file.</string>
+    <string name="share_failed">That did not work: %1$s</string>
+    <string name="password_show">Show password</string>
+    <string name="password_hide">Hide password</string>
 </resources>

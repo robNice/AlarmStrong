@@ -1,5 +1,7 @@
 package de.robnice.alarmstrong.ui.settings
 
+import android.content.ContentResolver
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import de.robnice.alarmstrong.AppContainer
@@ -8,7 +10,12 @@ import de.robnice.alarmstrong.core.alarmo.discoverAlarmoPanels
 import de.robnice.alarmstrong.core.ha.HaException
 import de.robnice.alarmstrong.core.ha.HaWebSocketClient
 import de.robnice.alarmstrong.core.normalizeHaUrl
+import de.robnice.alarmstrong.data.ConfigTransfer
 import de.robnice.alarmstrong.data.Settings
+import de.robnice.alarmstrong.data.SharedConfig
+import java.io.IOException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -33,6 +40,17 @@ sealed interface ConnectionTest {
     data class Unreachable(val reason: String) : ConnectionTest
 }
 
+/** State of export and import in the Share tab. */
+sealed interface Transfer {
+    data object Idle : Transfer
+    data object Working : Transfer
+    data object Exported : Transfer
+    data object Imported : Transfer
+    data object WrongPassword : Transfer
+    data object InvalidFile : Transfer
+    data class Failed(val reason: String) : Transfer
+}
+
 class SettingsViewModel(private val container: AppContainer) : ViewModel() {
 
     private val _saved = MutableStateFlow<Settings?>(null)
@@ -49,6 +67,64 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     val livePanels = container.alarmo.panels
 
     private var testJob: Job? = null
+
+    private val _transfer = MutableStateFlow<Transfer>(Transfer.Idle)
+    val transfer: StateFlow<Transfer> = _transfer.asStateFlow()
+
+    /** Writes the connection and panel choice shown on screen, encrypted with [password], to [uri]. */
+    fun exportConfig(resolver: ContentResolver, uri: Uri, password: CharArray) {
+        val config = _draft.value.let {
+            SharedConfig(normalizeHaUrl(it.haUrl), it.haToken.trim(), it.panels)
+        }
+        viewModelScope.launch {
+            _transfer.value = Transfer.Working
+            _transfer.value = try {
+                withContext(Dispatchers.Default) {
+                    val text = ConfigTransfer.export(config, password)
+                    resolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) }
+                        ?: throw IOException("no output stream")
+                }
+                Transfer.Exported
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Transfer.Failed(e.message ?: e.javaClass.simpleName)
+            } finally {
+                password.fill('\u0000')
+            }
+        }
+    }
+
+    /**
+     * Reads an exported configuration into the form (not saved yet) and tests the connection.
+     * [onImported] runs on success.
+     */
+    fun importConfig(resolver: ContentResolver, uri: Uri, password: CharArray, onImported: () -> Unit) {
+        viewModelScope.launch {
+            _transfer.value = Transfer.Working
+            try {
+                val config = withContext(Dispatchers.Default) {
+                    val text = resolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }
+                        ?: throw IOException("no input stream")
+                    ConfigTransfer.import(text, password)
+                }
+                edit { it.copy(haUrl = config.haUrl, haToken = config.haToken, panels = config.panels) }
+                _transfer.value = Transfer.Imported
+                onImported()
+                testConnection()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: ConfigTransfer.WrongPasswordException) {
+                _transfer.value = Transfer.WrongPassword
+            } catch (e: ConfigTransfer.InvalidFileException) {
+                _transfer.value = Transfer.InvalidFile
+            } catch (e: Exception) {
+                _transfer.value = Transfer.Failed(e.message ?: e.javaClass.simpleName)
+            } finally {
+                password.fill('\u0000')
+            }
+        }
+    }
 
     init {
         viewModelScope.launch {

@@ -11,6 +11,8 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.Duration
+import java.time.Instant
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -29,6 +31,18 @@ class AlarmoRepository(
     private val _entityNames = MutableStateFlow<Map<String, String>>(emptyMap())
     /** Friendly names of all entities, e.g. for the open sensors. */
     val entityNames: StateFlow<Map<String, String>> = _entityNames.asStateFlow()
+
+    private val _sensors = MutableStateFlow<Map<String, AlarmoSensor>>(emptyMap())
+    /** Sensors configured in Alarmo with their live state; empty if Alarmo does not tell them. */
+    val sensors: StateFlow<Map<String, AlarmoSensor>> = _sensors.asStateFlow()
+
+    // Alarmo area per panel; null = master panel (all areas). Missing panel = unknown.
+    @Volatile private var panelAreas: Map<String, String?> = emptyMap()
+    private var sensorConfig: Map<String, JSONObject> = emptyMap()
+
+    private val _stateChanges = MutableSharedFlow<HistoryEntry>(extraBufferCapacity = 32)
+    /** Live state changes of panels and sensors, to extend the loaded history. */
+    val stateChanges: SharedFlow<HistoryEntry> = _stateChanges.asSharedFlow()
 
     private val _failedToArm = MutableSharedFlow<FailedToArm>(extraBufferCapacity = 8)
     val failedToArm: SharedFlow<FailedToArm> = _failedToArm.asSharedFlow()
@@ -51,20 +65,107 @@ class AlarmoRepository(
         val snapshot = fetchAlarmo(client)
         val found = snapshot.panels
         _entityNames.value = snapshot.names
-        rawStates.clear()
+        val config = fetchSensorConfig()
+        panelAreas = fetchPanelAreas()
+        synchronized(this) {
+            rawStates.clear()
+            sensorConfig = config
+            _sensors.value = emptyMap()
+        }
         _panels.value = found.associateBy { it.entityId }
         failedSubscription = client.subscribeEvents(EVENT_FAILED_TO_ARM)
         if (found.isEmpty()) return
-        // Only the Alarmo panels, not every state change of Home Assistant: saves battery and data
+        // Only the Alarmo panels and their sensors, not every state change of Home Assistant:
+        // saves battery and data
         val result = client.request(
             JSONObject()
                 .put("type", "subscribe_entities")
-                .put("entity_ids", JSONArray(found.map { it.entityId }))
+                .put("entity_ids", JSONArray(found.map { it.entityId } + config.keys))
         )
         stateSubscription = result.getInt("id")
     }
 
-    // Last known state per panel in the compressed form of subscribe_entities ("s", "a")
+    /** Alarmo's sensor configuration ("alarmo/sensors"); empty if Alarmo is too old or refuses. */
+    private suspend fun fetchSensorConfig(): Map<String, JSONObject> = try {
+        val result = client.request(JSONObject().put("type", "alarmo/sensors")).optJSONObject("result")
+        result?.keys()?.asSequence()?.mapNotNull { id ->
+            result.optJSONObject(id)?.takeIf { it.optBoolean("enabled", true) }?.let { id to it.put("entity_id", id) }
+        }?.toMap().orEmpty()
+    } catch (e: HaException) {
+        if (e.code == HaException.NOT_CONNECTED) throw e
+        emptyMap()
+    }
+
+    /** Area of each Alarmo panel ("alarmo/entities"); area 0 is the master panel. */
+    private suspend fun fetchPanelAreas(): Map<String, String?> = try {
+        val list = client.request(JSONObject().put("type", "alarmo/entities")).optJSONArray("result") ?: JSONArray()
+        list.objects().associate { entry ->
+            val area = entry.opt("area_id")?.toString()?.takeIf { it != "0" && it != "null" && it.isNotEmpty() }
+            entry.optString("entity_id") to area
+        }
+    } catch (e: HaException) {
+        if (e.code == HaException.NOT_CONNECTED) throw e
+        emptyMap()
+    }
+
+    /**
+     * Sensors watched by a panel: those of its area, all for the master panel.
+     * If Alarmo does not tell the areas, all sensors are shown.
+     */
+    fun sensorsFor(panelId: String, all: Map<String, AlarmoSensor> = sensors.value): List<AlarmoSensor> {
+        val areas = panelAreas
+        if (panelId !in areas) return all.values.toList()
+        val area = areas[panelId] ?: return all.values.toList()
+        return all.values.filter { it.areaId == area }
+    }
+
+    /**
+     * The last [limit] state changes of a panel and its sensors, newest first.
+     *
+     * Home Assistant's history has no limit, so a busy motion sensor would send thousands of
+     * entries. The panel (few changes) is read for [days] days with attributes ("changed_by");
+     * the sensors only state and time, first for a short window that grows only while it holds
+     * fewer than [limit] changes.
+     */
+    suspend fun history(panelId: String, sensorIds: List<String>, days: Int = 7, limit: Int = 30): List<HistoryEntry> {
+        val now = Instant.now()
+        val panelEntries = historyRequest(listOf(panelId), now.minus(Duration.ofDays(days.toLong())), limit, attributes = true)
+        var sensorEntries = emptyList<HistoryEntry>()
+        if (sensorIds.isNotEmpty()) {
+            val windows = SENSOR_WINDOWS_HOURS.filter { it < days * 24L } + (days * 24L)
+            for (hours in windows) {
+                sensorEntries = historyRequest(sensorIds, now.minus(Duration.ofHours(hours)), limit, attributes = false)
+                if (sensorEntries.size >= limit) break
+            }
+        }
+        return (panelEntries + sensorEntries).sortedByDescending { it.time }.take(limit)
+    }
+
+    private suspend fun historyRequest(entityIds: List<String>, start: Instant, limit: Int, attributes: Boolean): List<HistoryEntry> {
+        val result = client.request(
+            JSONObject()
+                .put("type", "history/history_during_period")
+                .put("start_time", start.toString())
+                .put("entity_ids", JSONArray(entityIds))
+                .put("minimal_response", !attributes)
+                .put("no_attributes", !attributes)
+                .put("significant_changes_only", true),
+            timeoutMillis = 30_000
+        ).optJSONObject("result") ?: return emptyList()
+        return parseHistory(result, limit)
+    }
+
+    /** Alarmo's countdown while arming or pending; null if there is none. */
+    suspend fun countdown(entityId: String): Countdown? {
+        val result = client.request(
+            JSONObject().put("type", "alarmo/countdown").put("entity_id", entityId)
+        ).optJSONObject("result") ?: return null
+        val total = result.optInt("delay", 0)
+        val remaining = result.optDouble("remaining", 0.0)
+        return if (total > 0 && remaining > 0) Countdown(total, remaining) else null
+    }
+
+    // Last known state per entity in the compressed form of subscribe_entities ("s", "a", "lc", "lu")
     private val rawStates = mutableMapOf<String, JSONObject>()
 
     private fun onEvent(message: JSONObject) {
@@ -92,14 +193,30 @@ class AlarmoRepository(
         event.optJSONObject("c")?.let { changed ->
             changed.keys().forEach { id ->
                 val current = rawStates[id] ?: return@forEach
-                applyDiff(current, changed.getJSONObject(id))
+                val diff = changed.getJSONObject(id)
+                val before = current.optString("s")
+                applyDiff(current, diff)
+                val after = current.optString("s")
+                if (after != before) {
+                    _stateChanges.tryEmit(
+                        HistoryEntry(
+                            entityId = id,
+                            state = after,
+                            time = current.changedAtMillis() ?: System.currentTimeMillis(),
+                            changedBy = current.optJSONObject("a")?.optStringOrNull("changed_by")
+                        )
+                    )
+                }
             }
         }
         val removed = event.optJSONArray("r")?.let { r -> (0 until r.length()).map { r.optString(it) } }.orEmpty()
         removed.forEach { rawStates.remove(it) }
+        val panelIds = _panels.value.keys
         _panels.update { panels ->
-            panels.filterKeys { it !in removed } + rawStates.mapValues { (id, raw) -> AlarmPanel.fromCompressed(id, raw) }
+            panels.filterKeys { it !in removed } +
+                rawStates.filterKeys { it in panelIds }.mapValues { (id, raw) -> AlarmPanel.fromCompressed(id, raw) }
         }
+        _sensors.value = sensorConfig.mapValues { (id, config) -> AlarmoSensor.from(config, rawStates[id]) }
     }
 
     suspend fun arm(entityId: String, mode: ArmMode, code: String?) =
@@ -142,6 +259,12 @@ class AlarmoRepository(
         internal fun applyDiff(current: JSONObject, diff: JSONObject) {
             diff.optJSONObject("+")?.let { plus ->
                 if (plus.has("s")) current.put("s", plus.get("s"))
+                if (plus.has("lc")) current.put("lc", plus.get("lc"))
+                if (plus.has("lu")) {
+                    current.put("lu", plus.get("lu"))
+                    // A new state without "lc" means last_changed == last_updated
+                    if (plus.has("s") && !plus.has("lc")) current.remove("lc")
+                }
                 plus.optJSONObject("a")?.let { attrs ->
                     val target = current.optJSONObject("a") ?: JSONObject().also { current.put("a", it) }
                     attrs.keys().forEach { key -> target.put(key, attrs.get(key)) }
@@ -154,6 +277,9 @@ class AlarmoRepository(
         }
 
         const val EVENT_FAILED_TO_ARM = "alarmo_failed_to_arm"
+
+        /** Growing history windows for sensors, in hours; the last one is the full period. */
+        private val SENSOR_WINDOWS_HOURS = listOf(6L, 24L)
     }
 }
 

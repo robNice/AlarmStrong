@@ -4,15 +4,20 @@ Usage: python mock_alarmo.py [port]          (default port 8123, token "test", c
 The emulator reaches it at http://10.0.2.2:8123.
 
 Serves:
-  auth, get_states, config/entity_registry/list, subscribe_events, subscribe_entities, call_service
+  auth, get_states, config/entity_registry/list, subscribe_events, subscribe_entities, call_service,
+  alarmo/sensors, alarmo/entities, alarmo/countdown, history/history_during_period
 Panels:
   alarm_control_panel.alarmo        Alarmo master, code for disarming, all modes
   alarm_control_panel.alarmo_garage Alarmo area, code also for arming, home/away only
   alarm_control_panel.other         not Alarmo (must not be offered by the app)
+Sensors (Alarmo areas "house" and "garage"; the master watches both):
   binary_sensor.front_door          open door that blocks arming the master "away"
+  binary_sensor.hall_motion, binary_sensor.smoke, binary_sensor.garage_door
+  binary_sensor.busy_motion         about 4000 changes in 7 days, to test the history windows
 Arming takes ARMING_SECONDS and passes through "arming". Arming "away" on the master with the
-front door open fails with alarmo_failed_to_arm. Typing "t" + Enter in the console triggers the
-master alarm, "d" disarms it.
+front door open fails with alarmo_failed_to_arm. Console commands (+ Enter): "t" triggers the
+master alarm, "d" disarms it, "c" clears the open sensors, "o" toggles the front door,
+"m" toggles the hall motion.
 """
 import base64
 import hashlib
@@ -22,6 +27,9 @@ import struct
 import sys
 import threading
 import time
+from datetime import datetime
+
+NOW = time.time()
 
 WS_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
 TOKEN = "test"
@@ -49,9 +57,51 @@ STATES = {
         "state": "on",
         "attributes": {"friendly_name": "Front door", "device_class": "door"},
     },
+    "binary_sensor.hall_motion": {
+        "state": "off",
+        "attributes": {"friendly_name": "Hall motion", "device_class": "motion"},
+    },
+    "binary_sensor.smoke": {
+        "state": "off",
+        "attributes": {"friendly_name": "Smoke detector", "device_class": "smoke"},
+    },
+    "binary_sensor.garage_door": {
+        "state": "off",
+        "attributes": {"friendly_name": "Garage door", "device_class": "garage_door"},
+    },
+    "binary_sensor.busy_motion": {
+        "state": "off",
+        "attributes": {"friendly_name": "Busy corridor", "device_class": "motion"},
+    },
 }
+for _entity in STATES.values():
+    _entity["lc"] = NOW - 3600
+
+AREAS = {"alarm_control_panel.alarmo": 0, "alarm_control_panel.alarmo_garage": "garage"}
+SENSORS = {
+    "binary_sensor.front_door": {"type": "door", "area": "house", "modes": ["armed_away", "armed_home"]},
+    "binary_sensor.hall_motion": {"type": "motion", "area": "house", "modes": ["armed_away"]},
+    "binary_sensor.smoke": {"type": "environmental", "area": "house", "modes": [], "always_on": True},
+    "binary_sensor.garage_door": {"type": "door", "area": "garage", "modes": ["armed_away", "armed_home"]},
+    "binary_sensor.busy_motion": {"type": "motion", "area": "house", "modes": ["armed_away"]},
+}
+# Recorded state changes: (time, entity_id, state, changed_by)
+HISTORY = [
+    (NOW - 86400 * 2, "alarm_control_panel.alarmo", "armed_away", "Robert"),
+    (NOW - 86400 * 2 + 30, "binary_sensor.hall_motion", "on", None),
+    (NOW - 86400 * 2 + 60, "binary_sensor.hall_motion", "off", None),
+    (NOW - 86400 * 1.5, "alarm_control_panel.alarmo", "disarmed", "Robert"),
+    (NOW - 7200, "alarm_control_panel.alarmo_garage", "armed_away", "Robert"),
+    (NOW - 3600, "binary_sensor.front_door", "on", None),
+]
+# The busy corridor switches every 2.5 minutes, around the clock
+HISTORY += [(NOW - 86400 * 7 + i * 150, "binary_sensor.busy_motion", "on" if i % 2 == 0 else "off", None)
+            for i in range(int(86400 * 7 / 150) - 1)]
+arming_started = {}
 PLATFORMS = {"alarm_control_panel.alarmo": "alarmo", "alarm_control_panel.alarmo_garage": "alarmo",
-             "alarm_control_panel.other": "manual", "binary_sensor.front_door": "mqtt"}
+             "alarm_control_panel.other": "manual", "binary_sensor.front_door": "mqtt",
+             "binary_sensor.hall_motion": "mqtt", "binary_sensor.smoke": "mqtt", "binary_sensor.garage_door": "mqtt",
+             "binary_sensor.busy_motion": "mqtt"}
 
 lock = threading.Lock()
 clients = []  # (connection, {subscription id: (kind, data)})
@@ -95,7 +145,7 @@ def state_object(entity_id):
 
 def compressed(entity_id):
     s = STATES[entity_id]
-    return {"s": s["state"], "a": s["attributes"]}
+    return {"s": s["state"], "a": s["attributes"], "lu": s["lc"]}
 
 
 def broadcast_change(entity_id):
@@ -105,7 +155,7 @@ def broadcast_change(entity_id):
             for sub_id, (kind, data) in subs.items():
                 if kind == "entities" and entity_id in data:
                     s = STATES[entity_id]
-                    event = {"c": {entity_id: {"+": {"s": s["state"], "a": s["attributes"]}}}}
+                    event = {"c": {entity_id: {"+": {"s": s["state"], "a": s["attributes"], "lu": s["lc"]}}}}
                     try:
                         send_frame(conn, json.dumps({"id": sub_id, "type": "event", "event": event}))
                     except OSError:
@@ -125,6 +175,9 @@ def broadcast_event(event_type, data):
 
 
 def set_state(entity_id, state, **attributes):
+    if STATES[entity_id]["state"] != state:
+        STATES[entity_id]["lc"] = time.time()
+        HISTORY.append((time.time(), entity_id, state, attributes.get("changed_by")))
     STATES[entity_id]["state"] = state
     STATES[entity_id]["attributes"].update(attributes)
     print(f"{entity_id} -> {state}")
@@ -149,6 +202,7 @@ def call_service(service, entity_id, code, force=False):
                                                  "sensors": attrs["open_sensors"], "command": "arm"})
         return None, None
     set_state(entity_id, "arming", arm_mode=mode, next_state=mode, changed_by="Alarmstrong")
+    arming_started[entity_id] = time.time()
 
     def finish():
         time.sleep(ARMING_SECONDS)
@@ -232,6 +286,29 @@ def handle(conn):
                 else:
                     err = call_service(msg.get("service"), (msg.get("target") or {}).get("entity_id"), code)
                 result(None if err[0] is None else None, None if err[0] is None else err)
+            elif kind == "alarmo/sensors":
+                result({e: dict(c, entity_id=e, enabled=True, always_on=c.get("always_on", False))
+                        for e, c in SENSORS.items()})
+            elif kind == "alarmo/entities":
+                result([{"entity_id": e, "area_id": a} for e, a in AREAS.items()])
+            elif kind == "alarmo/countdown":
+                entity = msg.get("entity_id")
+                started = arming_started.get(entity)
+                remaining = 0
+                if started and STATES.get(entity, {}).get("state") == "arming":
+                    remaining = max(0.0, ARMING_SECONDS - (time.time() - started))
+                result({"delay": ARMING_SECONDS if remaining else None, "remaining": remaining})
+            elif kind == "history/history_during_period":
+                out = {}
+                start_time = datetime.fromisoformat(msg["start_time"].replace("Z", "+00:00")).timestamp()
+                for e in msg.get("entity_ids", []):
+                    changes = sorted(h for h in HISTORY if h[1] == e and h[0] >= start_time)
+                    start = {"s": "off" if e.startswith("binary") else "disarmed", "a": {}, "lu": NOW - 86400 * 7}
+                    out[e] = [start] + [{"s": st, "a": {"changed_by": by} if by else {}, "lu": t}
+                                        for t, _, st, by in changes]
+                print(f"history since {(time.time() - start_time) / 3600:.0f} h for {len(out)} entities: "
+                      f"{sum(len(v) for v in out.values())} entries")
+                result(out)
             elif kind == "ping":
                 send_frame(conn, json.dumps({"id": mid, "type": "pong"}))
             else:
@@ -251,6 +328,14 @@ def console():
             set_state("alarm_control_panel.alarmo", "triggered")
         elif command == "d":
             set_state("alarm_control_panel.alarmo", "disarmed", arm_mode=None)
+        elif command == "o":
+            door = "off" if STATES["binary_sensor.front_door"]["state"] == "on" else "on"
+            STATES["alarm_control_panel.alarmo"]["attributes"]["open_sensors"] = (
+                {"binary_sensor.front_door": "on"} if door == "on" else None)
+            set_state("binary_sensor.front_door", door)
+        elif command == "m":
+            set_state("binary_sensor.hall_motion",
+                      "off" if STATES["binary_sensor.hall_motion"]["state"] == "on" else "on")
         elif command == "c":
             STATES["alarm_control_panel.alarmo"]["attributes"]["open_sensors"] = None
             set_state("alarm_control_panel.alarmo", STATES["alarm_control_panel.alarmo"]["state"])

@@ -54,6 +54,34 @@
     <string name="open_sensors_message">%1$s kann nicht scharf geschaltet werden (%2$s), weil diese Sensoren offen sind:</string>
     <string name="open_sensors_arm_anyway">Trotzdem scharf schalten</string>
 
+    <!-- Panel details -->
+    <string name="page_indicator">Seite %1$d von %2$d</string>
+    <string name="detail_sensors_count">Sensoren (%1$d)</string>
+    <string name="detail_no_sensors">Für dieses Panel sind in Alarmo keine Sensoren eingerichtet.</string>
+    <string name="detail_history">Letzte Ereignisse</string>
+    <string name="detail_no_history">Keine Ereignisse in den letzten 7 Tagen.</string>
+    <string name="detail_history_failed">Der Verlauf konnte nicht geladen werden.</string>
+    <string name="detail_changed_by">von %1$s</string>
+    <string name="detail_countdown">noch %1$s</string>
+    <string name="history_panel_by">%1$s (%2$s)</string>
+    <string name="history_sensor">%1$s: %2$s</string>
+    <string name="time_just_now">gerade eben</string>
+    <string name="sensor_state_since">%1$s · %2$s</string>
+    <string name="sensor_watched_in">Überwacht: %1$s</string>
+    <string name="sensor_always_on">Immer überwacht</string>
+    <string name="sensor_not_watched">Nicht überwacht</string>
+    <string name="sensor_bypassed">Überbrückt</string>
+    <string name="sensor_unavailable">Nicht verfügbar</string>
+    <string name="sensor_open">Offen</string>
+    <string name="sensor_closed">Geschlossen</string>
+    <string name="sensor_motion">Bewegung erkannt</string>
+    <string name="sensor_no_motion">Keine Bewegung</string>
+    <string name="sensor_tamper">Sabotage erkannt</string>
+    <string name="sensor_alarm">Alarm</string>
+    <string name="sensor_ok">OK</string>
+    <string name="sensor_active">Aktiv</string>
+    <string name="sensor_inactive">Inaktiv</string>
+
     <!-- Settings -->
     <string name="settings_title">Einstellungen</string>
     <string name="settings_tab_connection">Verbindung</string>
@@ -93,4 +121,27 @@
     <string name="discard_message">Deine Änderungen an den Einstellungen sind noch nicht gespeichert.</string>
     <string name="discard_confirm">Verwerfen</string>
     <string name="discard_keep_editing">Weiter bearbeiten</string>
+
+    <!-- Share -->
+    <string name="share_export_title">Konfiguration exportieren</string>
+    <string name="share_export_text">Speichert Home-Assistant-Adresse, Token und Panel-Auswahl in einer verschlüsselten Datei. Damit können andere Alarmstrong genauso einrichten. Gib Datei und Passwort nur an Personen weiter, die deine Alarmanlage steuern dürfen.</string>
+    <string name="share_password">Passwort</string>
+    <string name="share_password_repeat">Passwort wiederholen</string>
+    <string name="share_password_hint">Mindestens %1$d Zeichen</string>
+    <string name="share_password_mismatch">Die Passwörter stimmen nicht überein.</string>
+    <string name="share_export_button">Exportieren …</string>
+    <string name="share_export_needs_connection">Trage zuerst eine Verbindung ein.</string>
+    <string name="share_import_title">Konfiguration importieren</string>
+    <string name="share_import_text">Lädt eine exportierte Konfiguration. Sie ersetzt die aktuelle Verbindung und wird mit „Speichern“ übernommen.</string>
+    <string name="share_import_button">Datei wählen …</string>
+    <string name="share_import_password_title">Passwort der Datei</string>
+    <string name="share_import_confirm">Importieren</string>
+    <string name="share_working">Bitte warten …</string>
+    <string name="share_exported">Konfiguration exportiert.</string>
+    <string name="share_imported">Konfiguration geladen. Prüfe die Verbindung und tippe auf „Speichern“.</string>
+    <string name="share_wrong_password">Falsches Passwort.</string>
+    <string name="share_invalid_file">Das ist keine Alarmstrong-Konfigurationsdatei.</string>
+    <string name="share_failed">Das hat nicht geklappt: %1$s</string>
+    <string name="password_show">Passwort anzeigen</string>
+    <string name="password_hide">Passwort verbergen</string>
 </resources>

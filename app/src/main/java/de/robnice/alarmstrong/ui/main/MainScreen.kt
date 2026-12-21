@@ -17,6 +17,20 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import kotlinx.coroutines.launch
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -70,6 +84,21 @@ fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val codeRequest by viewModel.codeRequest.collectAsStateWithLifecycle()
     val openSensors by viewModel.openSensors.collectAsStateWithLifecycle()
+    val sensors by viewModel.sensors.collectAsStateWithLifecycle()
+    val history by viewModel.history.collectAsStateWithLifecycle()
+
+    // One page per panel; with more than one panel the overview comes first
+    val panelIds = settings?.panels.orEmpty()
+    val showOverview = panelIds.size > 1
+    val pager = rememberPagerState { panelIds.size + if (showOverview) 1 else 0 }
+    val scope = rememberCoroutineScope()
+    fun panelIdAt(page: Int): String? = panelIds.getOrNull(if (showOverview) page - 1 else page)
+    val currentPanelId = panelIdAt(pager.currentPage)
+    val connected = connection == HaWebSocketClient.State.Connected
+
+    LaunchedEffect(currentPanelId, connected, sensors.keys) {
+        if (currentPanelId != null && connected) viewModel.loadHistory(currentPanelId)
+    }
 
     val snackbar = remember { SnackbarHostState() }
     val context = LocalContext.current
@@ -90,7 +119,13 @@ fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings
         snackbarHost = { SnackbarHost(snackbar) },
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.app_name)) },
+                title = {
+                    Text(
+                        currentPanelId?.let { panels[it]?.name ?: it } ?: stringResource(R.string.app_name),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                },
                 actions = {
                     IconButton(onClick = onOpenSettings) {
                         Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings_title))
@@ -108,20 +143,46 @@ fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings
             when {
                 !current.isConnectionSet -> Hint(R.string.main_setup_hint, R.string.main_open_settings, onOpenSettings)
                 current.panels.isEmpty() -> Hint(R.string.main_no_panels_hint, R.string.main_open_settings, onOpenSettings)
-                else -> LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    item { ConnectionLine(connection) }
-                    items(current.panels, key = { it }) { id ->
-                        PanelCard(
-                            entityId = id,
-                            panel = panels[id],
-                            enabled = connection == HaWebSocketClient.State.Connected && busy == null,
-                            busy = busy == id,
-                            onAction = viewModel::request
-                        )
+                else -> Column(Modifier.fillMaxSize()) {
+                    ConnectionLine(connection)
+                    HorizontalPager(state = pager, modifier = Modifier.weight(1f)) { page ->
+                        val panelId = panelIdAt(page)
+                        // A page that was left starts at the top again when it is shown next time
+                        val listState = rememberLazyListState()
+                        val visible = pager.settledPage == page
+                        LaunchedEffect(visible) { if (!visible) listState.scrollToItem(0) }
+                        if (panelId == null) {
+                            Overview(
+                                panelIds = panelIds,
+                                panels = panels,
+                                enabled = connected && busy == null,
+                                busy = busy,
+                                onAction = viewModel::request,
+                                onOpen = { index -> scope.launch { pager.animateScrollToPage(index + 1) } },
+                                listState = listState
+                            )
+                        } else {
+                            val panel = panels[panelId]
+                            if (panel == null) {
+                                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                            } else {
+                                PanelDetail(
+                                    panel = panel,
+                                    sensors = viewModel.sensorsFor(panelId, sensors),
+                                    history = history[panelId],
+                                    enabled = connected && busy == null,
+                                    busy = busy == panelId,
+                                    loadCountdown = viewModel::countdown,
+                                    onAction = viewModel::request,
+                                    listState = listState
+                                )
+                            }
+                        }
+                    }
+                    if (pager.pageCount > 1) {
+                        PageDots(pager.pageCount, pager.currentPage) { page ->
+                            scope.launch { pager.animateScrollToPage(page) }
+                        }
                     }
                 }
             }
@@ -168,6 +229,67 @@ private fun Hint(text: Int, button: Int, onClick: () -> Unit) {
 }
 
 @Composable
+private fun Overview(
+    panelIds: List<String>,
+    panels: Map<String, AlarmPanel>,
+    enabled: Boolean,
+    busy: String?,
+    onAction: (PanelAction) -> Unit,
+    onOpen: (Int) -> Unit,
+    listState: LazyListState
+) {
+    LazyColumn(
+        state = listState,
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        itemsIndexed(panelIds, key = { _, id -> id }) { index, id ->
+            PanelCard(
+                entityId = id,
+                panel = panels[id],
+                enabled = enabled,
+                busy = busy == id,
+                onAction = onAction,
+                onOpen = { onOpen(index) }
+            )
+        }
+    }
+}
+
+/** Page indicator; each dot can be tapped to go to its page. */
+@Composable
+private fun PageDots(count: Int, current: Int, onSelect: (Int) -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp),
+        horizontalArrangement = Arrangement.Center
+    ) {
+        repeat(count) { index ->
+            val description = stringResource(R.string.page_indicator, index + 1, count)
+            Box(
+                Modifier
+                    .size(32.dp)
+                    .clip(CircleShape)
+                    .selectable(selected = index == current, role = Role.Tab, onClick = { onSelect(index) })
+                    .semantics { contentDescription = description },
+                contentAlignment = Alignment.Center
+            ) {
+                Box(
+                    Modifier
+                        .size(if (index == current) 10.dp else 8.dp)
+                        .background(
+                            if (index == current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                            CircleShape
+                        )
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun ConnectionLine(state: HaWebSocketClient.State) {
     val text = when (state) {
         HaWebSocketClient.State.Connected -> return
@@ -175,7 +297,12 @@ private fun ConnectionLine(state: HaWebSocketClient.State) {
         HaWebSocketClient.State.AuthFailed -> stringResource(R.string.connection_state_auth_failed)
         is HaWebSocketClient.State.Failed -> stringResource(R.string.connection_state_failed, state.reason)
     }
-    Text(text, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+    Text(
+        text,
+        color = MaterialTheme.colorScheme.error,
+        style = MaterialTheme.typography.bodyMedium,
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+    )
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -185,9 +312,10 @@ private fun PanelCard(
     panel: AlarmPanel?,
     enabled: Boolean,
     busy: Boolean,
-    onAction: (PanelAction) -> Unit
+    onAction: (PanelAction) -> Unit,
+    onOpen: () -> Unit
 ) {
-    Card(Modifier.fillMaxWidth()) {
+    Card(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(panel?.name ?: entityId, style = MaterialTheme.typography.titleLarge)
             val state = panel?.state ?: AlarmState.UNKNOWN
@@ -232,7 +360,7 @@ private fun PanelCard(
 
 /** State text; while arming, Alarmo tells the target mode. */
 @Composable
-private fun stateText(panel: AlarmPanel?, state: AlarmState): String {
+fun stateText(panel: AlarmPanel?, state: AlarmState): String {
     val target = panel?.armMode
     return if (state == AlarmState.ARMING && target != null) {
         stringResource(R.string.state_arming_mode, stringResource(modeLabel(target)))

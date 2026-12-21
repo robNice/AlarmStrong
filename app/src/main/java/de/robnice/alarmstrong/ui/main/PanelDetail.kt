@@ -1,0 +1,351 @@
+package de.robnice.alarmstrong.ui.main
+
+import android.text.format.DateUtils
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Circle
+import androidx.compose.material.icons.filled.DirectionsRun
+import androidx.compose.material.icons.filled.DoorFront
+import androidx.compose.material.icons.filled.GppMaybe
+import androidx.compose.material.icons.filled.HourglassTop
+import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.LockOpen
+import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.Sensors
+import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.filled.Window
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableDoubleStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import de.robnice.alarmstrong.R
+import de.robnice.alarmstrong.core.alarmo.AlarmPanel
+import de.robnice.alarmstrong.core.alarmo.AlarmState
+import de.robnice.alarmstrong.core.alarmo.AlarmoSensor
+import de.robnice.alarmstrong.core.alarmo.ArmMode
+import de.robnice.alarmstrong.core.alarmo.Countdown
+import de.robnice.alarmstrong.core.alarmo.HistoryEntry
+import de.robnice.alarmstrong.core.alarmo.SensorType
+import de.robnice.alarmstrong.ui.theme.StateColors
+import java.util.Locale
+import kotlinx.coroutines.delay
+
+/** Detail page of one panel: state, actions, its sensors and the recent events. */
+@Composable
+fun PanelDetail(
+    panel: AlarmPanel,
+    sensors: List<AlarmoSensor>,
+    history: PanelHistory?,
+    enabled: Boolean,
+    busy: Boolean,
+    loadCountdown: suspend (String) -> Countdown?,
+    onAction: (PanelAction) -> Unit,
+    listState: LazyListState = rememberLazyListState()
+) {
+    // Ticks every 30 s so that "5 minutes ago" stays right
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(30_000)
+            now = System.currentTimeMillis()
+        }
+    }
+    val sensorNames = remember(sensors) { sensors.associate { it.entityId to it } }
+    val sorted = remember(sensors) {
+        sensors.sortedWith(compareBy<AlarmoSensor>({ !it.isActive }, { !it.isUnavailable }, { it.name.lowercase() }))
+    }
+
+    LazyColumn(
+        state = listState,
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        item { StateHeader(panel, busy, loadCountdown) }
+        item { Actions(panel, enabled, onAction) }
+
+        item { SectionTitle(stringResource(R.string.detail_sensors_count, sensors.size)) }
+        if (sorted.isEmpty()) {
+            item { Muted(stringResource(R.string.detail_no_sensors)) }
+        }
+        items(sorted, key = { "s:" + it.entityId }) { sensor ->
+            SensorRow(sensor, bypassed = sensor.entityId in panel.bypassedSensors, now = now)
+        }
+
+        item { SectionTitle(stringResource(R.string.detail_history)) }
+        val entries = history?.entries
+        when {
+            entries == null -> item {
+                Row(Modifier.padding(vertical = 8.dp)) { CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp) }
+            }
+            history.failed -> item { Muted(stringResource(R.string.detail_history_failed)) }
+            entries.isEmpty() -> item { Muted(stringResource(R.string.detail_no_history)) }
+            else -> items(entries, key = { "h:" + it.entityId + it.time + it.state }) { entry ->
+                HistoryRow(entry, panel, sensorNames[entry.entityId])
+            }
+        }
+    }
+}
+
+@Composable
+private fun StateHeader(panel: AlarmPanel, busy: Boolean, loadCountdown: suspend (String) -> Countdown?) {
+    val state = panel.state
+    var remaining by remember(panel.entityId, state) { mutableDoubleStateOf(0.0) }
+    var counting by remember(panel.entityId, state) { mutableStateOf(false) }
+    LaunchedEffect(panel.entityId, state) {
+        if (state != AlarmState.ARMING && state != AlarmState.PENDING) return@LaunchedEffect
+        val countdown = loadCountdown(panel.entityId) ?: return@LaunchedEffect
+        val end = System.currentTimeMillis() + (countdown.remainingSeconds * 1000).toLong()
+        counting = true
+        while (true) {
+            remaining = (end - System.currentTimeMillis()) / 1000.0
+            if (remaining <= 0) break
+            delay(250)
+        }
+        counting = false
+    }
+
+    Surface(
+        color = stateColor(state),
+        contentColor = Color.White,
+        shape = RoundedCornerShape(24.dp),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(stateIcon(state), contentDescription = null, modifier = Modifier.size(48.dp))
+            Spacer(Modifier.width(16.dp))
+            Column(Modifier.weight(1f)) {
+                Text(stateText(panel, state), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+                if (counting && remaining > 0) {
+                    Text(
+                        stringResource(R.string.detail_countdown, formatSeconds(remaining)),
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                }
+                panel.changedBy?.let {
+                    Text(stringResource(R.string.detail_changed_by, it), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+            if (busy) CircularProgressIndicator(Modifier.size(24.dp), color = Color.White, strokeWidth = 2.dp)
+        }
+    }
+}
+
+@Composable
+private fun Actions(panel: AlarmPanel, enabled: Boolean, onAction: (PanelAction) -> Unit) {
+    val state = panel.state
+    if (state == AlarmState.UNAVAILABLE || state == AlarmState.UNKNOWN) return
+    Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (state == AlarmState.DISARMED) {
+            panel.modes.chunked(2).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    // A single last button takes the whole row, so long labels fit
+                    row.forEach { mode ->
+                        FilledTonalButton(
+                            onClick = { onAction(PanelAction.Arm(panel.entityId, mode)) },
+                            enabled = enabled,
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(56.dp)
+                        ) {
+                            Icon(modeIcon(mode), contentDescription = null)
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(modeLabel(mode)), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                    }
+                }
+            }
+        } else {
+            Button(
+                onClick = { onAction(PanelAction.Disarm(panel.entityId)) },
+                enabled = enabled,
+                colors = ButtonDefaults.buttonColors(containerColor = StateColors.Disarmed, contentColor = Color.White),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp)
+            ) {
+                Icon(Icons.Filled.LockOpen, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.action_disarm))
+            }
+        }
+    }
+}
+
+@Composable
+private fun SensorRow(sensor: AlarmoSensor, bypassed: Boolean, now: Long) {
+    val color = when {
+        sensor.isUnavailable -> MaterialTheme.colorScheme.outline
+        sensor.isActive && (sensor.type == SensorType.TAMPER || sensor.type == SensorType.ENVIRONMENTAL) -> StateColors.Triggered
+        sensor.isActive -> StateColors.Delay
+        else -> MaterialTheme.colorScheme.onSurfaceVariant
+    }
+    val stateText = stringResource(sensorStateLabel(sensor.type, sensor.state))
+    val since = sensor.lastChanged?.let { relativeTime(it, now) }
+    val watched = when {
+        sensor.alwaysOn -> stringResource(R.string.sensor_always_on)
+        sensor.modes.isEmpty() -> stringResource(R.string.sensor_not_watched)
+        else -> stringResource(
+            R.string.sensor_watched_in,
+            sensor.modes.mapNotNull { ArmMode.fromState(it) }.map { stringResource(modeLabel(it)) }.joinToString(", ")
+        )
+    }
+    ListItem(
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+        leadingContent = { Icon(sensorIcon(sensor.type), contentDescription = null, tint = color) },
+        headlineContent = { Text(sensor.name) },
+        supportingContent = {
+            Column {
+                Text(
+                    if (since != null) stringResource(R.string.sensor_state_since, stateText, since) else stateText,
+                    color = color,
+                    fontWeight = if (sensor.isActive) FontWeight.SemiBold else null
+                )
+                Text(watched, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        },
+        trailingContent = if (bypassed) {
+            { AssistChip(onClick = {}, label = { Text(stringResource(R.string.sensor_bypassed)) }) }
+        } else null
+    )
+}
+
+@Composable
+private fun HistoryRow(entry: HistoryEntry, panel: AlarmPanel, sensor: AlarmoSensor?) {
+    val isPanel = entry.entityId == panel.entityId
+    val (text, color) = if (isPanel) {
+        val state = AlarmState.from(entry.state)
+        val label = stringResource(stateLabel(state))
+        (if (entry.changedBy != null && state != AlarmState.TRIGGERED && state != AlarmState.PENDING) {
+            stringResource(R.string.history_panel_by, label, entry.changedBy!!)
+        } else label) to stateColor(state)
+    } else {
+        val type = sensor?.type ?: SensorType.OTHER
+        val active = entry.state in setOf("on", "open", "opening", "unlocked", "detected")
+        stringResource(
+            R.string.history_sensor,
+            sensor?.name ?: entry.entityId,
+            stringResource(sensorStateLabel(type, entry.state))
+        ) to if (active) StateColors.Delay else MaterialTheme.colorScheme.outline
+    }
+    ListItem(
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+        leadingContent = {
+            Icon(
+                if (isPanel) stateIcon(AlarmState.from(entry.state)) else Icons.Filled.Circle,
+                contentDescription = null,
+                tint = color,
+                modifier = Modifier.size(if (isPanel) 24.dp else 12.dp)
+            )
+        },
+        headlineContent = { Text(text, fontWeight = if (isPanel) FontWeight.SemiBold else null) },
+        supportingContent = { Text(absoluteTime(entry.time)) }
+    )
+}
+
+@Composable
+private fun SectionTitle(text: String) {
+    Column(Modifier.padding(top = 16.dp)) {
+        HorizontalDivider()
+        Text(
+            text,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(top = 16.dp, bottom = 4.dp)
+        )
+    }
+}
+
+@Composable
+private fun Muted(text: String) =
+    Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+
+fun stateIcon(state: AlarmState): ImageVector = when {
+    state == AlarmState.DISARMED -> Icons.Filled.LockOpen
+    state.isArmed -> Icons.Filled.Lock
+    state == AlarmState.ARMING || state == AlarmState.PENDING -> Icons.Filled.HourglassTop
+    state == AlarmState.TRIGGERED -> Icons.Filled.NotificationsActive
+    else -> Icons.Filled.Warning
+}
+
+private fun sensorIcon(type: SensorType): ImageVector = when (type) {
+    SensorType.DOOR -> Icons.Filled.DoorFront
+    SensorType.WINDOW -> Icons.Filled.Window
+    SensorType.MOTION -> Icons.Filled.DirectionsRun
+    SensorType.TAMPER -> Icons.Filled.GppMaybe
+    SensorType.ENVIRONMENTAL -> Icons.Filled.LocalFireDepartment
+    SensorType.OTHER -> Icons.Filled.Sensors
+}
+
+private fun sensorStateLabel(type: SensorType, state: String): Int {
+    if (state == "unavailable" || state == "unknown" || state.isEmpty()) return R.string.sensor_unavailable
+    val active = state in setOf("on", "open", "opening", "unlocked", "detected")
+    return when (type) {
+        SensorType.DOOR, SensorType.WINDOW -> if (active) R.string.sensor_open else R.string.sensor_closed
+        SensorType.MOTION -> if (active) R.string.sensor_motion else R.string.sensor_no_motion
+        SensorType.TAMPER -> if (active) R.string.sensor_tamper else R.string.sensor_ok
+        SensorType.ENVIRONMENTAL -> if (active) R.string.sensor_alarm else R.string.sensor_ok
+        SensorType.OTHER -> if (active) R.string.sensor_active else R.string.sensor_inactive
+    }
+}
+
+private fun formatSeconds(seconds: Double): String {
+    val total = kotlin.math.ceil(seconds).toInt()
+    return "%d:%02d".format(total / 60, total % 60)
+}
+
+/** "5 minutes ago", starting lower case because it follows the state ("Open · 5 minutes ago"). */
+@Composable
+private fun relativeTime(time: Long, now: Long): String =
+    if (now - time < DateUtils.MINUTE_IN_MILLIS) stringResource(R.string.time_just_now)
+    else DateUtils.getRelativeTimeSpanString(time, now, DateUtils.MINUTE_IN_MILLIS).toString()
+        .replaceFirstChar { it.lowercase(Locale.getDefault()) }
+
+@Composable
+private fun absoluteTime(time: Long): String {
+    val context = LocalContext.current
+    val flags = if (DateUtils.isToday(time)) DateUtils.FORMAT_SHOW_TIME
+    else DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH or DateUtils.FORMAT_SHOW_TIME
+    return DateUtils.formatDateTime(context, time, flags)
+}

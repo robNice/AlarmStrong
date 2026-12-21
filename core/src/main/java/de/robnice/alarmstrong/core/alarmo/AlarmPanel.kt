@@ -67,6 +67,8 @@ data class AlarmPanel(
     val armMode: ArmMode?,
     /** Alarmo: sensors that are open right now (entity ids). */
     val openSensors: List<String>,
+    /** Alarmo: sensors that are bypassed in the current arm mode (entity ids). */
+    val bypassedSensors: List<String>,
     val changedBy: String?
 ) {
     val codeNeededToDisarm: Boolean get() = codeFormat != CodeFormat.NONE
@@ -86,6 +88,7 @@ data class AlarmPanel(
                 codeArmRequired = attributes.optBoolean("code_arm_required", false),
                 armMode = attributes.optStringOrNull("arm_mode")?.let { ArmMode.fromState(AlarmState.from(it)) },
                 openSensors = entityIds(attributes.opt("open_sensors")),
+                bypassedSensors = entityIds(attributes.opt("bypassed_sensors")),
                 changedBy = attributes.optStringOrNull("changed_by")
             )
         }

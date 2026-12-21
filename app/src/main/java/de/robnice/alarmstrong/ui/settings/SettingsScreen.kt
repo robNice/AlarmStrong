@@ -1,6 +1,12 @@
 package de.robnice.alarmstrong.ui.settings
 
+import android.net.Uri
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
+import de.robnice.alarmstrong.data.ConfigTransfer
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -86,6 +92,24 @@ fun SettingsScreen(viewModel: SettingsViewModel, onClose: () -> Unit) {
     val draft by viewModel.draft.collectAsStateWithLifecycle()
     val test by viewModel.test.collectAsStateWithLifecycle()
     val livePanels by viewModel.livePanels.collectAsStateWithLifecycle()
+    val transfer by viewModel.transfer.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+
+    // Export: the password waits here while the user picks the target file
+    var exportPassword by remember { mutableStateOf<CharArray?>(null) }
+    val exportLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument(ConfigTransfer.MIME_TYPE)
+    ) { uri ->
+        val password = exportPassword
+        exportPassword = null
+        if (uri != null && password != null) viewModel.exportConfig(context.contentResolver, uri, password)
+        else password?.fill('\u0000')
+    }
+    // Import: first the file, then the password
+    var importUri by remember { mutableStateOf<Uri?>(null) }
+    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        importUri = uri
+    }
 
     val pager = rememberPagerState { SettingsTab.entries.size }
     val scope = rememberCoroutineScope()
@@ -130,7 +154,9 @@ fun SettingsScreen(viewModel: SettingsViewModel, onClose: () -> Unit) {
                             R.string.settings_title_tab,
                             stringResource(R.string.settings_title),
                             stringResource(SettingsTab.entries[pager.currentPage].title)
-                        )
+                        ),
+                        // Reads like a breadcrumb, so it stays small
+                        style = MaterialTheme.typography.titleSmall
                     )
                 },
                 navigationIcon = {
@@ -171,10 +197,14 @@ fun SettingsScreen(viewModel: SettingsViewModel, onClose: () -> Unit) {
             }
             // Swiping left/right switches between the tabs
             HorizontalPager(state = pager, modifier = Modifier.fillMaxSize()) { page ->
+            // A tab that was left starts at the top again when it is shown next time
+            val scrollState = rememberScrollState()
+            val visible = pager.settledPage == page
+            LaunchedEffect(visible) { if (!visible) scrollState.scrollTo(0) }
             Column(
                 Modifier
                     .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(scrollState)
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
@@ -193,7 +223,16 @@ fun SettingsScreen(viewModel: SettingsViewModel, onClose: () -> Unit) {
                         onTogglePanel = viewModel::togglePanel
                     )
                     SettingsTab.DISPLAY -> DisplayTab(draft.themeMode) { mode -> viewModel.edit { it.copy(themeMode = mode) } }
-                    SettingsTab.BEHAVIOR, SettingsTab.SHARE, SettingsTab.HELP -> Text(
+                    SettingsTab.SHARE -> ShareTab(
+                        canExport = draft.isConnectionSet,
+                        transfer = transfer,
+                        onExport = { password ->
+                            exportPassword = password
+                            exportLauncher.launch(ConfigTransfer.FILE_NAME)
+                        },
+                        onImport = { importLauncher.launch(arrayOf(ConfigTransfer.MIME_TYPE, "text/plain", "application/octet-stream")) }
+                    )
+                    SettingsTab.BEHAVIOR, SettingsTab.HELP -> Text(
                         stringResource(R.string.settings_coming_soon),
                         style = MaterialTheme.typography.bodyLarge
                     )
@@ -201,6 +240,20 @@ fun SettingsScreen(viewModel: SettingsViewModel, onClose: () -> Unit) {
             }
             }
         }
+    }
+
+    importUri?.let { uri ->
+        ImportPasswordDialog(
+            onConfirm = { password ->
+                importUri = null
+                viewModel.importConfig(context.contentResolver, uri, password) {
+                    // The imported address counts as entered: the http warning applies on saving
+                    urlEditedByUser = true
+                    scope.launch { pager.animateScrollToPage(SettingsTab.CONNECTION.ordinal) }
+                }
+            },
+            onDismiss = { importUri = null }
+        )
     }
 
     if (showInsecureUrlDialog) {
@@ -374,6 +427,111 @@ private fun TestResultText(test: ConnectionTest) {
         text,
         color = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
         style = MaterialTheme.typography.bodyMedium
+    )
+}
+
+@Composable
+private fun ShareTab(canExport: Boolean, transfer: Transfer, onExport: (CharArray) -> Unit, onImport: () -> Unit) {
+    var password by remember { mutableStateOf("") }
+    var repeat by remember { mutableStateOf("") }
+    val tooShort = password.length < ConfigTransfer.MIN_PASSWORD_LENGTH
+    val mismatch = repeat.isNotEmpty() && repeat != password
+    val working = transfer == Transfer.Working
+
+    Text(stringResource(R.string.share_export_title), style = MaterialTheme.typography.titleMedium)
+    Text(stringResource(R.string.share_export_text), style = MaterialTheme.typography.bodyMedium)
+    PasswordField(
+        value = password,
+        onValueChange = { password = it },
+        label = stringResource(R.string.share_password),
+        supporting = stringResource(R.string.share_password_hint, ConfigTransfer.MIN_PASSWORD_LENGTH)
+    )
+    PasswordField(
+        value = repeat,
+        onValueChange = { repeat = it },
+        label = stringResource(R.string.share_password_repeat),
+        supporting = if (mismatch) stringResource(R.string.share_password_mismatch) else null,
+        isError = mismatch
+    )
+    Button(
+        onClick = {
+            onExport(password.toCharArray())
+            password = ""
+            repeat = ""
+        },
+        enabled = canExport && !tooShort && repeat == password && !working
+    ) { Text(stringResource(R.string.share_export_button)) }
+    if (!canExport) {
+        Text(stringResource(R.string.share_export_needs_connection), style = MaterialTheme.typography.bodySmall)
+    }
+
+    HorizontalDivider()
+
+    Text(stringResource(R.string.share_import_title), style = MaterialTheme.typography.titleMedium)
+    Text(stringResource(R.string.share_import_text), style = MaterialTheme.typography.bodyMedium)
+    OutlinedButton(onClick = onImport, enabled = !working) { Text(stringResource(R.string.share_import_button)) }
+
+    val (message, isError) = when (transfer) {
+        Transfer.Idle -> null to false
+        Transfer.Working -> stringResource(R.string.share_working) to false
+        Transfer.Exported -> stringResource(R.string.share_exported) to false
+        Transfer.Imported -> stringResource(R.string.share_imported) to false
+        Transfer.WrongPassword -> stringResource(R.string.share_wrong_password) to true
+        Transfer.InvalidFile -> stringResource(R.string.share_invalid_file) to true
+        is Transfer.Failed -> stringResource(R.string.share_failed, transfer.reason) to true
+    }
+    if (message != null) {
+        Text(
+            message,
+            color = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+            style = MaterialTheme.typography.bodyMedium
+        )
+    }
+}
+
+@Composable
+private fun PasswordField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    label: String,
+    supporting: String? = null,
+    isError: Boolean = false
+) {
+    var visible by remember { mutableStateOf(false) }
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        label = { Text(label) },
+        singleLine = true,
+        isError = isError,
+        supportingText = supporting?.let { { Text(it) } },
+        visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+        trailingIcon = {
+            IconButton(onClick = { visible = !visible }) {
+                Icon(
+                    if (visible) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
+                    contentDescription = stringResource(if (visible) R.string.password_hide else R.string.password_show)
+                )
+            }
+        },
+        modifier = Modifier.fillMaxWidth()
+    )
+}
+
+@Composable
+private fun ImportPasswordDialog(onConfirm: (CharArray) -> Unit, onDismiss: () -> Unit) {
+    var password by remember { mutableStateOf("") }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.share_import_password_title)) },
+        text = { PasswordField(value = password, onValueChange = { password = it }, label = stringResource(R.string.share_password)) },
+        confirmButton = {
+            TextButton(onClick = { onConfirm(password.toCharArray()) }, enabled = password.isNotEmpty()) {
+                Text(stringResource(R.string.share_import_confirm))
+            }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } }
     )
 }
 
