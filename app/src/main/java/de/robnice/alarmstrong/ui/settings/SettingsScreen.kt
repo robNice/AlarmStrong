@@ -2,6 +2,8 @@ package de.robnice.alarmstrong.ui.settings
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,6 +20,11 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
+import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.AlertDialog
@@ -31,7 +38,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.PrimaryScrollableTabRow
+import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -41,7 +48,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -49,6 +56,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
@@ -61,13 +69,14 @@ import de.robnice.alarmstrong.core.alarmo.AlarmPanel
 import de.robnice.alarmstrong.core.normalizeHaUrl
 import de.robnice.alarmstrong.data.Settings
 import de.robnice.alarmstrong.ui.theme.ThemeMode
+import kotlinx.coroutines.launch
 
-private enum class SettingsTab(val title: Int) {
-    CONNECTION(R.string.settings_tab_connection),
-    DISPLAY(R.string.settings_tab_display),
-    BEHAVIOR(R.string.settings_tab_behavior),
-    SHARE(R.string.settings_tab_share),
-    HELP(R.string.settings_tab_help)
+private enum class SettingsTab(val title: Int, val icon: ImageVector) {
+    CONNECTION(R.string.settings_tab_connection, Icons.Filled.Link),
+    DISPLAY(R.string.settings_tab_display, Icons.Filled.Palette),
+    BEHAVIOR(R.string.settings_tab_behavior, Icons.Filled.NotificationsActive),
+    SHARE(R.string.settings_tab_share, Icons.Filled.Share),
+    HELP(R.string.settings_tab_help, Icons.AutoMirrored.Filled.HelpOutline)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -78,7 +87,8 @@ fun SettingsScreen(viewModel: SettingsViewModel, onClose: () -> Unit) {
     val test by viewModel.test.collectAsStateWithLifecycle()
     val livePanels by viewModel.livePanels.collectAsStateWithLifecycle()
 
-    var tab by rememberSaveable { mutableIntStateOf(0) }
+    val pager = rememberPagerState { SettingsTab.entries.size }
+    val scope = rememberCoroutineScope()
     var showDiscardDialog by remember { mutableStateOf(false) }
 
     // HTTP warning (as in HomeShopList): only for an address the user typed, not for a stored one,
@@ -114,7 +124,15 @@ fun SettingsScreen(viewModel: SettingsViewModel, onClose: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.settings_title)) },
+                title = {
+                    Text(
+                        stringResource(
+                            R.string.settings_title_tab,
+                            stringResource(R.string.settings_title),
+                            stringResource(SettingsTab.entries[pager.currentPage].title)
+                        )
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = ::leave) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
@@ -142,11 +160,17 @@ fun SettingsScreen(viewModel: SettingsViewModel, onClose: () -> Unit) {
                 .fillMaxSize()
                 .padding(padding)
         ) {
-            PrimaryScrollableTabRow(selectedTabIndex = tab, edgePadding = 8.dp) {
+            PrimaryTabRow(selectedTabIndex = pager.currentPage) {
                 SettingsTab.entries.forEachIndexed { index, entry ->
-                    Tab(selected = tab == index, onClick = { tab = index }, text = { Text(stringResource(entry.title)) })
+                    Tab(
+                        selected = pager.currentPage == index,
+                        onClick = { scope.launch { pager.animateScrollToPage(index) } },
+                        icon = { Icon(entry.icon, contentDescription = stringResource(entry.title)) }
+                    )
                 }
             }
+            // Swiping left/right switches between the tabs
+            HorizontalPager(state = pager, modifier = Modifier.fillMaxSize()) { page ->
             Column(
                 Modifier
                     .fillMaxSize()
@@ -154,7 +178,7 @@ fun SettingsScreen(viewModel: SettingsViewModel, onClose: () -> Unit) {
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                when (SettingsTab.entries[tab]) {
+                when (SettingsTab.entries[page]) {
                     SettingsTab.CONNECTION -> ConnectionTab(
                         draft = draft,
                         test = test,
@@ -174,6 +198,7 @@ fun SettingsScreen(viewModel: SettingsViewModel, onClose: () -> Unit) {
                         style = MaterialTheme.typography.bodyLarge
                     )
                 }
+            }
             }
         }
     }
