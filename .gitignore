@@ -1,1 +1,63 @@
+# ---- Projekt: lokale Arbeitsdateien (nicht Teil des Repositories) ----
 /_projectFiles/
+
+# ---- Android / Gradle ----
+.gradle/
+build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+.navigation/
+/app/release/
+/app/debug/
+/wear/release/
+/wear/debug/
+*.apk
+*.aab
+*.ap_
+*.dex
+output-metadata.json
+
+# ---- Kotlin ----
+.kotlin/
+*.class
+out/
+
+# ---- Android Studio / IntelliJ ----
+/.idea/
+*.iml
+*.iws
+*.ipr
+
+# ---- Keystore / Signing / Secrets ----
+*.jks
+*.keystore
+*.p12
+key.properties
+keystore.properties
+signing.properties
+google-services.json
+# Play-Console-Service-Account (liegt nur als GitHub-Secret vor)
+play-service-account*.json
+*-service-account*.json
+
+# ---- Claude / Agenten ----
+.claude/
+
+# ---- Python (Store-/Publish-Skripte) ----
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ---- Rohdaten Store-Grafiken ----
+store/help_raw/
+
+# ---- Logs ----
+*.log
+
+# ---- Betriebssysteme ----
+.DS_Store
+Thumbs.db
+desktop.ini
