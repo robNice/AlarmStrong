@@ -1,0 +1,263 @@
+name: Build and publish on v* tag
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+env:
+  PACKAGE_NAME: de.robnice.alarmstrong
+  # Tag suffix = Play track: v1.2.3-gt -> closed testing, v1.2.3-ot -> open testing, v1.2.3-p -> production
+  # No suffix (v1.2.3) -> build APK/AAB and GitHub release only, no Play upload
+  PLAY_TRACKS: |
+    gt=alpha
+    ot=beta
+    p=production
+  # The watch app goes to the Wear OS track of the same suffix. Closed testing tracks for Wear OS are created by hand
+  # in the Play Console; the name after "wear:" has to match the one there.
+  WEAR_TRACKS: |
+    gt=wear:alpha
+    ot=wear:beta
+    p=wear:production
+  # "draft" uploads a release without rolling it out, e.g. when a declaration has to be sent for review together
+  # with it in the Play Console (first version with the foreground service). Otherwise releases roll out right away.
+  PLAY_RELEASE_STATUS: completed
+  STORE_DIR: store/playstore
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout tagged commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Resolve version and track from tag
+        id: tag
+        run: |
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)(-([a-z]+))?$ ]]; then
+            echo "::error::Tag '$GITHUB_REF_NAME' must look like v1.2.3 or v1.2.3-<track>, e.g. v1.2.3-gt"
+            exit 1
+          fi
+          version="${BASH_REMATCH[1]}"
+          suffix="${BASH_REMATCH[3]}"
+          track=""
+          wear_track=""
+          if [ -n "$suffix" ]; then
+            track="$(echo "$PLAY_TRACKS" | awk -F= -v s="$suffix" '$1==s {print $2}')"
+            wear_track="$(echo "$WEAR_TRACKS" | awk -F= -v s="$suffix" '$1==s {print $2}')"
+            if [ -z "$track" ]; then
+              echo "::error::Unknown track suffix '$suffix'. Known: $(echo "$PLAY_TRACKS" | cut -d= -f1 | xargs)"
+              exit 1
+            fi
+          fi
+          # Phone: versionName "<version>-mobile"; watch: "<version>-wear", versionCode = phone code + 100000000
+          app_name="$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)"
+          app_code="$(grep -oP 'versionCode\s*=\s*\K[0-9]+' app/build.gradle.kts)"
+          wear_name="$(grep -oP 'versionName\s*=\s*"\K[^"]+' wear/build.gradle.kts)"
+          wear_code="$(grep -oP 'versionCode\s*=\s*\K[0-9]+' wear/build.gradle.kts)"
+          if [ "$app_name" != "$version-mobile" ]; then
+            echo "::error::Tag version $version does not match versionName $app_name in app/build.gradle.kts (expected $version-mobile)"
+            exit 1
+          fi
+          # The watch app may stay on an older version when it did not change. It is released only when its
+          # versionName matches the tag; otherwise it is neither built nor uploaded and its Play track stays as is.
+          code_of() { IFS=. read -r major minor patch <<< "$1"; echo $(( major * 1000000 + minor * 1000 + patch )); }
+          if [[ ! "$wear_name" =~ ^([0-9]+\.[0-9]+\.[0-9]+)-wear$ ]]; then
+            echo "::error::wear/build.gradle.kts has versionName $wear_name, expected <version>-wear"
+            exit 1
+          fi
+          wear_version="${BASH_REMATCH[1]}"
+          if [ "$wear_code" != "$((100000000 + $(code_of "$wear_version")))" ]; then
+            echo "::error::wear/build.gradle.kts has $wear_name ($wear_code), expected versionCode $((100000000 + $(code_of "$wear_version")))"
+            exit 1
+          fi
+          if [ "$(code_of "$wear_version")" -gt "$(code_of "$version")" ]; then
+            echo "::error::wear/build.gradle.kts has $wear_name, newer than the tag version $version"
+            exit 1
+          fi
+          if [ "$wear_version" = "$version" ]; then
+            if [ "$wear_code" != "$((app_code + 100000000))" ]; then
+              echo "::error::wear/build.gradle.kts has $wear_name ($wear_code), expected versionCode $((app_code + 100000000))"
+              exit 1
+            fi
+            wear_release=true
+          else
+            echo "::notice::Watch app stays on $wear_name: not built, not uploaded"
+            wear_release=false
+            wear_track=""
+          fi
+          if [ -n "$track" ] && [ ! -f "$STORE_DIR/release_notes_$version.txt" ]; then
+            echo "::error::Release notes missing: $STORE_DIR/release_notes_$version.txt"
+            exit 1
+          fi
+          {
+            echo "version=$version"
+            echo "version_code=$app_code"
+            echo "wear_release=$wear_release"
+            echo "wear_version_code=$([ "$wear_release" = true ] && echo "$wear_code")"
+            echo "track=$track"
+            echo "wear_track=$wear_track"
+          } >> "$GITHUB_OUTPUT"
+          if [ "$wear_release" = true ]; then watch_info="watch $wear_code"; else watch_info="watch unchanged: $wear_name"; fi
+          echo "Version $version ($app_code, $watch_info) -> track ${track:-none (build only)}"
+
+      - name: Set up Python
+        if: steps.tag.outputs.track != ''
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Play API client
+        if: steps.tag.outputs.track != ''
+        run: pip install google-api-python-client google-auth
+
+      - name: Check whether version is already on Play
+        id: play
+        if: steps.tag.outputs.track != ''
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          # The store listing is the same for all tracks: only production sends it
+          listing_arg=()
+          if [ "${{ steps.tag.outputs.track }}" = "production" ]; then
+            listing_arg=(--sync-listing)
+          fi
+          wear_arg=()
+          if [ "${{ steps.tag.outputs.wear_release }}" = "true" ]; then
+            wear_arg=(--wear-version-code "${{ steps.tag.outputs.wear_version_code }}")
+          fi
+          python .github/scripts/play_publish.py check \
+            --package "$PACKAGE_NAME" \
+            --version-code "${{ steps.tag.outputs.version_code }}" \
+            "${wear_arg[@]}"
+
+      - name: Set up JDK 17
+        if: steps.play.outputs.bundle_exists != 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Make Gradle executable
+        if: steps.play.outputs.bundle_exists != 'true'
+        run: chmod +x ./gradlew
+
+      - name: Decode keystore
+        if: steps.play.outputs.bundle_exists != 'true'
+        run: |
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > keystore.jks
+
+      - name: Build release artifacts
+        if: steps.play.outputs.bundle_exists != 'true'
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/keystore.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          GRADLE_OPTS: -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8"
+        run: |
+          wear_tasks=()
+          if [ "${{ steps.tag.outputs.wear_release }}" = "true" ]; then
+            wear_tasks=(:wear:assembleRelease :wear:bundleRelease)
+          fi
+          ./gradlew --no-daemon \
+            :app:assembleGithubRelease :app:bundleGithubRelease \
+            :app:assemblePlayRelease :app:bundlePlayRelease \
+            "${wear_tasks[@]}"
+
+      - name: Rename artifacts to include tag
+        if: steps.play.outputs.bundle_exists != 'true'
+        run: |
+          mv "app/build/outputs/apk/github/release/app-github-release.apk" "alarmstrong-${{ github.ref_name }}.apk"
+          mv "app/build/outputs/bundle/githubRelease/app-github-release.aab" "alarmstrong-${{ github.ref_name }}.aab"
+          mv "app/build/outputs/apk/play/release/app-play-release.apk" "alarmstrong-playstore-${{ github.ref_name }}.apk"
+          mv "app/build/outputs/bundle/playRelease/app-play-release.aab" "alarmstrong-playstore-${{ github.ref_name }}.aab"
+          if [ "${{ steps.tag.outputs.wear_release }}" = "true" ]; then
+            mv "wear/build/outputs/apk/release/wear-release.apk" "alarmstrong-wear-${{ github.ref_name }}.apk"
+            mv "wear/build/outputs/bundle/release/wear-release.aab" "alarmstrong-wear-${{ github.ref_name }}.aab"
+          fi
+
+      - name: Upload release artifacts
+        if: steps.play.outputs.bundle_exists != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ github.ref_name }}
+          path: |
+            alarmstrong-${{ github.ref_name }}.apk
+            alarmstrong-${{ github.ref_name }}.aab
+            alarmstrong-playstore-${{ github.ref_name }}.apk
+            alarmstrong-playstore-${{ github.ref_name }}.aab
+            alarmstrong-wear-${{ github.ref_name }}.apk
+            alarmstrong-wear-${{ github.ref_name }}.aab
+          if-no-files-found: error
+
+      # Text of the GitHub release: changelog-<version>.md of the repository; without one, GitHub's
+      # generated notes as before (merged pull requests and the "Full Changelog" link)
+      - name: Pick release text
+        id: notes
+        if: steps.play.outputs.bundle_exists != 'true'
+        run: |
+          changelog="changelog-${{ steps.tag.outputs.version }}.md"
+          if [ -f "$changelog" ]; then
+            echo "body_path=$changelog" >> "$GITHUB_OUTPUT"
+            echo "generate=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::$changelog missing: GitHub generates the release text"
+            echo "body_path=" >> "$GITHUB_OUTPUT"
+            echo "generate=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish release artifacts to GitHub Release
+        if: steps.play.outputs.bundle_exists != 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          body_path: ${{ steps.notes.outputs.body_path }}
+          generate_release_notes: ${{ steps.notes.outputs.generate }}
+          files: |
+            alarmstrong-${{ github.ref_name }}.apk
+            alarmstrong-${{ github.ref_name }}.aab
+            alarmstrong-playstore-${{ github.ref_name }}.apk
+            alarmstrong-playstore-${{ github.ref_name }}.aab
+            alarmstrong-wear-${{ github.ref_name }}.apk
+            alarmstrong-wear-${{ github.ref_name }}.aab
+
+      - name: Publish to Google Play
+        if: steps.tag.outputs.track != ''
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          aab_arg=()
+          if [ "${{ steps.play.outputs.bundle_exists }}" != "true" ]; then
+            aab_arg=(--aab "alarmstrong-playstore-${{ github.ref_name }}.aab")
+          fi
+          # The store listing is the same for all tracks: only production sends it
+          listing_arg=()
+          if [ "${{ steps.tag.outputs.track }}" = "production" ]; then
+            listing_arg=(--sync-listing)
+          fi
+          wear_arg=()
+          if [ "${{ steps.tag.outputs.wear_release }}" = "true" ]; then
+            wear_arg=(--wear-version-code "${{ steps.tag.outputs.wear_version_code }}"
+                      --wear-track "${{ steps.tag.outputs.wear_track }}")
+            if [ "${{ steps.play.outputs.bundle_exists }}" != "true" ] && [ "${{ steps.play.outputs.wear_bundle_exists }}" != "true" ]; then
+              wear_arg+=(--wear-aab "alarmstrong-wear-${{ github.ref_name }}.aab")
+            fi
+          fi
+          python .github/scripts/play_publish.py publish \
+            --package "$PACKAGE_NAME" \
+            --version-code "${{ steps.tag.outputs.version_code }}" \
+            --version-name "${{ steps.tag.outputs.version }}" \
+            --track "${{ steps.tag.outputs.track }}" \
+            --status "$PLAY_RELEASE_STATUS" \
+            --store-dir "$STORE_DIR" \
+            "${aab_arg[@]}" "${wear_arg[@]}" "${listing_arg[@]}"

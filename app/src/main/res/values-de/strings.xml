@@ -1,4 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="main_placeholder">Alarmsteuerung für Alarmo</string>
+    <!-- Actions -->
+    <string name="action_back">Zurück</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_save">Speichern</string>
+
+    <!-- Main screen -->
+    <string name="main_setup_hint">Verbinde Alarmstrong mit deinem Home Assistant, um deine Alarmo-Alarmanlage zu steuern.</string>
+    <string name="main_no_panels_hint">Wähle die Alarmo-Panels, die du steuern möchtest.</string>
+    <string name="main_open_settings">Einstellungen öffnen</string>
+    <string name="connection_state_connecting">Verbinde mit Home Assistant …</string>
+    <string name="connection_state_auth_failed">Home Assistant hat den Zugriffstoken abgelehnt. Prüfe ihn in den Einstellungen.</string>
+    <string name="connection_state_failed">Keine Verbindung zu Home Assistant (%1$s). Neuer Versuch folgt …</string>
+
+    <!-- Alarm states -->
+    <string name="state_disarmed">Unscharf</string>
+    <string name="state_armed_home">Scharf – Zuhause</string>
+    <string name="state_armed_away">Scharf – Abwesend</string>
+    <string name="state_armed_night">Scharf – Nacht</string>
+    <string name="state_armed_vacation">Scharf – Urlaub</string>
+    <string name="state_armed_custom_bypass">Scharf – Benutzerdefiniert</string>
+    <string name="state_arming">Wird scharf geschaltet …</string>
+    <string name="state_pending">Eingangsverzögerung – jetzt entschärfen</string>
+    <string name="state_triggered">Alarm ausgelöst</string>
+    <string name="state_unavailable">Nicht verfügbar</string>
+    <string name="state_unknown">Unbekannt</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_tab_connection">Verbindung</string>
+    <string name="settings_tab_display">Anzeige</string>
+    <string name="settings_tab_behavior">Verhalten</string>
+    <string name="settings_tab_share">Teilen</string>
+    <string name="settings_tab_help">Hilfe</string>
+    <string name="settings_coming_soon">Kommt in einer der nächsten Versionen.</string>
+
+    <string name="connection_url_label">Home-Assistant-URL</string>
+    <string name="connection_url_hint">Mit http:// oder https:// und bei Bedarf dem Port</string>
+    <string name="connection_token_label">Langlebiger Zugriffstoken</string>
+    <string name="connection_token_hint">Erstellst du in Home Assistant unter deinem Profil → Sicherheit</string>
+    <string name="token_show">Token anzeigen</string>
+    <string name="token_hide">Token verbergen</string>
+    <string name="connection_test">Verbindung prüfen</string>
+    <string name="connection_test_success">Verbunden. Gefundene Alarmo-Panels: %1$d</string>
+    <string name="connection_test_no_panels">Verbunden, aber kein Alarmo-Panel gefunden. Ist Alarmo installiert und eingerichtet?</string>
+    <string name="connection_test_auth_failed">Home Assistant hat den Zugriffstoken abgelehnt.</string>
+    <string name="connection_test_invalid_url">Das ist keine gültige Adresse.</string>
+    <string name="connection_test_unreachable">Home Assistant ist nicht erreichbar (%1$s).</string>
+    <string name="connection_panels_title">Alarmo-Panels</string>
+    <string name="connection_panels_empty">Prüfe die Verbindung, um die Alarmo-Panels deines Home Assistant zu sehen.</string>
+    <string name="connection_panel_not_found">In Home Assistant nicht gefunden</string>
+
+    <string name="display_theme_title">Design</string>
+    <string name="display_theme_system">Systemstandard</string>
+    <string name="display_theme_light">Hell</string>
+    <string name="display_theme_dark">Dunkel</string>
+
+    <string name="insecure_url_title">Unverschlüsselte Verbindung</string>
+    <string name="insecure_url_message">Diese Adresse verwendet http://. Die Verbindung und dein Home-Assistant-Token werden unverschlüsselt übertragen und könnten von anderen im Netzwerk mitgelesen werden.\n\nVerwende das nur in deinem eigenen, vertrauenswürdigen Heimnetz. Möchtest du wirklich http:// verwenden?</string>
+    <string name="insecure_url_keep_http">http:// verwenden</string>
+    <string name="insecure_url_use_https">Auf https:// wechseln</string>
+
+    <string name="discard_title">Änderungen verwerfen?</string>
+    <string name="discard_message">Deine Änderungen an den Einstellungen sind noch nicht gespeichert.</string>
+    <string name="discard_confirm">Verwerfen</string>
+    <string name="discard_keep_editing">Weiter bearbeiten</string>
 </resources>

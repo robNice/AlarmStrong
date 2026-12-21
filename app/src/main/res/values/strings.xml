@@ -1,5 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Alarmstrong</string>
-    <string name="main_placeholder">Alarm control for Alarmo</string>
+
+    <!-- Actions -->
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+
+    <!-- Main screen -->
+    <string name="main_setup_hint">Connect Alarmstrong to your Home Assistant to control your Alarmo alarm system.</string>
+    <string name="main_no_panels_hint">Choose the Alarmo panels you want to control.</string>
+    <string name="main_open_settings">Open settings</string>
+    <string name="connection_state_connecting">Connecting to Home Assistant…</string>
+    <string name="connection_state_auth_failed">Home Assistant rejected the access token. Check it in the settings.</string>
+    <string name="connection_state_failed">No connection to Home Assistant (%1$s). Retrying…</string>
+
+    <!-- Alarm states -->
+    <string name="state_disarmed">Disarmed</string>
+    <string name="state_armed_home">Armed home</string>
+    <string name="state_armed_away">Armed away</string>
+    <string name="state_armed_night">Armed night</string>
+    <string name="state_armed_vacation">Armed vacation</string>
+    <string name="state_armed_custom_bypass">Armed custom</string>
+    <string name="state_arming">Arming…</string>
+    <string name="state_pending">Entry delay – disarm now</string>
+    <string name="state_triggered">Alarm triggered</string>
+    <string name="state_unavailable">Unavailable</string>
+    <string name="state_unknown">Unknown</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_tab_connection">Connection</string>
+    <string name="settings_tab_display">Display</string>
+    <string name="settings_tab_behavior">Behavior</string>
+    <string name="settings_tab_share">Share</string>
+    <string name="settings_tab_help">Help</string>
+    <string name="settings_coming_soon">Coming in one of the next versions.</string>
+
+    <string name="connection_url_label">Home Assistant URL</string>
+    <string name="connection_url_hint">Including http:// or https:// and the port, if needed</string>
+    <string name="connection_token_label">Long-lived access token</string>
+    <string name="connection_token_hint">Create it in Home Assistant under your profile → Security</string>
+    <string name="token_show">Show token</string>
+    <string name="token_hide">Hide token</string>
+    <string name="connection_test">Test connection</string>
+    <string name="connection_test_success">Connected. Alarmo panels found: %1$d</string>
+    <string name="connection_test_no_panels">Connected, but no Alarmo panel was found. Is Alarmo installed and set up?</string>
+    <string name="connection_test_auth_failed">Home Assistant rejected the access token.</string>
+    <string name="connection_test_invalid_url">This is not a valid address.</string>
+    <string name="connection_test_unreachable">Home Assistant is not reachable (%1$s).</string>
+    <string name="connection_panels_title">Alarmo panels</string>
+    <string name="connection_panels_empty">Test the connection to see the Alarmo panels of your Home Assistant.</string>
+    <string name="connection_panel_not_found">Not found in Home Assistant</string>
+
+    <string name="display_theme_title">Theme</string>
+    <string name="display_theme_system">System default</string>
+    <string name="display_theme_light">Light</string>
+    <string name="display_theme_dark">Dark</string>
+
+    <string name="insecure_url_title">Unencrypted connection</string>
+    <string name="insecure_url_message">This address uses http://. The connection and your Home Assistant token will be transmitted unencrypted and could be read by others on the network.\n\nOnly use this in your own trusted home network. Do you really want to use http://?</string>
+    <string name="insecure_url_keep_http">Use http://</string>
+    <string name="insecure_url_use_https">Switch to https://</string>
+
+    <string name="discard_title">Discard changes?</string>
+    <string name="discard_message">Your changes to the settings have not been saved.</string>
+    <string name="discard_confirm">Discard</string>
+    <string name="discard_keep_editing">Keep editing</string>
 </resources>

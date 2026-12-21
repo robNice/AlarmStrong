@@ -1,0 +1,55 @@
+package de.robnice.alarmstrong
+
+import android.app.Application
+import android.content.Context
+import de.robnice.alarmstrong.core.alarmo.AlarmoRepository
+import de.robnice.alarmstrong.core.ha.HaWebSocketClient
+import de.robnice.alarmstrong.core.ha.haHttpClient
+import de.robnice.alarmstrong.data.Settings
+import de.robnice.alarmstrong.data.SettingsRepository
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+
+class AlarmstrongApp : Application() {
+    lateinit var container: AppContainer
+        private set
+
+    override fun onCreate() {
+        super.onCreate()
+        container = AppContainer(this)
+    }
+}
+
+val Context.container: AppContainer get() = (applicationContext as AlarmstrongApp).container
+
+/** Objects that live as long as the app process. */
+class AppContainer(context: Context) {
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    val settingsRepository = SettingsRepository(context)
+    val httpClient = haHttpClient(allowInsecure = BuildConfig.ALLOW_INSECURE_HA)
+    val haClient = HaWebSocketClient(httpClient, scope)
+    val alarmo = AlarmoRepository(haClient, scope)
+
+    /** Null until the settings are loaded. */
+    val settings: StateFlow<Settings?> = settingsRepository.settings.stateIn(scope, SharingStarted.Eagerly, null)
+
+    init {
+        // Connects whenever URL and token are set, and again after they changed
+        scope.launch {
+            settings.filterNotNull()
+                .map { it.haUrl to it.haToken }
+                .distinctUntilChanged()
+                .collect { (url, token) ->
+                    if (url.isNotBlank() && token.isNotBlank()) haClient.connect(url, token) else haClient.disconnect()
+                }
+        }
+    }
+}
