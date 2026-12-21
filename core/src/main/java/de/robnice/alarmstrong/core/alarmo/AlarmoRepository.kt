@@ -26,6 +26,10 @@ class AlarmoRepository(
     /** Alarmo panels by entity id, in the order Home Assistant lists them. */
     val panels: StateFlow<Map<String, AlarmPanel>> = _panels.asStateFlow()
 
+    private val _entityNames = MutableStateFlow<Map<String, String>>(emptyMap())
+    /** Friendly names of all entities, e.g. for the open sensors. */
+    val entityNames: StateFlow<Map<String, String>> = _entityNames.asStateFlow()
+
     private val _failedToArm = MutableSharedFlow<FailedToArm>(extraBufferCapacity = 8)
     val failedToArm: SharedFlow<FailedToArm> = _failedToArm.asSharedFlow()
 
@@ -44,7 +48,9 @@ class AlarmoRepository(
     }
 
     private suspend fun load() {
-        val found = discoverAlarmoPanels(client)
+        val snapshot = fetchAlarmo(client)
+        val found = snapshot.panels
+        _entityNames.value = snapshot.names
         rawStates.clear()
         _panels.value = found.associateBy { it.entityId }
         failedSubscription = client.subscribeEvents(EVENT_FAILED_TO_ARM)
@@ -102,6 +108,22 @@ class AlarmoRepository(
     suspend fun disarm(entityId: String, code: String?) =
         callService("alarm_disarm", entityId, code)
 
+    /** Arms despite open sensors, with Alarmo's own service (alarmo.arm, force). */
+    suspend fun forceArm(entityId: String, mode: ArmMode, code: String?) {
+        val data = JSONObject()
+            .put("entity_id", entityId)
+            .put("mode", mode.alarmoMode)
+            .put("force", true)
+        if (!code.isNullOrEmpty()) data.put("code", code)
+        client.request(
+            JSONObject()
+                .put("type", "call_service")
+                .put("domain", "alarmo")
+                .put("service", "arm")
+                .put("service_data", data)
+        )
+    }
+
     private suspend fun callService(service: String, entityId: String, code: String?) {
         val data = JSONObject()
         if (!code.isNullOrEmpty()) data.put("code", code)
@@ -135,12 +157,17 @@ class AlarmoRepository(
     }
 }
 
+/** Alarmo panels and the friendly names of all entities, from one get_states. */
+class AlarmoSnapshot(val panels: List<AlarmPanel>, val names: Map<String, String>)
+
+suspend fun discoverAlarmoPanels(client: HaWebSocketClient): List<AlarmPanel> = fetchAlarmo(client).panels
+
 /**
  * Finds all Alarmo panels: alarm_control_panel entities of the platform "alarmo" in the entity
  * registry. If the registry cannot be read (e.g. user without admin rights), Alarmo's own
  * attributes decide.
  */
-suspend fun discoverAlarmoPanels(client: HaWebSocketClient): List<AlarmPanel> {
+suspend fun fetchAlarmo(client: HaWebSocketClient): AlarmoSnapshot {
     val alarmoIds: Set<String>? = try {
         val entries = client.request(JSONObject().put("type", "config/entity_registry/list")).optJSONArray("result")
         entries?.objects()
@@ -152,10 +179,16 @@ suspend fun discoverAlarmoPanels(client: HaWebSocketClient): List<AlarmPanel> {
         null
     }
     val states = client.request(JSONObject().put("type", "get_states")).optJSONArray("result") ?: JSONArray()
-    return states.objects()
+    val all = states.objects()
+    val panels = all
         .filter { it.optString("entity_id").startsWith(DOMAIN) }
         .filter { if (alarmoIds != null) it.getString("entity_id") in alarmoIds else AlarmPanel.looksLikeAlarmo(it) }
         .map(AlarmPanel::fromState)
+    val names = all.mapNotNull { state ->
+        val name = state.optJSONObject("attributes")?.optStringOrNull("friendly_name") ?: return@mapNotNull null
+        state.optString("entity_id") to name
+    }.toMap()
+    return AlarmoSnapshot(panels, names)
 }
 
 private const val DOMAIN = "alarm_control_panel."

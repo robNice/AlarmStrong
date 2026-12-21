@@ -28,6 +28,34 @@
     <string name="state_unavailable">Unavailable</string>
     <string name="state_unknown">Unknown</string>
 
+    <!-- Modes and actions -->
+    <string name="mode_home">Home</string>
+    <string name="mode_away">Away</string>
+    <string name="mode_night">Night</string>
+    <string name="mode_vacation">Vacation</string>
+    <string name="mode_custom">Custom</string>
+    <string name="action_disarm">Disarm</string>
+    <string name="action_arm_mode">Arm: %1$s</string>
+    <string name="state_arming_mode">Arming: %1$s…</string>
+
+    <!-- Code entry -->
+    <string name="code_prompt">Enter the Alarmo code for %1$s.</string>
+    <string name="code_label">Code</string>
+    <string name="code_empty">Enter code</string>
+    <string name="code_digits_entered">%1$d digits entered</string>
+    <string name="code_clear">Clear</string>
+    <string name="code_backspace">Delete last digit</string>
+    <string name="code_confirm">OK</string>
+
+    <!-- Results -->
+    <string name="error_invalid_code">Wrong code.</string>
+    <string name="error_not_allowed">Alarmo does not allow this action.</string>
+    <string name="error_not_connected">No connection to Home Assistant.</string>
+    <string name="error_command_failed">The command failed: %1$s</string>
+    <string name="open_sensors_title">Sensors are open</string>
+    <string name="open_sensors_message">%1$s cannot be armed (%2$s) because these sensors are open:</string>
+    <string name="open_sensors_arm_anyway">Arm anyway</string>
+
     <!-- Settings -->
     <string name="settings_title">Settings</string>
     <string name="settings_tab_connection">Connection</string>

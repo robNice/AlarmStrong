@@ -26,6 +26,34 @@
     <string name="state_unavailable">Nicht verfügbar</string>
     <string name="state_unknown">Unbekannt</string>
 
+    <!-- Modes and actions -->
+    <string name="mode_home">Zuhause</string>
+    <string name="mode_away">Abwesend</string>
+    <string name="mode_night">Nacht</string>
+    <string name="mode_vacation">Urlaub</string>
+    <string name="mode_custom">Benutzerdefiniert</string>
+    <string name="action_disarm">Entschärfen</string>
+    <string name="action_arm_mode">Scharf schalten: %1$s</string>
+    <string name="state_arming_mode">Wird scharf geschaltet: %1$s …</string>
+
+    <!-- Code entry -->
+    <string name="code_prompt">Gib den Alarmo-Code für %1$s ein.</string>
+    <string name="code_label">Code</string>
+    <string name="code_empty">Code eingeben</string>
+    <string name="code_digits_entered">%1$d Ziffern eingegeben</string>
+    <string name="code_clear">Löschen</string>
+    <string name="code_backspace">Letzte Ziffer löschen</string>
+    <string name="code_confirm">OK</string>
+
+    <!-- Results -->
+    <string name="error_invalid_code">Falscher Code.</string>
+    <string name="error_not_allowed">Alarmo erlaubt diese Aktion nicht.</string>
+    <string name="error_not_connected">Keine Verbindung zu Home Assistant.</string>
+    <string name="error_command_failed">Der Befehl ist fehlgeschlagen: %1$s</string>
+    <string name="open_sensors_title">Sensoren sind offen</string>
+    <string name="open_sensors_message">%1$s kann nicht scharf geschaltet werden (%2$s), weil diese Sensoren offen sind:</string>
+    <string name="open_sensors_arm_anyway">Trotzdem scharf schalten</string>
+
     <!-- Settings -->
     <string name="settings_title">Einstellungen</string>
     <string name="settings_tab_connection">Verbindung</string>

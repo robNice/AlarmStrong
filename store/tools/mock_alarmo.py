@@ -9,6 +9,7 @@ Panels:
   alarm_control_panel.alarmo        Alarmo master, code for disarming, all modes
   alarm_control_panel.alarmo_garage Alarmo area, code also for arming, home/away only
   alarm_control_panel.other         not Alarmo (must not be offered by the app)
+  binary_sensor.front_door          open door that blocks arming the master "away"
 Arming takes ARMING_SECONDS and passes through "arming". Arming "away" on the master with the
 front door open fails with alarmo_failed_to_arm. Typing "t" + Enter in the console triggers the
 master alarm, "d" disarms it.
@@ -44,9 +45,13 @@ STATES = {
         "state": "disarmed",
         "attributes": {"friendly_name": "Other alarm", "code_format": None, "supported_features": 3},
     },
+    "binary_sensor.front_door": {
+        "state": "on",
+        "attributes": {"friendly_name": "Front door", "device_class": "door"},
+    },
 }
 PLATFORMS = {"alarm_control_panel.alarmo": "alarmo", "alarm_control_panel.alarmo_garage": "alarmo",
-             "alarm_control_panel.other": "manual"}
+             "alarm_control_panel.other": "manual", "binary_sensor.front_door": "mqtt"}
 
 lock = threading.Lock()
 clients = []  # (connection, {subscription id: (kind, data)})
@@ -126,7 +131,7 @@ def set_state(entity_id, state, **attributes):
     broadcast_change(entity_id)
 
 
-def call_service(service, entity_id, code):
+def call_service(service, entity_id, code, force=False):
     panel = STATES.get(entity_id)
     if panel is None:
         return "not_found", "Entity not found"
@@ -139,7 +144,7 @@ def call_service(service, entity_id, code):
         set_state(entity_id, "disarmed", arm_mode=None, next_state=None, changed_by="Alarmstrong")
         return None, None
     mode = "armed_" + service.removeprefix("alarm_arm_")
-    if entity_id == "alarm_control_panel.alarmo" and mode == "armed_away" and attrs.get("open_sensors"):
+    if entity_id == "alarm_control_panel.alarmo" and mode == "armed_away" and attrs.get("open_sensors") and not force:
         broadcast_event("alarmo_failed_to_arm", {"entity_id": entity_id, "reason": "open_sensors",
                                                  "sensors": attrs["open_sensors"], "command": "arm"})
         return None, None
@@ -218,9 +223,14 @@ def handle(conn):
                 send_frame(conn, json.dumps({"id": mid, "type": "event",
                                              "event": {"a": {e: compressed(e) for e in ids}}}))
             elif kind == "call_service":
-                entity = (msg.get("target") or {}).get("entity_id")
-                code = (msg.get("service_data") or {}).get("code")
-                err = call_service(msg.get("service"), entity, code)
+                data = msg.get("service_data") or {}
+                code = data.get("code")
+                if msg.get("domain") == "alarmo" and msg.get("service") == "arm":
+                    # Alarmo's own service: mode "away" etc., force arms despite open sensors
+                    err = call_service("alarm_arm_" + data.get("mode", "away"), data.get("entity_id"), code,
+                                       force=bool(data.get("force")))
+                else:
+                    err = call_service(msg.get("service"), (msg.get("target") or {}).get("entity_id"), code)
                 result(None if err[0] is None else None, None if err[0] is None else err)
             elif kind == "ping":
                 send_frame(conn, json.dumps({"id": mid, "type": "pong"}))

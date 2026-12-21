@@ -16,7 +16,27 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.TextButton
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
+import androidx.compose.material.icons.filled.Bedtime
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.LockOpen
+import androidx.compose.material.icons.filled.Luggage
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import de.robnice.alarmstrong.core.alarmo.ArmMode
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -43,12 +63,31 @@ import de.robnice.alarmstrong.ui.theme.StateColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MainScreen(container: AppContainer, onOpenSettings: () -> Unit) {
+fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings: () -> Unit) {
     val settings by container.settings.collectAsStateWithLifecycle()
     val connection by container.haClient.state.collectAsStateWithLifecycle()
-    val panels by container.alarmo.panels.collectAsStateWithLifecycle()
+    val panels by viewModel.panels.collectAsStateWithLifecycle()
+    val busy by viewModel.busy.collectAsStateWithLifecycle()
+    val codeRequest by viewModel.codeRequest.collectAsStateWithLifecycle()
+    val openSensors by viewModel.openSensors.collectAsStateWithLifecycle()
+
+    val snackbar = remember { SnackbarHostState() }
+    val context = LocalContext.current
+    LaunchedEffect(viewModel) {
+        viewModel.messages.collect { message ->
+            snackbar.showSnackbar(
+                when (message) {
+                    UserMessage.InvalidCode -> context.getString(R.string.error_invalid_code)
+                    UserMessage.NotAllowed -> context.getString(R.string.error_not_allowed)
+                    UserMessage.NotConnected -> context.getString(R.string.error_not_connected)
+                    is UserMessage.Failed -> context.getString(R.string.error_command_failed, message.reason)
+                }
+            )
+        }
+    }
 
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbar) },
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.app_name)) },
@@ -75,10 +114,41 @@ fun MainScreen(container: AppContainer, onOpenSettings: () -> Unit) {
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     item { ConnectionLine(connection) }
-                    items(current.panels, key = { it }) { id -> PanelCard(id, panels[id]) }
+                    items(current.panels, key = { it }) { id ->
+                        PanelCard(
+                            entityId = id,
+                            panel = panels[id],
+                            enabled = connection == HaWebSocketClient.State.Connected && busy == null,
+                            busy = busy == id,
+                            onAction = viewModel::request
+                        )
+                    }
                 }
             }
         }
+    }
+
+    codeRequest?.let { request ->
+        CodeEntrySheet(request, onSubmit = viewModel::submitCode, onDismiss = viewModel::cancelCode)
+    }
+
+    openSensors?.let { open ->
+        AlertDialog(
+            onDismissRequest = viewModel::dismissOpenSensors,
+            title = { Text(stringResource(R.string.open_sensors_title)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.open_sensors_message, open.panelName, stringResource(modeLabel(open.mode))))
+                    open.sensorNames.forEach { Text("• $it", style = MaterialTheme.typography.bodyLarge) }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = viewModel::armAnyway) { Text(stringResource(R.string.open_sensors_arm_anyway)) }
+            },
+            dismissButton = {
+                TextButton(onClick = viewModel::dismissOpenSensors) { Text(stringResource(R.string.action_cancel)) }
+            }
+        )
     }
 }
 
@@ -108,12 +178,18 @@ private fun ConnectionLine(state: HaWebSocketClient.State) {
     Text(text, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun PanelCard(entityId: String, panel: AlarmPanel?) {
+private fun PanelCard(
+    entityId: String,
+    panel: AlarmPanel?,
+    enabled: Boolean,
+    busy: Boolean,
+    onAction: (PanelAction) -> Unit
+) {
     Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(panel?.name ?: entityId, style = MaterialTheme.typography.titleLarge)
-            Spacer(Modifier.size(8.dp))
             val state = panel?.state ?: AlarmState.UNKNOWN
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
@@ -122,10 +198,63 @@ private fun PanelCard(entityId: String, panel: AlarmPanel?) {
                         .background(stateColor(state), CircleShape)
                 )
                 Spacer(Modifier.width(10.dp))
-                Text(stringResource(stateLabel(state)), style = MaterialTheme.typography.bodyLarge)
+                Text(stateText(panel, state), style = MaterialTheme.typography.bodyLarge)
+                if (busy) {
+                    Spacer(Modifier.width(12.dp))
+                    CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+                }
+            }
+            if (panel == null || state == AlarmState.UNAVAILABLE || state == AlarmState.UNKNOWN) return@Column
+            if (state == AlarmState.DISARMED) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    panel.modes.forEach { mode ->
+                        FilledTonalButton(onClick = { onAction(PanelAction.Arm(entityId, mode)) }, enabled = enabled) {
+                            Icon(modeIcon(mode), contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(modeLabel(mode)))
+                        }
+                    }
+                }
+            } else {
+                Button(
+                    onClick = { onAction(PanelAction.Disarm(entityId)) },
+                    enabled = enabled,
+                    colors = ButtonDefaults.buttonColors(containerColor = StateColors.Disarmed, contentColor = Color.White)
+                ) {
+                    Icon(Icons.Filled.LockOpen, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.action_disarm))
+                }
             }
         }
     }
+}
+
+/** State text; while arming, Alarmo tells the target mode. */
+@Composable
+private fun stateText(panel: AlarmPanel?, state: AlarmState): String {
+    val target = panel?.armMode
+    return if (state == AlarmState.ARMING && target != null) {
+        stringResource(R.string.state_arming_mode, stringResource(modeLabel(target)))
+    } else {
+        stringResource(stateLabel(state))
+    }
+}
+
+fun modeLabel(mode: ArmMode): Int = when (mode) {
+    ArmMode.HOME -> R.string.mode_home
+    ArmMode.AWAY -> R.string.mode_away
+    ArmMode.NIGHT -> R.string.mode_night
+    ArmMode.VACATION -> R.string.mode_vacation
+    ArmMode.CUSTOM_BYPASS -> R.string.mode_custom
+}
+
+fun modeIcon(mode: ArmMode): ImageVector = when (mode) {
+    ArmMode.HOME -> Icons.Filled.Home
+    ArmMode.AWAY -> Icons.AutoMirrored.Filled.DirectionsWalk
+    ArmMode.NIGHT -> Icons.Filled.Bedtime
+    ArmMode.VACATION -> Icons.Filled.Luggage
+    ArmMode.CUSTOM_BYPASS -> Icons.Filled.Tune
 }
 
 fun stateColor(state: AlarmState): Color = when {

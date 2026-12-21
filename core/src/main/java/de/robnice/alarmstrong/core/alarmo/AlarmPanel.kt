@@ -28,12 +28,12 @@ enum class AlarmState(val haValue: String) {
  * Arm modes with their service and the bit in "supported_features"
  * (AlarmControlPanelEntityFeature of Home Assistant).
  */
-enum class ArmMode(val service: String, val featureBit: Int, val state: AlarmState) {
-    HOME("alarm_arm_home", 1, AlarmState.ARMED_HOME),
-    AWAY("alarm_arm_away", 2, AlarmState.ARMED_AWAY),
-    NIGHT("alarm_arm_night", 4, AlarmState.ARMED_NIGHT),
-    VACATION("alarm_arm_vacation", 32, AlarmState.ARMED_VACATION),
-    CUSTOM_BYPASS("alarm_arm_custom_bypass", 16, AlarmState.ARMED_CUSTOM_BYPASS);
+enum class ArmMode(val service: String, val featureBit: Int, val state: AlarmState, val alarmoMode: String) {
+    HOME("alarm_arm_home", 1, AlarmState.ARMED_HOME, "home"),
+    AWAY("alarm_arm_away", 2, AlarmState.ARMED_AWAY, "away"),
+    NIGHT("alarm_arm_night", 4, AlarmState.ARMED_NIGHT, "night"),
+    VACATION("alarm_arm_vacation", 32, AlarmState.ARMED_VACATION, "vacation"),
+    CUSTOM_BYPASS("alarm_arm_custom_bypass", 16, AlarmState.ARMED_CUSTOM_BYPASS, "custom");
 
     companion object {
         fun fromState(state: AlarmState): ArmMode? = entries.firstOrNull { it.state == state }

@@ -12,6 +12,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.robnice.alarmstrong.ui.main.MainScreen
+import de.robnice.alarmstrong.ui.main.MainViewModel
 import de.robnice.alarmstrong.ui.settings.SettingsScreen
 import de.robnice.alarmstrong.ui.settings.SettingsViewModel
 import de.robnice.alarmstrong.ui.theme.AlarmstrongTheme
@@ -32,7 +33,8 @@ class MainActivity : ComponentActivity() {
                     val viewModel: SettingsViewModel = viewModel(key = "settings-$settingsSession") { SettingsViewModel(container) }
                     SettingsScreen(viewModel, onClose = { showSettings = false })
                 } else {
-                    MainScreen(container, onOpenSettings = {
+                    val mainViewModel: MainViewModel = viewModel { MainViewModel(container) }
+                    MainScreen(container, mainViewModel, onOpenSettings = {
                         settingsSession++
                         showSettings = true
                     })
