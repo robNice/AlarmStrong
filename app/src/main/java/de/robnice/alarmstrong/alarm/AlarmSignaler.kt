@@ -114,7 +114,10 @@ class AlarmSignaler(
         now.filter { (id, signal) -> signal.kind == SignalKind.ENTRY_DELAY && before[id]?.kind != SignalKind.ENTRY_DELAY }
             .keys.forEach(::loadEnd)
         refreshSound()
-        refreshNotification(panels)
+        // A new alarm alerts again, unless one is already ringing (Alarmo's master follows its area)
+        val ringingBefore = before.values.any { it.kind == SignalKind.ALARM && !it.muted }
+        val newAlarm = now.any { (id, signal) -> signal.kind == SignalKind.ALARM && before[id]?.kind != SignalKind.ALARM }
+        refreshNotifications(panels, newAlarm && !ringingBefore)
     }
 
     private fun loadEnd(entityId: String) {
@@ -131,7 +134,7 @@ class AlarmSignaler(
                 all[entityId]?.takeIf { it.kind == SignalKind.ENTRY_DELAY }
                     ?.let { all + (entityId to it.copy(endMillis = end)) } ?: all
             }
-            refreshNotification(alarmo.panels.value)
+            refreshNotifications(alarmo.panels.value)
         }
     }
 
@@ -200,44 +203,56 @@ class AlarmSignaler(
         vibrator().cancel()
     }
 
-    private fun refreshNotification(panels: Map<String, AlarmPanel>) {
+    /**
+     * Entry delay and alarm have their own notifications: Android opens the full-screen alarm only
+     * for a newly posted notification, not when a shown one (the entry delay) changes.
+     */
+    @Synchronized
+    private fun refreshNotifications(panels: Map<String, AlarmPanel>, newAlarm: Boolean = false) {
         val manager = NotificationManagerCompat.from(context)
         val signals = _signals.value
-        if (signals.isEmpty()) {
-            manager.cancel(NOTIFICATION_ID)
-            return
-        }
+        val alarms = signals.filterValues { it.kind == SignalKind.ALARM }
+        // The alarm is more urgent: no hint about an entry delay next to it
+        val delays = if (alarms.isEmpty()) signals else emptyMap()
+        if (alarms.isEmpty() || newAlarm) manager.cancel(ALARM_NOTIFICATION_ID)
+        if (delays.isEmpty()) manager.cancel(ENTRY_NOTIFICATION_ID)
+        if (signals.isEmpty()) return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) return
 
-        val alarm = signals.filterValues { it.kind == SignalKind.ALARM }
-        val shown = alarm.ifEmpty { signals }
-        val names = shown.keys.map { id -> current?.panelNames?.get(id) ?: panels[id]?.name ?: id }.joinToString(", ")
-        val open = PendingIntent.getActivity(
-            context, 0,
-            Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-        )
-        val builder = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_notification)
-            .setCategory(NotificationCompat.CATEGORY_ALARM)
-            .setPriority(NotificationCompat.PRIORITY_MAX)
-            .setOngoing(true)
-            .setContentIntent(open)
-        if (alarm.isNotEmpty()) {
-            builder.setContentTitle(context.getString(R.string.alarm_notification_title, names))
+        fun names(shown: Map<String, PanelSignal>) =
+            shown.keys.joinToString(", ") { id -> current?.panelNames?.get(id) ?: panels[id]?.name ?: id }
+        if (alarms.isNotEmpty()) {
+            val builder = notificationBuilder()
+                .setContentTitle(context.getString(R.string.alarm_notification_title, names(alarms)))
                 .setContentText(context.getString(R.string.alarm_notification_text))
+            if (current?.alarmFullScreen == true) builder.setFullScreenIntent(activityIntent(AlarmActivity::class.java), true)
+            manager.notify(ALARM_NOTIFICATION_ID, builder.build())
         } else {
-            builder.setContentTitle(context.getString(R.string.entry_warning_notification_title, names))
+            val builder = notificationBuilder()
+                .setContentTitle(context.getString(R.string.entry_warning_notification_title, names(delays)))
                 .setContentText(context.getString(R.string.entry_warning_notification_text))
-                .setOnlyAlertOnce(true)
-            shown.values.mapNotNull { it.endMillis }.minOrNull()?.let { end ->
+            delays.values.mapNotNull { it.endMillis }.minOrNull()?.let { end ->
                 builder.setWhen(end).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true)
             }
+            manager.notify(ENTRY_NOTIFICATION_ID, builder.build())
         }
-        manager.notify(NOTIFICATION_ID, builder.build())
     }
+
+    private fun notificationBuilder() = NotificationCompat.Builder(context, CHANNEL_ID)
+        .setSmallIcon(R.drawable.ic_notification)
+        .setCategory(NotificationCompat.CATEGORY_ALARM)
+        .setPriority(NotificationCompat.PRIORITY_MAX)
+        .setOngoing(true)
+        .setOnlyAlertOnce(true)
+        .setContentIntent(activityIntent(MainActivity::class.java))
+
+    private fun activityIntent(activity: Class<*>): PendingIntent = PendingIntent.getActivity(
+        context, 0,
+        Intent(context, activity).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+    )
 
     private fun createChannel() {
         val channel = NotificationChannel(
@@ -254,7 +269,8 @@ class AlarmSignaler(
 
     private companion object {
         const val CHANNEL_ID = "alarm_signal"
-        const val NOTIFICATION_ID = 1001
+        const val ENTRY_NOTIFICATION_ID = 1001
+        const val ALARM_NOTIFICATION_ID = 1003
         const val PREVIEW_MILLIS = 3_000L
         val ENTRY_PATTERN = longArrayOf(0, 600, 400)
         val ALARM_PATTERN = longArrayOf(0, 1000, 300)

@@ -9,7 +9,9 @@ class ConfigTransferTest {
     private val config = SharedConfig(
         haUrl = "https://ha.example:8123",
         haToken = "secret-token",
-        panels = listOf("alarm_control_panel.master", "alarm_control_panel.keller")
+        panels = listOf("alarm_control_panel.master", "alarm_control_panel.keller"),
+        panelNames = mapOf("alarm_control_panel.keller" to "Hobbyraum"),
+        panelIcons = mapOf("alarm_control_panel.keller" to "BASEMENT")
     )
 
     @Test

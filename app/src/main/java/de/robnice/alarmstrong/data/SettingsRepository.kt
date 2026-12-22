@@ -21,6 +21,8 @@ data class Settings(
     val panels: List<String> = emptyList(),
     /** Own names of panels by entity id; panels without one keep their Home Assistant name. */
     val panelNames: Map<String, String> = emptyMap(),
+    /** Icons of panels by entity id (names of [de.robnice.alarmstrong.ui.PanelIcon]); panels without one show none. */
+    val panelIcons: Map<String, String> = emptyMap(),
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     /** Warn on the phone while Alarmo's entry delay runs (state "pending"). */
     val entryWarning: Boolean = true,
@@ -35,8 +37,12 @@ data class Settings(
     val alarmSound: String? = null,
     val alarmLoud: Boolean = true,
     val alarmVibrate: Boolean = true,
+    /** Show the alarm full screen while the phone is locked or its screen is off. */
+    val alarmFullScreen: Boolean = true,
     /** Keep the connection open while the app is closed (foreground service), so the signals also come then. */
-    val backgroundMonitoring: Boolean = true
+    val backgroundMonitoring: Boolean = true,
+    /** Disarm Alarmo's master without asking if it stays triggered after an area was disarmed. */
+    val autoDisarmMaster: Boolean = false
 ) {
     val isConnectionSet: Boolean get() = haUrl.isNotBlank() && haToken.isNotBlank()
 }
@@ -50,6 +56,7 @@ class SettingsRepository(private val context: Context, private val cipher: Secre
             haToken = prefs[HA_TOKEN]?.let(cipher::decrypt).orEmpty(),
             panels = prefs[PANELS]?.split(PANEL_SEPARATOR)?.filter(String::isNotBlank).orEmpty(),
             panelNames = prefs[PANEL_NAMES]?.let(::parseNames).orEmpty(),
+            panelIcons = prefs[PANEL_ICONS]?.let(::parseNames).orEmpty(),
             themeMode = prefs[THEME]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: ThemeMode.SYSTEM,
             entryWarning = prefs[ENTRY_WARNING] ?: true,
             entryWarningSound = prefs[ENTRY_WARNING_SOUND]?.takeIf { it.isNotEmpty() },
@@ -59,7 +66,9 @@ class SettingsRepository(private val context: Context, private val cipher: Secre
             alarmSound = prefs[ALARM_SOUND]?.takeIf { it.isNotEmpty() },
             alarmLoud = prefs[ALARM_LOUD] ?: true,
             alarmVibrate = prefs[ALARM_VIBRATE] ?: true,
-            backgroundMonitoring = prefs[BACKGROUND_MONITORING] ?: true
+            alarmFullScreen = prefs[ALARM_FULL_SCREEN] ?: true,
+            backgroundMonitoring = prefs[BACKGROUND_MONITORING] ?: true,
+            autoDisarmMaster = prefs[AUTO_DISARM_MASTER] ?: false
         )
     }
 
@@ -69,6 +78,7 @@ class SettingsRepository(private val context: Context, private val cipher: Secre
             prefs[HA_TOKEN] = cipher.encrypt(settings.haToken)
             prefs[PANELS] = settings.panels.joinToString(PANEL_SEPARATOR)
             prefs[PANEL_NAMES] = JSONObject(settings.panelNames as Map<*, *>).toString()
+            prefs[PANEL_ICONS] = JSONObject(settings.panelIcons as Map<*, *>).toString()
             prefs[THEME] = settings.themeMode.name
             prefs[ENTRY_WARNING] = settings.entryWarning
             prefs[ENTRY_WARNING_SOUND] = settings.entryWarningSound.orEmpty()
@@ -78,7 +88,9 @@ class SettingsRepository(private val context: Context, private val cipher: Secre
             prefs[ALARM_SOUND] = settings.alarmSound.orEmpty()
             prefs[ALARM_LOUD] = settings.alarmLoud
             prefs[ALARM_VIBRATE] = settings.alarmVibrate
+            prefs[ALARM_FULL_SCREEN] = settings.alarmFullScreen
             prefs[BACKGROUND_MONITORING] = settings.backgroundMonitoring
+            prefs[AUTO_DISARM_MASTER] = settings.autoDisarmMaster
         }
     }
 
@@ -92,6 +104,7 @@ class SettingsRepository(private val context: Context, private val cipher: Secre
         val HA_TOKEN = stringPreferencesKey("ha_token_encrypted")
         val PANELS = stringPreferencesKey("panels")
         val PANEL_NAMES = stringPreferencesKey("panel_names")
+        val PANEL_ICONS = stringPreferencesKey("panel_icons")
         val THEME = stringPreferencesKey("theme_mode")
         val ENTRY_WARNING = booleanPreferencesKey("entry_warning")
         val ENTRY_WARNING_SOUND = stringPreferencesKey("entry_warning_sound")
@@ -101,7 +114,9 @@ class SettingsRepository(private val context: Context, private val cipher: Secre
         val ALARM_SOUND = stringPreferencesKey("alarm_sound")
         val ALARM_LOUD = booleanPreferencesKey("alarm_loud")
         val ALARM_VIBRATE = booleanPreferencesKey("alarm_vibrate")
+        val ALARM_FULL_SCREEN = booleanPreferencesKey("alarm_full_screen")
         val BACKGROUND_MONITORING = booleanPreferencesKey("background_monitoring")
+        val AUTO_DISARM_MASTER = booleanPreferencesKey("auto_disarm_master")
         const val PANEL_SEPARATOR = "\n"
     }
 }

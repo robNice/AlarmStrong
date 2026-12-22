@@ -16,8 +16,8 @@ android {
         minSdk = 29
         targetSdk = 36
         // versionCode = major * 1000000 + minor * 1000 + patch; the watch app adds 100000000
-        versionCode = 3001
-        versionName = "0.3.1-mobile"
+        versionCode = 4000
+        versionName = "0.4.0-mobile"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

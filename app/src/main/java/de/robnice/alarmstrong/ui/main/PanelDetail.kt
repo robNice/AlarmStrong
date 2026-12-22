@@ -62,6 +62,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -74,7 +75,6 @@ import de.robnice.alarmstrong.core.alarmo.Countdown
 import de.robnice.alarmstrong.core.alarmo.HistoryEntry
 import de.robnice.alarmstrong.core.alarmo.SensorType
 import de.robnice.alarmstrong.ui.theme.StateColors
-import java.util.Locale
 import kotlinx.coroutines.delay
 
 /** Detail page of one panel: state, actions, its sensors and the recent events. */
@@ -436,8 +436,11 @@ fun formatSeconds(seconds: Double): String {
 @Composable
 private fun relativeTime(time: Long, now: Long): String =
     if (now - time < DateUtils.MINUTE_IN_MILLIS) stringResource(R.string.time_just_now)
-    else DateUtils.getRelativeTimeSpanString(time, now, DateUtils.MINUTE_IN_MILLIS).toString()
-        .replaceFirstChar { it.lowercase(Locale.getDefault()) }
+    else {
+        val locale = LocalLocale.current.platformLocale
+        DateUtils.getRelativeTimeSpanString(time, now, DateUtils.MINUTE_IN_MILLIS).toString()
+            .replaceFirstChar { it.lowercase(locale) }
+    }
 
 @Composable
 private fun absoluteTime(time: Long): String {

@@ -1,9 +1,9 @@
 package de.robnice.alarmstrong.ui.main
 
+import android.content.Context
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.background
@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -72,6 +73,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -81,6 +84,7 @@ import de.robnice.alarmstrong.R
 import de.robnice.alarmstrong.core.alarmo.AlarmPanel
 import de.robnice.alarmstrong.core.alarmo.AlarmState
 import de.robnice.alarmstrong.core.ha.HaWebSocketClient
+import de.robnice.alarmstrong.ui.PanelIcon
 import de.robnice.alarmstrong.ui.theme.StateColors
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -117,14 +121,7 @@ fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings
     val context = LocalContext.current
     LaunchedEffect(viewModel) {
         viewModel.messages.collect { message ->
-            snackbar.showSnackbar(
-                when (message) {
-                    UserMessage.InvalidCode -> context.getString(R.string.error_invalid_code)
-                    UserMessage.NotAllowed -> context.getString(R.string.error_not_allowed)
-                    UserMessage.NotConnected -> context.getString(R.string.error_not_connected)
-                    is UserMessage.Failed -> context.getString(R.string.error_command_failed, message.reason)
-                }
-            )
+            snackbar.showSnackbar(messageText(context, message))
         }
     }
 
@@ -139,6 +136,10 @@ fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings
                         if (currentPanelId == null) {
                             AppHeader(panelIds.mapNotNull { panels[it]?.state })
                         } else {
+                            PanelIcon.of(settings?.panelIcons?.get(currentPanelId))?.let { icon ->
+                                Icon(icon.image, contentDescription = null)
+                                Spacer(Modifier.width(8.dp))
+                            }
                             Text(
                                 panels[currentPanelId]?.name ?: currentPanelId,
                                 maxLines = 1,
@@ -176,6 +177,7 @@ fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings
                             Overview(
                                 panelIds = panelIds,
                                 panels = panels,
+                                icons = current.panelIcons,
                                 enabled = connected && busy == null,
                                 busy = busy,
                                 onAction = viewModel::request,
@@ -222,28 +224,7 @@ fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings
     }
 
     masterStillActive?.let { master ->
-        AlertDialog(
-            onDismissRequest = viewModel::dismissMaster,
-            title = { Text(stringResource(R.string.master_active_title)) },
-            text = {
-                Text(
-                    stringResource(
-                        R.string.master_active_message,
-                        master.disarmedName,
-                        master.masterName,
-                        stringResource(stateLabel(master.masterState))
-                    )
-                )
-            },
-            confirmButton = {
-                TextButton(onClick = viewModel::disarmMaster) {
-                    Text(stringResource(R.string.master_active_disarm, master.masterName))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = viewModel::dismissMaster) { Text(stringResource(R.string.master_active_later)) }
-            }
-        )
+        MasterActiveDialog(master, onDisarm = viewModel::disarmMaster, onDismiss = viewModel::dismissMaster)
     }
 
     openSensors?.let { open ->
@@ -266,6 +247,40 @@ fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings
     }
 }
 
+fun messageText(context: Context, message: UserMessage): String = when (message) {
+    UserMessage.InvalidCode -> context.getString(R.string.error_invalid_code)
+    UserMessage.NotAllowed -> context.getString(R.string.error_not_allowed)
+    UserMessage.NotConnected -> context.getString(R.string.error_not_connected)
+    is UserMessage.Failed -> context.getString(R.string.error_command_failed, message.reason)
+}
+
+/** Asks to disarm Alarmo's master too, which stays triggered after an area was disarmed. */
+@Composable
+fun MasterActiveDialog(master: MasterStillActive, onDisarm: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.master_active_title)) },
+        text = {
+            Text(
+                stringResource(
+                    R.string.master_active_message,
+                    master.disarmedName,
+                    master.masterName,
+                    stringResource(stateLabel(master.masterState))
+                )
+            )
+        },
+        confirmButton = {
+            TextButton(onClick = onDisarm) {
+                Text(stringResource(R.string.master_active_disarm, master.masterName))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.master_active_later)) }
+        }
+    )
+}
+
 @Composable
 private fun Hint(text: Int, button: Int, onClick: () -> Unit) {
     Column(
@@ -285,6 +300,7 @@ private fun Hint(text: Int, button: Int, onClick: () -> Unit) {
 private fun Overview(
     panelIds: List<String>,
     panels: Map<String, AlarmPanel>,
+    icons: Map<String, String>,
     enabled: Boolean,
     busy: String?,
     onAction: (PanelAction) -> Unit,
@@ -304,6 +320,7 @@ private fun Overview(
             PanelCard(
                 entityId = id,
                 panel = panels[id],
+                icon = PanelIcon.of(icons[id]),
                 enabled = enabled,
                 busy = busy == id,
                 onAction = onAction,
@@ -352,12 +369,7 @@ private fun PageDots(count: Int, current: Int, onSelect: (Int) -> Unit) {
 @Composable
 private fun AppHeader(states: List<AlarmState>) {
     Column {
-        Text(
-            stringResource(R.string.app_name),
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1
-        )
+        Wordmark(Modifier.height(24.dp))
         val (summary, urgent) = when {
             states.isEmpty() -> null to false
             AlarmState.TRIGGERED in states -> stringResource(R.string.overview_summary_alarm) to true
@@ -379,15 +391,34 @@ private fun AppHeader(states: List<AlarmState>) {
     }
 }
 
+/** The wordmark of the logo in two colors that are readable on the light and the dark theme. */
+@Composable
+private fun Wordmark(modifier: Modifier = Modifier) {
+    val name = stringResource(R.string.app_name)
+    val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    Box(modifier) {
+        Image(
+            painterResource(R.drawable.wordmark_alarm),
+            contentDescription = name,
+            colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onSurface)
+        )
+        Image(
+            painterResource(R.drawable.wordmark_strong),
+            contentDescription = null,
+            colorFilter = ColorFilter.tint(if (dark) Color(0xFF00E8D6) else Color(0xFF00807A))
+        )
+    }
+}
+
 /** The launcher icon (background and foreground of the adaptive icon) as a rounded square, on every page. */
 @Composable
 private fun AppIcon(modifier: Modifier = Modifier) {
     Box(
         modifier
-            .clip(RoundedCornerShape(12.dp))
-            .background(colorResource(R.color.ic_launcher_background)),
+            .clip(RoundedCornerShape(12.dp)),
         contentAlignment = Alignment.Center
     ) {
+        Image(painterResource(R.drawable.ic_launcher_background), contentDescription = null, modifier = Modifier.fillMaxSize())
         // The foreground is drawn on 108 dp of which 72 dp are visible: scale up and let the box cut
         Image(
             painterResource(R.mipmap.ic_launcher_foreground),
@@ -418,6 +449,7 @@ private fun ConnectionLine(state: HaWebSocketClient.State) {
 private fun PanelCard(
     entityId: String,
     panel: AlarmPanel?,
+    icon: PanelIcon?,
     enabled: Boolean,
     busy: Boolean,
     onAction: (PanelAction) -> Unit,
@@ -428,7 +460,13 @@ private fun PanelCard(
 ) {
     Card(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(panel?.name ?: entityId, style = MaterialTheme.typography.titleLarge)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (icon != null) {
+                    Icon(icon.image, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                    Spacer(Modifier.width(12.dp))
+                }
+                Text(panel?.name ?: entityId, style = MaterialTheme.typography.titleLarge)
+            }
             val state = panel?.state ?: AlarmState.UNKNOWN
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(

@@ -69,7 +69,7 @@ sealed interface UserMessage {
     data class Failed(val reason: String) : UserMessage
 }
 
-class MainViewModel(container: AppContainer) : ViewModel() {
+class MainViewModel(private val container: AppContainer) : ViewModel() {
 
     private val alarmo = container.alarmo
 
@@ -229,7 +229,10 @@ class MainViewModel(container: AppContainer) : ViewModel() {
         _openSensors.value = null
     }
 
-    /** After disarming an area: asks to disarm the master too if it stays triggered or pending. */
+    /**
+     * After disarming an area: if the master stays triggered or pending, disarms it too (if the
+     * settings say so and the code is known or not needed) or asks whether to.
+     */
     private fun checkMaster(disarmedId: String, code: String?) {
         val masterId = alarmo.masterPanelId ?: return
         if (masterId == disarmedId) return
@@ -247,6 +250,8 @@ class MainViewModel(container: AppContainer) : ViewModel() {
                     disarmedName = panelName(disarmedId),
                     code = code
                 )
+                val codeKnown = code != null || !master.codeNeededToDisarm
+                if (container.settings.value?.autoDisarmMaster == true && codeKnown) disarmMaster()
             }
         }
     }

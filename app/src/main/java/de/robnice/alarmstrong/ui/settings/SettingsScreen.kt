@@ -2,72 +2,63 @@ package de.robnice.alarmstrong.ui.settings
 
 import android.Manifest
 import android.annotation.SuppressLint
-import android.os.PowerManager
 import android.app.Activity
+import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
-import androidx.activity.result.contract.ActivityResultContract
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material3.Switch
-import androidx.core.content.ContextCompat
+import android.os.PowerManager
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.platform.LocalContext
-import de.robnice.alarmstrong.alarm.SignalSound
-import de.robnice.alarmstrong.data.ConfigTransfer
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
+import androidx.compose.material.icons.filled.Block
+import androidx.compose.material.icons.filled.BrightnessAuto
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.DarkMode
+import androidx.compose.material.icons.filled.DragHandle
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Shield
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.DragHandle
-import androidx.compose.material.icons.filled.Restore
-import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectDragGestures
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateMapOf
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.semantics.CustomAccessibilityAction
-import androidx.compose.ui.semantics.customActions
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.zIndex
+import androidx.compose.material.icons.filled.Sync
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.AlertDialog
@@ -84,33 +75,58 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.robnice.alarmstrong.R
+import de.robnice.alarmstrong.alarm.SignalSound
 import de.robnice.alarmstrong.core.alarmo.AlarmPanel
 import de.robnice.alarmstrong.core.normalizeHaUrl
 import de.robnice.alarmstrong.data.Settings
+import de.robnice.alarmstrong.ui.PanelIcon
 import de.robnice.alarmstrong.ui.theme.ThemeMode
 import kotlinx.coroutines.launch
 
@@ -131,23 +147,6 @@ fun SettingsScreen(viewModel: SettingsViewModel, onClose: () -> Unit) {
     val test by viewModel.test.collectAsStateWithLifecycle()
     val livePanels by viewModel.livePanels.collectAsStateWithLifecycle()
     val transfer by viewModel.transfer.collectAsStateWithLifecycle()
-    val context = LocalContext.current
-
-    // Export: the password waits here while the user picks the target file
-    var exportPassword by remember { mutableStateOf<CharArray?>(null) }
-    val exportLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.CreateDocument(ConfigTransfer.MIME_TYPE)
-    ) { uri ->
-        val password = exportPassword
-        exportPassword = null
-        if (uri != null && password != null) viewModel.exportConfig(context.contentResolver, uri, password)
-        else password?.fill('\u0000')
-    }
-    // Import: first the file, then the password
-    var importUri by remember { mutableStateOf<Uri?>(null) }
-    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        importUri = uri
-    }
 
     // Opens on the tab shown last
     val pager = rememberPagerState(
@@ -210,17 +209,24 @@ fun SettingsScreen(viewModel: SettingsViewModel, onClose: () -> Unit) {
         },
         bottomBar = {
             Surface(tonalElevation = 3.dp) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        // Above the system navigation (gesture bar or the three buttons)
-                        .navigationBarsPadding()
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
-                    horizontalArrangement = Arrangement.End
-                ) {
-                    OutlinedButton(onClick = ::leave) { Text(stringResource(R.string.action_cancel)) }
-                    Spacer(Modifier.width(8.dp))
-                    Button(onClick = ::save, enabled = saved != null) { Text(stringResource(R.string.action_save)) }
+                // Above the system navigation (gesture bar or the three buttons)
+                Column(Modifier.navigationBarsPadding()) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 8.dp),
+                        horizontalArrangement = Arrangement.End
+                    ) {
+                        OutlinedButton(onClick = ::leave) {
+                            ButtonIconLabel(Icons.Filled.Close, stringResource(R.string.action_cancel))
+                        }
+                        Spacer(Modifier.width(8.dp))
+                        Button(onClick = ::save, enabled = saved != null) {
+                            ButtonIconLabel(Icons.Filled.Check, stringResource(R.string.action_save))
+                        }
+                    }
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    SettingsFooter()
                 }
             }
         }
@@ -250,7 +256,7 @@ fun SettingsScreen(viewModel: SettingsViewModel, onClose: () -> Unit) {
                     .fillMaxSize()
                     .verticalScroll(scrollState)
                     .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 when (SettingsTab.entries[page]) {
                     SettingsTab.CONNECTION -> ConnectionTab(
@@ -269,45 +275,30 @@ fun SettingsScreen(viewModel: SettingsViewModel, onClose: () -> Unit) {
                         knownPanels = knownPanels(test, livePanels.values.toList(), draft, saved),
                         onToggle = viewModel::togglePanel,
                         onMove = viewModel::movePanel,
-                        onRename = viewModel::renamePanel
+                        onRename = viewModel::renamePanel,
+                        onIcon = viewModel::setPanelIcon
                     )
                     SettingsTab.DISPLAY -> DisplayTab(draft.themeMode) { mode -> viewModel.edit { it.copy(themeMode = mode) } }
-                    SettingsTab.SHARE -> ShareTab(
-                        canExport = draft.isConnectionSet,
+                    SettingsTab.SHARE -> TransferCard(
+                        viewModel = viewModel,
                         transfer = transfer,
-                        onExport = { password ->
-                            exportPassword = password
-                            exportLauncher.launch(ConfigTransfer.FILE_NAME)
-                        },
-                        onImport = { importLauncher.launch(arrayOf(ConfigTransfer.MIME_TYPE, "text/plain", "application/octet-stream")) }
+                        canExport = draft.isConnectionSet,
+                        // The imported address counts as entered: the http warning applies on saving
+                        onImported = { urlEditedByUser = true }
                     )
                     SettingsTab.BEHAVIOR -> BehaviorTab(
                         draft = draft,
                         onChange = { change -> viewModel.edit(change) },
                         onPreview = viewModel::previewSound
                     )
-                    SettingsTab.HELP -> Text(
-                        stringResource(R.string.settings_coming_soon),
-                        style = MaterialTheme.typography.bodyLarge
-                    )
+                    SettingsTab.HELP -> SettingsCard(
+                        stringResource(R.string.settings_tab_help),
+                        Icons.AutoMirrored.Filled.HelpOutline
+                    ) { SettingsCardText(stringResource(R.string.settings_coming_soon)) }
                 }
             }
             }
         }
-    }
-
-    importUri?.let { uri ->
-        ImportPasswordDialog(
-            onConfirm = { password ->
-                importUri = null
-                viewModel.importConfig(context.contentResolver, uri, password) {
-                    // The imported address counts as entered: the http warning applies on saving
-                    urlEditedByUser = true
-                    scope.launch { pager.animateScrollToPage(SettingsTab.CONNECTION.ordinal) }
-                }
-            },
-            onDismiss = { importUri = null }
-        )
     }
 
     if (showInsecureUrlDialog) {
@@ -386,52 +377,53 @@ private fun ConnectionTab(
     var urlFocused by remember { mutableStateOf(false) }
     var tokenVisible by rememberSaveable { mutableStateOf(false) }
 
-    OutlinedTextField(
-        value = draft.haUrl,
-        onValueChange = onUrlChange,
-        label = { Text(stringResource(R.string.connection_url_label)) },
-        placeholder = { Text("https://homeassistant.local:8123") },
-        supportingText = { Text(stringResource(R.string.connection_url_hint)) },
-        singleLine = true,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
-        modifier = Modifier
-            .fillMaxWidth()
-            .onFocusChanged { state ->
-                val lostFocus = urlFocused && !state.isFocused
-                urlFocused = state.isFocused
-                if (lostFocus) onUrlFocusLost()
-            }
-    )
-
-    OutlinedTextField(
-        value = draft.haToken,
-        onValueChange = onTokenChange,
-        label = { Text(stringResource(R.string.connection_token_label)) },
-        supportingText = { Text(stringResource(R.string.connection_token_hint)) },
-        singleLine = true,
-        visualTransformation = if (tokenVisible) VisualTransformation.None else PasswordVisualTransformation(),
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-        trailingIcon = {
-            IconButton(onClick = { tokenVisible = !tokenVisible }) {
-                Icon(
-                    if (tokenVisible) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
-                    contentDescription = stringResource(if (tokenVisible) R.string.token_hide else R.string.token_show)
-                )
-            }
-        },
-        modifier = Modifier.fillMaxWidth()
-    )
-
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Button(
-            onClick = onTest,
-            enabled = draft.haUrl.isNotBlank() && draft.haToken.isNotBlank() && test != ConnectionTest.Running
-        ) { Text(stringResource(R.string.connection_test)) }
-        Spacer(Modifier.width(12.dp))
-        if (test == ConnectionTest.Running) CircularProgressIndicator(Modifier.size(24.dp))
+    SettingsCard(stringResource(R.string.connection_title), Icons.Filled.Link) {
+        OutlinedTextField(
+            value = draft.haUrl,
+            onValueChange = onUrlChange,
+            label = { Text(stringResource(R.string.connection_url_label)) },
+            placeholder = { Text("https://homeassistant.local:8123") },
+            supportingText = { Text(stringResource(R.string.connection_url_hint)) },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
+            modifier = Modifier
+                .fillMaxWidth()
+                .onFocusChanged { state ->
+                    val lostFocus = urlFocused && !state.isFocused
+                    urlFocused = state.isFocused
+                    if (lostFocus) onUrlFocusLost()
+                }
+        )
+        SettingsCardDivider()
+        OutlinedTextField(
+            value = draft.haToken,
+            onValueChange = onTokenChange,
+            label = { Text(stringResource(R.string.connection_token_label)) },
+            supportingText = { Text(stringResource(R.string.connection_token_hint)) },
+            singleLine = true,
+            visualTransformation = if (tokenVisible) VisualTransformation.None else PasswordVisualTransformation(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            trailingIcon = {
+                IconButton(onClick = { tokenVisible = !tokenVisible }) {
+                    Icon(
+                        if (tokenVisible) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
+                        contentDescription = stringResource(if (tokenVisible) R.string.token_hide else R.string.token_show)
+                    )
+                }
+            },
+            modifier = Modifier.fillMaxWidth()
+        )
+        SettingsCardDivider()
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Button(
+                onClick = onTest,
+                enabled = draft.haUrl.isNotBlank() && draft.haToken.isNotBlank() && test != ConnectionTest.Running
+            ) { Text(stringResource(R.string.connection_test)) }
+            Spacer(Modifier.width(12.dp))
+            if (test == ConnectionTest.Running) CircularProgressIndicator(Modifier.size(24.dp))
+        }
+        TestResultText(test)
     }
-    TestResultText(test)
-
 }
 
 /**
@@ -444,153 +436,158 @@ private fun PanelsTab(
     knownPanels: List<PanelChoice>,
     onToggle: (String) -> Unit,
     onMove: (String, Int) -> Unit,
-    onRename: (String, String?) -> Unit
+    onRename: (String, String?) -> Unit,
+    onIcon: (String, String?) -> Unit
 ) {
     var renaming by remember { mutableStateOf<PanelChoice?>(null) }
 
-    Text(stringResource(R.string.connection_panels_title), style = MaterialTheme.typography.titleMedium)
-    Text(stringResource(R.string.panels_text), style = MaterialTheme.typography.bodyMedium)
-    if (knownPanels.isEmpty()) {
-        Text(stringResource(R.string.connection_panels_empty), style = MaterialTheme.typography.bodyMedium)
-        return
-    }
-    val byId = knownPanels.associateBy { it.entityId }
-    val ordered = draft.panels.map { byId[it] ?: PanelChoice(it, null) } +
-        knownPanels.filter { it.entityId !in draft.panels }
+    SettingsCard(stringResource(R.string.connection_panels_title), Icons.Filled.Shield) {
+        SettingsCardText(stringResource(R.string.panels_text))
+        SettingsCardDivider()
+        if (knownPanels.isEmpty()) {
+            SettingsCardText(stringResource(R.string.connection_panels_empty))
+            return@SettingsCard
+        }
+        val byId = knownPanels.associateBy { it.entityId }
+        val ordered = draft.panels.map { byId[it] ?: PanelChoice(it, null) } +
+            knownPanels.filter { it.entityId !in draft.panels }
 
-    // Drag and drop: the dragged row follows the finger; once it is moved past half of a
-    // neighbour, the two swap places and the offset is corrected by the neighbour's height
-    val haptic = LocalHapticFeedback.current
-    val currentOrder by rememberUpdatedState(draft.panels)
-    var draggingId by remember { mutableStateOf<String?>(null) }
-    var dragOffset by remember { mutableFloatStateOf(0f) }
-    val rowHeights = remember { mutableStateMapOf<String, Int>() }
-    val moveUp = stringResource(R.string.panels_move_up)
-    val moveDown = stringResource(R.string.panels_move_down)
+        // Drag and drop: the dragged row follows the finger; once it is moved past half of a
+        // neighbour, the two swap places and the offset is corrected by the neighbour's height
+        val haptic = LocalHapticFeedback.current
+        val currentOrder by rememberUpdatedState(draft.panels)
+        var draggingId by remember { mutableStateOf<String?>(null) }
+        var dragOffset by remember { mutableFloatStateOf(0f) }
+        val rowHeights = remember { mutableStateMapOf<String, Int>() }
+        val moveUp = stringResource(R.string.panels_move_up)
+        val moveDown = stringResource(R.string.panels_move_down)
 
-    Column {
-        ordered.forEach { panel ->
-            key(panel.entityId) {
-                val id = panel.entityId
-                val index = draft.panels.indexOf(id)
-                val chosen = index >= 0
-                val dragging = draggingId == id
-                val ownName = draft.panelNames[id]
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .onSizeChanged { rowHeights[id] = it.height }
-                        .zIndex(if (dragging) 1f else 0f)
-                        .graphicsLayer { translationY = if (dragging) dragOffset else 0f }
-                        .background(
-                            if (dragging) MaterialTheme.colorScheme.surfaceVariant else Color.Transparent,
-                            RoundedCornerShape(12.dp)
-                        )
-                        .clickable(role = Role.Checkbox) { onToggle(id) }
-                        .semantics {
-                            // Screen readers cannot drag: offer moving as actions
-                            if (chosen) {
-                                customActions = listOfNotNull(
-                                    CustomAccessibilityAction(moveUp) { onMove(id, -1); true }.takeIf { index > 0 },
-                                    CustomAccessibilityAction(moveDown) { onMove(id, 1); true }
-                                        .takeIf { index < draft.panels.lastIndex }
+        Column {
+            ordered.forEach { panel ->
+                key(panel.entityId) {
+                    val id = panel.entityId
+                    val index = draft.panels.indexOf(id)
+                    val chosen = index >= 0
+                    val dragging = draggingId == id
+                    val ownName = draft.panelNames[id]
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .onSizeChanged { rowHeights[id] = it.height }
+                            .zIndex(if (dragging) 1f else 0f)
+                            .graphicsLayer { translationY = if (dragging) dragOffset else 0f }
+                            .background(
+                                if (dragging) MaterialTheme.colorScheme.surfaceVariant else Color.Transparent,
+                                RoundedCornerShape(12.dp)
+                            )
+                            .clickable(role = Role.Checkbox) { onToggle(id) }
+                            .semantics {
+                                // Screen readers cannot drag: offer moving as actions
+                                if (chosen) {
+                                    customActions = listOfNotNull(
+                                        CustomAccessibilityAction(moveUp) { onMove(id, -1); true }.takeIf { index > 0 },
+                                        CustomAccessibilityAction(moveDown) { onMove(id, 1); true }
+                                            .takeIf { index < draft.panels.lastIndex }
+                                    )
+                                }
+                            }
+                            .padding(vertical = 4.dp)
+                    ) {
+                        Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
+                            if (chosen && draft.panels.size > 1) {
+                                Icon(
+                                    Icons.Filled.DragHandle,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .padding(8.dp)
+                                        .pointerInput(id) {
+                                            detectDragGestures(
+                                                onDragStart = {
+                                                    draggingId = id
+                                                    dragOffset = 0f
+                                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                },
+                                                onDragEnd = { draggingId = null; dragOffset = 0f },
+                                                onDragCancel = { draggingId = null; dragOffset = 0f }
+                                            ) { change, amount ->
+                                                change.consume()
+                                                dragOffset += amount.y
+                                                val order = currentOrder
+                                                val at = order.indexOf(id)
+                                                val below = order.getOrNull(at + 1)
+                                                val above = order.getOrNull(at - 1)
+                                                val belowHeight = below?.let { rowHeights[it] } ?: 0
+                                                val aboveHeight = above?.let { rowHeights[it] } ?: 0
+                                                if (below != null && dragOffset > belowHeight / 2f) {
+                                                    onMove(id, 1)
+                                                    dragOffset -= belowHeight
+                                                } else if (above != null && dragOffset < -aboveHeight / 2f) {
+                                                    onMove(id, -1)
+                                                    dragOffset += aboveHeight
+                                                }
+                                            }
+                                        }
                                 )
                             }
                         }
-                        .padding(vertical = 4.dp)
-                ) {
-                    Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
-                        if (chosen && draft.panels.size > 1) {
-                            Icon(
-                                Icons.Filled.DragHandle,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .padding(8.dp)
-                                    .pointerInput(id) {
-                                        detectDragGestures(
-                                            onDragStart = {
-                                                draggingId = id
-                                                dragOffset = 0f
-                                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                            },
-                                            onDragEnd = { draggingId = null; dragOffset = 0f },
-                                            onDragCancel = { draggingId = null; dragOffset = 0f }
-                                        ) { change, amount ->
-                                            change.consume()
-                                            dragOffset += amount.y
-                                            val order = currentOrder
-                                            val at = order.indexOf(id)
-                                            val below = order.getOrNull(at + 1)
-                                            val above = order.getOrNull(at - 1)
-                                            val belowHeight = below?.let { rowHeights[it] } ?: 0
-                                            val aboveHeight = above?.let { rowHeights[it] } ?: 0
-                                            if (below != null && dragOffset > belowHeight / 2f) {
-                                                onMove(id, 1)
-                                                dragOffset -= belowHeight
-                                            } else if (above != null && dragOffset < -aboveHeight / 2f) {
-                                                onMove(id, -1)
-                                                dragOffset += aboveHeight
-                                            }
-                                        }
-                                    }
+                        Checkbox(checked = chosen, onCheckedChange = null)
+                        Spacer(Modifier.width(8.dp))
+                        PanelIcon.of(draft.panelIcons[id])?.let { icon ->
+                            Icon(icon.image, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                            Spacer(Modifier.width(8.dp))
+                        }
+                        Column(Modifier.weight(1f)) {
+                            Text(ownName ?: panel.name ?: id, style = MaterialTheme.typography.bodyLarge)
+                            Text(
+                                when {
+                                    panel.name == null -> stringResource(R.string.connection_panel_not_found)
+                                    ownName != null -> stringResource(R.string.panels_original_name, panel.name)
+                                    else -> id
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
-                    }
-                    Checkbox(checked = chosen, onCheckedChange = null)
-                    Spacer(Modifier.width(8.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(ownName ?: panel.name ?: id, style = MaterialTheme.typography.bodyLarge)
-                        Text(
-                            when {
-                                panel.name == null -> stringResource(R.string.connection_panel_not_found)
-                                ownName != null -> stringResource(R.string.panels_original_name, panel.name)
-                                else -> id
-                            },
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    if (ownName != null) {
-                        IconButton(onClick = { onRename(id, null) }, modifier = Modifier.size(40.dp)) {
-                            Icon(Icons.Filled.Restore, contentDescription = stringResource(R.string.panels_use_original))
+                        if (ownName != null) {
+                            IconButton(onClick = { onRename(id, null) }, modifier = Modifier.size(40.dp)) {
+                                Icon(Icons.Filled.Restore, contentDescription = stringResource(R.string.panels_use_original))
+                            }
                         }
-                    }
-                    IconButton(onClick = { renaming = panel }, modifier = Modifier.size(40.dp)) {
-                        Icon(Icons.Filled.Edit, contentDescription = stringResource(R.string.panels_rename))
+                        IconButton(onClick = { renaming = panel }, modifier = Modifier.size(40.dp)) {
+                            Icon(Icons.Filled.Edit, contentDescription = stringResource(R.string.panels_rename))
+                        }
                     }
                 }
             }
         }
-    }
-    if (draft.panelNames.isNotEmpty()) {
-        OutlinedButton(onClick = { draft.panelNames.keys.forEach { onRename(it, null) } }) {
-            Icon(Icons.Filled.Restore, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(8.dp))
-            Text(stringResource(R.string.panels_restore_all))
+        if (draft.panelNames.isNotEmpty()) {
+            OutlinedButton(onClick = { draft.panelNames.keys.forEach { onRename(it, null) } }) {
+                Icon(Icons.Filled.Restore, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.panels_restore_all))
+            }
         }
-    }
-    if (draft.panels.size > 1) {
-        Text(
-            stringResource(R.string.panels_drag_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        if (draft.panels.size > 1) {
+            Text(
+                stringResource(R.string.panels_drag_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
     }
 
     renaming?.let { panel ->
-        RenamePanelDialog(
+        EditPanelDialog(
             current = draft.panelNames[panel.entityId] ?: panel.name ?: panel.entityId,
             original = panel.name,
             hasOwnName = panel.entityId in draft.panelNames,
-            onRename = { name ->
+            currentIcon = PanelIcon.of(draft.panelIcons[panel.entityId]),
+            onApply = { name, icon ->
                 onRename(panel.entityId, name.takeIf { it != panel.name })
-                renaming = null
-            },
-            onReset = {
-                onRename(panel.entityId, null)
+                onIcon(panel.entityId, icon?.name)
                 renaming = null
             },
             onDismiss = { renaming = null }
@@ -599,20 +596,21 @@ private fun PanelsTab(
 }
 
 @Composable
-private fun RenamePanelDialog(
+private fun EditPanelDialog(
     current: String,
     original: String?,
     hasOwnName: Boolean,
-    onRename: (String) -> Unit,
-    onReset: () -> Unit,
+    currentIcon: PanelIcon?,
+    onApply: (String, PanelIcon?) -> Unit,
     onDismiss: () -> Unit
 ) {
     var name by remember { mutableStateOf(current) }
+    var icon by remember { mutableStateOf(currentIcon) }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.panels_rename)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
@@ -627,18 +625,44 @@ private fun RenamePanelDialog(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-                if (hasOwnName) {
-                    TextButton(onClick = onReset) { Text(stringResource(R.string.panels_use_original)) }
+                if (hasOwnName && original != null) {
+                    TextButton(onClick = { name = original }) { Text(stringResource(R.string.panels_use_original)) }
+                }
+                Text(stringResource(R.string.panels_icon_label), style = MaterialTheme.typography.titleSmall)
+                FlowRow(Modifier.selectableGroup()) {
+                    IconChoice(Icons.Filled.Block, stringResource(R.string.panels_icon_none), icon == null) { icon = null }
+                    PanelIcon.entries.forEach { choice ->
+                        IconChoice(choice.image, stringResource(choice.label), icon == choice) { icon = choice }
+                    }
                 }
             }
         },
         confirmButton = {
-            TextButton(onClick = { onRename(name) }, enabled = name.isNotBlank()) {
+            TextButton(onClick = { onApply(name, icon) }, enabled = name.isNotBlank()) {
                 Text(stringResource(R.string.panels_rename_apply))
             }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } }
     )
+}
+
+@Composable
+private fun IconChoice(image: ImageVector, label: String, selected: Boolean, onClick: () -> Unit) {
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+            .size(48.dp)
+            .padding(2.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(if (selected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+    ) {
+        Icon(
+            image,
+            contentDescription = label,
+            tint = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
 }
 
 @Composable
@@ -656,111 +680,6 @@ private fun TestResultText(test: ConnectionTest) {
         text,
         color = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
         style = MaterialTheme.typography.bodyMedium
-    )
-}
-
-@Composable
-private fun ShareTab(canExport: Boolean, transfer: Transfer, onExport: (CharArray) -> Unit, onImport: () -> Unit) {
-    var password by remember { mutableStateOf("") }
-    var repeat by remember { mutableStateOf("") }
-    val tooShort = password.length < ConfigTransfer.MIN_PASSWORD_LENGTH
-    val mismatch = repeat.isNotEmpty() && repeat != password
-    val working = transfer == Transfer.Working
-
-    Text(stringResource(R.string.share_export_title), style = MaterialTheme.typography.titleMedium)
-    Text(stringResource(R.string.share_export_text), style = MaterialTheme.typography.bodyMedium)
-    PasswordField(
-        value = password,
-        onValueChange = { password = it },
-        label = stringResource(R.string.share_password),
-        supporting = stringResource(R.string.share_password_hint, ConfigTransfer.MIN_PASSWORD_LENGTH)
-    )
-    PasswordField(
-        value = repeat,
-        onValueChange = { repeat = it },
-        label = stringResource(R.string.share_password_repeat),
-        supporting = if (mismatch) stringResource(R.string.share_password_mismatch) else null,
-        isError = mismatch
-    )
-    Button(
-        onClick = {
-            onExport(password.toCharArray())
-            password = ""
-            repeat = ""
-        },
-        enabled = canExport && !tooShort && repeat == password && !working
-    ) { Text(stringResource(R.string.share_export_button)) }
-    if (!canExport) {
-        Text(stringResource(R.string.share_export_needs_connection), style = MaterialTheme.typography.bodySmall)
-    }
-
-    HorizontalDivider()
-
-    Text(stringResource(R.string.share_import_title), style = MaterialTheme.typography.titleMedium)
-    Text(stringResource(R.string.share_import_text), style = MaterialTheme.typography.bodyMedium)
-    OutlinedButton(onClick = onImport, enabled = !working) { Text(stringResource(R.string.share_import_button)) }
-
-    val (message, isError) = when (transfer) {
-        Transfer.Idle -> null to false
-        Transfer.Working -> stringResource(R.string.share_working) to false
-        Transfer.Exported -> stringResource(R.string.share_exported) to false
-        Transfer.Imported -> stringResource(R.string.share_imported) to false
-        Transfer.WrongPassword -> stringResource(R.string.share_wrong_password) to true
-        Transfer.InvalidFile -> stringResource(R.string.share_invalid_file) to true
-        is Transfer.Failed -> stringResource(R.string.share_failed, transfer.reason) to true
-    }
-    if (message != null) {
-        Text(
-            message,
-            color = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
-            style = MaterialTheme.typography.bodyMedium
-        )
-    }
-}
-
-@Composable
-private fun PasswordField(
-    value: String,
-    onValueChange: (String) -> Unit,
-    label: String,
-    supporting: String? = null,
-    isError: Boolean = false
-) {
-    var visible by remember { mutableStateOf(false) }
-    OutlinedTextField(
-        value = value,
-        onValueChange = onValueChange,
-        label = { Text(label) },
-        singleLine = true,
-        isError = isError,
-        supportingText = supporting?.let { { Text(it) } },
-        visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-        trailingIcon = {
-            IconButton(onClick = { visible = !visible }) {
-                Icon(
-                    if (visible) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
-                    contentDescription = stringResource(if (visible) R.string.password_hide else R.string.password_show)
-                )
-            }
-        },
-        modifier = Modifier.fillMaxWidth()
-    )
-}
-
-@Composable
-private fun ImportPasswordDialog(onConfirm: (CharArray) -> Unit, onDismiss: () -> Unit) {
-    var password by remember { mutableStateOf("") }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.share_import_password_title)) },
-        text = { PasswordField(value = password, onValueChange = { password = it }, label = stringResource(R.string.share_password)) },
-        confirmButton = {
-            TextButton(onClick = { onConfirm(password.toCharArray()) }, enabled = password.isNotEmpty()) {
-                Text(stringResource(R.string.share_import_confirm))
-            }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } }
     )
 }
 
@@ -792,6 +711,7 @@ private class PickSound : ActivityResultContract<Uri?, Uri?>() {
 private fun BehaviorTab(draft: Settings, onChange: ((Settings) -> Settings) -> Unit, onPreview: (SignalSound) -> Unit) {
     SignalSection(
         title = stringResource(R.string.behavior_entry_title),
+        icon = Icons.Filled.Timer,
         text = stringResource(R.string.behavior_entry_text),
         enabledLabel = stringResource(R.string.behavior_entry_enabled),
         enabled = draft.entryWarning,
@@ -804,9 +724,9 @@ private fun BehaviorTab(draft: Settings, onChange: ((Settings) -> Settings) -> U
         },
         onPreview = onPreview
     )
-    HorizontalDivider()
     SignalSection(
         title = stringResource(R.string.behavior_alarm_title),
+        icon = Icons.Filled.NotificationsActive,
         text = stringResource(R.string.behavior_alarm_text),
         enabledLabel = stringResource(R.string.behavior_alarm_enabled),
         enabled = draft.alarmSignal,
@@ -816,22 +736,37 @@ private fun BehaviorTab(draft: Settings, onChange: ((Settings) -> Settings) -> U
             onChange { it.copy(alarmSound = sound.sound, alarmLoud = sound.loud, alarmVibrate = sound.vibrate) }
         },
         onPreview = onPreview
-    )
-    if (draft.entryWarning || draft.alarmSignal) {
-        NotificationPermissionHint()
-        HorizontalDivider()
-        Text(stringResource(R.string.behavior_background_title), style = MaterialTheme.typography.titleMedium)
+    ) {
+        SettingsCardDivider()
         SwitchRow(
-            stringResource(R.string.behavior_background),
-            stringResource(R.string.behavior_background_hint),
-            draft.backgroundMonitoring
-        ) { on -> onChange { it.copy(backgroundMonitoring = on) } }
-        if (draft.backgroundMonitoring) BatteryOptimizationHint()
-        else Text(
-            stringResource(R.string.behavior_background_off),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.error
-        )
+            stringResource(R.string.behavior_full_screen),
+            stringResource(R.string.behavior_full_screen_hint),
+            draft.alarmFullScreen
+        ) { on -> onChange { it.copy(alarmFullScreen = on) } }
+        if (draft.alarmFullScreen) FullScreenPermissionHint()
+    }
+    if (draft.entryWarning || draft.alarmSignal) {
+        SettingsCard(stringResource(R.string.behavior_background_title), Icons.Filled.Sync) {
+            NotificationPermissionHint()
+            SwitchRow(
+                stringResource(R.string.behavior_background),
+                stringResource(R.string.behavior_background_hint),
+                draft.backgroundMonitoring
+            ) { on -> onChange { it.copy(backgroundMonitoring = on) } }
+            if (draft.backgroundMonitoring) BatteryOptimizationHint()
+            else Text(
+                stringResource(R.string.behavior_background_off),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error
+            )
+        }
+    }
+    SettingsCard(stringResource(R.string.action_disarm), Icons.Filled.LockOpen) {
+        SwitchRow(
+            stringResource(R.string.behavior_master),
+            stringResource(R.string.behavior_master_hint),
+            draft.autoDisarmMaster
+        ) { on -> onChange { it.copy(autoDisarmMaster = on) } }
     }
 }
 
@@ -873,13 +808,15 @@ private fun BatteryOptimizationHint() {
 @Composable
 private fun SignalSection(
     title: String,
+    icon: ImageVector,
     text: String,
     enabledLabel: String,
     enabled: Boolean,
     sound: SignalSound,
     onEnabled: (Boolean) -> Unit,
     onSound: (SignalSound) -> Unit,
-    onPreview: (SignalSound) -> Unit
+    onPreview: (SignalSound) -> Unit,
+    extra: @Composable () -> Unit = {}
 ) {
     val context = LocalContext.current
     val soundUri = sound.sound?.let(Uri::parse)
@@ -893,28 +830,34 @@ private fun SignalSection(
         }
     }
 
-    Text(title, style = MaterialTheme.typography.titleMedium)
-    Text(text, style = MaterialTheme.typography.bodyMedium)
-    SwitchRow(enabledLabel, null, enabled, onEnabled)
-    if (!enabled) return
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { picker.launch(soundUri) }
-            .padding(vertical = 8.dp)
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.behavior_sound), style = MaterialTheme.typography.bodyLarge)
-            Text(soundName, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+    SettingsCard(title, icon) {
+        SettingsCardText(text)
+        SettingsCardDivider()
+        SwitchRow(enabledLabel, null, enabled, onEnabled)
+        if (!enabled) return@SettingsCard
+        SettingsCardDivider()
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { picker.launch(soundUri) }
+                .padding(vertical = 8.dp)
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.behavior_sound), style = MaterialTheme.typography.bodyLarge)
+                Text(soundName, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+            }
+            TextButton(onClick = { onPreview(sound) }) { Text(stringResource(R.string.behavior_sound_test)) }
         }
-        TextButton(onClick = { onPreview(sound) }) { Text(stringResource(R.string.behavior_sound_test)) }
-    }
-    SwitchRow(stringResource(R.string.behavior_loud), stringResource(R.string.behavior_loud_hint), sound.loud) { on ->
-        onSound(sound.copy(loud = on))
-    }
-    SwitchRow(stringResource(R.string.behavior_vibrate), null, sound.vibrate) { on ->
-        onSound(sound.copy(vibrate = on))
+        SettingsCardDivider()
+        SwitchRow(stringResource(R.string.behavior_loud), stringResource(R.string.behavior_loud_hint), sound.loud) { on ->
+            onSound(sound.copy(loud = on))
+        }
+        SettingsCardDivider()
+        SwitchRow(stringResource(R.string.behavior_vibrate), null, sound.vibrate) { on ->
+            onSound(sound.copy(vibrate = on))
+        }
+        extra()
     }
 }
 
@@ -936,6 +879,35 @@ private fun NotificationPermissionHint() {
         )
         OutlinedButton(onClick = { launcher.launch(Manifest.permission.POST_NOTIFICATIONS) }) {
             Text(stringResource(R.string.behavior_notifications_allow))
+        }
+    }
+}
+
+/** Shown when Android does not let the app open the alarm full screen (Android 14+, special app access). */
+@Composable
+private fun FullScreenPermissionHint() {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return
+    val context = LocalContext.current
+    val manager = remember { context.getSystemService(NotificationManager::class.java) }
+    var allowed by remember { mutableStateOf(manager.canUseFullScreenIntent()) }
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        allowed = manager.canUseFullScreenIntent()
+    }
+    if (allowed) return
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(
+            stringResource(R.string.behavior_full_screen_off),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.error
+        )
+        OutlinedButton(onClick = {
+            val request = Intent(
+                android.provider.Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,
+                Uri.parse("package:${context.packageName}")
+            )
+            runCatching { launcher.launch(request) }
+        }) {
+            Text(stringResource(R.string.behavior_full_screen_allow))
         }
     }
 }
@@ -962,23 +934,20 @@ private fun SwitchRow(title: String, subtitle: String?, checked: Boolean, onChan
 
 @Composable
 private fun DisplayTab(themeMode: ThemeMode, onThemeChange: (ThemeMode) -> Unit) {
-    Text(stringResource(R.string.display_theme_title), style = MaterialTheme.typography.titleMedium)
-    Column(Modifier.selectableGroup()) {
-        listOf(
-            ThemeMode.SYSTEM to R.string.display_theme_system,
-            ThemeMode.LIGHT to R.string.display_theme_light,
-            ThemeMode.DARK to R.string.display_theme_dark
-        ).forEach { (mode, label) ->
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .selectable(selected = themeMode == mode, role = Role.RadioButton) { onThemeChange(mode) }
-                    .padding(vertical = 8.dp)
-            ) {
-                RadioButton(selected = themeMode == mode, onClick = null)
-                Spacer(Modifier.width(12.dp))
-                Text(stringResource(label), style = MaterialTheme.typography.bodyLarge)
+    SettingsCard(stringResource(R.string.display_theme_title), Icons.Filled.Palette) {
+        val modes = listOf(
+            Triple(ThemeMode.SYSTEM, R.string.display_theme_system, Icons.Filled.BrightnessAuto),
+            Triple(ThemeMode.LIGHT, R.string.display_theme_light, Icons.Filled.LightMode),
+            Triple(ThemeMode.DARK, R.string.display_theme_dark, Icons.Filled.DarkMode)
+        )
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+            modes.forEachIndexed { index, (mode, label, icon) ->
+                SegmentedButton(
+                    selected = themeMode == mode,
+                    onClick = { onThemeChange(mode) },
+                    shape = SegmentedButtonDefaults.itemShape(index, modes.size),
+                    icon = { Icon(icon, contentDescription = null, modifier = Modifier.size(SegmentedButtonDefaults.IconSize)) }
+                ) { Text(stringResource(label), maxLines = 1, overflow = TextOverflow.Ellipsis) }
             }
         }
     }

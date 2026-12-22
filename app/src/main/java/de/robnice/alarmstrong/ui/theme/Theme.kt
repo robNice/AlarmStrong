@@ -15,11 +15,24 @@ import android.os.Build
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
 // Fallback colors from the logo, used where Material You is not available (Android 10 and 11)
-private val BrandBlue = Color(0xFF001A68)
-private val BrandGold = Color(0xFFFDC203)
-
-private val LightColors = lightColorScheme(primary = BrandBlue, secondary = BrandGold)
-private val DarkColors = darkColorScheme(primary = Color(0xFFB6C4FF), secondary = BrandGold)
+private val LightColors = lightColorScheme(
+    primary = Color(0xFF006A6A),
+    primaryContainer = Color(0xFFB2EBE8),
+    onPrimaryContainer = Color(0xFF00201F),
+    secondary = Color(0xFF4A6363),
+    secondaryContainer = Color(0xFFCCE8E7),
+    onSecondaryContainer = Color(0xFF051F1F)
+)
+private val DarkColors = darkColorScheme(
+    primary = Color(0xFF00E5D0),
+    onPrimary = Color(0xFF003735),
+    primaryContainer = Color(0xFF004F4E),
+    onPrimaryContainer = Color(0xFFB2EBE8),
+    secondary = Color(0xFFB0CCCB),
+    onSecondary = Color(0xFF1B3534),
+    secondaryContainer = Color(0xFF324B4B),
+    onSecondaryContainer = Color(0xFFCCE8E7)
+)
 
 /** Fixed colors of the alarm states; they do not follow Material You. */
 object StateColors {

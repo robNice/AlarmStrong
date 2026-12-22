@@ -94,7 +94,7 @@
     <string name="panels_text">Choose the panels Alarmstrong shows. Their order and names apply to the overview and the detail pages.</string>
     <string name="panels_move_up">Move up</string>
     <string name="panels_move_down">Move down</string>
-    <string name="panels_rename">Rename panel</string>
+    <string name="panels_rename">Edit panel</string>
     <string name="panels_name_label">Name</string>
     <string name="panels_original_name">Original: %1$s</string>
     <string name="panels_use_original">Use original name</string>
@@ -124,7 +124,7 @@
     <string name="connection_panel_not_found">Not found in Home Assistant</string>
 
     <string name="display_theme_title">Theme</string>
-    <string name="display_theme_system">System default</string>
+    <string name="display_theme_system">System</string>
     <string name="display_theme_light">Light</string>
     <string name="display_theme_dark">Dark</string>
 
@@ -139,22 +139,19 @@
     <string name="discard_keep_editing">Keep editing</string>
 
     <!-- Share -->
-    <string name="share_export_title">Export configuration</string>
-    <string name="share_export_text">Saves the Home Assistant address, the token and the panel choice in an encrypted file. Others can use it to set up Alarmstrong the same way. Only give the file and the password to people who may control your alarm system.</string>
+    <string name="share_export_text">Export saves the Home Assistant address, the token and the panels (choice, names, icons) in an encrypted file. Others can use it to set up Alarmstrong the same way. Only give the file and the password to people who may control your alarm system.</string>
     <string name="share_password">Password</string>
     <string name="share_password_repeat">Repeat password</string>
     <string name="share_password_hint">At least %1$d characters</string>
     <string name="share_password_mismatch">The passwords do not match.</string>
-    <string name="share_export_button">Export…</string>
+    <string name="share_export_button">Export</string>
     <string name="share_export_needs_connection">Enter a connection first.</string>
-    <string name="share_import_title">Import configuration</string>
-    <string name="share_import_text">Loads an exported configuration. It replaces the current connection and is applied when you tap Save.</string>
-    <string name="share_import_button">Choose file…</string>
+    <string name="share_import_text">Import replaces the current connection and panels and is applied when you tap Save.</string>
     <string name="share_import_password_title">Password of the file</string>
     <string name="share_import_confirm">Import</string>
     <string name="share_working">Please wait…</string>
     <string name="share_exported">Configuration exported.</string>
-    <string name="share_imported">Configuration loaded. Check the connection and tap Save.</string>
+    <string name="share_imported">Configuration loaded. Tap Save to apply it.</string>
     <string name="share_wrong_password">Wrong password.</string>
     <string name="share_invalid_file">This is not an Alarmstrong configuration file.</string>
     <string name="share_failed">That did not work: %1$s</string>
@@ -197,6 +194,17 @@
     <string name="monitor_connecting">Connecting to Home Assistant …</string>
     <string name="monitor_auth_failed">Home Assistant rejected the access token. Check it in the settings.</string>
 
+    <string name="behavior_full_screen">Show over the lock screen</string>
+    <string name="behavior_full_screen_hint">While the phone is locked or its screen is off, the alarm turns the screen on and fills it. Without a code, the phone has to be unlocked before disarming.</string>
+    <string name="behavior_full_screen_off">Android does not allow Alarmstrong to show the alarm full screen. Only the notification appears.</string>
+    <string name="behavior_full_screen_allow">Allow full screen</string>
+
+    <!-- Full-screen alarm -->
+    <string name="alarm_screen_disarm">Disarm %1$s</string>
+    <string name="alarm_screen_muted">The sound is off on this phone. The alarm goes on until it is disarmed.</string>
+    <string name="alarm_screen_over">The alarm is over</string>
+    <string name="action_close">Close</string>
+
     <!-- Overview header -->
     <string name="overview_summary_alarm">Alarm triggered!</string>
     <string name="overview_summary_pending">Entry delay running – disarm now</string>
@@ -210,4 +218,44 @@
     <string name="master_active_disarm">Disarm %1$s</string>
     <string name="master_active_later">Not now</string>
     <string name="detail_target_mode">Mode: %1$s</string>
+
+    <!-- Settings: sharing, panel icons, footer -->
+    <string name="share_title">Share configuration</string>
+    <string name="share_export_password_title">Password for the file</string>
+    <string name="share_next">Next</string>
+    <string name="connection_title">Home Assistant</string>
+    <string name="panels_icon_label">Icon</string>
+    <string name="panels_icon_none">No icon</string>
+    <string name="behavior_master">Disarm the master automatically</string>
+    <string name="behavior_master_hint">If Alarmo\'s master stays triggered after you disarm an area, Alarmstrong disarms it without asking. This also disarms all other areas. If a code is needed that is not known, it still asks.</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="panel_icon_house">House</string>
+    <string name="panel_icon_apartment">Apartment</string>
+    <string name="panel_icon_cottage">Cottage</string>
+    <string name="panel_icon_living_room">Living room</string>
+    <string name="panel_icon_bedroom">Bedroom</string>
+    <string name="panel_icon_children">Children\'s room</string>
+    <string name="panel_icon_kitchen">Kitchen</string>
+    <string name="panel_icon_basement">Basement</string>
+    <string name="panel_icon_attic">Attic</string>
+    <string name="panel_icon_door">Door</string>
+    <string name="panel_icon_garage">Garage</string>
+    <string name="panel_icon_car">Car</string>
+    <string name="panel_icon_garden">Garden</string>
+    <string name="panel_icon_terrace">Terrace</string>
+    <string name="panel_icon_pool">Pool</string>
+    <string name="panel_icon_office">Office</string>
+    <string name="panel_icon_shop">Shop</string>
+    <string name="panel_icon_warehouse">Warehouse</string>
+    <string name="panel_icon_shield">Shield</string>
+    <string name="panel_icon_lock">Lock</string>
+
+    <!-- Support dialog, as in HomeShopList and NavXS -->
+    <string name="support_dialog_title">Support Alarmstrong</string>
+    <string name="support_dialog_body_1">Alarmstrong is a passion project that I develop and maintain in my spare time. I believe that useful software doesn\'t always need a price tag.</string>
+    <string name="support_dialog_body_2">If you enjoy using Alarmstrong and would like to show your appreciation, you can optionally support my work with a coffee on Ko-fi.</string>
+    <string name="support_dialog_body_3">Your support is never expected, but always appreciated.</string>
+    <string name="support_dialog_body_4">Thank you for using Alarmstrong!</string>
+    <string name="support_dialog_button">Support me on Ko-fi</string>
+    <string name="support_dialog_browser_hint">Ko-fi will open in your web browser.</string>
 </resources>

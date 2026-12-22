@@ -72,10 +72,15 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     private val _transfer = MutableStateFlow<Transfer>(Transfer.Idle)
     val transfer: StateFlow<Transfer> = _transfer.asStateFlow()
 
+    /** Forgets the last result (a closed error dialog, a new attempt). */
+    fun clearTransfer() {
+        _transfer.value = Transfer.Idle
+    }
+
     /** Writes the connection and panel choice shown on screen, encrypted with [password], to [uri]. */
     fun exportConfig(resolver: ContentResolver, uri: Uri, password: CharArray) {
         val config = _draft.value.let {
-            SharedConfig(normalizeHaUrl(it.haUrl), it.haToken.trim(), it.panels, it.panelNames)
+            SharedConfig(normalizeHaUrl(it.haUrl), it.haToken.trim(), it.panels, it.panelNames, it.panelIcons)
         }
         viewModelScope.launch {
             _transfer.value = Transfer.Working
@@ -114,7 +119,8 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
                         haUrl = config.haUrl,
                         haToken = config.haToken,
                         panels = config.panels,
-                        panelNames = config.panelNames
+                        panelNames = config.panelNames,
+                        panelIcons = config.panelIcons
                     )
                 }
                 _transfer.value = Transfer.Imported
@@ -176,6 +182,11 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     fun renamePanel(entityId: String, name: String?) = edit { s ->
         val cleaned = name?.trim().orEmpty()
         s.copy(panelNames = if (cleaned.isEmpty()) s.panelNames - entityId else s.panelNames + (entityId to cleaned))
+    }
+
+    /** Gives a panel an icon (name of a [de.robnice.alarmstrong.ui.PanelIcon]); null removes it. */
+    fun setPanelIcon(entityId: String, icon: String?) = edit { s ->
+        s.copy(panelIcons = if (icon == null) s.panelIcons - entityId else s.panelIcons + (entityId to icon))
     }
 
     val hasChanges: Boolean get() = _saved.value != null && _saved.value != _draft.value

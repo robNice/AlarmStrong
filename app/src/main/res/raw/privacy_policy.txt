@@ -1,0 +1,23 @@
+# Privacy policy
+## 1. General
+Alarmstrong controls an Alarmo alarm system in Home Assistant. The developer does not collect, store or process any personal data of the users.
+## 2. Network communication
+The app communicates only with the Home Assistant server that the user has set. It transfers what is needed to control and watch the alarm system: the access token, commands, an entered alarm code, and the states and history of the panels and their sensors.
+With an https:// address this is encrypted. With an http:// address it is not; the app warns before such an address is used.
+If watching in the background is switched on, the app keeps this connection open while it is closed.
+## 3. Data on the device
+- address of the Home Assistant server
+- access token, encrypted with a key of the Android Keystore
+- chosen panels with their names and icons, and the settings of the app
+Alarm codes are never stored. The history is only loaded for display and not stored.
+An exported configuration contains the address, the token and the panels, encrypted with the password chosen by the user. The user decides where the file is stored and who gets it.
+## 4. Permissions
+- Network: connection to Home Assistant
+- Notifications, full-screen display and vibration: warning of the entry delay and of an alarm
+- Foreground service, start after switching on, exception from battery optimization: watching in the background
+## 5. Third parties
+The app contains no analytics and no advertising. The link to Ko-fi in the settings opens the web browser only after confirmation; the privacy policy of Ko-fi applies there.
+## 6. Changes
+This privacy policy may be updated when the app or legal requirements change.
+## 7. Contact
+Questions about privacy: alarmstrong@robnice.de
