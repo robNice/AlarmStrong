@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Draft of the main screen texts for layout tests, debug build only; everything else is English.
+     Move to src/main once the language is fully translated and checked. -->
+<resources>
+    <string name="mode_home">Em casa</string>
+    <string name="mode_away">Ausente</string>
+    <string name="mode_night">Noite</string>
+    <string name="mode_vacation">Férias</string>
+    <string name="mode_custom">Personalizado</string>
+    <string name="mode_custom_short">Outro</string>
+    <string name="state_disarmed">Desarmado</string>
+    <string name="state_arming">Armando…</string>
+    <string name="state_pending">Atraso de entrada</string>
+    <string name="state_triggered">Alarme disparado</string>
+    <string name="state_unavailable">Indisponível</string>
+    <string name="state_unknown">Desconhecido</string>
+    <string name="state_arming_mode">Armando: %1$s…</string>
+    <string name="action_disarm">Desarmar</string>
+    <string name="overview_summary_alarm">Alarme disparado!</string>
+    <string name="overview_summary_pending">Atraso de entrada – desarme agora</string>
+    <string name="overview_summary_all_armed">Todos armados</string>
+    <string name="overview_summary_none_armed">Todos desarmados</string>
+    <string name="overview_summary_armed">%1$d de %2$d armados</string>
+    <string name="detail_sensors_count">Sensores (%1$d)</string>
+    <string name="detail_history_count">Eventos recentes (%1$d)</string>
+    <string name="settings_title">Configurações</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_save">Salvar</string>
+    <string name="state_armed_home">Armado – Em casa</string>
+    <string name="state_armed_away">Armado – Ausente</string>
+    <string name="state_armed_night">Armado – Noite</string>
+    <string name="state_armed_vacation">Armado – Férias</string>
+    <string name="state_armed_custom_bypass">Armado – Personalizado</string>
+</resources>

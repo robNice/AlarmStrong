@@ -11,6 +11,8 @@
     <string name="main_setup_hint">Connect Alarmstrong to your Home Assistant to control your Alarmo alarm system.</string>
     <string name="main_no_panels_hint">Choose the Alarmo panels you want to control.</string>
     <string name="main_open_settings">Open settings</string>
+    <string name="main_import_hint">Already set up on another device?</string>
+    <string name="main_import">Import configuration</string>
     <string name="connection_state_connecting">Connecting to Home Assistant…</string>
     <string name="connection_state_auth_failed">Home Assistant rejected the access token. Check it in the settings.</string>
     <string name="connection_state_failed">No connection to Home Assistant (%1$s). Retrying…</string>
@@ -58,6 +60,7 @@
 
     <!-- Panel details -->
     <string name="page_indicator">Page %1$d of %2$d</string>
+    <string name="page_overview">Overview</string>
     <string name="detail_sensors">Sensors</string>
     <string name="main_panel_missing">This panel does not exist on the connected Home Assistant. Check the panel choice in the settings.</string>
     <string name="detail_sensors_count">Sensors (%1$d)</string>
@@ -258,4 +261,10 @@
     <string name="support_dialog_body_4">Thank you for using Alarmstrong!</string>
     <string name="support_dialog_button">Support me on Ko-fi</string>
     <string name="support_dialog_browser_hint">Ko-fi will open in your web browser.</string>
+
+    <!-- Mode toggle, collapsible events -->
+    <string name="mode_custom_short">Custom</string>
+    <string name="detail_history_count">Recent events (%1$d)</string>
+    <string name="detail_history_show">show events</string>
+    <string name="detail_history_hide">hide events</string>
 </resources>

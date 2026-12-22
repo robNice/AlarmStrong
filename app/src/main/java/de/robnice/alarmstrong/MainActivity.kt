@@ -35,15 +35,17 @@ class MainActivity : ComponentActivity() {
             val settings by container.settings.collectAsStateWithLifecycle()
             AskForNotifications(settings?.let { it.entryWarning || it.alarmSignal } == true)
             var showSettings by rememberSaveable { mutableStateOf(false) }
+            var openImport by rememberSaveable { mutableStateOf(false) }
             // A new key for each opening, so the settings start from the stored values again
             var settingsSession by rememberSaveable { mutableIntStateOf(0) }
             AlarmstrongTheme(themeMode = settings?.themeMode ?: ThemeMode.SYSTEM) {
                 if (showSettings) {
                     val viewModel: SettingsViewModel = viewModel(key = "settings-$settingsSession") { SettingsViewModel(container) }
-                    SettingsScreen(viewModel, onClose = { showSettings = false })
+                    SettingsScreen(viewModel, openImport, onClose = { showSettings = false })
                 } else {
                     val mainViewModel: MainViewModel = viewModel { MainViewModel(container) }
-                    MainScreen(container, mainViewModel, onOpenSettings = {
+                    MainScreen(container, mainViewModel, onOpenSettings = { import ->
+                        openImport = import
                         settingsSession++
                         showSettings = true
                     })

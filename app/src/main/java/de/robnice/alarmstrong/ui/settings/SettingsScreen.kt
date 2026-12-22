@@ -141,16 +141,20 @@ private enum class SettingsTab(val title: Int, val icon: ImageVector) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(viewModel: SettingsViewModel, onClose: () -> Unit) {
+fun SettingsScreen(viewModel: SettingsViewModel, openImport: Boolean, onClose: () -> Unit) {
     val saved by viewModel.saved.collectAsStateWithLifecycle()
     val draft by viewModel.draft.collectAsStateWithLifecycle()
     val test by viewModel.test.collectAsStateWithLifecycle()
     val livePanels by viewModel.livePanels.collectAsStateWithLifecycle()
     val transfer by viewModel.transfer.collectAsStateWithLifecycle()
 
-    // Opens on the tab shown last
+    // Opens on the tab shown last; without a connection on the first one, where it is entered
     val pager = rememberPagerState(
-        initialPage = SettingsTab.entries.indexOfFirst { it.name == viewModel.lastTab }.coerceAtLeast(0)
+        initialPage = when {
+            openImport -> SettingsTab.SHARE.ordinal
+            saved?.isConnectionSet != true -> SettingsTab.CONNECTION.ordinal
+            else -> SettingsTab.entries.indexOfFirst { it.name == viewModel.lastTab }.coerceAtLeast(0)
+        }
     ) { SettingsTab.entries.size }
     LaunchedEffect(pager.settledPage) { viewModel.lastTab = SettingsTab.entries[pager.settledPage].name }
     val scope = rememberCoroutineScope()

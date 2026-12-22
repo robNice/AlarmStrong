@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Draft of the main screen texts for layout tests, debug build only; everything else is English.
+     Move to src/main once the language is fully translated and checked. -->
+<resources>
+    <string name="mode_home">Hjemme</string>
+    <string name="mode_away">Borte</string>
+    <string name="mode_night">Natt</string>
+    <string name="mode_vacation">Ferie</string>
+    <string name="mode_custom">Egendefinert</string>
+    <string name="mode_custom_short">Egen</string>
+    <string name="state_disarmed">Frakoblet</string>
+    <string name="state_arming">Kobler til…</string>
+    <string name="state_pending">Inngangsforsinkelse</string>
+    <string name="state_triggered">Alarm utløst</string>
+    <string name="state_unavailable">Utilgjengelig</string>
+    <string name="state_unknown">Ukjent</string>
+    <string name="state_arming_mode">Kobler til: %1$s…</string>
+    <string name="action_disarm">Koble fra</string>
+    <string name="overview_summary_alarm">Alarm utløst!</string>
+    <string name="overview_summary_pending">Inngangsforsinkelse – koble fra nå</string>
+    <string name="overview_summary_all_armed">Alle tilkoblet</string>
+    <string name="overview_summary_none_armed">Alle frakoblet</string>
+    <string name="overview_summary_armed">%1$d av %2$d tilkoblet</string>
+    <string name="detail_sensors_count">Sensorer (%1$d)</string>
+    <string name="detail_history_count">Siste hendelser (%1$d)</string>
+    <string name="settings_title">Innstillinger</string>
+    <string name="action_cancel">Avbryt</string>
+    <string name="action_save">Lagre</string>
+    <string name="state_armed_home">Tilkoblet – Hjemme</string>
+    <string name="state_armed_away">Tilkoblet – Borte</string>
+    <string name="state_armed_night">Tilkoblet – Natt</string>
+    <string name="state_armed_vacation">Tilkoblet – Ferie</string>
+    <string name="state_armed_custom_bypass">Tilkoblet – Egendefinert</string>
+</resources>

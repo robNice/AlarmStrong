@@ -9,6 +9,8 @@
     <string name="main_setup_hint">Verbinde Alarmstrong mit deinem Home Assistant, um deine Alarmo-Alarmanlage zu steuern.</string>
     <string name="main_no_panels_hint">Wähle die Alarmo-Panels, die du steuern möchtest.</string>
     <string name="main_open_settings">Einstellungen öffnen</string>
+    <string name="main_import_hint">Schon auf einem anderen Gerät eingerichtet?</string>
+    <string name="main_import">Konfiguration importieren</string>
     <string name="connection_state_connecting">Verbinde mit Home Assistant …</string>
     <string name="connection_state_auth_failed">Home Assistant hat den Zugriffstoken abgelehnt. Prüfe ihn in den Einstellungen.</string>
     <string name="connection_state_failed">Keine Verbindung zu Home Assistant (%1$s). Neuer Versuch folgt …</string>
@@ -56,6 +58,7 @@
 
     <!-- Panel details -->
     <string name="page_indicator">Seite %1$d von %2$d</string>
+    <string name="page_overview">Übersicht</string>
     <string name="detail_sensors">Sensoren</string>
     <string name="main_panel_missing">Dieses Panel gibt es im verbundenen Home Assistant nicht. Prüfe die Panel-Auswahl in den Einstellungen.</string>
     <string name="detail_sensors_count">Sensoren (%1$d)</string>
@@ -255,4 +258,10 @@
     <string name="support_dialog_body_4">Danke, dass du Alarmstrong nutzt!</string>
     <string name="support_dialog_button">Unterstütze mich auf Ko-fi</string>
     <string name="support_dialog_browser_hint">Ko-fi wird in deinem Webbrowser geöffnet.</string>
+
+    <!-- Mode toggle, collapsible events -->
+    <string name="mode_custom_short">Eigen</string>
+    <string name="detail_history_count">Letzte Ereignisse (%1$d)</string>
+    <string name="detail_history_show">Ereignisse anzeigen</string>
+    <string name="detail_history_hide">Ereignisse ausblenden</string>
 </resources>

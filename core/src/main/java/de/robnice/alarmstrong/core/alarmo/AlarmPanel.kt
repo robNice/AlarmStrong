@@ -72,7 +72,11 @@ data class AlarmPanel(
     val changedBy: String?
 ) {
     val codeNeededToDisarm: Boolean get() = codeFormat != CodeFormat.NONE
-    val codeNeededToArm: Boolean get() = codeFormat != CodeFormat.NONE && codeArmRequired
+    /**
+     * While armed, Alarmo reports here whether switching the mode needs a code; the code format is then
+     * missing if disarming needs none.
+     */
+    val codeNeededToArm: Boolean get() = codeArmRequired && (codeFormat != CodeFormat.NONE || state.isArmed)
 
     companion object {
         /** Builds a panel from a state object of "get_states" or "state_changed". */

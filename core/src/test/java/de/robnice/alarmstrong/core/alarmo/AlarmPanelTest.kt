@@ -55,6 +55,15 @@ class AlarmPanelTest {
     }
 
     @Test
+    fun `switching the armed mode can need a code although disarming needs none`() {
+        val panel = AlarmPanel.fromState(
+            JSONObject("""{"entity_id":"alarm_control_panel.house","state":"armed_home","attributes":{"supported_features":3,"code_format":null,"code_arm_required":true}}""")
+        )
+        assertTrue(panel.codeNeededToArm)
+        assertFalse(panel.codeNeededToDisarm)
+    }
+
+    @Test
     fun `applies a compressed diff`() {
         val raw = JSONObject("""{"s":"disarmed","a":{"friendly_name":"Alarmo","arm_mode":null,"open_sensors":null}}""")
         AlarmoRepository.applyDiff(raw, JSONObject("""{"+":{"s":"armed_home","a":{"arm_mode":"armed_home"}},"-":{"a":["open_sensors"]}}"""))

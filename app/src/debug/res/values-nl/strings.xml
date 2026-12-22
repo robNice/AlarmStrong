@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Draft of the main screen texts for layout tests, debug build only; everything else is English.
+     Move to src/main once the language is fully translated and checked. -->
+<resources>
+    <string name="mode_home">Thuis</string>
+    <string name="mode_away">Afwezig</string>
+    <string name="mode_night">Nacht</string>
+    <string name="mode_vacation">Vakantie</string>
+    <string name="mode_custom">Aangepast</string>
+    <string name="mode_custom_short">Eigen</string>
+    <string name="state_disarmed">Uitgeschakeld</string>
+    <string name="state_arming">Wordt ingeschakeld…</string>
+    <string name="state_pending">Inloopvertraging</string>
+    <string name="state_triggered">Alarm afgegaan</string>
+    <string name="state_unavailable">Niet beschikbaar</string>
+    <string name="state_unknown">Onbekend</string>
+    <string name="state_arming_mode">Wordt ingeschakeld: %1$s…</string>
+    <string name="action_disarm">Uitschakelen</string>
+    <string name="overview_summary_alarm">Alarm afgegaan!</string>
+    <string name="overview_summary_pending">Inloopvertraging – nu uitschakelen</string>
+    <string name="overview_summary_all_armed">Alles ingeschakeld</string>
+    <string name="overview_summary_none_armed">Alles uitgeschakeld</string>
+    <string name="overview_summary_armed">%1$d van %2$d ingeschakeld</string>
+    <string name="detail_sensors_count">Sensoren (%1$d)</string>
+    <string name="detail_history_count">Recente gebeurtenissen (%1$d)</string>
+    <string name="settings_title">Instellingen</string>
+    <string name="action_cancel">Annuleren</string>
+    <string name="action_save">Opslaan</string>
+    <string name="state_armed_home">Ingeschakeld – Thuis</string>
+    <string name="state_armed_away">Ingeschakeld – Afwezig</string>
+    <string name="state_armed_night">Ingeschakeld – Nacht</string>
+    <string name="state_armed_vacation">Ingeschakeld – Vakantie</string>
+    <string name="state_armed_custom_bypass">Ingeschakeld – Aangepast</string>
+</resources>

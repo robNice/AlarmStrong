@@ -1,6 +1,8 @@
 package de.robnice.alarmstrong.ui.main
 
 import android.content.Context
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.res.painterResource
@@ -19,7 +21,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
@@ -39,18 +40,14 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import kotlinx.coroutines.launch
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.TextButton
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
 import androidx.compose.material.icons.filled.Bedtime
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.Luggage
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.runtime.LaunchedEffect
@@ -89,7 +86,7 @@ import de.robnice.alarmstrong.ui.theme.StateColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings: () -> Unit) {
+fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings: (openImport: Boolean) -> Unit) {
     val settings by container.settings.collectAsStateWithLifecycle()
     val connection by container.haClient.state.collectAsStateWithLifecycle()
     val panels by viewModel.panels.collectAsStateWithLifecycle()
@@ -149,7 +146,7 @@ fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings
                     }
                 },
                 actions = {
-                    IconButton(onClick = onOpenSettings) {
+                    IconButton(onClick = { onOpenSettings(false) }) {
                         Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings_title))
                     }
                 }
@@ -163,8 +160,17 @@ fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings
                 .padding(padding)
         ) {
             when {
-                !current.isConnectionSet -> Hint(R.string.main_setup_hint, R.string.main_open_settings, onOpenSettings)
-                current.panels.isEmpty() -> Hint(R.string.main_no_panels_hint, R.string.main_open_settings, onOpenSettings)
+                !current.isConnectionSet -> Hint(R.string.main_setup_hint, R.string.main_open_settings, { onOpenSettings(false) }) {
+                    Spacer(Modifier.size(32.dp))
+                    Text(
+                        stringResource(R.string.main_import_hint),
+                        textAlign = TextAlign.Center,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    TextButton(onClick = { onOpenSettings(true) }) { Text(stringResource(R.string.main_import)) }
+                }
+                current.panels.isEmpty() -> Hint(R.string.main_no_panels_hint, R.string.main_open_settings, { onOpenSettings(false) })
                 else -> Column(Modifier.fillMaxSize()) {
                     ConnectionLine(connection)
                     HorizontalPager(state = pager, modifier = Modifier.weight(1f)) { page ->
@@ -190,7 +196,7 @@ fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings
                         } else {
                             val panel = panels[panelId]
                             if (panel == null && panelsLoaded) {
-                                Hint(R.string.main_panel_missing, R.string.main_open_settings, onOpenSettings)
+                                Hint(R.string.main_panel_missing, R.string.main_open_settings, { onOpenSettings(false) })
                             } else if (panel == null) {
                                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
                             } else {
@@ -210,7 +216,8 @@ fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings
                         }
                     }
                     if (pager.pageCount > 1) {
-                        PageDots(pager.pageCount, pager.currentPage) { page ->
+                        val pages = List(pager.pageCount) { page -> panelIdAt(page).let { PageDot(it, panels[it]) } }
+                        PageDots(pages, pager.currentPage) { page ->
                             scope.launch { pager.animateScrollToPage(page) }
                         }
                     }
@@ -282,7 +289,7 @@ fun MasterActiveDialog(master: MasterStillActive, onDisarm: () -> Unit, onDismis
 }
 
 @Composable
-private fun Hint(text: Int, button: Int, onClick: () -> Unit) {
+private fun Hint(text: Int, button: Int, onClick: () -> Unit, more: @Composable () -> Unit = {}) {
     Column(
         Modifier
             .fillMaxSize()
@@ -293,6 +300,7 @@ private fun Hint(text: Int, button: Int, onClick: () -> Unit) {
         Text(stringResource(text), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
         Spacer(Modifier.size(16.dp))
         Button(onClick = onClick) { Text(stringResource(button)) }
+        more()
     }
 }
 
@@ -333,33 +341,53 @@ private fun Overview(
     }
 }
 
-/** Page indicator; each dot can be tapped to go to its page. */
+/** A page for the indicator; [panelId] null = overview. */
+private data class PageDot(val panelId: String?, val panel: AlarmPanel?)
+
+/**
+ * Page indicator; each dot can be tapped to go to its page. The color is the state of the panel, the
+ * long shape marks the current page. Panels that need attention stand out on every page.
+ */
 @Composable
-private fun PageDots(count: Int, current: Int, onSelect: (Int) -> Unit) {
+private fun PageDots(pages: List<PageDot>, current: Int, onSelect: (Int) -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp),
         horizontalArrangement = Arrangement.Center
     ) {
-        repeat(count) { index ->
-            val description = stringResource(R.string.page_indicator, index + 1, count)
+        pages.forEachIndexed { index, page ->
+            val selected = index == current
+            val state = page.panel?.state ?: AlarmState.UNAVAILABLE
+            val position = stringResource(R.string.page_indicator, index + 1, pages.size)
+            val description = if (page.panelId == null) {
+                stringResource(R.string.page_overview) + ", " + position
+            } else {
+                listOf(page.panel?.name ?: page.panelId, stateText(page.panel, state), position).joinToString()
+            }
             Box(
                 Modifier
                     .size(32.dp)
                     .clip(CircleShape)
-                    .selectable(selected = index == current, role = Role.Tab, onClick = { onSelect(index) })
+                    .selectable(selected = selected, role = Role.Tab, onClick = { onSelect(index) })
                     .semantics { contentDescription = description },
                 contentAlignment = Alignment.Center
             ) {
-                Box(
-                    Modifier
-                        .size(if (index == current) 10.dp else 8.dp)
-                        .background(
-                            if (index == current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
-                            CircleShape
-                        )
-                )
+                if (page.panelId == null) {
+                    // No color: the panels can be in different states
+                    Icon(
+                        Icons.Filled.GridView,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (selected) 1f else 0.5f),
+                        modifier = Modifier.size(if (selected) 18.dp else 14.dp)
+                    )
+                } else {
+                    val urgent = state == AlarmState.PENDING || state == AlarmState.TRIGGERED
+                    val height by animateDpAsState(if (urgent) 12.dp else 8.dp, label = "dot height")
+                    val width by animateDpAsState(if (selected) 24.dp else height, label = "dot width")
+                    val color by animateColorAsState(stateColor(state), label = "dot color")
+                    Box(Modifier.size(width, height).background(color, CircleShape))
+                }
             }
         }
     }
@@ -444,7 +472,6 @@ private fun ConnectionLine(state: HaWebSocketClient.State) {
     )
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PanelCard(
     entityId: String,
@@ -497,27 +524,7 @@ private fun PanelCard(
                 EntryDelayHint(remaining, signal, onMute, compact = true)
             }
             if (state == AlarmState.TRIGGERED && signal != null && !signal.muted) MuteAlarmButton(onMute)
-            if (state == AlarmState.DISARMED) {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    panel.modes.forEach { mode ->
-                        FilledTonalButton(onClick = { onAction(PanelAction.Arm(entityId, mode)) }, enabled = enabled) {
-                            Icon(modeIcon(mode), contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.width(8.dp))
-                            Text(stringResource(modeLabel(mode)))
-                        }
-                    }
-                }
-            } else {
-                Button(
-                    onClick = { onAction(PanelAction.Disarm(entityId)) },
-                    enabled = enabled,
-                    colors = ButtonDefaults.buttonColors(containerColor = StateColors.Disarmed, contentColor = Color.White)
-                ) {
-                    Icon(Icons.Filled.LockOpen, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(R.string.action_disarm))
-                }
-            }
+            ModeToggle(panel, enabled, onAction)
         }
     }
 }

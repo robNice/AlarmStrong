@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Draft of the main screen texts for layout tests, debug build only; everything else is English.
+     Move to src/main once the language is fully translated and checked. -->
+<resources>
+    <string name="mode_home">Вдома</string>
+    <string name="mode_away">Не вдома</string>
+    <string name="mode_night">Ніч</string>
+    <string name="mode_vacation">Відпустка</string>
+    <string name="mode_custom">Користувацький</string>
+    <string name="mode_custom_short">Свій</string>
+    <string name="state_disarmed">Знято</string>
+    <string name="state_arming">Постановка на охорону…</string>
+    <string name="state_pending">Затримка на вхід</string>
+    <string name="state_triggered">Тривога</string>
+    <string name="state_unavailable">Недоступно</string>
+    <string name="state_unknown">Невідомо</string>
+    <string name="state_arming_mode">Постановка на охорону: %1$s…</string>
+    <string name="action_disarm">Зняти з охорони</string>
+    <string name="overview_summary_alarm">Тривога!</string>
+    <string name="overview_summary_pending">Затримка на вхід – зніміть з охорони</string>
+    <string name="overview_summary_all_armed">Усі під охороною</string>
+    <string name="overview_summary_none_armed">Усі зняті з охорони</string>
+    <string name="overview_summary_armed">Під охороною: %1$d з %2$d</string>
+    <string name="detail_sensors_count">Датчики (%1$d)</string>
+    <string name="detail_history_count">Останні події (%1$d)</string>
+    <string name="settings_title">Налаштування</string>
+    <string name="action_cancel">Скасувати</string>
+    <string name="action_save">Зберегти</string>
+    <string name="state_armed_home">Охорона – Вдома</string>
+    <string name="state_armed_away">Охорона – Не вдома</string>
+    <string name="state_armed_night">Охорона – Ніч</string>
+    <string name="state_armed_vacation">Охорона – Відпустка</string>
+    <string name="state_armed_custom_bypass">Охорона – Користувацький</string>
+</resources>

@@ -1,5 +1,15 @@
 package de.robnice.alarmstrong.ui.main
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.semantics.Role
+import kotlinx.coroutines.launch
 import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -8,7 +18,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -40,9 +49,7 @@ import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.filled.Window
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
@@ -100,6 +107,8 @@ fun PanelDetail(
             now = System.currentTimeMillis()
         }
     }
+    var historyOpen by rememberSaveable(panel.entityId) { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
     val sensorNames = remember(sensors) { sensors.orEmpty().associate { it.entityId to it } }
     val sorted = remember(sensors) {
         sensors.orEmpty().sortedWith(compareBy<AlarmoSensor>({ !it.isActive }, { !it.isUnavailable }, { it.name.lowercase() }))
@@ -119,7 +128,12 @@ fun PanelDetail(
                 if (panel.state == AlarmState.TRIGGERED && signal != null && !signal.muted) MuteAlarmButton(onMute)
             }
         }
-        item { Actions(panel, enabled, onAction) }
+        item {
+            // On the page there is no card behind the toggle
+            Surface(color = MaterialTheme.colorScheme.surfaceContainerHighest, shape = RoundedCornerShape(24.dp)) {
+                Box(Modifier.padding(4.dp)) { ModeToggle(panel, enabled, onAction) }
+            }
+        }
 
         if (sensors == null) {
             item { SectionTitle(stringResource(R.string.detail_sensors)) }
@@ -134,9 +148,17 @@ fun PanelDetail(
             SensorRow(sensor, bypassed = sensor.entityId in panel.bypassedSensors, now = now)
         }
 
-        item { SectionTitle(stringResource(R.string.detail_history)) }
+        // State, toggle and title of the sensors, then the sensors (or one line instead of them)
+        val historyIndex = 3 + sorted.size.coerceAtLeast(1)
+        item {
+            HistoryTitle(history?.entries?.size, historyOpen) {
+                historyOpen = !historyOpen
+                // The entries open below the title, which may be at the bottom of the screen
+                if (historyOpen) scope.launch { listState.animateScrollToItem(historyIndex) }
+            }
+        }
         val entries = history?.entries
-        when {
+        if (historyOpen) when {
             entries == null -> item { Loading() }
             history.failed -> item { Muted(stringResource(R.string.detail_history_failed)) }
             entries.isEmpty() -> item { Muted(stringResource(R.string.detail_no_history)) }
@@ -265,47 +287,6 @@ fun MuteAlarmButton(onMute: () -> Unit) {
 }
 
 @Composable
-private fun Actions(panel: AlarmPanel, enabled: Boolean, onAction: (PanelAction) -> Unit) {
-    val state = panel.state
-    if (state == AlarmState.UNAVAILABLE || state == AlarmState.UNKNOWN) return
-    Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (state == AlarmState.DISARMED) {
-            panel.modes.chunked(2).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    // A single last button takes the whole row, so long labels fit
-                    row.forEach { mode ->
-                        FilledTonalButton(
-                            onClick = { onAction(PanelAction.Arm(panel.entityId, mode)) },
-                            enabled = enabled,
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(56.dp)
-                        ) {
-                            Icon(modeIcon(mode), contentDescription = null)
-                            Spacer(Modifier.width(8.dp))
-                            Text(stringResource(modeLabel(mode)), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        }
-                    }
-                }
-            }
-        } else {
-            Button(
-                onClick = { onAction(PanelAction.Disarm(panel.entityId)) },
-                enabled = enabled,
-                colors = ButtonDefaults.buttonColors(containerColor = StateColors.Disarmed, contentColor = Color.White),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(56.dp)
-            ) {
-                Icon(Icons.Filled.LockOpen, contentDescription = null)
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.action_disarm))
-            }
-        }
-    }
-}
-
-@Composable
 private fun SensorRow(sensor: AlarmoSensor, bypassed: Boolean, now: Long) {
     val color = when {
         sensor.isUnavailable -> MaterialTheme.colorScheme.outline
@@ -391,6 +372,37 @@ private fun SectionTitle(text: String) {
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(top = 16.dp, bottom = 4.dp)
         )
+    }
+}
+
+/** Title of the recent events; a tap opens and closes them. [count] null while loading. */
+@Composable
+private fun HistoryTitle(count: Int?, open: Boolean, onToggle: () -> Unit) {
+    val rotation by animateFloatAsState(if (open) 180f else 0f, label = "arrow")
+    val action = stringResource(if (open) R.string.detail_history_hide else R.string.detail_history_show)
+    Column(Modifier.padding(top = 16.dp)) {
+        HorizontalDivider()
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClickLabel = action, role = Role.Button, onClick = onToggle)
+                .heightIn(min = 56.dp)
+        ) {
+            Text(
+                if (count != null && count > 0) stringResource(R.string.detail_history_count, count)
+                else stringResource(R.string.detail_history),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.weight(1f)
+            )
+            Icon(
+                Icons.Filled.ExpandMore,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.rotate(rotation)
+            )
+        }
     }
 }
 

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Draft of the main screen texts for layout tests, debug build only; everything else is English.
+     Move to src/main once the language is fully translated and checked. -->
+<resources>
+    <string name="mode_home">Evde</string>
+    <string name="mode_away">Dışarıda</string>
+    <string name="mode_night">Gece</string>
+    <string name="mode_vacation">Tatil</string>
+    <string name="mode_custom">Özel</string>
+    <string name="mode_custom_short">Özel</string>
+    <string name="state_disarmed">Devre dışı</string>
+    <string name="state_arming">Kuruluyor…</string>
+    <string name="state_pending">Giriş gecikmesi</string>
+    <string name="state_triggered">Alarm tetiklendi</string>
+    <string name="state_unavailable">Kullanılamıyor</string>
+    <string name="state_unknown">Bilinmiyor</string>
+    <string name="state_arming_mode">Kuruluyor: %1$s…</string>
+    <string name="action_disarm">Devre dışı bırak</string>
+    <string name="overview_summary_alarm">Alarm tetiklendi!</string>
+    <string name="overview_summary_pending">Giriş gecikmesi – şimdi devre dışı bırakın</string>
+    <string name="overview_summary_all_armed">Tümü kurulu</string>
+    <string name="overview_summary_none_armed">Tümü devre dışı</string>
+    <string name="overview_summary_armed">%2$d panelden %1$d kurulu</string>
+    <string name="detail_sensors_count">Sensörler (%1$d)</string>
+    <string name="detail_history_count">Son olaylar (%1$d)</string>
+    <string name="settings_title">Ayarlar</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_save">Kaydet</string>
+    <string name="state_armed_home">Kurulu – Evde</string>
+    <string name="state_armed_away">Kurulu – Dışarıda</string>
+    <string name="state_armed_night">Kurulu – Gece</string>
+    <string name="state_armed_vacation">Kurulu – Tatil</string>
+    <string name="state_armed_custom_bypass">Kurulu – Özel</string>
+</resources>

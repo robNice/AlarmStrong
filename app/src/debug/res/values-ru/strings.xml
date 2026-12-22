@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Draft of the main screen texts for layout tests, debug build only; everything else is English.
+     Move to src/main once the language is fully translated and checked. -->
+<resources>
+    <string name="mode_home">Дома</string>
+    <string name="mode_away">Нет дома</string>
+    <string name="mode_night">Ночь</string>
+    <string name="mode_vacation">Отпуск</string>
+    <string name="mode_custom">Пользовательский</string>
+    <string name="mode_custom_short">Свой</string>
+    <string name="state_disarmed">Снято</string>
+    <string name="state_arming">Постановка на охрану…</string>
+    <string name="state_pending">Задержка на вход</string>
+    <string name="state_triggered">Тревога</string>
+    <string name="state_unavailable">Недоступно</string>
+    <string name="state_unknown">Неизвестно</string>
+    <string name="state_arming_mode">Постановка на охрану: %1$s…</string>
+    <string name="action_disarm">Снять с охраны</string>
+    <string name="overview_summary_alarm">Тревога!</string>
+    <string name="overview_summary_pending">Задержка на вход – снимите с охраны</string>
+    <string name="overview_summary_all_armed">Все под охраной</string>
+    <string name="overview_summary_none_armed">Все сняты с охраны</string>
+    <string name="overview_summary_armed">Под охраной: %1$d из %2$d</string>
+    <string name="detail_sensors_count">Датчики (%1$d)</string>
+    <string name="detail_history_count">Последние события (%1$d)</string>
+    <string name="settings_title">Настройки</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_save">Сохранить</string>
+    <string name="state_armed_home">Охрана – Дома</string>
+    <string name="state_armed_away">Охрана – Нет дома</string>
+    <string name="state_armed_night">Охрана – Ночь</string>
+    <string name="state_armed_vacation">Охрана – Отпуск</string>
+    <string name="state_armed_custom_bypass">Охрана – Пользовательский</string>
+</resources>
