@@ -1,5 +1,11 @@
 package de.robnice.alarmstrong.ui.main
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -126,11 +132,19 @@ fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings
         topBar = {
             TopAppBar(
                 title = {
-                    Text(
-                        currentPanelId?.let { panels[it]?.name ?: it } ?: stringResource(R.string.app_name),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        AppIcon(Modifier.size(40.dp))
+                        Spacer(Modifier.width(12.dp))
+                        if (currentPanelId == null) {
+                            AppHeader(panelIds.mapNotNull { panels[it]?.state })
+                        } else {
+                            Text(
+                                panels[currentPanelId]?.name ?: currentPanelId,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
                 },
                 actions = {
                     IconButton(onClick = onOpenSettings) {
@@ -305,6 +319,55 @@ private fun PageDots(count: Int, current: Int, onSelect: (Int) -> Unit) {
                 )
             }
         }
+    }
+}
+
+/** Title of the overview: the app name and what the chosen panels are doing. */
+@Composable
+private fun AppHeader(states: List<AlarmState>) {
+    Column {
+        Text(
+            stringResource(R.string.app_name),
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1
+        )
+        val (summary, urgent) = when {
+            states.isEmpty() -> null to false
+            AlarmState.TRIGGERED in states -> stringResource(R.string.overview_summary_alarm) to true
+            AlarmState.PENDING in states -> stringResource(R.string.overview_summary_pending) to true
+            states.all { it.isArmed } -> stringResource(R.string.overview_summary_all_armed) to false
+            states.none { it.isArmed } -> stringResource(R.string.overview_summary_none_armed) to false
+            else -> stringResource(R.string.overview_summary_armed, states.count { it.isArmed }, states.size) to false
+        }
+        if (summary != null) {
+            Text(
+                summary,
+                style = MaterialTheme.typography.bodySmall,
+                fontWeight = if (urgent) FontWeight.Bold else null,
+                color = if (urgent) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+/** The launcher icon (background and foreground of the adaptive icon) as a rounded square, on every page. */
+@Composable
+private fun AppIcon(modifier: Modifier = Modifier) {
+    Box(
+        modifier
+            .clip(RoundedCornerShape(12.dp))
+            .background(colorResource(R.color.ic_launcher_background)),
+        contentAlignment = Alignment.Center
+    ) {
+        // The foreground is drawn on 108 dp of which 72 dp are visible: scale up and let the box cut
+        Image(
+            painterResource(R.mipmap.ic_launcher_foreground),
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize().scale(108f / 72f)
+        )
     }
 }
 

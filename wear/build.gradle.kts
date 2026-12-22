@@ -17,8 +17,8 @@ android {
         minSdk = 30
         targetSdk = 36
         // versionCode = 100000000 + versionCode of the phone app with the same version
-        versionCode = 100002001
-        versionName = "0.2.1-wear"
+        versionCode = 100002002
+        versionName = "0.2.2-wear"
     }
 
     compileOptions {

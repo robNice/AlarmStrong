@@ -187,4 +187,11 @@
     <string name="behavior_notifications_off">Notifications are turned off for Alarmstrong, so the countdown notification cannot appear.</string>
     <string name="behavior_notifications_allow">Allow notifications</string>
     <string name="behavior_foreground_note">For now the warning only comes while Alarmstrong is running. Watching in the background will follow in one of the next versions.</string>
+
+    <!-- Overview header -->
+    <string name="overview_summary_alarm">Alarm triggered!</string>
+    <string name="overview_summary_pending">Entry delay running – disarm now</string>
+    <string name="overview_summary_all_armed">All armed</string>
+    <string name="overview_summary_none_armed">All disarmed</string>
+    <string name="overview_summary_armed">%1$d of %2$d armed</string>
 </resources>

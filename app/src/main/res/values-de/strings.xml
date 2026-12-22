@@ -184,4 +184,11 @@
     <string name="behavior_notifications_off">Benachrichtigungen sind für Alarmstrong ausgeschaltet. Die Benachrichtigung mit Countdown kann deshalb nicht erscheinen.</string>
     <string name="behavior_notifications_allow">Benachrichtigungen erlauben</string>
     <string name="behavior_foreground_note">Vorerst kommt die Warnung nur, solange Alarmstrong läuft. Die Überwachung im Hintergrund folgt in einer der nächsten Versionen.</string>
+
+    <!-- Overview header -->
+    <string name="overview_summary_alarm">Alarm ausgelöst!</string>
+    <string name="overview_summary_pending">Eingangsverzögerung – jetzt entschärfen</string>
+    <string name="overview_summary_all_armed">Alle scharf</string>
+    <string name="overview_summary_none_armed">Alle unscharf</string>
+    <string name="overview_summary_armed">%1$d von %2$d scharf</string>
 </resources>
