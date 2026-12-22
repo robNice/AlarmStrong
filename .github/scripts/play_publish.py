@@ -17,6 +17,8 @@ from googleapiclient.http import MediaFileUpload
 
 SCOPES = ["https://www.googleapis.com/auth/androidpublisher"]
 HTTP_TIMEOUT_SECONDS = 600
+# Play answers now and then with 503: try again, waiting longer each time (about a minute in all at most)
+RETRIES = 5
 LISTING_FIELDS = {"title": "title", "short_description": "shortDescription", "full_description": "fullDescription"}
 SINGLE_IMAGES = {"icon": "icon_512.png", "featureGraphic": "feature_graphic.png"}
 SCREENSHOTS = {"phoneScreenshots": re.compile(r"phone_(\d+)\.png$"), "wearScreenshots": re.compile(r"wear_(\d+)\.png$")}
@@ -31,49 +33,49 @@ class PlayPublisher:
         # longer than the 60 s the client waits by default
         http = AuthorizedHttp(credentials, http=httplib2.Http(timeout=HTTP_TIMEOUT_SECONDS))
         self.edits = build("androidpublisher", "v3", http=http, cache_discovery=False).edits()
-        self.edit_id = self.edits.insert(packageName=package_name, body={}).execute()["id"]
+        self.edit_id = self.edits.insert(packageName=package_name, body={}).execute(num_retries=RETRIES)["id"]
 
     def abort(self):
-        self.edits.delete(packageName=self.package, editId=self.edit_id).execute()
+        self.edits.delete(packageName=self.package, editId=self.edit_id).execute(num_retries=RETRIES)
 
     # Returns False if Play only saved the edit: with changes from the Play Console that are not sent for review
     # (e.g. a new form factor), everything has to be sent for review there together.
     def commit(self) -> bool:
         try:
-            self.edits.commit(packageName=self.package, editId=self.edit_id).execute()
+            self.edits.commit(packageName=self.package, editId=self.edit_id).execute(num_retries=RETRIES)
             return True
         except HttpError as e:
             if e.resp.status != 400 or "changesNotSentForReview" not in str(e):
                 raise
-        self.edits.commit(packageName=self.package, editId=self.edit_id, changesNotSentForReview=True).execute()
+        self.edits.commit(packageName=self.package, editId=self.edit_id, changesNotSentForReview=True).execute(num_retries=RETRIES)
         return False
 
     def has_bundle(self, version_code: int) -> bool:
-        bundles = self.edits.bundles().list(packageName=self.package, editId=self.edit_id).execute()
+        bundles = self.edits.bundles().list(packageName=self.package, editId=self.edit_id).execute(num_retries=RETRIES)
         return any(b["versionCode"] == version_code for b in bundles.get("bundles", []))
 
     def upload_bundle(self, aab: Path) -> int:
         media = MediaFileUpload(str(aab), mimetype="application/octet-stream", resumable=True)
-        result = self.edits.bundles().upload(packageName=self.package, editId=self.edit_id, media_body=media).execute()
+        result = self.edits.bundles().upload(packageName=self.package, editId=self.edit_id, media_body=media).execute(num_retries=RETRIES)
         return result["versionCode"]
 
     def listing_languages(self) -> set:
-        listings = self.edits.listings().list(packageName=self.package, editId=self.edit_id).execute()
+        listings = self.edits.listings().list(packageName=self.package, editId=self.edit_id).execute(num_retries=RETRIES)
         return {l["language"] for l in listings.get("listings", [])}
 
     def sync_details(self, wanted: dict) -> bool:
         details = self.edits.details()
-        current = details.get(packageName=self.package, editId=self.edit_id).execute()
+        current = details.get(packageName=self.package, editId=self.edit_id).execute(num_retries=RETRIES)
         if all(current.get(k) == v for k, v in wanted.items()):
             return False
-        details.patch(packageName=self.package, editId=self.edit_id, body=wanted).execute()
+        details.patch(packageName=self.package, editId=self.edit_id, body=wanted).execute(num_retries=RETRIES)
         return True
 
     def sync_listing(self, language: str, folder: Path) -> bool:
         data = json.loads((folder / "listing.json").read_text(encoding="utf-8"))
         wanted = {api: data[key] for key, api in LISTING_FIELDS.items() if data.get(key)}
         try:
-            current = self.edits.listings().get(packageName=self.package, editId=self.edit_id, language=language).execute()
+            current = self.edits.listings().get(packageName=self.package, editId=self.edit_id, language=language).execute(num_retries=RETRIES)
         except HttpError as e:
             if e.resp.status != 404:
                 raise
@@ -81,7 +83,7 @@ class PlayPublisher:
         if all(current.get(k) == v for k, v in wanted.items()):
             return False
         self.edits.listings().update(packageName=self.package, editId=self.edit_id, language=language,
-                                     body={**current, "language": language, **wanted}).execute()
+                                     body={**current, "language": language, **wanted}).execute(num_retries=RETRIES)
         return True
 
     def sync_images(self, language: str, image_type: str, files: list) -> bool:
@@ -89,16 +91,16 @@ class PlayPublisher:
             return False
         images = self.edits.images()
         current = images.list(packageName=self.package, editId=self.edit_id, language=language,
-                              imageType=image_type).execute().get("images", [])
+                              imageType=image_type).execute(num_retries=RETRIES).get("images", [])
         wanted = [hashlib.sha256(f.read_bytes()).hexdigest() for f in files]
         if [i.get("sha256") for i in current] == wanted:
             return False
         if current:
             images.deleteall(packageName=self.package, editId=self.edit_id, language=language,
-                             imageType=image_type).execute()
+                             imageType=image_type).execute(num_retries=RETRIES)
         for f in files:
             images.upload(packageName=self.package, editId=self.edit_id, language=language, imageType=image_type,
-                          media_body=MediaFileUpload(str(f), mimetype="image/png")).execute()
+                          media_body=MediaFileUpload(str(f), mimetype="image/png")).execute(num_retries=RETRIES)
         return True
 
     # Phone and watch releases go into one edit, so both appear on Play together.
@@ -110,7 +112,7 @@ class PlayPublisher:
             "releaseNotes": [{"language": lang, "text": text} for lang, text in sorted(notes.items())],
         }
         self.edits.tracks().update(packageName=self.package, editId=self.edit_id, track=track,
-                                   body={"track": track, "releases": [release]}).execute()
+                                   body={"track": track, "releases": [release]}).execute(num_retries=RETRIES)
 
 
 def read_release_notes(path: Path) -> dict:
@@ -176,7 +178,7 @@ def download(url: str, target: Path):
 
 # Writes the live Play listing in the layout of store/playstore, without feature_title, feature_tagline and captions.
 def pull_store(publisher: PlayPublisher, out_dir: Path):
-    listings = publisher.edits.listings().list(packageName=publisher.package, editId=publisher.edit_id).execute()
+    listings = publisher.edits.listings().list(packageName=publisher.package, editId=publisher.edit_id).execute(num_retries=RETRIES)
     for listing in listings.get("listings", []):
         language = listing["language"]
         folder = out_dir / language
@@ -188,7 +190,7 @@ def pull_store(publisher: PlayPublisher, out_dir: Path):
                    "wearScreenshots": [f"wear_{i}.png" for i in range(1, 9)]}
         for image_type, names in targets.items():
             current = publisher.edits.images().list(packageName=publisher.package, editId=publisher.edit_id,
-                                                    language=language, imageType=image_type).execute()
+                                                    language=language, imageType=image_type).execute(num_retries=RETRIES)
             for image, name in zip(current.get("images", []), names):
                 download(image["url"], folder / name)
         print(f"Pulled store listing {language}")
