@@ -24,9 +24,8 @@ env:
   WEAR_TRACKS: ""
   # "draft" uploads a release without rolling it out, e.g. when a declaration has to be sent for review together
   # with it in the Play Console (first version with the foreground service). Otherwise releases roll out right away.
-  # Google accepts only drafts until the app has been published for the first time; the store listing then goes along
-  # with every release. Set to "completed" after the first release has been approved.
-  PLAY_RELEASE_STATUS: draft
+  # With "draft" the store listing goes along with every release, and Play reviews it without waiting for the draft.
+  PLAY_RELEASE_STATUS: completed
   STORE_DIR: store/playstore
 
 jobs:
@@ -247,7 +246,7 @@ jobs:
           if [ "${{ steps.play.outputs.bundle_exists }}" != "true" ]; then
             aab_arg=(--aab "alarmstrong-playstore-${{ github.ref_name }}.aab")
           fi
-          # The store listing is the same for all tracks: only production sends it, or a draft, which changes nothing yet
+          # The store listing is the same for all tracks: only production sends it, or a draft (see PLAY_RELEASE_STATUS)
           listing_arg=()
           if [ "${{ steps.tag.outputs.track }}" = "production" ] || [ "$PLAY_RELEASE_STATUS" = "draft" ]; then
             listing_arg=(--sync-listing)
