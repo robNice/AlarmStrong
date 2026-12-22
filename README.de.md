@@ -55,7 +55,7 @@ Alarmstrong spricht direkt mit deinem eigenen Home Assistant. Kein Konto, kein S
 
 ## Installation
 
-Lade die APK unter [Releases](https://github.com/robNice/Alarmo-Controll/releases) herunter und öffne sie auf dem Handy. Android fragt einmalig, ob Apps aus dieser Quelle installiert werden dürfen.
+Lade die APK unter [Releases](https://github.com/robNice/AlarmStrong/releases) herunter und öffne sie auf dem Handy. Android fragt einmalig, ob Apps aus dieser Quelle installiert werden dürfen.
 
 Die Uhr-App ist eine eigene APK (`alarmstrong-wear-…`) und wird mit `adb` installiert. Nimm für Handy und Uhr Dateien aus derselben Quelle: Sie finden sich nur, wenn sie mit demselben Schlüssel signiert sind.
 
@@ -92,7 +92,7 @@ Auf der Uhr musst du nichts einrichten: Sie übernimmt Verbindung und Panels vom
 
 Arabisch, brasilianisches Portugiesisch, Dänisch, Deutsch, Englisch, Finnisch, Französisch, Griechisch, Isländisch, Italienisch, Japanisch, Koreanisch, Niederländisch, Norwegisch, Polnisch, Portugiesisch, Russisch, Schwedisch, Spanisch, Türkisch und Ukrainisch. Die App folgt der Sprache des Handys; ab Android 13 lässt sie sich auch in den Systemeinstellungen der App wählen.
 
-Korrekturen von Muttersprachlern sind als [Issue](https://github.com/robNice/Alarmo-Controll/issues) willkommen.
+Korrekturen von Muttersprachlern sind als [Issue](https://github.com/robNice/AlarmStrong/issues) willkommen.
 
 ## Datenschutz
 

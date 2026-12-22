@@ -55,7 +55,7 @@ Alarmstrong talks directly to your own Home Assistant. No account, no server in 
 
 ## Installation
 
-Download the APK from [Releases](https://github.com/robNice/Alarmo-Controll/releases) and open it on the phone. Android asks once for permission to install apps from this source.
+Download the APK from [Releases](https://github.com/robNice/AlarmStrong/releases) and open it on the phone. Android asks once for permission to install apps from this source.
 
 The watch app is a separate APK (`alarmstrong-wear-…`) and is installed with `adb`. Use phone and watch files from the same source: they only find each other if they are signed with the same key.
 
@@ -92,7 +92,7 @@ There is nothing to set up on the watch: it takes over the connection and the pa
 
 Arabic, Brazilian Portuguese, Danish, Dutch, English, Finnish, French, German, Greek, Icelandic, Italian, Japanese, Korean, Norwegian, Polish, Portuguese, Russian, Spanish, Swedish, Turkish and Ukrainian. The app follows the language of the phone; from Android 13 it can also be chosen in the system settings for the app.
 
-Corrections by native speakers are welcome as an [issue](https://github.com/robNice/Alarmo-Controll/issues).
+Corrections by native speakers are welcome as an [issue](https://github.com/robNice/AlarmStrong/issues).
 
 ## Privacy
 

@@ -1,0 +1,16 @@
+<en-US>
+First version on Google Play:
+• See, arm and disarm all your Alarmo panels
+• Warning during the entry delay and ringing when the alarm goes off, also in silent mode
+• Sensors and events of the last 7 days for each panel
+• Encrypted configuration file to set up more devices
+• Help with screenshots, 21 languages
+</en-US>
+<de-DE>
+Erste Version bei Google Play:
+• Alle Alarmo-Panels sehen, scharf schalten und entschärfen
+• Warnung bei Eingangsverzögerung und Klingeln bei Alarm, auch im Lautlos-Modus
+• Sensoren und Ereignisse der letzten 7 Tage zu jedem Panel
+• Verschlüsselte Konfigurationsdatei, um weitere Geräte einzurichten
+• Hilfe mit Screenshots, 21 Sprachen
+</de-DE>
