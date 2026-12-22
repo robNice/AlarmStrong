@@ -1,4 +1,4 @@
-package de.robnice.alarmstrong.data
+package de.robnice.alarmstrong.core
 
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties

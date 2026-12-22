@@ -1,5 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Alarmstrong</string>
-    <string name="wear_placeholder">Open Alarmstrong on your phone to connect</string>
+    <string name="setup_hint">Set up Alarmstrong on your phone first. The watch then takes over the connection.</string>
+    <string name="panels_missing">Your panels were not found in Home Assistant.</string>
+    <string name="route_connecting">Connecting…</string>
+    <string name="route_phone">Through the phone</string>
+    <string name="route_offline">Neither Home Assistant nor the phone can be reached.</string>
+    <string name="route_auth_failed">Home Assistant rejected the token. Check it on the phone.</string>
+    <string name="state_disarmed">Disarmed</string>
+    <string name="state_armed">Armed</string>
+    <string name="state_arming">Arming</string>
+    <string name="state_pending">Entry delay</string>
+    <string name="state_triggered">Alarm triggered</string>
+    <string name="state_unavailable">Unavailable</string>
+    <string name="mode_home">Home</string>
+    <string name="mode_away">Away</string>
+    <string name="mode_night">Night</string>
+    <string name="mode_vacation">Vacation</string>
+    <string name="mode_custom">Custom</string>
+    <string name="action_disarm">Disarm</string>
+    <string name="action_mute">Mute</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="key_delete">Delete</string>
+    <string name="key_ok">OK</string>
+    <string name="error_invalid_code">Wrong code</string>
+    <string name="error_not_allowed">Alarmo does not allow this</string>
+    <string name="error_not_connected">No connection</string>
+    <string name="error_no_answer">Alarmo has not confirmed this. Check the state.</string>
+    <string name="error_failed">That did not work</string>
+    <string name="open_sensors_title">Sensors are open</string>
+    <string name="open_sensors_arm_anyway">Arm anyway</string>
+    <string name="signal_channel">Entry delay and alarm</string>
 </resources>

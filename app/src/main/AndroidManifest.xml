@@ -52,6 +52,20 @@
                 android:value="Real-time monitoring of the user's own home alarm system (Home Assistant Alarmo): keeps a connection open to warn at once when the entry delay starts or the alarm goes off" />
         </service>
 
+        <!-- Requests of the watch app over the Wear OS Data Layer -->
+        <service
+            android:name=".sync.WatchRequestService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
+                <action android:name="com.google.android.gms.wearable.REQUEST_RECEIVED" />
+                <data
+                    android:host="*"
+                    android:pathPrefix="/alarmstrong/"
+                    android:scheme="wear" />
+            </intent-filter>
+        </service>
+
         <receiver
             android:name=".alarm.MonitorStartReceiver"
             android:exported="false">

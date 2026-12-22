@@ -59,6 +59,7 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.filled.Watch
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.AlertDialog
@@ -147,6 +148,7 @@ fun SettingsScreen(viewModel: SettingsViewModel, openImport: Boolean, onClose: (
     val test by viewModel.test.collectAsStateWithLifecycle()
     val livePanels by viewModel.livePanels.collectAsStateWithLifecycle()
     val transfer by viewModel.transfer.collectAsStateWithLifecycle()
+    val watchKnown by viewModel.watchKnown.collectAsStateWithLifecycle()
 
     // Opens on the tab shown last; without a connection on the first one, where it is entered
     val pager = rememberPagerState(
@@ -293,7 +295,8 @@ fun SettingsScreen(viewModel: SettingsViewModel, openImport: Boolean, onClose: (
                     SettingsTab.BEHAVIOR -> BehaviorTab(
                         draft = draft,
                         onChange = { change -> viewModel.edit(change) },
-                        onPreview = viewModel::previewSound
+                        onPreview = viewModel::previewSound,
+                        watchKnown = watchKnown
                     )
                     SettingsTab.HELP -> SettingsCard(
                         stringResource(R.string.settings_tab_help),
@@ -712,7 +715,12 @@ private class PickSound : ActivityResultContract<Uri?, Uri?>() {
 }
 
 @Composable
-private fun BehaviorTab(draft: Settings, onChange: ((Settings) -> Settings) -> Unit, onPreview: (SignalSound) -> Unit) {
+private fun BehaviorTab(
+    draft: Settings,
+    onChange: ((Settings) -> Settings) -> Unit,
+    onPreview: (SignalSound) -> Unit,
+    watchKnown: Boolean
+) {
     SignalSection(
         title = stringResource(R.string.behavior_entry_title),
         icon = Icons.Filled.Timer,
@@ -748,6 +756,15 @@ private fun BehaviorTab(draft: Settings, onChange: ((Settings) -> Settings) -> U
             draft.alarmFullScreen
         ) { on -> onChange { it.copy(alarmFullScreen = on) } }
         if (draft.alarmFullScreen) FullScreenPermissionHint()
+    }
+    if (watchKnown && (draft.entryWarning || draft.alarmSignal)) {
+        SettingsCard(stringResource(R.string.behavior_watch_title), Icons.Filled.Watch) {
+            SwitchRow(
+                stringResource(R.string.behavior_watch),
+                stringResource(R.string.behavior_watch_hint),
+                draft.watchAlarm
+            ) { on -> onChange { it.copy(watchAlarm = on) } }
+        }
     }
     if (draft.entryWarning || draft.alarmSignal) {
         SettingsCard(stringResource(R.string.behavior_background_title), Icons.Filled.Sync) {

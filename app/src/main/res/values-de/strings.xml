@@ -264,4 +264,9 @@
     <string name="detail_history_count">Letzte Ereignisse (%1$d)</string>
     <string name="detail_history_show">Ereignisse anzeigen</string>
     <string name="detail_history_hide">Ereignisse ausblenden</string>
+
+    <!-- Watch -->
+    <string name="behavior_watch_title">Uhr</string>
+    <string name="behavior_watch">Auf der Uhr vibrieren</string>
+    <string name="behavior_watch_hint">Meldet Eingangsverzögerung und Alarm weiter, soweit oben eingeschaltet. Stummschalten an Uhr oder Handy beendet beides.</string>
 </resources>

@@ -3,9 +3,16 @@ package de.robnice.alarmstrong.core.alarmo
 import de.robnice.alarmstrong.core.ha.HaException
 import de.robnice.alarmstrong.core.ha.HaWebSocketClient
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -23,10 +30,16 @@ import org.json.JSONObject
 /** Alarmo refused to arm, e.g. because of open sensors or a wrong code. */
 data class FailedToArm(val entityId: String?, val reason: String, val sensors: List<String>)
 
-/** All Alarmo panels of the connected Home Assistant, kept up to date. */
+/**
+ * All Alarmo panels of the connected Home Assistant, kept up to date.
+ *
+ * With [knownPanels] (the watch) only these panels are followed, without looking for others and
+ * without sensors: that saves loading all states of Home Assistant over a slow connection.
+ */
 class AlarmoRepository(
     private val client: HaWebSocketClient,
-    scope: CoroutineScope
+    scope: CoroutineScope,
+    private val knownPanels: (() -> List<String>)? = null
 ) {
     private val _panels = MutableStateFlow<Map<String, AlarmPanel>>(emptyMap())
     /** Alarmo panels by entity id, in the order Home Assistant lists them. */
@@ -92,6 +105,17 @@ class AlarmoRepository(
     private suspend fun load() {
         _loaded.value = false
         _sensorsLoaded.value = false
+        if (knownPanels != null) {
+            synchronized(this) {
+                rawStates.clear()
+                _panels.value = emptyMap()
+            }
+            client.subscribeEvents(EVENT_FAILED_TO_ARM) { failedSubscription = it }
+            // Loaded once the first event with the current states is there
+            val ids = knownPanels.invoke()
+            if (ids.isNotEmpty()) subscribeEntities(ids) { stateSubscription = it }
+            return
+        }
         val snapshot = fetchAlarmo(client)
         val found = snapshot.panels
         synchronized(this) {
@@ -263,13 +287,52 @@ class AlarmoRepository(
         }
         val removed = event.optJSONArray("r")?.let { r -> (0 until r.length()).map { r.optString(it) } }.orEmpty()
         removed.forEach { rawStates.remove(it) }
-        val panelIds = _panels.value.keys
+        val panelIds = knownPanels?.invoke()?.toSet() ?: _panels.value.keys
         _panels.update { panels ->
             panels.filterKeys { it !in removed } +
                 rawStates.filterKeys { it in panelIds }.mapValues { (id, raw) -> AlarmPanel.fromCompressed(id, raw) }
         }
         _sensors.value = sensorConfig.mapValues { (id, config) -> AlarmoSensor.from(config, rawStates[id]) }
+        if (knownPanels != null) _loaded.value = true
     }
+
+    /** Friendly names of [entityIds]; asks Home Assistant for those not known. Falls back to the ids. */
+    suspend fun namesOf(entityIds: List<String>): List<String> {
+        val missing = entityIds.filter { it !in _entityNames.value }
+        if (missing.isNotEmpty()) {
+            try {
+                fetchNames(missing).let { found -> _entityNames.update { it + found } }
+            } catch (e: HaException) {
+                // Then the ids have to do
+            }
+        }
+        return entityIds.map { _entityNames.value[it] ?: it }
+    }
+
+    /** One-off read of single entities: a subscription whose first event has their states. */
+    private suspend fun fetchNames(entityIds: List<String>): Map<String, String> = coroutineScope {
+        val subscription = CompletableDeferred<Int>()
+        val first = async(start = CoroutineStart.UNDISPATCHED) {
+            client.events.first { it.optInt("id") == subscription.getCompletedOrNull() }
+        }
+        try {
+            subscribeEntities(entityIds) { subscription.complete(it) }
+            val added = withTimeoutOrNull(NAMES_MILLIS) { first.await() }?.optJSONObject("event")?.optJSONObject("a")
+            try {
+                client.request(JSONObject().put("type", "unsubscribe_events").put("subscription", subscription.await()))
+            } catch (e: HaException) {
+                // The names are there; the subscription ends with the connection
+            }
+            entityIds.mapNotNull { id ->
+                added?.optJSONObject(id)?.optJSONObject("a")?.optStringOrNull("friendly_name")?.let { id to it }
+            }.toMap()
+        } finally {
+            first.cancel()
+        }
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun CompletableDeferred<Int>.getCompletedOrNull(): Int? = if (isCompleted) getCompleted() else null
 
     suspend fun arm(entityId: String, mode: ArmMode, code: String?) =
         callService(mode.service, entityId, code)
@@ -329,6 +392,7 @@ class AlarmoRepository(
         }
 
         const val EVENT_FAILED_TO_ARM = "alarmo_failed_to_arm"
+        private const val NAMES_MILLIS = 3_000L
 
         /** Growing history windows for sensors, in hours; the last one is the full period. */
         private val SENSOR_WINDOWS_HOURS = listOf(1L, 6L, 24L, 72L)

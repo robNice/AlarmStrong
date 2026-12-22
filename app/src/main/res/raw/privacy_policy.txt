@@ -11,6 +11,7 @@ If watching in the background is switched on, the app keeps this connection open
 - chosen panels with their names and icons, and the settings of the app
 Alarm codes are never stored. The history is only loaded for display and not stored.
 An exported configuration contains the address, the token and the panels, encrypted with the password chosen by the user. The user decides where the file is stored and who gets it.
+If a watch with Alarmstrong is paired, the phone sends the address, the token, the chosen panels and running warnings to this watch through Google Play services (Wear OS). While the watch cannot reach Home Assistant itself, states, commands and an entered alarm code also take this way through the phone. The watch stores the token encrypted and never stores alarm codes.
 ## 4. Permissions
 - Network: connection to Home Assistant
 - Notifications, full-screen display and vibration: warning of the entry delay and of an alarm

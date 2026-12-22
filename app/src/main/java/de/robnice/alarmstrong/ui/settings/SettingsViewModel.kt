@@ -167,6 +167,9 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         get() = container.uiPrefs.getString(KEY_LAST_TAB, null)
         set(value) = container.uiPrefs.edit().putString(KEY_LAST_TAB, value).apply()
 
+    /** A watch with Alarmstrong is paired. */
+    val watchKnown = container.watchSync.watchKnown
+
     /** Plays a sound for a few seconds. */
     fun previewSound(sound: SignalSound) = container.signaler.preview(sound)
 

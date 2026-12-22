@@ -1,4 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="wear_placeholder">Öffne Alarmstrong auf dem Handy, um die Uhr zu verbinden</string>
+    <string name="setup_hint">Richte Alarmstrong zuerst am Handy ein. Die Uhr übernimmt dann die Verbindung.</string>
+    <string name="panels_missing">Deine Panels wurden in Home Assistant nicht gefunden.</string>
+    <string name="route_connecting">Verbinde …</string>
+    <string name="route_phone">Über das Handy</string>
+    <string name="route_offline">Weder Home Assistant noch das Handy ist erreichbar.</string>
+    <string name="route_auth_failed">Home Assistant hat den Token abgelehnt. Prüfe ihn am Handy.</string>
+    <string name="state_disarmed">Unscharf</string>
+    <string name="state_armed">Scharf</string>
+    <string name="state_arming">Wird scharf</string>
+    <string name="state_pending">Eingangs\u00ADverzögerung</string>
+    <string name="state_triggered">Alarm ausgelöst</string>
+    <string name="state_unavailable">Nicht verfügbar</string>
+    <string name="mode_home">Zuhause</string>
+    <string name="mode_away">Abwesend</string>
+    <string name="mode_night">Nacht</string>
+    <string name="mode_vacation">Urlaub</string>
+    <string name="mode_custom">Eigen</string>
+    <string name="action_disarm">Entschärfen</string>
+    <string name="action_mute">Stummschalten</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="key_delete">Löschen</string>
+    <string name="key_ok">OK</string>
+    <string name="error_invalid_code">Falscher Code</string>
+    <string name="error_not_allowed">Alarmo erlaubt das nicht</string>
+    <string name="error_not_connected">Keine Verbindung</string>
+    <string name="error_no_answer">Alarmo hat das nicht bestätigt. Prüfe den Zustand.</string>
+    <string name="error_failed">Das hat nicht geklappt</string>
+    <string name="open_sensors_title">Sensoren sind offen</string>
+    <string name="open_sensors_arm_anyway">Trotzdem scharf</string>
+    <string name="signal_channel">Eingangsverzögerung und Alarm</string>
 </resources>

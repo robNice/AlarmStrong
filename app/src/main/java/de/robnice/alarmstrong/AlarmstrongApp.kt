@@ -9,6 +9,7 @@ import de.robnice.alarmstrong.core.ha.HaWebSocketClient
 import de.robnice.alarmstrong.core.ha.haHttpClient
 import de.robnice.alarmstrong.data.Settings
 import de.robnice.alarmstrong.data.SettingsRepository
+import de.robnice.alarmstrong.sync.WatchSync
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -45,6 +46,8 @@ class AppContainer(context: Context) {
     val settings: StateFlow<Settings?> = settingsRepository.settings.stateIn(scope, SharingStarted.Eagerly, null)
 
     val signaler = AlarmSignaler(appContext, alarmo, settings, scope)
+
+    val watchSync = WatchSync(appContext, haClient, alarmo, settings, signaler, scope)
 
     /** Small UI state that only matters on this phone (not part of the settings or their export). */
     val uiPrefs = appContext.getSharedPreferences("ui", Context.MODE_PRIVATE)

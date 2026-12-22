@@ -43,8 +43,8 @@ enum class ArmMode(val service: String, val featureBit: Int, val state: AlarmSta
 }
 
 /** Attribute "code_format": no code, digits (keypad) or free text. */
-enum class CodeFormat {
-    NONE, NUMBER, TEXT;
+enum class CodeFormat(val haValue: String?) {
+    NONE(null), NUMBER("number"), TEXT("text");
 
     companion object {
         fun from(value: String?): CodeFormat = when (value) {
@@ -77,6 +77,20 @@ data class AlarmPanel(
      * missing if disarming needs none.
      */
     val codeNeededToArm: Boolean get() = codeArmRequired && (codeFormat != CodeFormat.NONE || state.isArmed)
+
+    /** The state object [fromState] reads: what is needed to show and switch the panel. */
+    fun toState(): JSONObject = JSONObject()
+        .put("entity_id", entityId)
+        .put("state", state.haValue)
+        .put(
+            "attributes",
+            JSONObject()
+                .put("friendly_name", name)
+                .put("supported_features", modes.sumOf { it.featureBit })
+                .put("code_format", codeFormat.haValue ?: JSONObject.NULL)
+                .put("code_arm_required", codeArmRequired)
+                .put("arm_mode", armMode?.state?.haValue ?: JSONObject.NULL)
+        )
 
     companion object {
         /** Builds a panel from a state object of "get_states" or "state_changed". */

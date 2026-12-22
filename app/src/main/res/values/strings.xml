@@ -267,4 +267,9 @@
     <string name="detail_history_count">Recent events (%1$d)</string>
     <string name="detail_history_show">show events</string>
     <string name="detail_history_hide">hide events</string>
+
+    <!-- Watch -->
+    <string name="behavior_watch_title">Watch</string>
+    <string name="behavior_watch">Vibrate on the watch</string>
+    <string name="behavior_watch_hint">Passes on the entry delay and the alarm, as turned on above. Muting on the watch or on the phone stops both.</string>
 </resources>

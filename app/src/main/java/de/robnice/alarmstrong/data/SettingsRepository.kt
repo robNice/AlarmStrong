@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import de.robnice.alarmstrong.core.SecretCipher
 import de.robnice.alarmstrong.ui.theme.ThemeMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -42,7 +43,9 @@ data class Settings(
     /** Keep the connection open while the app is closed (foreground service), so the signals also come then. */
     val backgroundMonitoring: Boolean = true,
     /** Disarm Alarmo's master without asking if it stays triggered after an area was disarmed. */
-    val autoDisarmMaster: Boolean = false
+    val autoDisarmMaster: Boolean = false,
+    /** Pass entry delay and alarm on to a watch with Alarmstrong, which then vibrates. */
+    val watchAlarm: Boolean = true
 ) {
     val isConnectionSet: Boolean get() = haUrl.isNotBlank() && haToken.isNotBlank()
 }
@@ -68,7 +71,8 @@ class SettingsRepository(private val context: Context, private val cipher: Secre
             alarmVibrate = prefs[ALARM_VIBRATE] ?: true,
             alarmFullScreen = prefs[ALARM_FULL_SCREEN] ?: true,
             backgroundMonitoring = prefs[BACKGROUND_MONITORING] ?: true,
-            autoDisarmMaster = prefs[AUTO_DISARM_MASTER] ?: false
+            autoDisarmMaster = prefs[AUTO_DISARM_MASTER] ?: false,
+            watchAlarm = prefs[WATCH_ALARM] ?: true
         )
     }
 
@@ -91,6 +95,7 @@ class SettingsRepository(private val context: Context, private val cipher: Secre
             prefs[ALARM_FULL_SCREEN] = settings.alarmFullScreen
             prefs[BACKGROUND_MONITORING] = settings.backgroundMonitoring
             prefs[AUTO_DISARM_MASTER] = settings.autoDisarmMaster
+            prefs[WATCH_ALARM] = settings.watchAlarm
         }
     }
 
@@ -117,6 +122,7 @@ class SettingsRepository(private val context: Context, private val cipher: Secre
         val ALARM_FULL_SCREEN = booleanPreferencesKey("alarm_full_screen")
         val BACKGROUND_MONITORING = booleanPreferencesKey("background_monitoring")
         val AUTO_DISARM_MASTER = booleanPreferencesKey("auto_disarm_master")
+        val WATCH_ALARM = booleanPreferencesKey("watch_alarm")
         const val PANEL_SEPARATOR = "\n"
     }
 }
