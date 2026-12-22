@@ -1,6 +1,14 @@
 package de.robnice.alarmstrong
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.core.content.ContextCompat
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -25,6 +33,7 @@ class MainActivity : ComponentActivity() {
         val container = container
         setContent {
             val settings by container.settings.collectAsStateWithLifecycle()
+            AskForNotifications(settings?.let { it.entryWarning || it.alarmSignal } == true)
             var showSettings by rememberSaveable { mutableStateOf(false) }
             // A new key for each opening, so the settings start from the stored values again
             var settingsSession by rememberSaveable { mutableIntStateOf(0) }
@@ -39,6 +48,23 @@ class MainActivity : ComponentActivity() {
                         showSettings = true
                     })
                 }
+            }
+        }
+    }
+
+    /** Entry delay warning and alarm show a notification: ask once for the permission (Android 13+). */
+    @Composable
+    private fun AskForNotifications(wanted: Boolean) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+        var asked by rememberSaveable { mutableStateOf(false) }
+        LaunchedEffect(wanted) {
+            val granted = ContextCompat.checkSelfPermission(
+                this@MainActivity, Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
+            if (wanted && !granted && !asked) {
+                asked = true
+                launcher.launch(Manifest.permission.POST_NOTIFICATIONS)
             }
         }
     }

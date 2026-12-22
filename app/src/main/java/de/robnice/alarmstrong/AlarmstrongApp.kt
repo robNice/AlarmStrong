@@ -2,6 +2,7 @@ package de.robnice.alarmstrong
 
 import android.app.Application
 import android.content.Context
+import de.robnice.alarmstrong.alarm.AlarmSignaler
 import de.robnice.alarmstrong.core.alarmo.AlarmoRepository
 import de.robnice.alarmstrong.core.ha.HaWebSocketClient
 import de.robnice.alarmstrong.core.ha.haHttpClient
@@ -32,6 +33,7 @@ val Context.container: AppContainer get() = (applicationContext as AlarmstrongAp
 
 /** Objects that live as long as the app process. */
 class AppContainer(context: Context) {
+    private val appContext = context.applicationContext
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val settingsRepository = SettingsRepository(context)
     val httpClient = haHttpClient(allowInsecure = BuildConfig.ALLOW_INSECURE_HA)
@@ -40,6 +42,11 @@ class AppContainer(context: Context) {
 
     /** Null until the settings are loaded. */
     val settings: StateFlow<Settings?> = settingsRepository.settings.stateIn(scope, SharingStarted.Eagerly, null)
+
+    val signaler = AlarmSignaler(appContext, alarmo, settings, scope)
+
+    /** Small UI state that only matters on this phone (not part of the settings or their export). */
+    val uiPrefs = appContext.getSharedPreferences("ui", Context.MODE_PRIVATE)
 
     init {
         // Connects whenever URL and token are set, and again after they changed

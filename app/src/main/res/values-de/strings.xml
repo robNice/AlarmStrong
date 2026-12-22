@@ -21,7 +21,7 @@
     <string name="state_armed_vacation">Scharf – Urlaub</string>
     <string name="state_armed_custom_bypass">Scharf – Benutzerdefiniert</string>
     <string name="state_arming">Wird scharf geschaltet …</string>
-    <string name="state_pending">Eingangsverzögerung – jetzt entschärfen</string>
+    <string name="state_pending">Eingangsverzögerung</string>
     <string name="state_triggered">Alarm ausgelöst</string>
     <string name="state_unavailable">Nicht verfügbar</string>
     <string name="state_unknown">Unbekannt</string>
@@ -56,6 +56,8 @@
 
     <!-- Panel details -->
     <string name="page_indicator">Seite %1$d von %2$d</string>
+    <string name="detail_sensors">Sensoren</string>
+    <string name="main_panel_missing">Dieses Panel gibt es im verbundenen Home Assistant nicht. Prüfe die Panel-Auswahl in den Einstellungen.</string>
     <string name="detail_sensors_count">Sensoren (%1$d)</string>
     <string name="detail_no_sensors">Für dieses Panel sind in Alarmo keine Sensoren eingerichtet.</string>
     <string name="detail_history">Letzte Ereignisse</string>
@@ -85,6 +87,17 @@
     <!-- Settings -->
     <string name="settings_title">Einstellungen</string>
     <string name="settings_tab_connection">Verbindung</string>
+    <string name="settings_tab_panels">Panels</string>
+    <string name="panels_text">Wähle die Panels, die Alarmstrong anzeigt. Reihenfolge und Namen gelten für die Übersicht und die Detailseiten.</string>
+    <string name="panels_move_up">Nach oben</string>
+    <string name="panels_move_down">Nach unten</string>
+    <string name="panels_rename">Panel umbenennen</string>
+    <string name="panels_name_label">Name</string>
+    <string name="panels_original_name">Original: %1$s</string>
+    <string name="panels_use_original">Originalnamen verwenden</string>
+    <string name="panels_rename_apply">Übernehmen</string>
+    <string name="panels_restore_all">Alle Originalnamen wiederherstellen</string>
+    <string name="panels_drag_hint">Zum Sortieren ein Panel am Griff ziehen.</string>
     <string name="settings_tab_display">Anzeige</string>
     <string name="settings_tab_behavior">Verhalten</string>
     <string name="settings_tab_share">Teilen</string>
@@ -144,4 +157,31 @@
     <string name="share_failed">Das hat nicht geklappt: %1$s</string>
     <string name="password_show">Passwort anzeigen</string>
     <string name="password_hide">Passwort verbergen</string>
+
+    <!-- Entry delay warning -->
+    <string name="entry_delay_title">Eingangsverzögerung läuft</string>
+    <string name="entry_delay_countdown">Alarm in %1$s</string>
+    <string name="entry_delay_text">Jemand ist eingetreten, ohne zu entschärfen. Jetzt entschärfen, bevor der Alarm auslöst.</string>
+    <string name="entry_delay_mute">Ton auf diesem Handy ausschalten</string>
+    <string name="signal_channel">Eingangsverzögerung und Alarm</string>
+    <string name="alarm_notification_title">%1$s: Alarm ausgelöst</string>
+    <string name="alarm_notification_text">Öffne Alarmstrong, um zu entschärfen oder den Ton auf dem Handy auszuschalten.</string>
+    <string name="alarm_mute">Alarmton auf diesem Handy ausschalten</string>
+    <string name="behavior_alarm_title">Alarm</string>
+    <string name="behavior_alarm_text">Löst der Alarm aus, klingelt auch das Handy, mit einem eigenen Ton. Der Ton lässt sich am Handy abschalten; der Alarm zu Hause läuft weiter, bis entschärft wird.</string>
+    <string name="behavior_alarm_enabled">Bei Alarm klingeln</string>
+    <string name="entry_warning_notification_title">%1$s: Eingangsverzögerung läuft</string>
+    <string name="entry_warning_notification_text">Jetzt entschärfen, bevor der Alarm auslöst.</string>
+    <string name="behavior_entry_title">Warnung bei Eingangsverzögerung</string>
+    <string name="behavior_entry_text">Betritt jemand das Haus, ohne vorher zu entschärfen, startet in Alarmo die Eingangsverzögerung. Alarmstrong warnt dann mit Ton, Vibration und einer Benachrichtigung mit Countdown, damit rechtzeitig entschärft werden kann. Der Ton lässt sich am Handy abschalten, ohne die Anlage zu entschärfen.</string>
+    <string name="behavior_entry_enabled">Bei Eingangsverzögerung warnen</string>
+    <string name="behavior_sound">Ton</string>
+    <string name="behavior_sound_default">Standard-Weckton</string>
+    <string name="behavior_sound_test">Testen</string>
+    <string name="behavior_loud">Auch im Lautlos-Modus</string>
+    <string name="behavior_loud_hint">Spielt über die Wecker-Lautstärke und ist dadurch auch zu hören, wenn das Handy lautlos gestellt ist.</string>
+    <string name="behavior_vibrate">Vibrieren</string>
+    <string name="behavior_notifications_off">Benachrichtigungen sind für Alarmstrong ausgeschaltet. Die Benachrichtigung mit Countdown kann deshalb nicht erscheinen.</string>
+    <string name="behavior_notifications_allow">Benachrichtigungen erlauben</string>
+    <string name="behavior_foreground_note">Vorerst kommt die Warnung nur, solange Alarmstrong läuft. Die Überwachung im Hintergrund folgt in einer der nächsten Versionen.</string>
 </resources>

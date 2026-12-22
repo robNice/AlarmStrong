@@ -51,6 +51,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import de.robnice.alarmstrong.core.alarmo.ArmMode
+import de.robnice.alarmstrong.core.alarmo.Countdown
+import de.robnice.alarmstrong.alarm.PanelSignal
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -86,6 +88,9 @@ fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings
     val openSensors by viewModel.openSensors.collectAsStateWithLifecycle()
     val sensors by viewModel.sensors.collectAsStateWithLifecycle()
     val history by viewModel.history.collectAsStateWithLifecycle()
+    val panelsLoaded by viewModel.panelsLoaded.collectAsStateWithLifecycle()
+    val sensorsLoaded by viewModel.sensorsLoaded.collectAsStateWithLifecycle()
+    val signals by viewModel.signals.collectAsStateWithLifecycle()
 
     // One page per panel; with more than one panel the overview comes first
     val panelIds = settings?.panels.orEmpty()
@@ -96,8 +101,9 @@ fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings
     val currentPanelId = panelIdAt(pager.currentPage)
     val connected = connection == HaWebSocketClient.State.Connected
 
-    LaunchedEffect(currentPanelId, connected, sensors.keys) {
-        if (currentPanelId != null && connected) viewModel.loadHistory(currentPanelId)
+    // History once the sensors are known, so that one request covers the panel and its sensors
+    LaunchedEffect(currentPanelId, connected, sensorsLoaded) {
+        if (currentPanelId != null && connected && sensorsLoaded) viewModel.loadHistory(currentPanelId)
     }
 
     val snackbar = remember { SnackbarHostState() }
@@ -158,18 +164,25 @@ fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings
                                 enabled = connected && busy == null,
                                 busy = busy,
                                 onAction = viewModel::request,
+                                signals = signals,
+                                loadCountdown = viewModel::countdown,
+                                onMute = viewModel::muteSignal,
                                 onOpen = { index -> scope.launch { pager.animateScrollToPage(index + 1) } },
                                 listState = listState
                             )
                         } else {
                             val panel = panels[panelId]
-                            if (panel == null) {
+                            if (panel == null && panelsLoaded) {
+                                Hint(R.string.main_panel_missing, R.string.main_open_settings, onOpenSettings)
+                            } else if (panel == null) {
                                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
                             } else {
                                 PanelDetail(
                                     panel = panel,
-                                    sensors = viewModel.sensorsFor(panelId, sensors),
+                                    sensors = if (sensorsLoaded) viewModel.sensorsFor(panelId, sensors) else null,
                                     history = history[panelId],
+                                    signal = signals[panelId],
+                                    onMute = { viewModel.muteSignal(panelId) },
                                     enabled = connected && busy == null,
                                     busy = busy == panelId,
                                     loadCountdown = viewModel::countdown,
@@ -235,6 +248,9 @@ private fun Overview(
     enabled: Boolean,
     busy: String?,
     onAction: (PanelAction) -> Unit,
+    signals: Map<String, PanelSignal>,
+    loadCountdown: suspend (String) -> Countdown?,
+    onMute: (String) -> Unit,
     onOpen: (Int) -> Unit,
     listState: LazyListState
 ) {
@@ -251,6 +267,9 @@ private fun Overview(
                 enabled = enabled,
                 busy = busy == id,
                 onAction = onAction,
+                signal = signals[id],
+                loadCountdown = loadCountdown,
+                onMute = { onMute(id) },
                 onOpen = { onOpen(index) }
             )
         }
@@ -313,6 +332,9 @@ private fun PanelCard(
     enabled: Boolean,
     busy: Boolean,
     onAction: (PanelAction) -> Unit,
+    signal: PanelSignal?,
+    loadCountdown: suspend (String) -> Countdown?,
+    onMute: () -> Unit,
     onOpen: () -> Unit
 ) {
     Card(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
@@ -333,6 +355,11 @@ private fun PanelCard(
                 }
             }
             if (panel == null || state == AlarmState.UNAVAILABLE || state == AlarmState.UNKNOWN) return@Column
+            if (state == AlarmState.PENDING) {
+                val remaining = rememberRemainingSeconds(panel, loadCountdown, signal?.endMillis)
+                EntryDelayHint(remaining, signal, onMute, compact = true)
+            }
+            if (state == AlarmState.TRIGGERED && signal != null && !signal.muted) MuteAlarmButton(onMute)
             if (state == AlarmState.DISARMED) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     panel.modes.forEach { mode ->

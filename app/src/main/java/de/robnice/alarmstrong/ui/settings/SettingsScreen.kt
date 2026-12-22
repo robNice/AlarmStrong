@@ -1,11 +1,23 @@
 package de.robnice.alarmstrong.ui.settings
 
+import android.Manifest
+import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.media.RingtoneManager
 import android.net.Uri
+import android.os.Build
+import androidx.activity.result.contract.ActivityResultContract
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.Switch
+import androidx.core.content.ContextCompat
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
+import de.robnice.alarmstrong.alarm.SignalSound
 import de.robnice.alarmstrong.data.ConfigTransfer
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.pager.HorizontalPager
@@ -31,6 +43,29 @@ import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.DragHandle
+import androidx.compose.material.icons.filled.Restore
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.zIndex
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.AlertDialog
@@ -79,6 +114,7 @@ import kotlinx.coroutines.launch
 
 private enum class SettingsTab(val title: Int, val icon: ImageVector) {
     CONNECTION(R.string.settings_tab_connection, Icons.Filled.Link),
+    PANELS(R.string.settings_tab_panels, Icons.Filled.Shield),
     DISPLAY(R.string.settings_tab_display, Icons.Filled.Palette),
     BEHAVIOR(R.string.settings_tab_behavior, Icons.Filled.NotificationsActive),
     SHARE(R.string.settings_tab_share, Icons.Filled.Share),
@@ -111,7 +147,11 @@ fun SettingsScreen(viewModel: SettingsViewModel, onClose: () -> Unit) {
         importUri = uri
     }
 
-    val pager = rememberPagerState { SettingsTab.entries.size }
+    // Opens on the tab shown last
+    val pager = rememberPagerState(
+        initialPage = SettingsTab.entries.indexOfFirst { it.name == viewModel.lastTab }.coerceAtLeast(0)
+    ) { SettingsTab.entries.size }
+    LaunchedEffect(pager.settledPage) { viewModel.lastTab = SettingsTab.entries[pager.settledPage].name }
     val scope = rememberCoroutineScope()
     var showDiscardDialog by remember { mutableStateOf(false) }
 
@@ -171,6 +211,8 @@ fun SettingsScreen(viewModel: SettingsViewModel, onClose: () -> Unit) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        // Above the system navigation (gesture bar or the three buttons)
+                        .navigationBarsPadding()
                         .padding(horizontal = 16.dp, vertical = 12.dp),
                     horizontalArrangement = Arrangement.End
                 ) {
@@ -212,15 +254,20 @@ fun SettingsScreen(viewModel: SettingsViewModel, onClose: () -> Unit) {
                     SettingsTab.CONNECTION -> ConnectionTab(
                         draft = draft,
                         test = test,
-                        knownPanels = knownPanels(test, livePanels.values.toList(), draft, saved),
                         onUrlChange = { url ->
                             urlEditedByUser = true
                             viewModel.edit { it.copy(haUrl = url) }
                         },
                         onUrlFocusLost = { if (isUnconfirmedHttpUrl()) showInsecureUrlDialog = true },
                         onTokenChange = { token -> viewModel.edit { it.copy(haToken = token) } },
-                        onTest = viewModel::testConnection,
-                        onTogglePanel = viewModel::togglePanel
+                        onTest = viewModel::testConnection
+                    )
+                    SettingsTab.PANELS -> PanelsTab(
+                        draft = draft,
+                        knownPanels = knownPanels(test, livePanels.values.toList(), draft, saved),
+                        onToggle = viewModel::togglePanel,
+                        onMove = viewModel::movePanel,
+                        onRename = viewModel::renamePanel
                     )
                     SettingsTab.DISPLAY -> DisplayTab(draft.themeMode) { mode -> viewModel.edit { it.copy(themeMode = mode) } }
                     SettingsTab.SHARE -> ShareTab(
@@ -232,7 +279,12 @@ fun SettingsScreen(viewModel: SettingsViewModel, onClose: () -> Unit) {
                         },
                         onImport = { importLauncher.launch(arrayOf(ConfigTransfer.MIME_TYPE, "text/plain", "application/octet-stream")) }
                     )
-                    SettingsTab.BEHAVIOR, SettingsTab.HELP -> Text(
+                    SettingsTab.BEHAVIOR -> BehaviorTab(
+                        draft = draft,
+                        onChange = { change -> viewModel.edit(change) },
+                        onPreview = viewModel::previewSound
+                    )
+                    SettingsTab.HELP -> Text(
                         stringResource(R.string.settings_coming_soon),
                         style = MaterialTheme.typography.bodyLarge
                     )
@@ -324,12 +376,10 @@ private data class PanelChoice(val entityId: String, val name: String?)
 private fun ConnectionTab(
     draft: Settings,
     test: ConnectionTest,
-    knownPanels: List<PanelChoice>,
     onUrlChange: (String) -> Unit,
     onUrlFocusLost: () -> Unit,
     onTokenChange: (String) -> Unit,
-    onTest: () -> Unit,
-    onTogglePanel: (String) -> Unit
+    onTest: () -> Unit
 ) {
     var urlFocused by remember { mutableStateOf(false) }
     var tokenVisible by rememberSaveable { mutableStateOf(false) }
@@ -380,36 +430,213 @@ private fun ConnectionTab(
     }
     TestResultText(test)
 
-    HorizontalDivider()
+}
+
+/**
+ * Choice, order and names of the panels. Chosen panels come first, in the shown order;
+ * the others follow and can be added.
+ */
+@Composable
+private fun PanelsTab(
+    draft: Settings,
+    knownPanels: List<PanelChoice>,
+    onToggle: (String) -> Unit,
+    onMove: (String, Int) -> Unit,
+    onRename: (String, String?) -> Unit
+) {
+    var renaming by remember { mutableStateOf<PanelChoice?>(null) }
 
     Text(stringResource(R.string.connection_panels_title), style = MaterialTheme.typography.titleMedium)
+    Text(stringResource(R.string.panels_text), style = MaterialTheme.typography.bodyMedium)
     if (knownPanels.isEmpty()) {
         Text(stringResource(R.string.connection_panels_empty), style = MaterialTheme.typography.bodyMedium)
-    } else {
-        Column {
-            knownPanels.forEach { panel ->
-                val checked = panel.entityId in draft.panels
+        return
+    }
+    val byId = knownPanels.associateBy { it.entityId }
+    val ordered = draft.panels.map { byId[it] ?: PanelChoice(it, null) } +
+        knownPanels.filter { it.entityId !in draft.panels }
+
+    // Drag and drop: the dragged row follows the finger; once it is moved past half of a
+    // neighbour, the two swap places and the offset is corrected by the neighbour's height
+    val haptic = LocalHapticFeedback.current
+    val currentOrder by rememberUpdatedState(draft.panels)
+    var draggingId by remember { mutableStateOf<String?>(null) }
+    var dragOffset by remember { mutableFloatStateOf(0f) }
+    val rowHeights = remember { mutableStateMapOf<String, Int>() }
+    val moveUp = stringResource(R.string.panels_move_up)
+    val moveDown = stringResource(R.string.panels_move_down)
+
+    Column {
+        ordered.forEach { panel ->
+            key(panel.entityId) {
+                val id = panel.entityId
+                val index = draft.panels.indexOf(id)
+                val chosen = index >= 0
+                val dragging = draggingId == id
+                val ownName = draft.panelNames[id]
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable(role = Role.Checkbox) { onTogglePanel(panel.entityId) }
+                        .onSizeChanged { rowHeights[id] = it.height }
+                        .zIndex(if (dragging) 1f else 0f)
+                        .graphicsLayer { translationY = if (dragging) dragOffset else 0f }
+                        .background(
+                            if (dragging) MaterialTheme.colorScheme.surfaceVariant else Color.Transparent,
+                            RoundedCornerShape(12.dp)
+                        )
+                        .clickable(role = Role.Checkbox) { onToggle(id) }
+                        .semantics {
+                            // Screen readers cannot drag: offer moving as actions
+                            if (chosen) {
+                                customActions = listOfNotNull(
+                                    CustomAccessibilityAction(moveUp) { onMove(id, -1); true }.takeIf { index > 0 },
+                                    CustomAccessibilityAction(moveDown) { onMove(id, 1); true }
+                                        .takeIf { index < draft.panels.lastIndex }
+                                )
+                            }
+                        }
                         .padding(vertical = 4.dp)
                 ) {
-                    Checkbox(checked = checked, onCheckedChange = null)
-                    Spacer(Modifier.width(12.dp))
-                    Column {
-                        Text(panel.name ?: panel.entityId, style = MaterialTheme.typography.bodyLarge)
+                    Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
+                        if (chosen && draft.panels.size > 1) {
+                            Icon(
+                                Icons.Filled.DragHandle,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .padding(8.dp)
+                                    .pointerInput(id) {
+                                        detectDragGestures(
+                                            onDragStart = {
+                                                draggingId = id
+                                                dragOffset = 0f
+                                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                            },
+                                            onDragEnd = { draggingId = null; dragOffset = 0f },
+                                            onDragCancel = { draggingId = null; dragOffset = 0f }
+                                        ) { change, amount ->
+                                            change.consume()
+                                            dragOffset += amount.y
+                                            val order = currentOrder
+                                            val at = order.indexOf(id)
+                                            val below = order.getOrNull(at + 1)
+                                            val above = order.getOrNull(at - 1)
+                                            val belowHeight = below?.let { rowHeights[it] } ?: 0
+                                            val aboveHeight = above?.let { rowHeights[it] } ?: 0
+                                            if (below != null && dragOffset > belowHeight / 2f) {
+                                                onMove(id, 1)
+                                                dragOffset -= belowHeight
+                                            } else if (above != null && dragOffset < -aboveHeight / 2f) {
+                                                onMove(id, -1)
+                                                dragOffset += aboveHeight
+                                            }
+                                        }
+                                    }
+                            )
+                        }
+                    }
+                    Checkbox(checked = chosen, onCheckedChange = null)
+                    Spacer(Modifier.width(8.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(ownName ?: panel.name ?: id, style = MaterialTheme.typography.bodyLarge)
                         Text(
-                            if (panel.name == null) stringResource(R.string.connection_panel_not_found) else panel.entityId,
+                            when {
+                                panel.name == null -> stringResource(R.string.connection_panel_not_found)
+                                ownName != null -> stringResource(R.string.panels_original_name, panel.name)
+                                else -> id
+                            },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
+                    }
+                    if (ownName != null) {
+                        IconButton(onClick = { onRename(id, null) }, modifier = Modifier.size(40.dp)) {
+                            Icon(Icons.Filled.Restore, contentDescription = stringResource(R.string.panels_use_original))
+                        }
+                    }
+                    IconButton(onClick = { renaming = panel }, modifier = Modifier.size(40.dp)) {
+                        Icon(Icons.Filled.Edit, contentDescription = stringResource(R.string.panels_rename))
                     }
                 }
             }
         }
     }
+    if (draft.panelNames.isNotEmpty()) {
+        OutlinedButton(onClick = { draft.panelNames.keys.forEach { onRename(it, null) } }) {
+            Icon(Icons.Filled.Restore, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.panels_restore_all))
+        }
+    }
+    if (draft.panels.size > 1) {
+        Text(
+            stringResource(R.string.panels_drag_hint),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+
+    renaming?.let { panel ->
+        RenamePanelDialog(
+            current = draft.panelNames[panel.entityId] ?: panel.name ?: panel.entityId,
+            original = panel.name,
+            hasOwnName = panel.entityId in draft.panelNames,
+            onRename = { name ->
+                onRename(panel.entityId, name.takeIf { it != panel.name })
+                renaming = null
+            },
+            onReset = {
+                onRename(panel.entityId, null)
+                renaming = null
+            },
+            onDismiss = { renaming = null }
+        )
+    }
+}
+
+@Composable
+private fun RenamePanelDialog(
+    current: String,
+    original: String?,
+    hasOwnName: Boolean,
+    onRename: (String) -> Unit,
+    onReset: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    var name by remember { mutableStateOf(current) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.panels_rename)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { name = it },
+                    label = { Text(stringResource(R.string.panels_name_label)) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                if (original != null) {
+                    Text(
+                        stringResource(R.string.panels_original_name, original),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                if (hasOwnName) {
+                    TextButton(onClick = onReset) { Text(stringResource(R.string.panels_use_original)) }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { onRename(name) }, enabled = name.isNotBlank()) {
+                Text(stringResource(R.string.panels_rename_apply))
+            }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } }
+    )
 }
 
 @Composable
@@ -533,6 +760,158 @@ private fun ImportPasswordDialog(onConfirm: (CharArray) -> Unit, onDismiss: () -
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } }
     )
+}
+
+/** Picks a sound with the system's ringtone picker; null result = cancelled. */
+private class PickSound : ActivityResultContract<Uri?, Uri?>() {
+    override fun createIntent(context: Context, input: Uri?): Intent =
+        Intent(RingtoneManager.ACTION_RINGTONE_PICKER)
+            .putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_ALARM)
+            .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
+            .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false)
+            .putExtra(RingtoneManager.EXTRA_RINGTONE_DEFAULT_URI, android.provider.Settings.System.DEFAULT_ALARM_ALERT_URI)
+            .putExtra(
+                RingtoneManager.EXTRA_RINGTONE_EXISTING_URI,
+                input ?: android.provider.Settings.System.DEFAULT_ALARM_ALERT_URI
+            )
+
+    override fun parseResult(resultCode: Int, intent: Intent?): Uri? {
+        if (resultCode != Activity.RESULT_OK || intent == null) return null
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            intent.getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI, Uri::class.java)
+        } else {
+            @Suppress("DEPRECATION")
+            intent.getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI)
+        }
+    }
+}
+
+@Composable
+private fun BehaviorTab(draft: Settings, onChange: ((Settings) -> Settings) -> Unit, onPreview: (SignalSound) -> Unit) {
+    SignalSection(
+        title = stringResource(R.string.behavior_entry_title),
+        text = stringResource(R.string.behavior_entry_text),
+        enabledLabel = stringResource(R.string.behavior_entry_enabled),
+        enabled = draft.entryWarning,
+        sound = SignalSound(draft.entryWarningSound, draft.entryWarningLoud, draft.entryWarningVibrate),
+        onEnabled = { on -> onChange { it.copy(entryWarning = on) } },
+        onSound = { sound ->
+            onChange {
+                it.copy(entryWarningSound = sound.sound, entryWarningLoud = sound.loud, entryWarningVibrate = sound.vibrate)
+            }
+        },
+        onPreview = onPreview
+    )
+    HorizontalDivider()
+    SignalSection(
+        title = stringResource(R.string.behavior_alarm_title),
+        text = stringResource(R.string.behavior_alarm_text),
+        enabledLabel = stringResource(R.string.behavior_alarm_enabled),
+        enabled = draft.alarmSignal,
+        sound = SignalSound(draft.alarmSound, draft.alarmLoud, draft.alarmVibrate),
+        onEnabled = { on -> onChange { it.copy(alarmSignal = on) } },
+        onSound = { sound ->
+            onChange { it.copy(alarmSound = sound.sound, alarmLoud = sound.loud, alarmVibrate = sound.vibrate) }
+        },
+        onPreview = onPreview
+    )
+    if (draft.entryWarning || draft.alarmSignal) NotificationPermissionHint()
+    Text(
+        stringResource(R.string.behavior_foreground_note),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+    )
+}
+
+/** One kind of signal: on/off, its own sound (with picker and test), silent mode and vibration. */
+@Composable
+private fun SignalSection(
+    title: String,
+    text: String,
+    enabledLabel: String,
+    enabled: Boolean,
+    sound: SignalSound,
+    onEnabled: (Boolean) -> Unit,
+    onSound: (SignalSound) -> Unit,
+    onPreview: (SignalSound) -> Unit
+) {
+    val context = LocalContext.current
+    val soundUri = sound.sound?.let(Uri::parse)
+    val soundName = remember(soundUri) {
+        soundUri?.let { runCatching { RingtoneManager.getRingtone(context, it)?.getTitle(context) }.getOrNull() }
+    } ?: stringResource(R.string.behavior_sound_default)
+    val picker = rememberLauncherForActivityResult(PickSound()) { picked ->
+        if (picked != null) {
+            val isDefault = picked == android.provider.Settings.System.DEFAULT_ALARM_ALERT_URI
+            onSound(sound.copy(sound = if (isDefault) null else picked.toString()))
+        }
+    }
+
+    Text(title, style = MaterialTheme.typography.titleMedium)
+    Text(text, style = MaterialTheme.typography.bodyMedium)
+    SwitchRow(enabledLabel, null, enabled, onEnabled)
+    if (!enabled) return
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { picker.launch(soundUri) }
+            .padding(vertical = 8.dp)
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.behavior_sound), style = MaterialTheme.typography.bodyLarge)
+            Text(soundName, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+        }
+        TextButton(onClick = { onPreview(sound) }) { Text(stringResource(R.string.behavior_sound_test)) }
+    }
+    SwitchRow(stringResource(R.string.behavior_loud), stringResource(R.string.behavior_loud_hint), sound.loud) { on ->
+        onSound(sound.copy(loud = on))
+    }
+    SwitchRow(stringResource(R.string.behavior_vibrate), null, sound.vibrate) { on ->
+        onSound(sound.copy(vibrate = on))
+    }
+}
+
+/** Shown when notifications are blocked (Android 13+): the countdown notification would not appear. */
+@Composable
+private fun NotificationPermissionHint() {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+    val context = LocalContext.current
+    fun granted() = ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
+        PackageManager.PERMISSION_GRANTED
+    var allowed by remember { mutableStateOf(granted()) }
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed = it }
+    if (allowed) return
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(
+            stringResource(R.string.behavior_notifications_off),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.error
+        )
+        OutlinedButton(onClick = { launcher.launch(Manifest.permission.POST_NOTIFICATIONS) }) {
+            Text(stringResource(R.string.behavior_notifications_allow))
+        }
+    }
+}
+
+@Composable
+private fun SwitchRow(title: String, subtitle: String?, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onChange)
+            .padding(vertical = 8.dp)
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge)
+            if (subtitle != null) {
+                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        Spacer(Modifier.width(12.dp))
+        Switch(checked = checked, onCheckedChange = null)
+    }
 }
 
 @Composable

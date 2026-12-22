@@ -17,7 +17,8 @@ Sensors (Alarmo areas "house" and "garage"; the master watches both):
 Arming takes ARMING_SECONDS and passes through "arming". Arming "away" on the master with the
 front door open fails with alarmo_failed_to_arm. Console commands (+ Enter): "t" triggers the
 master alarm, "d" disarms it, "c" clears the open sensors, "o" toggles the front door,
-"m" toggles the hall motion.
+"m" toggles the hall motion, "p" starts the entry delay of the master (ENTRY_SECONDS, then
+triggered unless disarmed).
 """
 import base64
 import hashlib
@@ -35,6 +36,7 @@ WS_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
 TOKEN = "test"
 CODE = "1234"
 ARMING_SECONDS = 5
+ENTRY_SECONDS = 30
 
 STATES = {
     "alarm_control_panel.alarmo": {
@@ -295,9 +297,11 @@ def handle(conn):
                 entity = msg.get("entity_id")
                 started = arming_started.get(entity)
                 remaining = 0
-                if started and STATES.get(entity, {}).get("state") == "arming":
-                    remaining = max(0.0, ARMING_SECONDS - (time.time() - started))
-                result({"delay": ARMING_SECONDS if remaining else None, "remaining": remaining})
+                state = STATES.get(entity, {}).get("state")
+                total = ARMING_SECONDS if state == "arming" else ENTRY_SECONDS
+                if started and state in ("arming", "pending"):
+                    remaining = max(0.0, total - (time.time() - started))
+                result({"delay": total if remaining else None, "remaining": remaining})
             elif kind == "history/history_during_period":
                 out = {}
                 start_time = datetime.fromisoformat(msg["start_time"].replace("Z", "+00:00")).timestamp()
@@ -328,6 +332,17 @@ def console():
             set_state("alarm_control_panel.alarmo", "triggered")
         elif command == "d":
             set_state("alarm_control_panel.alarmo", "disarmed", arm_mode=None)
+        elif command == "p":
+            entity = "alarm_control_panel.alarmo"
+            set_state(entity, "pending", next_state="triggered")
+            arming_started[entity] = time.time()
+
+            def trigger():
+                time.sleep(ENTRY_SECONDS)
+                if STATES[entity]["state"] == "pending":
+                    set_state(entity, "triggered", next_state=None)
+
+            threading.Thread(target=trigger, daemon=True).start()
         elif command == "o":
             door = "off" if STATES["binary_sensor.front_door"]["state"] == "on" else "on"
             STATES["alarm_control_panel.alarmo"]["attributes"]["open_sensors"] = (

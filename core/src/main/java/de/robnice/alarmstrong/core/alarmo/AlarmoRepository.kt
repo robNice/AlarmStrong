@@ -2,13 +2,17 @@ package de.robnice.alarmstrong.core.alarmo
 
 import de.robnice.alarmstrong.core.ha.HaException
 import de.robnice.alarmstrong.core.ha.HaWebSocketClient
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.Duration
@@ -32,6 +36,14 @@ class AlarmoRepository(
     /** Friendly names of all entities, e.g. for the open sensors. */
     val entityNames: StateFlow<Map<String, String>> = _entityNames.asStateFlow()
 
+    private val _loaded = MutableStateFlow(false)
+    /** The panels of the current connection are known (until then [panels] may be stale or empty). */
+    val loaded: StateFlow<Boolean> = _loaded.asStateFlow()
+
+    private val _sensorsLoaded = MutableStateFlow(false)
+    /** The sensors are loaded; they come after the panels, so the panels can be used earlier. */
+    val sensorsLoaded: StateFlow<Boolean> = _sensorsLoaded.asStateFlow()
+
     private val _sensors = MutableStateFlow<Map<String, AlarmoSensor>>(emptyMap())
     /** Sensors configured in Alarmo with their live state; empty if Alarmo does not tell them. */
     val sensors: StateFlow<Map<String, AlarmoSensor>> = _sensors.asStateFlow()
@@ -48,13 +60,29 @@ class AlarmoRepository(
     val failedToArm: SharedFlow<FailedToArm> = _failedToArm.asSharedFlow()
 
     @Volatile private var stateSubscription = -1
+    @Volatile private var sensorSubscription = -1
     @Volatile private var failedSubscription = -1
 
     init {
         scope.launch {
             client.state.collect { state ->
-                if (state == HaWebSocketClient.State.Connected) {
-                    runCatching { load() }
+                if (state != HaWebSocketClient.State.Connected) {
+                    _loaded.value = false
+                    _sensorsLoaded.value = false
+                }
+            }
+        }
+        // Every new connection needs a new load and new subscriptions; a newer one replaces a running load
+        scope.launch {
+            client.session.collectLatest { session ->
+                if (session > 0) {
+                    try {
+                        load()
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        // Connection lost meanwhile: the next session loads again
+                    }
                 }
             }
         }
@@ -62,28 +90,40 @@ class AlarmoRepository(
     }
 
     private suspend fun load() {
+        _loaded.value = false
+        _sensorsLoaded.value = false
         val snapshot = fetchAlarmo(client)
         val found = snapshot.panels
+        synchronized(this) {
+            rawStates.clear()
+            sensorConfig = emptyMap()
+            _sensors.value = emptyMap()
+        }
         _entityNames.value = snapshot.names
+        _panels.value = found.associateBy { it.entityId }
+        _loaded.value = true
+        failedSubscription = client.subscribeEvents(EVENT_FAILED_TO_ARM)
+        // Only the Alarmo panels and their sensors, not every state change of Home Assistant:
+        // saves battery and data
+        if (found.isNotEmpty()) stateSubscription = subscribeEntities(found.map { it.entityId })
+
+        // Sensors afterwards: the panels can already be used meanwhile
         val config = fetchSensorConfig()
         panelAreas = fetchPanelAreas()
         synchronized(this) {
-            rawStates.clear()
             sensorConfig = config
-            _sensors.value = emptyMap()
+            _sensors.value = config.mapValues { (id, c) -> AlarmoSensor.from(c, rawStates[id]) }
         }
-        _panels.value = found.associateBy { it.entityId }
-        failedSubscription = client.subscribeEvents(EVENT_FAILED_TO_ARM)
-        if (found.isEmpty()) return
-        // Only the Alarmo panels and their sensors, not every state change of Home Assistant:
-        // saves battery and data
-        val result = client.request(
+        if (config.isNotEmpty()) sensorSubscription = subscribeEntities(config.keys.toList())
+        _sensorsLoaded.value = true
+    }
+
+    private suspend fun subscribeEntities(ids: List<String>): Int =
+        client.request(
             JSONObject()
                 .put("type", "subscribe_entities")
-                .put("entity_ids", JSONArray(found.map { it.entityId } + config.keys))
-        )
-        stateSubscription = result.getInt("id")
-    }
+                .put("entity_ids", JSONArray(ids))
+        ).getInt("id")
 
     /** Alarmo's sensor configuration ("alarmo/sensors"); empty if Alarmo is too old or refuses. */
     private suspend fun fetchSensorConfig(): Map<String, JSONObject> = try {
@@ -152,7 +192,8 @@ class AlarmoRepository(
                 .put("significant_changes_only", true),
             timeoutMillis = 30_000
         ).optJSONObject("result") ?: return emptyList()
-        return parseHistory(result, limit)
+        // Can be thousands of entries: not on the caller's (UI) thread
+        return withContext(Dispatchers.Default) { parseHistory(result, limit) }
     }
 
     /** Alarmo's countdown while arming or pending; null if there is none. */
@@ -171,7 +212,7 @@ class AlarmoRepository(
     private fun onEvent(message: JSONObject) {
         val event = message.optJSONObject("event") ?: return
         when (message.optInt("id")) {
-            stateSubscription -> applyEntityChanges(event)
+            stateSubscription, sensorSubscription -> applyEntityChanges(event)
             failedSubscription -> {
                 val data = event.optJSONObject("data") ?: return
                 _failedToArm.tryEmit(
@@ -279,7 +320,7 @@ class AlarmoRepository(
         const val EVENT_FAILED_TO_ARM = "alarmo_failed_to_arm"
 
         /** Growing history windows for sensors, in hours; the last one is the full period. */
-        private val SENSOR_WINDOWS_HOURS = listOf(6L, 24L)
+        private val SENSOR_WINDOWS_HOURS = listOf(1L, 6L, 24L, 72L)
     }
 }
 

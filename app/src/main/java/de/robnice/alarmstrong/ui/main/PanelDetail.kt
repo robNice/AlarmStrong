@@ -18,6 +18,10 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeOff
+import androidx.compose.material3.IconButton
+import de.robnice.alarmstrong.alarm.PanelSignal
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material.icons.filled.Circle
 import androidx.compose.material.icons.filled.DirectionsRun
 import androidx.compose.material.icons.filled.DoorFront
@@ -45,7 +49,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -75,8 +78,11 @@ import kotlinx.coroutines.delay
 @Composable
 fun PanelDetail(
     panel: AlarmPanel,
-    sensors: List<AlarmoSensor>,
+    /** null while the sensors are loading. */
+    sensors: List<AlarmoSensor>?,
     history: PanelHistory?,
+    signal: PanelSignal?,
+    onMute: () -> Unit,
     enabled: Boolean,
     busy: Boolean,
     loadCountdown: suspend (String) -> Countdown?,
@@ -91,9 +97,9 @@ fun PanelDetail(
             now = System.currentTimeMillis()
         }
     }
-    val sensorNames = remember(sensors) { sensors.associate { it.entityId to it } }
+    val sensorNames = remember(sensors) { sensors.orEmpty().associate { it.entityId to it } }
     val sorted = remember(sensors) {
-        sensors.sortedWith(compareBy<AlarmoSensor>({ !it.isActive }, { !it.isUnavailable }, { it.name.lowercase() }))
+        sensors.orEmpty().sortedWith(compareBy<AlarmoSensor>({ !it.isActive }, { !it.isUnavailable }, { it.name.lowercase() }))
     }
 
     LazyColumn(
@@ -102,11 +108,23 @@ fun PanelDetail(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        item { StateHeader(panel, busy, loadCountdown) }
+        item {
+            val remaining = rememberRemainingSeconds(panel, loadCountdown, signal?.endMillis)
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                StateHeader(panel, busy, remaining)
+                if (panel.state == AlarmState.PENDING) EntryDelayHint(remaining, signal, onMute)
+                if (panel.state == AlarmState.TRIGGERED && signal != null && !signal.muted) MuteAlarmButton(onMute)
+            }
+        }
         item { Actions(panel, enabled, onAction) }
 
-        item { SectionTitle(stringResource(R.string.detail_sensors_count, sensors.size)) }
-        if (sorted.isEmpty()) {
+        if (sensors == null) {
+            item { SectionTitle(stringResource(R.string.detail_sensors)) }
+            item { Loading() }
+        } else {
+            item { SectionTitle(stringResource(R.string.detail_sensors_count, sensors.size)) }
+        }
+        if (sensors != null && sorted.isEmpty()) {
             item { Muted(stringResource(R.string.detail_no_sensors)) }
         }
         items(sorted, key = { "s:" + it.entityId }) { sensor ->
@@ -116,9 +134,7 @@ fun PanelDetail(
         item { SectionTitle(stringResource(R.string.detail_history)) }
         val entries = history?.entries
         when {
-            entries == null -> item {
-                Row(Modifier.padding(vertical = 8.dp)) { CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp) }
-            }
+            entries == null -> item { Loading() }
             history.failed -> item { Muted(stringResource(R.string.detail_history_failed)) }
             entries.isEmpty() -> item { Muted(stringResource(R.string.detail_no_history)) }
             else -> items(entries, key = { "h:" + it.entityId + it.time + it.state }) { entry ->
@@ -128,24 +144,39 @@ fun PanelDetail(
     }
 }
 
+/**
+ * Seconds left while arming (exit delay) or pending (entry delay), counting down; null otherwise.
+ * [knownEnd] (epoch ms) is used if known, else Alarmo is asked.
+ */
 @Composable
-private fun StateHeader(panel: AlarmPanel, busy: Boolean, loadCountdown: suspend (String) -> Countdown?) {
+fun rememberRemainingSeconds(
+    panel: AlarmPanel,
+    loadCountdown: suspend (String) -> Countdown?,
+    knownEnd: Long? = null
+): Double? {
     val state = panel.state
-    var remaining by remember(panel.entityId, state) { mutableDoubleStateOf(0.0) }
-    var counting by remember(panel.entityId, state) { mutableStateOf(false) }
-    LaunchedEffect(panel.entityId, state) {
-        if (state != AlarmState.ARMING && state != AlarmState.PENDING) return@LaunchedEffect
-        val countdown = loadCountdown(panel.entityId) ?: return@LaunchedEffect
-        val end = System.currentTimeMillis() + (countdown.remainingSeconds * 1000).toLong()
-        counting = true
+    var remaining by remember(panel.entityId, state) { mutableStateOf<Double?>(null) }
+    LaunchedEffect(panel.entityId, state, knownEnd) {
+        if (state != AlarmState.ARMING && state != AlarmState.PENDING) {
+            remaining = null
+            return@LaunchedEffect
+        }
+        val end = knownEnd ?: loadCountdown(panel.entityId)?.let {
+            System.currentTimeMillis() + (it.remainingSeconds * 1000).toLong()
+        } ?: return@LaunchedEffect
         while (true) {
-            remaining = (end - System.currentTimeMillis()) / 1000.0
-            if (remaining <= 0) break
+            val left = (end - System.currentTimeMillis()) / 1000.0
+            remaining = left.coerceAtLeast(0.0)
+            if (left <= 0) break
             delay(250)
         }
-        counting = false
     }
+    return remaining
+}
 
+@Composable
+private fun StateHeader(panel: AlarmPanel, busy: Boolean, remaining: Double?) {
+    val state = panel.state
     Surface(
         color = stateColor(state),
         contentColor = Color.White,
@@ -157,7 +188,7 @@ private fun StateHeader(panel: AlarmPanel, busy: Boolean, loadCountdown: suspend
             Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f)) {
                 Text(stateText(panel, state), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
-                if (counting && remaining > 0) {
+                if (remaining != null && remaining > 0 && state == AlarmState.ARMING) {
                     Text(
                         stringResource(R.string.detail_countdown, formatSeconds(remaining)),
                         style = MaterialTheme.typography.titleMedium
@@ -169,6 +200,49 @@ private fun StateHeader(panel: AlarmPanel, busy: Boolean, loadCountdown: suspend
             }
             if (busy) CircularProgressIndicator(Modifier.size(24.dp), color = Color.White, strokeWidth = 2.dp)
         }
+    }
+}
+
+/**
+ * Entry delay: someone came in without disarming. Big countdown until the alarm goes off,
+ * and a button that stops the warning sound on this phone (Alarmo is not touched).
+ */
+@Composable
+fun EntryDelayHint(remaining: Double?, delay: PanelSignal?, onMute: () -> Unit, compact: Boolean = false) {
+    Surface(
+        color = StateColors.Triggered,
+        contentColor = Color.White,
+        shape = RoundedCornerShape(16.dp),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(Modifier.padding(if (compact) 12.dp else 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Filled.Warning, contentDescription = null, modifier = Modifier.size(if (compact) 28.dp else 36.dp))
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    if (remaining != null) stringResource(R.string.entry_delay_countdown, formatSeconds(remaining))
+                    else stringResource(R.string.entry_delay_title),
+                    style = if (compact) MaterialTheme.typography.titleMedium else MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(stringResource(R.string.entry_delay_text), style = MaterialTheme.typography.bodyMedium)
+            }
+            if (delay != null && !delay.muted) {
+                IconButton(onClick = onMute) {
+                    Icon(Icons.AutoMirrored.Filled.VolumeOff, contentDescription = stringResource(R.string.entry_delay_mute))
+                }
+            }
+        }
+    }
+}
+
+/** While the alarm rings on the phone: stops it here; the alarm at home goes on. */
+@Composable
+fun MuteAlarmButton(onMute: () -> Unit) {
+    OutlinedButton(onClick = onMute, modifier = Modifier.fillMaxWidth()) {
+        Icon(Icons.AutoMirrored.Filled.VolumeOff, contentDescription = null)
+        Spacer(Modifier.width(8.dp))
+        Text(stringResource(R.string.alarm_mute))
     }
 }
 
@@ -285,6 +359,11 @@ private fun HistoryRow(entry: HistoryEntry, panel: AlarmPanel, sensor: AlarmoSen
 }
 
 @Composable
+private fun Loading() {
+    Row(Modifier.padding(vertical = 8.dp)) { CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp) }
+}
+
+@Composable
 private fun SectionTitle(text: String) {
     Column(Modifier.padding(top = 16.dp)) {
         HorizontalDivider()
@@ -330,7 +409,7 @@ private fun sensorStateLabel(type: SensorType, state: String): Int {
     }
 }
 
-private fun formatSeconds(seconds: Double): String {
+fun formatSeconds(seconds: Double): String {
     val total = kotlin.math.ceil(seconds).toInt()
     return "%d:%02d".format(total / 60, total % 60)
 }

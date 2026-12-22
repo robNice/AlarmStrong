@@ -10,6 +10,7 @@ import de.robnice.alarmstrong.core.alarmo.discoverAlarmoPanels
 import de.robnice.alarmstrong.core.ha.HaException
 import de.robnice.alarmstrong.core.ha.HaWebSocketClient
 import de.robnice.alarmstrong.core.normalizeHaUrl
+import de.robnice.alarmstrong.alarm.SignalSound
 import de.robnice.alarmstrong.data.ConfigTransfer
 import de.robnice.alarmstrong.data.Settings
 import de.robnice.alarmstrong.data.SharedConfig
@@ -74,7 +75,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     /** Writes the connection and panel choice shown on screen, encrypted with [password], to [uri]. */
     fun exportConfig(resolver: ContentResolver, uri: Uri, password: CharArray) {
         val config = _draft.value.let {
-            SharedConfig(normalizeHaUrl(it.haUrl), it.haToken.trim(), it.panels)
+            SharedConfig(normalizeHaUrl(it.haUrl), it.haToken.trim(), it.panels, it.panelNames)
         }
         viewModelScope.launch {
             _transfer.value = Transfer.Working
@@ -108,7 +109,14 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
                         ?: throw IOException("no input stream")
                     ConfigTransfer.import(text, password)
                 }
-                edit { it.copy(haUrl = config.haUrl, haToken = config.haToken, panels = config.panels) }
+                edit {
+                    it.copy(
+                        haUrl = config.haUrl,
+                        haToken = config.haToken,
+                        panels = config.panels,
+                        panelNames = config.panelNames
+                    )
+                }
                 _transfer.value = Transfer.Imported
                 onImported()
                 testConnection()
@@ -148,6 +156,28 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         s.copy(panels = if (entityId in s.panels) s.panels - entityId else s.panels + entityId)
     }
 
+    /** The tab shown last, so the settings open there again. */
+    var lastTab: String?
+        get() = container.uiPrefs.getString(KEY_LAST_TAB, null)
+        set(value) = container.uiPrefs.edit().putString(KEY_LAST_TAB, value).apply()
+
+    /** Plays a sound for a few seconds. */
+    fun previewSound(sound: SignalSound) = container.signaler.preview(sound)
+
+    /** Moves a chosen panel one place up ([delta] = -1) or down (+1) in the shown order. */
+    fun movePanel(entityId: String, delta: Int) = edit { s ->
+        val from = s.panels.indexOf(entityId)
+        val to = from + delta
+        if (from < 0 || to !in s.panels.indices) s
+        else s.copy(panels = s.panels.toMutableList().apply { add(to, removeAt(from)) })
+    }
+
+    /** Gives a panel its own name; null or blank restores the Home Assistant name. */
+    fun renamePanel(entityId: String, name: String?) = edit { s ->
+        val cleaned = name?.trim().orEmpty()
+        s.copy(panelNames = if (cleaned.isEmpty()) s.panelNames - entityId else s.panelNames + (entityId to cleaned))
+    }
+
     val hasChanges: Boolean get() = _saved.value != null && _saved.value != _draft.value
 
     /** Connects with the entered URL and token on a separate connection and lists the Alarmo panels. */
@@ -170,7 +200,17 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
                     }
                 }
                 _test.value = when (outcome) {
-                    HaWebSocketClient.State.Connected -> ConnectionTest.Success(discoverAlarmoPanels(client))
+                    HaWebSocketClient.State.Connected -> {
+                        val found = discoverAlarmoPanels(client)
+                        // Panels of another server cannot be shown here: drop them from the choice;
+                        // if none is left, take all found ones
+                        val ids = found.map { it.entityId }
+                        _draft.update { draft ->
+                            val kept = draft.panels.filter { it in ids }
+                            draft.copy(panels = kept.ifEmpty { ids })
+                        }
+                        ConnectionTest.Success(found)
+                    }
                     HaWebSocketClient.State.AuthFailed -> ConnectionTest.AuthFailed
                     is HaWebSocketClient.State.Failed ->
                         if (outcome.reason == HaWebSocketClient.REASON_INVALID_URL) ConnectionTest.InvalidUrl
@@ -202,5 +242,6 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
 
     private companion object {
         const val TEST_TIMEOUT_MILLIS = 15_000L
+        const val KEY_LAST_TAB = "settings_last_tab"
     }
 }

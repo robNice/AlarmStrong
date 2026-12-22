@@ -52,6 +52,14 @@ class HaWebSocketClient(
     private val _state = MutableStateFlow<State>(State.Idle)
     val state: StateFlow<State> = _state.asStateFlow()
 
+    private val _session = MutableStateFlow(0)
+    /**
+     * Counts the connections that were authenticated: grows with every new one. Unlike [state]
+     * (Connected, then Connected again after a quick reconnect looks like no change) this never
+     * misses a new connection, so subscribe again whenever it changes.
+     */
+    val session: StateFlow<Int> = _session.asStateFlow()
+
     private val _events = MutableSharedFlow<JSONObject>(extraBufferCapacity = 64)
     /** Messages of type "event"; "id" is the id of the subscription. */
     val events: SharedFlow<JSONObject> = _events.asSharedFlow()
@@ -172,6 +180,7 @@ class HaWebSocketClient(
                 "auth_ok" -> synchronized(lock) {
                     failedAttempts = 0
                     _state.value = State.Connected
+                    _session.value++
                 }
                 "auth_invalid" -> synchronized(lock) {
                     wanted = false

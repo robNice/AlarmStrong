@@ -13,7 +13,12 @@ import org.json.JSONException
 import org.json.JSONObject
 
 /** The part of the settings that is shared with others: connection and panel choice. */
-data class SharedConfig(val haUrl: String, val haToken: String, val panels: List<String>)
+data class SharedConfig(
+    val haUrl: String,
+    val haToken: String,
+    val panels: List<String>,
+    val panelNames: Map<String, String> = emptyMap()
+)
 
 /**
  * Password-protected export file of a [SharedConfig].
@@ -45,6 +50,7 @@ object ConfigTransfer {
             .put("ha_url", config.haUrl)
             .put("ha_token", config.haToken)
             .put("panels", JSONArray(config.panels))
+            .put("panel_names", JSONObject(config.panelNames as Map<*, *>))
             .toString()
             .toByteArray(Charsets.UTF_8)
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
@@ -89,10 +95,12 @@ object ConfigTransfer {
         return try {
             val json = JSONObject(String(plain, Charsets.UTF_8))
             val panels = json.optJSONArray("panels") ?: JSONArray()
+            val names = json.optJSONObject("panel_names") ?: JSONObject()
             SharedConfig(
                 haUrl = json.getString("ha_url"),
                 haToken = json.getString("ha_token"),
-                panels = (0 until panels.length()).map { panels.getString(it) }
+                panels = (0 until panels.length()).map { panels.getString(it) },
+                panelNames = names.keys().asSequence().associateWith { names.getString(it) }
             )
         } catch (e: JSONException) {
             throw InvalidFileException(e)

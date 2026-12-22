@@ -23,7 +23,7 @@
     <string name="state_armed_vacation">Armed vacation</string>
     <string name="state_armed_custom_bypass">Armed custom</string>
     <string name="state_arming">Arming…</string>
-    <string name="state_pending">Entry delay – disarm now</string>
+    <string name="state_pending">Entry delay</string>
     <string name="state_triggered">Alarm triggered</string>
     <string name="state_unavailable">Unavailable</string>
     <string name="state_unknown">Unknown</string>
@@ -58,6 +58,8 @@
 
     <!-- Panel details -->
     <string name="page_indicator">Page %1$d of %2$d</string>
+    <string name="detail_sensors">Sensors</string>
+    <string name="main_panel_missing">This panel does not exist on the connected Home Assistant. Check the panel choice in the settings.</string>
     <string name="detail_sensors_count">Sensors (%1$d)</string>
     <string name="detail_no_sensors">No sensors are set up in Alarmo for this panel.</string>
     <string name="detail_history">Recent events</string>
@@ -88,6 +90,17 @@
     <string name="settings_title">Settings</string>
     <string name="settings_title_tab" translatable="false">%1$s · %2$s</string>
     <string name="settings_tab_connection">Connection</string>
+    <string name="settings_tab_panels">Panels</string>
+    <string name="panels_text">Choose the panels Alarmstrong shows. Their order and names apply to the overview and the detail pages.</string>
+    <string name="panels_move_up">Move up</string>
+    <string name="panels_move_down">Move down</string>
+    <string name="panels_rename">Rename panel</string>
+    <string name="panels_name_label">Name</string>
+    <string name="panels_original_name">Original: %1$s</string>
+    <string name="panels_use_original">Use original name</string>
+    <string name="panels_rename_apply">Apply</string>
+    <string name="panels_restore_all">Restore all original names</string>
+    <string name="panels_drag_hint">Drag a panel by its handle to change the order.</string>
     <string name="settings_tab_display">Display</string>
     <string name="settings_tab_behavior">Behavior</string>
     <string name="settings_tab_share">Share</string>
@@ -147,4 +160,31 @@
     <string name="share_failed">That did not work: %1$s</string>
     <string name="password_show">Show password</string>
     <string name="password_hide">Hide password</string>
+
+    <!-- Entry delay warning -->
+    <string name="entry_delay_title">Entry delay running</string>
+    <string name="entry_delay_countdown">Alarm in %1$s</string>
+    <string name="entry_delay_text">Someone came in without disarming. Disarm now, before the alarm goes off.</string>
+    <string name="entry_delay_mute">Stop the sound on this phone</string>
+    <string name="signal_channel">Entry delay and alarm</string>
+    <string name="alarm_notification_title">%1$s: alarm triggered</string>
+    <string name="alarm_notification_text">Open Alarmstrong to disarm or to stop the sound on this phone.</string>
+    <string name="alarm_mute">Stop the alarm sound on this phone</string>
+    <string name="behavior_alarm_title">Alarm</string>
+    <string name="behavior_alarm_text">When the alarm goes off, the phone rings too, with its own sound. The sound can be stopped on the phone; the alarm at home goes on until it is disarmed.</string>
+    <string name="behavior_alarm_enabled">Ring when the alarm goes off</string>
+    <string name="entry_warning_notification_title">%1$s: entry delay running</string>
+    <string name="entry_warning_notification_text">Disarm now, before the alarm goes off.</string>
+    <string name="behavior_entry_title">Warning during the entry delay</string>
+    <string name="behavior_entry_text">If someone enters without disarming first, Alarmo\'s entry delay starts. Alarmstrong then warns with a sound, vibration and a notification with a countdown, so the alarm can be disarmed in time. The sound can be stopped on the phone without disarming.</string>
+    <string name="behavior_entry_enabled">Warn during the entry delay</string>
+    <string name="behavior_sound">Sound</string>
+    <string name="behavior_sound_default">Default alarm sound</string>
+    <string name="behavior_sound_test">Test</string>
+    <string name="behavior_loud">Also in silent mode</string>
+    <string name="behavior_loud_hint">Plays on the alarm volume, so it is heard even when the phone is set to silent.</string>
+    <string name="behavior_vibrate">Vibrate</string>
+    <string name="behavior_notifications_off">Notifications are turned off for Alarmstrong, so the countdown notification cannot appear.</string>
+    <string name="behavior_notifications_allow">Allow notifications</string>
+    <string name="behavior_foreground_note">For now the warning only comes while Alarmstrong is running. Watching in the background will follow in one of the next versions.</string>
 </resources>

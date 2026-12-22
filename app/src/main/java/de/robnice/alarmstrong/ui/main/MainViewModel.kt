@@ -3,6 +3,7 @@ package de.robnice.alarmstrong.ui.main
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import de.robnice.alarmstrong.AppContainer
+import de.robnice.alarmstrong.alarm.PanelSignal
 import de.robnice.alarmstrong.core.alarmo.AlarmPanel
 import de.robnice.alarmstrong.core.alarmo.AlarmoSensor
 import de.robnice.alarmstrong.core.alarmo.Countdown
@@ -10,7 +11,6 @@ import de.robnice.alarmstrong.core.alarmo.HistoryEntry
 import de.robnice.alarmstrong.core.alarmo.ArmMode
 import de.robnice.alarmstrong.core.alarmo.CodeFormat
 import de.robnice.alarmstrong.core.ha.HaException
-import de.robnice.alarmstrong.core.ha.HaWebSocketClient
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,6 +18,9 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -55,6 +58,13 @@ class MainViewModel(container: AppContainer) : ViewModel() {
 
     private val alarmo = container.alarmo
 
+    /** Alarmo panels with the user's own names (Settings > Panels). */
+    val panels: StateFlow<Map<String, AlarmPanel>> =
+        combine(alarmo.panels, container.settings) { panels, settings ->
+            val names = settings?.panelNames.orEmpty()
+            panels.mapValues { (id, panel) -> names[id]?.let { panel.copy(name = it) } ?: panel }
+        }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
+
     private val _codeRequest = MutableStateFlow<CodeRequest?>(null)
     val codeRequest: StateFlow<CodeRequest?> = _codeRequest.asStateFlow()
 
@@ -66,6 +76,15 @@ class MainViewModel(container: AppContainer) : ViewModel() {
     val busy: StateFlow<String?> = _busy.asStateFlow()
 
     val sensors: StateFlow<Map<String, AlarmoSensor>> = alarmo.sensors
+    val panelsLoaded: StateFlow<Boolean> = alarmo.loaded
+
+    private val signaler = container.signaler
+    /** Panels the phone signals (entry delay, alarm), with countdown end and whether muted. */
+    val signals: StateFlow<Map<String, PanelSignal>> = signaler.signals
+
+    /** Stops the sound on this phone; Alarmo stays as it is. */
+    fun muteSignal(panelId: String) = signaler.mute(panelId)
+    val sensorsLoaded: StateFlow<Boolean> = alarmo.sensorsLoaded
 
     private val _history = MutableStateFlow<Map<String, PanelHistory>>(emptyMap())
     val history: StateFlow<Map<String, PanelHistory>> = _history.asStateFlow()
@@ -84,9 +103,8 @@ class MainViewModel(container: AppContainer) : ViewModel() {
 
     init {
         viewModelScope.launch {
-            container.haClient.state.collect { state ->
-                if (state == HaWebSocketClient.State.Connected) historyLoaded.clear()
-            }
+            // New connection: load the history again (changes while offline are missing)
+            container.haClient.session.collect { historyLoaded.clear() }
         }
         viewModelScope.launch {
             alarmo.stateChanges.collect { change ->
@@ -161,7 +179,7 @@ class MainViewModel(container: AppContainer) : ViewModel() {
 
     /** Starts an action: asks for the code first if Alarmo needs one. */
     fun request(action: PanelAction) {
-        val panel = alarmo.panels.value[action.entityId] ?: return
+        val panel = panels.value[action.entityId] ?: return
         val needsCode = when (action) {
             is PanelAction.Arm -> panel.codeNeededToArm
             is PanelAction.Disarm -> panel.codeNeededToDisarm
@@ -226,9 +244,8 @@ class MainViewModel(container: AppContainer) : ViewModel() {
     }
 
     private fun panelName(entityId: String): String =
-        alarmo.panels.value[entityId]?.name ?: entityId
+        panels.value[entityId]?.name ?: entityId
 
-    val panels: StateFlow<Map<String, AlarmPanel>> = alarmo.panels
 
     private companion object {
         const val HISTORY_LIMIT = 30
