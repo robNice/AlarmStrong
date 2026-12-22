@@ -58,10 +58,11 @@ jobs:
             fi
           fi
           # Phone: versionName "<version>-mobile"; watch: "<version>-wear", versionCode = phone code + 100000000
-          app_name="$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)"
-          app_code="$(grep -oP 'versionCode\s*=\s*\K[0-9]+' app/build.gradle.kts)"
-          wear_name="$(grep -oP 'versionName\s*=\s*"\K[^"]+' wear/build.gradle.kts)"
-          wear_code="$(grep -oP 'versionCode\s*=\s*\K[0-9]+' wear/build.gradle.kts)"
+          # Only the assignment lines (anchored at the line start), not comments that mention versionCode
+          app_name="$(grep -oP '^\s*versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)"
+          app_code="$(grep -oP '^\s*versionCode\s*=\s*\K[0-9]+' app/build.gradle.kts)"
+          wear_name="$(grep -oP '^\s*versionName\s*=\s*"\K[^"]+' wear/build.gradle.kts)"
+          wear_code="$(grep -oP '^\s*versionCode\s*=\s*\K[0-9]+' wear/build.gradle.kts)"
           if [ "$app_name" != "$version-mobile" ]; then
             echo "::error::Tag version $version does not match versionName $app_name in app/build.gradle.kts (expected $version-mobile)"
             exit 1
