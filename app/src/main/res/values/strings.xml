@@ -186,7 +186,16 @@
     <string name="behavior_vibrate">Vibrate</string>
     <string name="behavior_notifications_off">Notifications are turned off for Alarmstrong, so the countdown notification cannot appear.</string>
     <string name="behavior_notifications_allow">Allow notifications</string>
-    <string name="behavior_foreground_note">For now the warning only comes while Alarmstrong is running. Watching in the background will follow in one of the next versions.</string>
+    <string name="behavior_background_title">In the background</string>
+    <string name="behavior_background">Watch in the background</string>
+    <string name="behavior_background_hint">Keeps the connection to Home Assistant open while Alarmstrong is closed, so that warning and alarm come at once. Android then shows a quiet notification with the state of the panels.</string>
+    <string name="behavior_background_off">Warning and alarm only come while Alarmstrong is open.</string>
+    <string name="behavior_battery_hint">Battery optimization may hold back the connection while the phone is idle, so a warning could come late.</string>
+    <string name="behavior_battery_allow">Turn off battery optimization</string>
+    <string name="monitor_channel">Watching in the background</string>
+    <string name="monitor_title">Alarmstrong is watching</string>
+    <string name="monitor_connecting">Connecting to Home Assistant …</string>
+    <string name="monitor_auth_failed">Home Assistant rejected the access token. Check it in the settings.</string>
 
     <!-- Overview header -->
     <string name="overview_summary_alarm">Alarm triggered!</string>

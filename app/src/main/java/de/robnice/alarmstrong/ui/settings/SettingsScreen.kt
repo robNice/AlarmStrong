@@ -1,6 +1,8 @@
 package de.robnice.alarmstrong.ui.settings
 
 import android.Manifest
+import android.annotation.SuppressLint
+import android.os.PowerManager
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -815,12 +817,56 @@ private fun BehaviorTab(draft: Settings, onChange: ((Settings) -> Settings) -> U
         },
         onPreview = onPreview
     )
-    if (draft.entryWarning || draft.alarmSignal) NotificationPermissionHint()
-    Text(
-        stringResource(R.string.behavior_foreground_note),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
-    )
+    if (draft.entryWarning || draft.alarmSignal) {
+        NotificationPermissionHint()
+        HorizontalDivider()
+        Text(stringResource(R.string.behavior_background_title), style = MaterialTheme.typography.titleMedium)
+        SwitchRow(
+            stringResource(R.string.behavior_background),
+            stringResource(R.string.behavior_background_hint),
+            draft.backgroundMonitoring
+        ) { on -> onChange { it.copy(backgroundMonitoring = on) } }
+        if (draft.backgroundMonitoring) BatteryOptimizationHint()
+        else Text(
+            stringResource(R.string.behavior_background_off),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.error
+        )
+    }
+}
+
+/**
+ * Android may hold back the connection of an app with battery optimization; Alarmstrong asks to be
+ * exempted, as watching an alarm system is its main purpose.
+ */
+@SuppressLint("BatteryLife")
+@Composable
+private fun BatteryOptimizationHint() {
+    val context = LocalContext.current
+    val power = remember { context.getSystemService(PowerManager::class.java) }
+    fun exempt() = power.isIgnoringBatteryOptimizations(context.packageName)
+    var exempted by remember { mutableStateOf(exempt()) }
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        exempted = exempt()
+    }
+    if (exempted) return
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(
+            stringResource(R.string.behavior_battery_hint),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.error
+        )
+        OutlinedButton(onClick = {
+            val request = Intent(
+                android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                Uri.parse("package:${context.packageName}")
+            )
+            val fallback = Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+            runCatching { launcher.launch(request) }.onFailure { runCatching { launcher.launch(fallback) } }
+        }) {
+            Text(stringResource(R.string.behavior_battery_allow))
+        }
+    }
 }
 
 /** One kind of signal: on/off, its own sound (with picker and test), silent mode and vibration. */

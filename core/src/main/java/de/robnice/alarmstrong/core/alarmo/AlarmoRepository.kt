@@ -102,10 +102,10 @@ class AlarmoRepository(
         _entityNames.value = snapshot.names
         _panels.value = found.associateBy { it.entityId }
         _loaded.value = true
-        failedSubscription = client.subscribeEvents(EVENT_FAILED_TO_ARM)
+        client.subscribeEvents(EVENT_FAILED_TO_ARM) { failedSubscription = it }
         // Only the Alarmo panels and their sensors, not every state change of Home Assistant:
         // saves battery and data
-        if (found.isNotEmpty()) stateSubscription = subscribeEntities(found.map { it.entityId })
+        if (found.isNotEmpty()) subscribeEntities(found.map { it.entityId }) { stateSubscription = it }
 
         // Sensors afterwards: the panels can already be used meanwhile
         val config = fetchSensorConfig()
@@ -114,16 +114,23 @@ class AlarmoRepository(
             sensorConfig = config
             _sensors.value = config.mapValues { (id, c) -> AlarmoSensor.from(c, rawStates[id]) }
         }
-        if (config.isNotEmpty()) sensorSubscription = subscribeEntities(config.keys.toList())
+        if (config.isNotEmpty()) subscribeEntities(config.keys.toList()) { sensorSubscription = it }
         _sensorsLoaded.value = true
     }
 
-    private suspend fun subscribeEntities(ids: List<String>): Int =
+    /**
+     * Subscribes to the states of [ids]. The first event (all current states) can come before the
+     * result has been handled: [onId] keeps the id before sending, otherwise it would be dropped and
+     * every later change ignored, as it only applies to a known state.
+     */
+    private suspend fun subscribeEntities(ids: List<String>, onId: (Int) -> Unit) {
         client.request(
             JSONObject()
                 .put("type", "subscribe_entities")
-                .put("entity_ids", JSONArray(ids))
-        ).getInt("id")
+                .put("entity_ids", JSONArray(ids)),
+            beforeSend = onId
+        )
+    }
 
     /** Alarmo's sensor configuration ("alarmo/sensors"); empty if Alarmo is too old or refuses. */
     private suspend fun fetchSensorConfig(): Map<String, JSONObject> = try {

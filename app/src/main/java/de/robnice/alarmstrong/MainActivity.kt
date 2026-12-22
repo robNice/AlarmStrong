@@ -73,5 +73,7 @@ class MainActivity : ComponentActivity() {
         super.onStart()
         // Back in the foreground: do not wait for the next scheduled reconnect
         container.haClient.reconnectNow()
+        // A start from the background may have been refused (e.g. after the app was stopped)
+        container.startMonitorIfWanted()
     }
 }

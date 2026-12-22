@@ -183,7 +183,16 @@
     <string name="behavior_vibrate">Vibrieren</string>
     <string name="behavior_notifications_off">Benachrichtigungen sind für Alarmstrong ausgeschaltet. Die Benachrichtigung mit Countdown kann deshalb nicht erscheinen.</string>
     <string name="behavior_notifications_allow">Benachrichtigungen erlauben</string>
-    <string name="behavior_foreground_note">Vorerst kommt die Warnung nur, solange Alarmstrong läuft. Die Überwachung im Hintergrund folgt in einer der nächsten Versionen.</string>
+    <string name="behavior_background_title">Im Hintergrund</string>
+    <string name="behavior_background">Im Hintergrund überwachen</string>
+    <string name="behavior_background_hint">Hält die Verbindung zu Home Assistant offen, auch wenn Alarmstrong geschlossen ist, damit Warnung und Alarm sofort kommen. Android zeigt dann eine stille Benachrichtigung mit dem Zustand der Panels.</string>
+    <string name="behavior_background_off">Warnung und Alarm kommen nur, solange Alarmstrong geöffnet ist.</string>
+    <string name="behavior_battery_hint">Die Akku-Optimierung kann die Verbindung zurückhalten, solange das Handy ruht. Eine Warnung käme dann womöglich zu spät.</string>
+    <string name="behavior_battery_allow">Akku-Optimierung ausschalten</string>
+    <string name="monitor_channel">Überwachung im Hintergrund</string>
+    <string name="monitor_title">Alarmstrong überwacht</string>
+    <string name="monitor_connecting">Verbinde mit Home Assistant …</string>
+    <string name="monitor_auth_failed">Home Assistant hat den Zugriffstoken abgelehnt. Prüfe ihn in den Einstellungen.</string>
 
     <!-- Overview header -->
     <string name="overview_summary_alarm">Alarm ausgelöst!</string>

@@ -3,6 +3,7 @@ package de.robnice.alarmstrong
 import android.app.Application
 import android.content.Context
 import de.robnice.alarmstrong.alarm.AlarmSignaler
+import de.robnice.alarmstrong.alarm.MonitorService
 import de.robnice.alarmstrong.core.alarmo.AlarmoRepository
 import de.robnice.alarmstrong.core.ha.HaWebSocketClient
 import de.robnice.alarmstrong.core.ha.haHttpClient
@@ -58,5 +59,17 @@ class AppContainer(context: Context) {
                     if (url.isNotBlank() && token.isNotBlank()) haClient.connect(url, token) else haClient.disconnect()
                 }
         }
+        // Watching in the background on or off, as the settings say
+        scope.launch {
+            settings.filterNotNull()
+                .map(MonitorService::wanted)
+                .distinctUntilChanged()
+                .collect { wanted -> if (wanted) MonitorService.start(appContext) else MonitorService.stop(appContext) }
+        }
+    }
+
+    /** Starts watching if wanted; for the moment the app comes to the foreground, where Android allows it. */
+    fun startMonitorIfWanted() {
+        if (settings.value?.let(MonitorService::wanted) == true) MonitorService.start(appContext)
     }
 }

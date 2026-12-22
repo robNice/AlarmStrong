@@ -103,10 +103,19 @@ class HaWebSocketClient(
         open()
     }
 
-    suspend fun request(payload: JSONObject, timeoutMillis: Long = 10_000): JSONObject {
+    /**
+     * Sends [payload] and waits for its result. [beforeSend] gets the id first: for a subscription,
+     * whose first event can arrive before the result has been handled, keep the id there.
+     */
+    suspend fun request(
+        payload: JSONObject,
+        timeoutMillis: Long = 10_000,
+        beforeSend: (Int) -> Unit = {}
+    ): JSONObject {
         val ws = synchronized(lock) { socket.takeIf { _state.value == State.Connected } }
             ?: throw HaException(HaException.NOT_CONNECTED)
         val id = nextId.getAndIncrement()
+        beforeSend(id)
         val answer = CompletableDeferred<JSONObject>()
         pending[id] = answer
         if (!ws.send(payload.put("id", id).toString())) {
@@ -125,10 +134,12 @@ class HaWebSocketClient(
         return result
     }
 
-    /** Subscribes to an event type; returns the subscription id found in the "id" of [events]. */
-    suspend fun subscribeEvents(eventType: String): Int {
-        val result = request(JSONObject().put("type", "subscribe_events").put("event_type", eventType))
-        return result.getInt("id")
+    /**
+     * Subscribes to an event type. [onId] gets the subscription id (the "id" of [events]) before the
+     * request is sent, so no event is missed.
+     */
+    suspend fun subscribeEvents(eventType: String, onId: (Int) -> Unit) {
+        request(JSONObject().put("type", "subscribe_events").put("event_type", eventType), beforeSend = onId)
     }
 
     private fun open() {

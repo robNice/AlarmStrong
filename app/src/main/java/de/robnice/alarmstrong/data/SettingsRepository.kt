@@ -34,7 +34,9 @@ data class Settings(
     /** Sound of the alarm (content uri); null = the phone's default alarm sound. */
     val alarmSound: String? = null,
     val alarmLoud: Boolean = true,
-    val alarmVibrate: Boolean = true
+    val alarmVibrate: Boolean = true,
+    /** Keep the connection open while the app is closed (foreground service), so the signals also come then. */
+    val backgroundMonitoring: Boolean = true
 ) {
     val isConnectionSet: Boolean get() = haUrl.isNotBlank() && haToken.isNotBlank()
 }
@@ -56,7 +58,8 @@ class SettingsRepository(private val context: Context, private val cipher: Secre
             alarmSignal = prefs[ALARM_SIGNAL] ?: true,
             alarmSound = prefs[ALARM_SOUND]?.takeIf { it.isNotEmpty() },
             alarmLoud = prefs[ALARM_LOUD] ?: true,
-            alarmVibrate = prefs[ALARM_VIBRATE] ?: true
+            alarmVibrate = prefs[ALARM_VIBRATE] ?: true,
+            backgroundMonitoring = prefs[BACKGROUND_MONITORING] ?: true
         )
     }
 
@@ -75,6 +78,7 @@ class SettingsRepository(private val context: Context, private val cipher: Secre
             prefs[ALARM_SOUND] = settings.alarmSound.orEmpty()
             prefs[ALARM_LOUD] = settings.alarmLoud
             prefs[ALARM_VIBRATE] = settings.alarmVibrate
+            prefs[BACKGROUND_MONITORING] = settings.backgroundMonitoring
         }
     }
 
@@ -97,6 +101,7 @@ class SettingsRepository(private val context: Context, private val cipher: Secre
         val ALARM_SOUND = stringPreferencesKey("alarm_sound")
         val ALARM_LOUD = booleanPreferencesKey("alarm_loud")
         val ALARM_VIBRATE = booleanPreferencesKey("alarm_vibrate")
+        val BACKGROUND_MONITORING = booleanPreferencesKey("background_monitoring")
         const val PANEL_SEPARATOR = "\n"
     }
 }
