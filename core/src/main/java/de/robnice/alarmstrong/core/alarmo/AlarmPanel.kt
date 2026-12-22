@@ -55,6 +55,10 @@ enum class CodeFormat(val haValue: String?) {
     }
 }
 
+/** Readable name for an entity whose real name is not known: "alarm_control_panel.living_room" -> "Living room". */
+fun nameFromEntityId(entityId: String): String =
+    entityId.substringAfter('.').replace('_', ' ').trim().replaceFirstChar { it.uppercase() }.ifEmpty { entityId }
+
 data class AlarmPanel(
     val entityId: String,
     val name: String,

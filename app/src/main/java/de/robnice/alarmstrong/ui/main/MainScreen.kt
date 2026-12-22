@@ -78,6 +78,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.robnice.alarmstrong.AppContainer
 import de.robnice.alarmstrong.R
+import de.robnice.alarmstrong.container
 import de.robnice.alarmstrong.core.alarmo.AlarmPanel
 import de.robnice.alarmstrong.core.alarmo.AlarmState
 import de.robnice.alarmstrong.core.ha.HaWebSocketClient
@@ -138,7 +139,7 @@ fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings
                                 Spacer(Modifier.width(8.dp))
                             }
                             Text(
-                                panels[currentPanelId]?.name ?: currentPanelId,
+                                panelTitle(currentPanelId, panels[currentPanelId]),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -363,7 +364,7 @@ private fun PageDots(pages: List<PageDot>, current: Int, onSelect: (Int) -> Unit
             val description = if (page.panelId == null) {
                 stringResource(R.string.page_overview) + ", " + position
             } else {
-                listOf(page.panel?.name ?: page.panelId, stateText(page.panel, state), position).joinToString()
+                listOf(panelTitle(page.panelId, page.panel), stateText(page.panel, state), position).joinToString()
             }
             Box(
                 Modifier
@@ -472,6 +473,11 @@ private fun ConnectionLine(state: HaWebSocketClient.State) {
     )
 }
 
+/** The name of a panel, also before its state has arrived. */
+@Composable
+private fun panelTitle(entityId: String, panel: AlarmPanel?): String =
+    panel?.name ?: LocalContext.current.container.panelName(entityId)
+
 @Composable
 private fun PanelCard(
     entityId: String,
@@ -492,7 +498,7 @@ private fun PanelCard(
                     Icon(icon.image, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     Spacer(Modifier.width(12.dp))
                 }
-                Text(panel?.name ?: entityId, style = MaterialTheme.typography.titleLarge)
+                Text(panelTitle(entityId, panel), style = MaterialTheme.typography.titleLarge)
             }
             val state = panel?.state ?: AlarmState.UNKNOWN
             Row(verticalAlignment = Alignment.CenterVertically) {

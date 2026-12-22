@@ -34,6 +34,8 @@ STYLE = """
                 linear-gradient(165deg, #1D4A61 0%, #123044 45%, #070F17 100%); }
   .phone { position: absolute; background: #05080c; box-shadow: 0 40px 80px rgba(0,0,0,0.55), inset 0 0 0 3px #3a5566; }
   .phone img { display: block; width: 100%; }
+  :lang(ja) { word-break: auto-phrase; }
+  :lang(ko) { word-break: keep-all; }
 """
 PHONE_PAGE = """<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><style>{style}
   .caption {{ position: absolute; left: 70px; right: 70px; top: 60px; height: 330px; display: flex;
@@ -41,19 +43,19 @@ PHONE_PAGE = """<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><
     line-height: 1.18; text-wrap: balance; }}
   .phone {{ left: 210px; top: 430px; width: 632px; padding: 14px; border-radius: 66px; }}
   .phone img {{ border-radius: 52px; }}
-</style></head><body><div class="caption"><div>{caption}</div></div>
+</style></head><body><div class="caption"><div dir="auto">{caption}</div></div>
 <div class="phone"><img src="{shot}"></div></body></html>"""
 FEATURE_PAGE = """<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><style>{style}
   .icon {{ position: absolute; left: 64px; top: 62px; width: 136px; height: 136px; border-radius: 32px;
     box-shadow: 0 0 0 2px rgba(0,230,210,0.45), 0 14px 30px rgba(0,0,0,0.4); }}
   .word {{ position: absolute; left: 64px; top: 236px; width: 540px; height: 92px; }}
   .tagline {{ position: absolute; left: 64px; top: 350px; width: 560px; font-size: 30px; font-weight: 600;
-    line-height: 1.25; color: #D5E6EC; text-wrap: balance; }}
+    line-height: 1.25; color: #D5E6EC; text-align: left; text-wrap: balance; }}
   .phone {{ left: 712px; top: 34px; width: 280px; padding: 8px; border-radius: 34px; transform: rotate(8deg);
     transform-origin: top left; }}
   .phone img {{ border-radius: 27px; }}
 </style></head><body><img class="icon" src="{icon}"><img class="word" src="{word}">
-<div class="tagline">{tagline}</div><div class="phone"><img src="{shot}"></div></body></html>"""
+<div class="tagline" dir="auto">{tagline}</div><div class="phone"><img src="{shot}"></div></body></html>"""
 
 
 def find_browser():

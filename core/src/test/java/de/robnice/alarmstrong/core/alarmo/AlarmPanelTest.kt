@@ -9,6 +9,13 @@ import org.junit.Test
 
 class AlarmPanelTest {
 
+    @Test
+    fun namesFromEntityIds() {
+        assertEquals("Living room", nameFromEntityId("alarm_control_panel.living_room"))
+        assertEquals("Keller", nameFromEntityId("alarm_control_panel.keller"))
+        assertEquals("alarm_control_panel.", nameFromEntityId("alarm_control_panel."))
+    }
+
     private val alarmoState = JSONObject(
         """
         {

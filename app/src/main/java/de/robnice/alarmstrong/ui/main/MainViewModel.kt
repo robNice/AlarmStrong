@@ -306,9 +306,7 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
         }
     }
 
-    private fun panelName(entityId: String): String =
-        panels.value[entityId]?.name ?: entityId
-
+    private fun panelName(entityId: String): String = container.panelName(entityId)
 
     private companion object {
         const val MASTER_SETTLE_MILLIS = 1_500L

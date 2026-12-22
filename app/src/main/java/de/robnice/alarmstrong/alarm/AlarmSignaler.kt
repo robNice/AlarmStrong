@@ -223,16 +223,17 @@ class AlarmSignaler(
 
         fun names(shown: Map<String, PanelSignal>) =
             shown.keys.joinToString(", ") { id -> current?.panelNames?.get(id) ?: panels[id]?.name ?: id }
+        val texts = context.localized()
         if (alarms.isNotEmpty()) {
             val builder = notificationBuilder()
-                .setContentTitle(context.getString(R.string.alarm_notification_title, names(alarms)))
-                .setContentText(context.getString(R.string.alarm_notification_text))
+                .setContentTitle(texts.getString(R.string.alarm_notification_title, names(alarms)))
+                .setContentText(texts.getString(R.string.alarm_notification_text))
             if (current?.alarmFullScreen == true) builder.setFullScreenIntent(activityIntent(AlarmActivity::class.java), true)
             manager.notify(ALARM_NOTIFICATION_ID, builder.build())
         } else {
             val builder = notificationBuilder()
-                .setContentTitle(context.getString(R.string.entry_warning_notification_title, names(delays)))
-                .setContentText(context.getString(R.string.entry_warning_notification_text))
+                .setContentTitle(texts.getString(R.string.entry_warning_notification_title, names(delays)))
+                .setContentText(texts.getString(R.string.entry_warning_notification_text))
             delays.values.mapNotNull { it.endMillis }.minOrNull()?.let { end ->
                 builder.setWhen(end).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true)
             }
@@ -257,7 +258,7 @@ class AlarmSignaler(
     private fun createChannel() {
         val channel = NotificationChannel(
             CHANNEL_ID,
-            context.getString(R.string.signal_channel),
+            context.localized().getString(R.string.signal_channel),
             NotificationManager.IMPORTANCE_HIGH
         ).apply {
             // The app plays the sound itself (with the chosen tone and volume rules)

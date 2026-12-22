@@ -127,7 +127,7 @@ class AlarmActivity : ComponentActivity() {
                     )
                     if (alarms.isNotEmpty()) {
                         Text(
-                            alarms.keys.joinToString(", ") { panels[it]?.name ?: it },
+                            alarms.keys.joinToString(", ") { panels[it]?.name ?: container.panelName(it) },
                             style = MaterialTheme.typography.headlineSmall,
                             textAlign = TextAlign.Center
                         )
@@ -155,7 +155,7 @@ class AlarmActivity : ComponentActivity() {
                                 ),
                                 modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
                             ) {
-                                Text(stringResource(R.string.alarm_screen_disarm, panels[id]?.name ?: id), textAlign = TextAlign.Center)
+                                Text(stringResource(R.string.alarm_screen_disarm, panels[id]?.name ?: container.panelName(id)), textAlign = TextAlign.Center)
                             }
                         }
                     }

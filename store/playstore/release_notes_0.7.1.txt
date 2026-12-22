@@ -1,0 +1,168 @@
+<en-US>
+First version on Google Play:
+• See, arm and disarm all your Alarmo panels
+• Warning during the entry delay and ringing when the alarm goes off, also in silent mode
+• Sensors and events of the last 7 days for each panel
+• Encrypted configuration file to set up more devices
+• Help with screenshots, 21 languages
+</en-US>
+<de-DE>
+Erste Version bei Google Play:
+• Alle Alarmo-Panels sehen, scharf schalten und entschärfen
+• Warnung bei Eingangsverzögerung und Klingeln bei Alarm, auch im Lautlos-Modus
+• Sensoren und Ereignisse der letzten 7 Tage zu jedem Panel
+• Verschlüsselte Konfigurationsdatei, um weitere Geräte einzurichten
+• Hilfe mit Screenshots, 21 Sprachen
+</de-DE>
+<fr-FR>
+Première version sur Google Play :
+• Voir, armer et désarmer tous vos panneaux Alarmo
+• Avertissement pendant le délai d'entrée et sonnerie en cas d'alarme, même en mode silencieux
+• Capteurs et événements des 7 derniers jours pour chaque panneau
+• Fichier de configuration chiffré pour configurer d'autres appareils
+• Aide avec captures d'écran, 21 langues
+</fr-FR>
+<es-ES>
+Primera versión en Google Play:
+• Ver, armar y desarmar todos tus paneles de Alarmo
+• Aviso durante el retardo de entrada y sonido cuando salta la alarma, también en modo silencio
+• Sensores y eventos de los últimos 7 días de cada panel
+• Archivo de configuración cifrado para configurar más dispositivos
+• Ayuda con capturas de pantalla, 21 idiomas
+</es-ES>
+<it-IT>
+Prima versione su Google Play:
+• Vedere, inserire e disinserire tutti i pannelli di Alarmo
+• Avviso durante il ritardo d'ingresso e suoneria quando scatta l'allarme, anche in modalità silenziosa
+• Sensori ed eventi degli ultimi 7 giorni per ogni pannello
+• File di configurazione cifrato per configurare altri dispositivi
+• Guida con schermate, 21 lingue
+</it-IT>
+<pt-PT>
+Primeira versão no Google Play:
+• Ver, armar e desarmar todos os seus painéis do Alarmo
+• Aviso durante o atraso de entrada e toque quando o alarme dispara, também no modo silencioso
+• Sensores e eventos dos últimos 7 dias de cada painel
+• Ficheiro de configuração encriptado para configurar mais dispositivos
+• Ajuda com capturas de ecrã, 21 idiomas
+</pt-PT>
+<pt-BR>
+Primeira versão no Google Play:
+• Ver, armar e desarmar todos os seus painéis do Alarmo
+• Aviso durante o atraso de entrada e toque quando o alarme dispara, também no modo silencioso
+• Sensores e eventos dos últimos 7 dias de cada painel
+• Arquivo de configuração criptografado para configurar mais dispositivos
+• Ajuda com capturas de tela, 21 idiomas
+</pt-BR>
+<nl-NL>
+Eerste versie op Google Play:
+• Al je Alarmo-panelen zien, inschakelen en uitschakelen
+• Waarschuwing tijdens de inloopvertraging en geluid als het alarm afgaat, ook in de stille modus
+• Sensoren en gebeurtenissen van de laatste 7 dagen per paneel
+• Versleuteld configuratiebestand om meer apparaten in te stellen
+• Hulp met schermafbeeldingen, 21 talen
+</nl-NL>
+<da-DK>
+Første version på Google Play:
+• Se, tilkobl og frakobl alle dine Alarmo-paneler
+• Advarsel under indgangsforsinkelsen og ringetone, når alarmen går, også på lydløs
+• Sensorer og hændelser fra de seneste 7 dage for hvert panel
+• Krypteret konfigurationsfil til at sætte flere enheder op
+• Hjælp med skærmbilleder, 21 sprog
+</da-DK>
+<no-NO>
+Første versjon på Google Play:
+• Se, koble til og koble fra alle Alarmo-panelene dine
+• Varsel under inngangsforsinkelsen og ringing når alarmen går, også i lydløs modus
+• Sensorer og hendelser fra de siste 7 dagene for hvert panel
+• Kryptert konfigurasjonsfil for å sette opp flere enheter
+• Hjelp med skjermbilder, 21 språk
+</no-NO>
+<sv-SE>
+Första versionen på Google Play:
+• Se, koppla till och koppla från alla dina Alarmo-paneler
+• Varning under inpasseringsfördröjningen och ringsignal när larmet går, även i ljudlöst läge
+• Sensorer och händelser från de senaste 7 dagarna för varje panel
+• Krypterad konfigurationsfil för att ställa in fler enheter
+• Hjälp med skärmbilder, 21 språk
+</sv-SE>
+<fi-FI>
+Ensimmäinen versio Google Playssa:
+• Näe, viritä ja poista kaikkien Alarmo-paneelien viritys
+• Varoitus sisääntuloviiveen aikana ja soitto hälytyksen lauetessa, myös äänettömässä tilassa
+• Jokaisen paneelin anturit ja viimeisten 7 päivän tapahtumat
+• Salattu määritystiedosto muiden laitteiden käyttöönottoon
+• Ohje kuvakaappauksineen, 21 kieltä
+</fi-FI>
+<is-IS>
+Fyrsta útgáfan á Google Play:
+• Sjáðu öll Alarmo-stjórnborðin þín, settu þau á vörð og taktu af verði
+• Viðvörun við inngangstöf og hringing þegar viðvörun fer í gang, líka í hljóðlausri stillingu
+• Skynjarar og atburðir síðustu 7 daga fyrir hvert stjórnborð
+• Dulkóðuð uppsetningarskrá til að setja upp fleiri tæki
+• Hjálp með skjámyndum, 21 tungumál
+</is-IS>
+<pl-PL>
+Pierwsza wersja w Google Play:
+• Podgląd, uzbrajanie i rozbrajanie wszystkich paneli Alarmo
+• Ostrzeżenie podczas opóźnienia wejścia i dzwonienie po wyzwoleniu alarmu, także w trybie cichym
+• Czujniki i zdarzenia z ostatnich 7 dni dla każdego panelu
+• Zaszyfrowany plik konfiguracji do skonfigurowania kolejnych urządzeń
+• Pomoc ze zrzutami ekranu, 21 języków
+</pl-PL>
+<tr-TR>
+Google Play'deki ilk sürüm:
+• Tüm Alarmo panellerinizi görün, kurun ve devre dışı bırakın
+• Giriş gecikmesinde uyarı ve alarm tetiklendiğinde zil sesi, sessiz modda da
+• Her panel için sensörler ve son 7 günün olayları
+• Diğer cihazları ayarlamak için şifrelenmiş yapılandırma dosyası
+• Ekran görüntülü yardım, 21 dil
+</tr-TR>
+<el-GR>
+Πρώτη έκδοση στο Google Play:
+• Προβολή, όπλιση και αφόπλιση όλων των πινάκων Alarmo
+• Προειδοποίηση στην καθυστέρηση εισόδου και κουδούνισμα στον συναγερμό, και στην αθόρυβη λειτουργία
+• Αισθητήρες και συμβάντα των τελευταίων 7 ημερών για κάθε πίνακα
+• Κρυπτογραφημένο αρχείο διαμόρφωσης για τη ρύθμιση περισσότερων συσκευών
+• Βοήθεια με στιγμιότυπα οθόνης, 21 γλώσσες
+</el-GR>
+<ru-RU>
+Первая версия в Google Play:
+• Просмотр, постановка на охрану и снятие с охраны всех панелей Alarmo
+• Предупреждение при задержке на вход и звонок при тревоге, также в беззвучном режиме
+• Датчики и события за последние 7 дней для каждой панели
+• Зашифрованный файл конфигурации для настройки других устройств
+• Справка со снимками экрана, 21 язык
+</ru-RU>
+<uk>
+Перша версія в Google Play:
+• Перегляд, постановка на охорону та зняття з охорони всіх панелей Alarmo
+• Попередження під час затримки на вхід і дзвінок у разі тривоги, також у беззвучному режимі
+• Датчики та події за останні 7 днів для кожної панелі
+• Зашифрований файл конфігурації для налаштування інших пристроїв
+• Довідка зі знімками екрана, 21 мова
+</uk>
+<ja-JP>
+Google Playでの最初のバージョン：
+• すべてのAlarmoパネルの確認、警戒の開始と解除
+• 入室猶予時間中の警告と警報時の鳴動（マナーモード中も可）
+• パネルごとのセンサーと過去7日間のイベント
+• ほかの端末を設定するための暗号化された設定ファイル
+• スクリーンショット付きのヘルプ、21言語
+</ja-JP>
+<ko-KR>
+Google Play 첫 번째 버전:
+• 모든 Alarmo 패널 확인, 경비 설정 및 해제
+• 입실 지연 중 경고 및 경보 발생 시 벨 울림, 무음 모드에서도 가능
+• 패널별 센서와 최근 7일간의 이벤트
+• 다른 기기를 설정할 수 있는 암호화된 구성 파일
+• 스크린샷 도움말, 21개 언어
+</ko-KR>
+<ar>
+الإصدار الأول على Google Play:
+• عرض جميع لوحات Alarmo وتفعيلها وإلغاء تفعيلها
+• تحذير أثناء مهلة الدخول ورنين عند انطلاق الإنذار، حتى في الوضع الصامت
+• المستشعرات وأحداث آخر 7 أيام لكل لوحة
+• ملف تهيئة مشفّر لإعداد أجهزة أخرى
+• مساعدة مع لقطات شاشة، 21 لغة
+</ar>

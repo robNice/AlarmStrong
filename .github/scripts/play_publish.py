@@ -204,7 +204,7 @@ def write_output(name: str, value: str):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["check", "publish", "pull"])
+    parser.add_argument("command", choices=["check", "publish", "pull", "listing"])
     parser.add_argument("--package", required=True)
     parser.add_argument("--version-code", type=int)
     parser.add_argument("--version-name")
@@ -220,14 +220,23 @@ def main():
     parser.add_argument("--sync-listing", action="store_true")
     args = parser.parse_args()
 
-    if args.command == "publish":
-        check_privacy(args.store_dir, args.sync_listing)
+    if args.command in ("publish", "listing"):
+        check_privacy(args.store_dir, args.sync_listing or args.command == "listing")
 
     publisher = PlayPublisher(args.package, os.environ["PLAY_SERVICE_ACCOUNT_JSON"])
 
     if args.command == "pull":
         pull_store(publisher, args.store_dir)
         publisher.abort()
+        return
+
+    if args.command == "listing":
+        sync_store(publisher, args.store_dir)
+        if publisher.commit():
+            print("Store listing sent")
+        else:
+            print("::warning::Store listing saved, not sent for review yet: "
+                  "send the changes in the Play Console under Publishing overview")
         return
 
     if args.command == "check":

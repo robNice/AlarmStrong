@@ -1,0 +1,14 @@
+{
+  "title": "Alarmstrong para Alarmo",
+  "short_description": "O seu alarme Alarmo do Home Assistant: controle-o e receba avisos",
+  "full_description": "O Alarmstrong leva o seu sistema de alarme Alarmo do Home Assistant para o telemóvel: ver o estado, armar, desarmar e ser avisado de um atraso de entrada ou de um alarme. A aplicação comunica diretamente com o seu Home Assistant.\n\nTUDO À VISTA\n• Todos os painéis do Alarmo numa vista geral: o mestre e cada uma das áreas\n• O estado num relance: verde para desarmado, azul para armado, laranja para um atraso, vermelho para um alarme\n• Os sensores de cada painel com o seu estado e os eventos dos últimos 7 dias\n• Nomes, ícones e ordem dos painéis à sua escolha\n\nARMAR E DESARMAR\n• Todos os modos que configurou no Alarmo: Em casa, Ausente, Noite, Férias, Outro\n• Um teclado quando o Alarmo pede um código\n• As janelas e portas abertas são indicadas, e pode optar por armar mesmo assim\n\nAVISOS\n• Aviso com contagem decrescente durante o atraso de entrada\n• Toque quando o alarme dispara, em ecrã inteiro sobre o ecrã de bloqueio, se quiser\n• Sons diferentes para aviso e alarme, também no modo silencioso, se quiser\n• Vigilância em segundo plano, mesmo com a aplicação fechada\n\nCONFIGURAÇÃO\n• Introduza o endereço e o token, teste a ligação, escolha os painéis\n• Ficheiro de configuração encriptado para configurar mais dispositivos\n• Ajuda com capturas de ecrã na aplicação\n• Tema claro e escuro, 21 idiomas\n\nPRIVACIDADE\nSem conta, sem publicidade, sem ferramentas de análise. O token é guardado encriptado no dispositivo e os códigos do alarme nunca são guardados. Com endereços http://, a aplicação avisa antes de o token ser enviado sem encriptação. O Alarmstrong é de código aberto (licença MIT).\nPolítica de privacidade: https://github.com/robNice/AlarmStrong/blob/main/docs/privacy/pt.md\n\nREQUISITOS\nAndroid 10 ou posterior, Home Assistant com a integração Alarmo configurada e um token de acesso de longa duração. Fora de casa, o seu Home Assistant tem de estar acessível a partir do exterior.\n\nIMPORTANTE\nNão confie apenas no telemóvel: sem rede, com a bateria vazia ou com o telemóvel desligado, não chega nenhum aviso. O Alarmstrong não substitui uma sirene nem um sistema de alarme certificado.\n\nO Alarmstrong é um projeto independente e não está associado ao Home Assistant nem ao Alarmo.",
+  "feature_tagline": "O seu alarme Alarmo no telemóvel",
+  "captions": [
+    "Todos os painéis do seu alarme num relance",
+    "Sensores e eventos de cada área",
+    "Alarme em ecrã inteiro, mesmo sobre o ecrã de bloqueio",
+    "Desarme com o seu código do Alarmo",
+    "As portas e janelas abertas são indicadas",
+    "Sons e avisos à sua medida"
+  ]
+}

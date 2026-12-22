@@ -1,0 +1,14 @@
+{
+  "title": "Alarmstrong voor Alarmo",
+  "short_description": "Je Alarmo-alarmsysteem uit Home Assistant: bedienen en gewaarschuwd worden",
+  "full_description": "Alarmstrong brengt je Alarmo-alarmsysteem uit Home Assistant naar je telefoon: de status zien, inschakelen, uitschakelen en gewaarschuwd worden bij een inloopvertraging of een alarm. De app praat rechtstreeks met jouw Home Assistant.\n\nALLES IN BEELD\n• Alle Alarmo-panelen in één overzicht: de master en de afzonderlijke zones\n• De status in één oogopslag: groen voor uitgeschakeld, blauw voor ingeschakeld, oranje voor een vertraging, rood voor een alarm\n• De sensoren van elk paneel met hun status en de gebeurtenissen van de laatste 7 dagen\n• Eigen namen, pictogrammen en volgorde voor de panelen\n\nIN- EN UITSCHAKELEN\n• Alle modi die je in Alarmo hebt ingesteld: Thuis, Afwezig, Nacht, Vakantie, Eigen\n• Een toetsenblok als Alarmo om een code vraagt\n• Open ramen en deuren worden genoemd en je kunt ervoor kiezen toch in te schakelen\n\nWAARSCHUWINGEN\n• Waarschuwing met aftelling tijdens de inloopvertraging\n• Geluid als het alarm afgaat, desgewenst op volledig scherm over het vergrendelscherm\n• Aparte geluiden voor waarschuwing en alarm, desgewenst ook in de stille modus\n• Bewaking op de achtergrond, ook als de app gesloten is\n\nINSTELLEN\n• Adres en token invoeren, verbinding testen, panelen kiezen\n• Versleuteld configuratiebestand om meer apparaten in te stellen\n• Hulp met schermafbeeldingen in de app\n• Licht en donker thema, 21 talen\n\nPRIVACY\nGeen account, geen reclame, geen analysetools. Het token wordt versleuteld op het apparaat opgeslagen, alarmcodes worden nooit opgeslagen. Bij http://-adressen waarschuwt de app je voordat je token onversleuteld wordt verzonden. Alarmstrong is open source (MIT-licentie).\nPrivacybeleid: https://github.com/robNice/AlarmStrong/blob/main/docs/privacy/nl.md\n\nVEREISTEN\nAndroid 10 of nieuwer, Home Assistant met de Alarmo-integratie ingesteld en een toegangstoken met lange levensduur. Onderweg moet je Home Assistant van buitenaf bereikbaar zijn.\n\nBELANGRIJK\nVertrouw niet alleen op de telefoon: zonder netwerk, met een lege batterij of als de telefoon uit staat, komt er geen waarschuwing binnen. Alarmstrong vervangt geen sirene en geen gecertificeerd alarmsysteem.\n\nAlarmstrong is een onafhankelijk project en is niet verbonden aan Home Assistant of Alarmo.",
+  "feature_tagline": "Je Alarmo-alarmsysteem op je telefoon",
+  "captions": [
+    "Alle panelen van je alarmsysteem in één oogopslag",
+    "Sensoren en gebeurtenissen per zone",
+    "Alarm op volledig scherm, ook over het vergrendelscherm",
+    "Uitschakelen met je Alarmo-code",
+    "Open deuren en ramen worden genoemd",
+    "Geluiden en waarschuwingen zoals jij ze nodig hebt"
+  ]
+}

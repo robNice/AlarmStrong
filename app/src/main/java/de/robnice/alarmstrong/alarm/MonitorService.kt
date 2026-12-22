@@ -44,7 +44,7 @@ class MonitorService : Service() {
         super.onCreate()
         createChannel(this)
         ServiceCompat.startForeground(
-            this, NOTIFICATION_ID, notification(getString(R.string.monitor_connecting)),
+            this, NOTIFICATION_ID, notification(localized().getString(R.string.monitor_connecting)),
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                 ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
             } else {
@@ -54,14 +54,15 @@ class MonitorService : Service() {
         val container = container
         scope.launch {
             combine(container.alarmo.panels, container.settings, container.haClient.state) { panels, settings, state ->
+                val texts = localized()
                 when (state) {
                     HaWebSocketClient.State.Connected -> settings?.panels.orEmpty().joinToString(" · ") { id ->
-                        val name = settings?.panelNames?.get(id) ?: panels[id]?.name ?: id
+                        val name = container.panelName(id)
                         val panelState = panels[id]?.state
-                        if (panelState == null) name else "$name: ${getString(stateLabel(panelState))}"
+                        if (panelState == null) name else "$name: ${texts.getString(stateLabel(panelState))}"
                     }
-                    HaWebSocketClient.State.AuthFailed -> getString(R.string.monitor_auth_failed)
-                    else -> getString(R.string.monitor_connecting)
+                    HaWebSocketClient.State.AuthFailed -> texts.getString(R.string.monitor_auth_failed)
+                    else -> texts.getString(R.string.monitor_connecting)
                 }
             }.collect { text ->
                 getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, notification(text))
@@ -84,6 +85,8 @@ class MonitorService : Service() {
     override fun onDestroy() {
         networkCallback?.let { runCatching { getSystemService(ConnectivityManager::class.java).unregisterNetworkCallback(it) } }
         scope.cancel()
+        // Android removes the notification when the service is stopped, but an update may still have posted it again
+        getSystemService(NotificationManager::class.java).cancel(NOTIFICATION_ID)
         super.onDestroy()
     }
 
@@ -91,7 +94,7 @@ class MonitorService : Service() {
 
     private fun notification(text: String) = NotificationCompat.Builder(this, CHANNEL_ID)
         .setSmallIcon(R.drawable.ic_notification)
-        .setContentTitle(getString(R.string.monitor_title))
+        .setContentTitle(localized().getString(R.string.monitor_title))
         .setContentText(text)
         .setStyle(NotificationCompat.BigTextStyle().bigText(text))
         .setOngoing(true)
@@ -139,7 +142,7 @@ class MonitorService : Service() {
         private fun createChannel(context: Context) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                context.getString(R.string.monitor_channel),
+                context.localized().getString(R.string.monitor_channel),
                 NotificationManager.IMPORTANCE_LOW
             ).apply { setShowBadge(false) }
             context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)

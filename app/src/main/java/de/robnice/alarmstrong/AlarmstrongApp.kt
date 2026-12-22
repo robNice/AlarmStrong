@@ -2,9 +2,11 @@ package de.robnice.alarmstrong
 
 import android.app.Application
 import android.content.Context
+import androidx.core.content.edit
 import de.robnice.alarmstrong.alarm.AlarmSignaler
 import de.robnice.alarmstrong.alarm.MonitorService
 import de.robnice.alarmstrong.core.alarmo.AlarmoRepository
+import de.robnice.alarmstrong.core.alarmo.nameFromEntityId
 import de.robnice.alarmstrong.core.ha.HaWebSocketClient
 import de.robnice.alarmstrong.core.ha.haHttpClient
 import de.robnice.alarmstrong.data.Settings
@@ -62,6 +64,15 @@ class AppContainer(context: Context) {
                     if (url.isNotBlank() && token.isNotBlank()) haClient.connect(url, token) else haClient.disconnect()
                 }
         }
+        // Remembers the names, so that they are there at the next start before the connection is
+        scope.launch {
+            alarmo.panels
+                .map { panels -> panels.mapValues { it.value.name } }
+                .distinctUntilChanged()
+                .collect { names ->
+                    if (names.isNotEmpty()) uiPrefs.edit { names.forEach { (id, name) -> putString(LAST_NAME + id, name) } }
+                }
+        }
         // Watching in the background on or off, as the settings say
         scope.launch {
             settings.filterNotNull()
@@ -71,8 +82,22 @@ class AppContainer(context: Context) {
         }
     }
 
+    /**
+     * Name of a panel, also while its state is not known: the user's own name, the one from Home
+     * Assistant, the last one seen there, or one made from the entity id.
+     */
+    fun panelName(id: String): String =
+        settings.value?.panelNames?.get(id)
+            ?: alarmo.panels.value[id]?.name
+            ?: uiPrefs.getString(LAST_NAME + id, null)
+            ?: nameFromEntityId(id)
+
     /** Starts watching if wanted; for the moment the app comes to the foreground, where Android allows it. */
     fun startMonitorIfWanted() {
         if (settings.value?.let(MonitorService::wanted) == true) MonitorService.start(appContext)
+    }
+
+    private companion object {
+        const val LAST_NAME = "panel_name_"
     }
 }
