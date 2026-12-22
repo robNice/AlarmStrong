@@ -1,5 +1,7 @@
 package de.robnice.alarmstrong.ui.main
 
+import kotlinx.coroutines.delay
+import de.robnice.alarmstrong.core.alarmo.AlarmState
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import de.robnice.alarmstrong.AppContainer
@@ -45,6 +47,19 @@ data class OpenSensors(
 )
 
 /** History of a detail page: [entries] null while loading. */
+/**
+ * A panel was disarmed, but Alarmo's master panel is still triggered (or in its entry delay): Alarmo
+ * keeps the master's state while areas differ, until the master itself is disarmed or no area is
+ * armed any more. [code] is the code just used, kept only for this question.
+ */
+data class MasterStillActive(
+    val masterId: String,
+    val masterName: String,
+    val masterState: AlarmState,
+    val disarmedName: String,
+    val code: String?
+)
+
 data class PanelHistory(val entries: List<HistoryEntry>?, val failed: Boolean = false)
 
 sealed interface UserMessage {
@@ -72,6 +87,9 @@ class MainViewModel(container: AppContainer) : ViewModel() {
     val openSensors: StateFlow<OpenSensors?> = _openSensors.asStateFlow()
 
     /** Entity id of the panel whose command is on its way. */
+    private val _masterStillActive = MutableStateFlow<MasterStillActive?>(null)
+    val masterStillActive: StateFlow<MasterStillActive?> = _masterStillActive.asStateFlow()
+
     private val _busy = MutableStateFlow<String?>(null)
     val busy: StateFlow<String?> = _busy.asStateFlow()
 
@@ -211,13 +229,53 @@ class MainViewModel(container: AppContainer) : ViewModel() {
         _openSensors.value = null
     }
 
+    /** After disarming an area: asks to disarm the master too if it stays triggered or pending. */
+    private fun checkMaster(disarmedId: String, code: String?) {
+        val masterId = alarmo.masterPanelId ?: return
+        if (masterId == disarmedId) return
+        val alarming = setOf(AlarmState.TRIGGERED, AlarmState.PENDING)
+        if (panels.value[masterId]?.state !in alarming) return
+        viewModelScope.launch {
+            // Alarmo updates the master right after the area: wait for that before asking
+            delay(MASTER_SETTLE_MILLIS)
+            val master = panels.value[masterId] ?: return@launch
+            if (master.state in alarming && panels.value[disarmedId]?.state == AlarmState.DISARMED) {
+                _masterStillActive.value = MasterStillActive(
+                    masterId = masterId,
+                    masterName = master.name,
+                    masterState = master.state,
+                    disarmedName = panelName(disarmedId),
+                    code = code
+                )
+            }
+        }
+    }
+
+    fun disarmMaster() {
+        val master = _masterStillActive.value ?: return
+        _masterStillActive.value = null
+        // The same code as just now; if Alarmo wants another one, the keypad asks for it
+        if (master.code != null || panels.value[master.masterId]?.codeNeededToDisarm != true) {
+            run(master.masterId) { alarmo.disarm(master.masterId, master.code) }
+        } else {
+            request(PanelAction.Disarm(master.masterId))
+        }
+    }
+
+    fun dismissMaster() {
+        _masterStillActive.value = null
+    }
+
     private fun execute(action: PanelAction, code: String?) {
         when (action) {
             is PanelAction.Arm -> {
                 lastArm = Triple(action.entityId, action.mode, code)
                 run(action.entityId) { alarmo.arm(action.entityId, action.mode, code) }
             }
-            is PanelAction.Disarm -> run(action.entityId) { alarmo.disarm(action.entityId, code) }
+            is PanelAction.Disarm -> run(action.entityId) {
+                alarmo.disarm(action.entityId, code)
+                checkMaster(action.entityId, code)
+            }
         }
     }
 
@@ -248,6 +306,7 @@ class MainViewModel(container: AppContainer) : ViewModel() {
 
 
     private companion object {
+        const val MASTER_SETTLE_MILLIS = 1_500L
         const val HISTORY_LIMIT = 30
     }
 }

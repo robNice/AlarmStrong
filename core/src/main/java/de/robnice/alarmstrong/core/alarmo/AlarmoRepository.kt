@@ -155,6 +155,10 @@ class AlarmoRepository(
         emptyMap()
     }
 
+    /** Alarmo's master panel (area 0, covering all areas), if Alarmo told the areas. */
+    val masterPanelId: String?
+        get() = panelAreas.entries.firstOrNull { it.value == null }?.key
+
     /**
      * Sensors watched by a panel: those of its area, all for the master panel.
      * If Alarmo does not tell the areas, all sensors are shown.

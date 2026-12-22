@@ -203,4 +203,11 @@
     <string name="overview_summary_all_armed">All armed</string>
     <string name="overview_summary_none_armed">All disarmed</string>
     <string name="overview_summary_armed">%1$d of %2$d armed</string>
+
+    <!-- Master still triggered after disarming an area -->
+    <string name="master_active_title">Master alarm still running</string>
+    <string name="master_active_message">%1$s is disarmed, but the Alarmo master “%2$s” is still at “%3$s”. Alarmo keeps it that way as long as another area is armed. Disarming the master disarms all areas.</string>
+    <string name="master_active_disarm">Disarm %1$s</string>
+    <string name="master_active_later">Not now</string>
+    <string name="detail_target_mode">Mode: %1$s</string>
 </resources>

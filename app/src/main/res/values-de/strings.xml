@@ -200,4 +200,11 @@
     <string name="overview_summary_all_armed">Alle scharf</string>
     <string name="overview_summary_none_armed">Alle unscharf</string>
     <string name="overview_summary_armed">%1$d von %2$d scharf</string>
+
+    <!-- Master still triggered after disarming an area -->
+    <string name="master_active_title">Master-Alarm läuft weiter</string>
+    <string name="master_active_message">%1$s ist entschärft, aber der Alarmo-Master „%2$s“ steht noch auf „%3$s“. Alarmo behält das bei, solange ein anderer Bereich scharf ist. Den Master zu entschärfen, entschärft alle Bereiche.</string>
+    <string name="master_active_disarm">%1$s entschärfen</string>
+    <string name="master_active_later">Nicht jetzt</string>
+    <string name="detail_target_mode">Modus: %1$s</string>
 </resources>

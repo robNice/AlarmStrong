@@ -92,6 +92,7 @@ fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val codeRequest by viewModel.codeRequest.collectAsStateWithLifecycle()
     val openSensors by viewModel.openSensors.collectAsStateWithLifecycle()
+    val masterStillActive by viewModel.masterStillActive.collectAsStateWithLifecycle()
     val sensors by viewModel.sensors.collectAsStateWithLifecycle()
     val history by viewModel.history.collectAsStateWithLifecycle()
     val panelsLoaded by viewModel.panelsLoaded.collectAsStateWithLifecycle()
@@ -218,6 +219,31 @@ fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings
 
     codeRequest?.let { request ->
         CodeEntrySheet(request, onSubmit = viewModel::submitCode, onDismiss = viewModel::cancelCode)
+    }
+
+    masterStillActive?.let { master ->
+        AlertDialog(
+            onDismissRequest = viewModel::dismissMaster,
+            title = { Text(stringResource(R.string.master_active_title)) },
+            text = {
+                Text(
+                    stringResource(
+                        R.string.master_active_message,
+                        master.disarmedName,
+                        master.masterName,
+                        stringResource(stateLabel(master.masterState))
+                    )
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = viewModel::disarmMaster) {
+                    Text(stringResource(R.string.master_active_disarm, master.masterName))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = viewModel::dismissMaster) { Text(stringResource(R.string.master_active_later)) }
+            }
+        )
     }
 
     openSensors?.let { open ->
@@ -411,7 +437,17 @@ private fun PanelCard(
                         .background(stateColor(state), CircleShape)
                 )
                 Spacer(Modifier.width(10.dp))
-                Text(stateText(panel, state), style = MaterialTheme.typography.bodyLarge)
+                Text(stateText(panel, state), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f, fill = false))
+                if (state == AlarmState.ARMING && panel != null) {
+                    val remaining = rememberRemainingSeconds(panel, loadCountdown)
+                    if (remaining != null && remaining > 0) {
+                        Text(
+                            " · " + formatSeconds(remaining),
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
                 if (busy) {
                     Spacer(Modifier.width(12.dp))
                     CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)

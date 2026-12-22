@@ -17,7 +17,11 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.material3.IconButton
 import de.robnice.alarmstrong.alarm.PanelSignal
@@ -60,7 +64,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import de.robnice.alarmstrong.R
 import de.robnice.alarmstrong.core.alarmo.AlarmPanel
@@ -187,7 +190,22 @@ private fun StateHeader(panel: AlarmPanel, busy: Boolean, remaining: Double?) {
             Icon(stateIcon(state), contentDescription = null, modifier = Modifier.size(48.dp))
             Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f)) {
-                Text(stateText(panel, state), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+                // One line: long words like "Eingangsverzögerung" are set smaller instead of being broken
+                val title = MaterialTheme.typography.headlineSmall
+                BasicText(
+                    stringResource(stateLabel(state)),
+                    style = title.copy(color = Color.White, fontWeight = FontWeight.SemiBold),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    autoSize = TextAutoSize.StepBased(minFontSize = 16.sp, maxFontSize = title.fontSize)
+                )
+                val target = panel.armMode
+                if (state == AlarmState.ARMING && target != null) {
+                    Text(
+                        stringResource(R.string.detail_target_mode, stringResource(modeLabel(target))),
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                }
                 if (remaining != null && remaining > 0 && state == AlarmState.ARMING) {
                     Text(
                         stringResource(R.string.detail_countdown, formatSeconds(remaining)),
