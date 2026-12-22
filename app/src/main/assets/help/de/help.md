@@ -66,7 +66,7 @@ Löst ein Bereich aus, löst auch der Alarmo-Master aus. Entschärfst du nur den
 ![Alarm im Vollbild](alarm.webp)
 
 - Betritt jemand das Haus, ohne zu entschärfen, startet die Eingangsverzögerung. Das Handy warnt mit Ton, Vibration und Countdown.
-- Löst der Alarm aus, klingelt das Handy mit einem eigenen Ton und zeigt den Alarm auf Wunsch über dem Sperrbildschirm.
+- Löst der Alarm aus, klingelt das Handy mit einem eigenen Ton und zeigt den Alarm auf Wunsch über dem Sperrbildschirm. Das geht auch schon bei der Eingangsverzögerung, mit Countdown.
 - Den Ton kannst du am Handy ausschalten. Die Alarmanlage zu Hause läuft weiter, bis du entschärfst.
 
 ### Töne und Verhalten
@@ -75,7 +75,7 @@ Löst ein Bereich aus, löst auch der Alarmo-Master aus. Entschärfst du nur den
 
 - Warnung und Alarm haben je einen eigenen Ton, den du auswählen und testen kannst.
 - „Auch im Lautlos-Modus“ spielt den Ton über die Wecker-Lautstärke. Im Modus „Nicht stören“ müssen dafür Wecker erlaubt sein.
-- „Über dem Sperrbildschirm anzeigen“ schaltet bei einem Alarm den Bildschirm ein.
+- „Über dem Sperrbildschirm anzeigen“ schaltet bei Eingangsverzögerung oder Alarm den Bildschirm ein, für beides getrennt einstellbar.
 
 ### Im Hintergrund überwachen
 

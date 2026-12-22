@@ -204,7 +204,7 @@ class AlarmSignaler(
     }
 
     /**
-     * Entry delay and alarm have their own notifications: Android opens the full-screen alarm only
+     * Entry delay and alarm have their own notifications: Android opens the full-screen view only
      * for a newly posted notification, not when a shown one (the entry delay) changes.
      */
     @Synchronized
@@ -237,6 +237,7 @@ class AlarmSignaler(
             delays.values.mapNotNull { it.endMillis }.minOrNull()?.let { end ->
                 builder.setWhen(end).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true)
             }
+            if (current?.entryWarningFullScreen == true) builder.setFullScreenIntent(activityIntent(AlarmActivity::class.java), true)
             manager.notify(ENTRY_NOTIFICATION_ID, builder.build())
         }
     }

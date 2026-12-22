@@ -32,6 +32,8 @@ data class Settings(
     /** Play the warning on the alarm channel, so it is heard in silent mode too. */
     val entryWarningLoud: Boolean = true,
     val entryWarningVibrate: Boolean = true,
+    /** Show the entry delay full screen while the phone is locked or its screen is off. */
+    val entryWarningFullScreen: Boolean = true,
     /** Ring on the phone when the alarm goes off (state "triggered"). */
     val alarmSignal: Boolean = true,
     /** Sound of the alarm (content uri); null = the phone's default alarm sound. */
@@ -65,6 +67,7 @@ class SettingsRepository(private val context: Context, private val cipher: Secre
             entryWarningSound = prefs[ENTRY_WARNING_SOUND]?.takeIf { it.isNotEmpty() },
             entryWarningLoud = prefs[ENTRY_WARNING_LOUD] ?: true,
             entryWarningVibrate = prefs[ENTRY_WARNING_VIBRATE] ?: true,
+            entryWarningFullScreen = prefs[ENTRY_WARNING_FULL_SCREEN] ?: true,
             alarmSignal = prefs[ALARM_SIGNAL] ?: true,
             alarmSound = prefs[ALARM_SOUND]?.takeIf { it.isNotEmpty() },
             alarmLoud = prefs[ALARM_LOUD] ?: true,
@@ -88,6 +91,7 @@ class SettingsRepository(private val context: Context, private val cipher: Secre
             prefs[ENTRY_WARNING_SOUND] = settings.entryWarningSound.orEmpty()
             prefs[ENTRY_WARNING_LOUD] = settings.entryWarningLoud
             prefs[ENTRY_WARNING_VIBRATE] = settings.entryWarningVibrate
+            prefs[ENTRY_WARNING_FULL_SCREEN] = settings.entryWarningFullScreen
             prefs[ALARM_SIGNAL] = settings.alarmSignal
             prefs[ALARM_SOUND] = settings.alarmSound.orEmpty()
             prefs[ALARM_LOUD] = settings.alarmLoud
@@ -115,6 +119,7 @@ class SettingsRepository(private val context: Context, private val cipher: Secre
         val ENTRY_WARNING_SOUND = stringPreferencesKey("entry_warning_sound")
         val ENTRY_WARNING_LOUD = booleanPreferencesKey("entry_warning_loud")
         val ENTRY_WARNING_VIBRATE = booleanPreferencesKey("entry_warning_vibrate")
+        val ENTRY_WARNING_FULL_SCREEN = booleanPreferencesKey("entry_warning_full_screen")
         val ALARM_SIGNAL = booleanPreferencesKey("alarm_signal")
         val ALARM_SOUND = stringPreferencesKey("alarm_sound")
         val ALARM_LOUD = booleanPreferencesKey("alarm_loud")

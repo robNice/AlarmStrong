@@ -1,0 +1,8 @@
+<en-US>
+• The entry delay is now also shown full screen over the lock screen, with a countdown and buttons to stop the sound and to disarm
+• The app now uses the colors of its logo
+</en-US>
+<de-DE>
+• Die Eingangsverzögerung erscheint jetzt auch im Vollbild über dem Sperrbildschirm, mit Countdown und Knöpfen zum Stummschalten und Entschärfen
+• Die App verwendet jetzt die Farben ihres Logos
+</de-DE>

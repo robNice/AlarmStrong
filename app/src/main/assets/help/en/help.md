@@ -66,7 +66,7 @@ When an area triggers, Alarmo's master triggers too. If you only disarm the area
 ![Alarm in full screen](alarm.webp)
 
 - If someone enters without disarming, the entry delay starts. The phone warns with a sound, vibration and a countdown.
-- When the alarm goes off, the phone rings with its own sound and, if you like, shows the alarm over the lock screen.
+- When the alarm goes off, the phone rings with its own sound and, if you like, shows the alarm over the lock screen. It can do so for the entry delay too, with a countdown.
 - You can stop the sound on the phone. The alarm system at home goes on until you disarm it.
 
 ### Sounds and behavior
@@ -75,7 +75,7 @@ When an area triggers, Alarmo's master triggers too. If you only disarm the area
 
 - Warning and alarm each have their own sound, which you can choose and test.
 - “Also in silent mode” plays the sound on the alarm volume. In “Do not disturb”, alarms have to be allowed for this.
-- “Show over the lock screen” turns the screen on when the alarm goes off.
+- “Show over the lock screen” turns the screen on during the entry delay or when the alarm goes off, set separately for each.
 
 ### Watching in the background
 

@@ -751,7 +751,13 @@ private fun BehaviorTab(
             }
         },
         onPreview = onPreview
-    )
+    ) {
+        SettingsCardDivider()
+        SwitchRow(stringResource(R.string.behavior_full_screen), null, draft.entryWarningFullScreen) { on ->
+            onChange { it.copy(entryWarningFullScreen = on) }
+        }
+        if (draft.entryWarningFullScreen) FullScreenPermissionHint()
+    }
     SignalSection(
         title = stringResource(R.string.behavior_alarm_title),
         icon = Icons.Filled.NotificationsActive,
