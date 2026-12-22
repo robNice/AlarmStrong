@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint">Määritä Alarmstrong ensin puhelimessa. Kello saa yhteyden sieltä.</string>
+    <string name="panels_missing">Paneelejasi ei löytynyt Home Assistantista.</string>
+    <string name="route_connecting">Yhdistetään…</string>
+    <string name="route_phone">Puhelimen kautta</string>
+    <string name="route_offline">Home Assistantiin tai puhelimeen ei saada yhteyttä.</string>
+    <string name="route_auth_failed">Home Assistant hylkäsi tunnuksen. Tarkista se puhelimessa.</string>
+    <string name="state_disarmed">Pois päältä</string>
+    <string name="state_armed">Viritetty</string>
+    <string name="state_arming">Viritetään</string>
+    <string name="state_pending">Sisääntulo\u00ADviive</string>
+    <string name="state_triggered">Hälytys lauennut</string>
+    <string name="state_unavailable">Ei saatavilla</string>
+    <string name="mode_home">Kotona</string>
+    <string name="mode_away">Poissa</string>
+    <string name="mode_night">Yö</string>
+    <string name="mode_vacation">Loma</string>
+    <string name="mode_custom">Oma</string>
+    <string name="action_disarm">Poista viritys</string>
+    <string name="action_mute">Mykistä</string>
+    <string name="action_cancel">Peruuta</string>
+    <string name="key_delete">Poista</string>
+    <string name="key_ok">OK</string>
+    <string name="error_invalid_code">Väärä koodi</string>
+    <string name="error_not_allowed">Alarmo ei salli tätä</string>
+    <string name="error_not_connected">Ei yhteyttä</string>
+    <string name="error_no_answer">Alarmo ei ole vahvistanut tätä. Tarkista tila.</string>
+    <string name="error_failed">Se ei onnistunut</string>
+    <string name="open_sensors_title">Antureita on auki</string>
+    <string name="open_sensors_arm_anyway">Viritä silti</string>
+    <string name="signal_channel">Sisääntuloviive ja hälytys</string>
+</resources>

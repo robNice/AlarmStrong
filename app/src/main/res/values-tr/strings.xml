@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Actions -->
+    <string name="action_back">Geri</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_save">Kaydet</string>
+
+    <!-- Main screen -->
+    <string name="main_setup_hint">Alarmo alarm sisteminizi kontrol etmek için Alarmstrong\'u Home Assistant\'ınıza bağlayın.</string>
+    <string name="main_no_panels_hint">Kontrol etmek istediğiniz Alarmo panellerini seçin.</string>
+    <string name="main_open_settings">Ayarları aç</string>
+    <string name="main_import_hint">Başka bir cihazda zaten ayarladınız mı?</string>
+    <string name="main_import">Yapılandırmayı içe aktar</string>
+    <string name="connection_state_connecting">Home Assistant\'a bağlanılıyor…</string>
+    <string name="connection_state_auth_failed">Home Assistant erişim anahtarını reddetti. Ayarlardan kontrol edin.</string>
+    <string name="connection_state_failed">Home Assistant bağlantısı yok (%1$s). Yeniden deneniyor…</string>
+
+    <!-- Alarm states -->
+    <string name="state_disarmed">Devre dışı</string>
+    <string name="state_armed_home">Kurulu – Evde</string>
+    <string name="state_armed_away">Kurulu – Dışarıda</string>
+    <string name="state_armed_night">Kurulu – Gece</string>
+    <string name="state_armed_vacation">Kurulu – Tatil</string>
+    <string name="state_armed_custom_bypass">Kurulu – Özel</string>
+    <string name="state_arming">Kuruluyor…</string>
+    <string name="state_pending">Giriş gecikmesi</string>
+    <string name="state_triggered">Alarm tetiklendi</string>
+    <string name="state_unavailable">Kullanılamıyor</string>
+    <string name="state_unknown">Bilinmiyor</string>
+
+    <!-- Modes and actions -->
+    <string name="mode_home">Evde</string>
+    <string name="mode_away">Dışarıda</string>
+    <string name="mode_night">Gece</string>
+    <string name="mode_vacation">Tatil</string>
+    <string name="mode_custom">Özel</string>
+    <string name="action_disarm">Devre dışı bırak</string>
+    <string name="action_arm_mode">Kur: %1$s</string>
+    <string name="state_arming_mode">Kuruluyor: %1$s…</string>
+
+    <!-- Code entry -->
+    <string name="code_prompt">%1$s için Alarmo kodunu girin.</string>
+    <string name="code_label">Kod</string>
+    <string name="code_empty">Kodu girin</string>
+    <string name="code_digits_entered">%1$d rakam girildi</string>
+    <string name="code_clear">Temizle</string>
+    <string name="code_backspace">Son rakamı sil</string>
+    <string name="code_confirm">Tamam</string>
+
+    <!-- Results -->
+    <string name="error_invalid_code">Yanlış kod.</string>
+    <string name="error_not_allowed">Alarmo bu işleme izin vermiyor.</string>
+    <string name="error_not_connected">Home Assistant bağlantısı yok.</string>
+    <string name="error_command_failed">Komut başarısız oldu: %1$s</string>
+    <string name="open_sensors_title">Açık sensörler var</string>
+    <string name="open_sensors_message">Şu sensörler açık olduğu için %1$s kurulamıyor (%2$s):</string>
+    <string name="open_sensors_arm_anyway">Yine de kur</string>
+
+    <!-- Panel details -->
+    <string name="page_indicator">Sayfa %1$d / %2$d</string>
+    <string name="page_overview">Genel bakış</string>
+    <string name="detail_sensors">Sensörler</string>
+    <string name="main_panel_missing">Bu panel bağlı Home Assistant\'ta bulunmuyor. Ayarlardan panel seçimini kontrol edin.</string>
+    <string name="detail_sensors_count">Sensörler (%1$d)</string>
+    <string name="detail_no_sensors">Alarmo\'da bu panel için ayarlanmış sensör yok.</string>
+    <string name="detail_history">Son olaylar</string>
+    <string name="detail_no_history">Son 7 günde olay yok.</string>
+    <string name="detail_history_failed">Geçmiş yüklenemedi.</string>
+    <string name="detail_changed_by">%1$s tarafından</string>
+    <string name="detail_countdown">%1$s kaldı</string>
+    <string name="history_panel_by">%1$s (%2$s)</string>
+    <string name="history_sensor">%1$s: %2$s</string>
+    <string name="time_just_now">az önce</string>
+    <string name="sensor_state_since">%1$s · %2$s</string>
+    <string name="sensor_watched_in">İzleniyor: %1$s</string>
+    <string name="sensor_always_on">Her zaman izleniyor</string>
+    <string name="sensor_not_watched">İzlenmiyor</string>
+    <string name="sensor_bypassed">Baypas edildi</string>
+    <string name="sensor_unavailable">Kullanılamıyor</string>
+    <string name="sensor_open">Açık</string>
+    <string name="sensor_closed">Kapalı</string>
+    <string name="sensor_motion">Hareket algılandı</string>
+    <string name="sensor_no_motion">Hareket yok</string>
+    <string name="sensor_tamper">Sabotaj algılandı</string>
+    <string name="sensor_alarm">Alarm</string>
+    <string name="sensor_ok">Normal</string>
+    <string name="sensor_active">Etkin</string>
+    <string name="sensor_inactive">Etkin değil</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_tab_connection">Bağlantı</string>
+    <string name="panels_text">Alarmstrong\'un göstereceği panelleri seçin. Sıraları ve adları genel bakış ile ayrıntı sayfalarında geçerlidir.</string>
+    <string name="panels_move_up">Yukarı taşı</string>
+    <string name="panels_move_down">Aşağı taşı</string>
+    <string name="panels_rename">Paneli düzenle</string>
+    <string name="panels_name_label">Ad</string>
+    <string name="panels_original_name">Özgün ad: %1$s</string>
+    <string name="panels_use_original">Özgün adı kullan</string>
+    <string name="panels_rename_apply">Uygula</string>
+    <string name="panels_restore_all">Tüm özgün adları geri yükle</string>
+    <string name="panels_drag_hint">Sırayı değiştirmek için paneli tutamacından sürükleyin.</string>
+    <string name="settings_tab_display">Görünüm</string>
+    <string name="settings_tab_behavior">Davranış</string>
+    <string name="settings_tab_share">Paylaş</string>
+    <string name="settings_tab_help">Yardım</string>
+
+    <string name="connection_url_label">Home Assistant URL\'si</string>
+    <string name="connection_url_hint">http:// veya https:// ve gerekiyorsa bağlantı noktası ile</string>
+    <string name="connection_token_label">Uzun ömürlü erişim anahtarı</string>
+    <string name="connection_token_hint">Home Assistant\'ta profiliniz → Güvenlik altında oluşturun</string>
+    <string name="token_show">Anahtarı göster</string>
+    <string name="token_hide">Anahtarı gizle</string>
+    <string name="connection_test">Bağlantıyı test et</string>
+    <string name="connection_test_success">Bağlandı. Bulunan Alarmo panelleri: %1$d</string>
+    <string name="connection_test_no_panels">Bağlandı ancak Alarmo paneli bulunamadı. Alarmo yüklü ve ayarlanmış mı?</string>
+    <string name="connection_test_auth_failed">Home Assistant erişim anahtarını reddetti.</string>
+    <string name="connection_test_invalid_url">Bu geçerli bir adres değil.</string>
+    <string name="connection_test_unreachable">Home Assistant\'a ulaşılamıyor (%1$s).</string>
+    <string name="connection_panels_title">Alarmo panelleri</string>
+    <string name="connection_panels_empty">Home Assistant\'ınızdaki Alarmo panellerini görmek için bağlantıyı test edin.</string>
+    <string name="connection_panel_not_found">Home Assistant\'ta bulunamadı</string>
+
+    <string name="display_theme_title">Tema</string>
+    <string name="display_theme_system">Sistem</string>
+    <string name="display_theme_light">Açık</string>
+    <string name="display_theme_dark">Koyu</string>
+
+    <string name="insecure_url_title">Şifrelenmemiş bağlantı</string>
+    <string name="insecure_url_message">Bu adres http:// kullanıyor. Bağlantı ve Home Assistant anahtarınız şifrelenmeden iletilir ve ağdaki başkaları tarafından okunabilir.\n\nBunu yalnızca kendi güvenilir ev ağınızda kullanın. Gerçekten http:// kullanmak istiyor musunuz?</string>
+    <string name="insecure_url_keep_http">http:// kullan</string>
+    <string name="insecure_url_use_https">https:// adresine geç</string>
+
+    <string name="discard_title">Değişiklikler silinsin mi?</string>
+    <string name="discard_message">Ayarlarda yaptığınız değişiklikler kaydedilmedi.</string>
+    <string name="discard_confirm">Sil</string>
+    <string name="discard_keep_editing">Düzenlemeye devam et</string>
+
+    <!-- Share -->
+    <string name="share_export_text">Dışa aktarma; Home Assistant adresini, anahtarı ve panelleri (seçim, adlar, simgeler) şifrelenmiş bir dosyaya kaydeder. Başkaları bu dosyayla Alarmstrong\'u aynı şekilde ayarlayabilir. Dosyayı ve parolayı yalnızca alarm sisteminizi kontrol etmesine izin verdiğiniz kişilere verin.</string>
+    <string name="share_password">Parola</string>
+    <string name="share_password_repeat">Parolayı tekrarla</string>
+    <string name="share_password_hint">En az %1$d karakter</string>
+    <string name="share_password_mismatch">Parolalar eşleşmiyor.</string>
+    <string name="share_export_button">Dışa aktar</string>
+    <string name="share_export_needs_connection">Önce bir bağlantı girin.</string>
+    <string name="share_import_text">İçe aktarma, mevcut bağlantının ve panellerin yerini alır ve “Kaydet” seçeneğine dokunduğunuzda uygulanır.</string>
+    <string name="share_import_password_title">Dosyanın parolası</string>
+    <string name="share_import_confirm">İçe aktar</string>
+    <string name="share_working">Lütfen bekleyin…</string>
+    <string name="share_exported">Yapılandırma dışa aktarıldı.</string>
+    <string name="share_imported">Yapılandırma yüklendi. Uygulamak için “Kaydet” seçeneğine dokunun.</string>
+    <string name="share_wrong_password">Yanlış parola.</string>
+    <string name="share_invalid_file">Bu bir Alarmstrong yapılandırma dosyası değil.</string>
+    <string name="share_failed">İşlem başarısız oldu: %1$s</string>
+    <string name="password_show">Parolayı göster</string>
+    <string name="password_hide">Parolayı gizle</string>
+
+    <!-- Entry delay warning -->
+    <string name="entry_delay_title">Giriş gecikmesi sürüyor</string>
+    <string name="entry_delay_countdown">Alarma %1$s kaldı</string>
+    <string name="entry_delay_text">Biri alarmı devre dışı bırakmadan içeri girdi. Alarm çalmadan önce şimdi devre dışı bırakın.</string>
+    <string name="entry_delay_mute">Bu telefonda sesi kapat</string>
+    <string name="signal_channel">Giriş gecikmesi ve alarm</string>
+    <string name="alarm_notification_title">%1$s: alarm tetiklendi</string>
+    <string name="alarm_notification_text">Alarmı devre dışı bırakmak veya bu telefonda sesi kapatmak için Alarmstrong\'u açın.</string>
+    <string name="alarm_mute">Bu telefonda alarm sesini kapat</string>
+    <string name="behavior_alarm_title">Alarm</string>
+    <string name="behavior_alarm_text">Alarm tetiklendiğinde telefon da kendi sesiyle çalar. Sesi telefondan kapatabilirsiniz; evdeki alarm devre dışı bırakılana kadar sürer.</string>
+    <string name="behavior_alarm_enabled">Alarm tetiklendiğinde çal</string>
+    <string name="entry_warning_notification_title">%1$s: giriş gecikmesi sürüyor</string>
+    <string name="entry_warning_notification_text">Alarm çalmadan önce şimdi devre dışı bırakın.</string>
+    <string name="behavior_entry_title">Giriş gecikmesinde uyarı</string>
+    <string name="behavior_entry_text">Biri önce alarmı devre dışı bırakmadan içeri girerse Alarmo\'nun giriş gecikmesi başlar. Alarmın zamanında devre dışı bırakılabilmesi için Alarmstrong ses, titreşim ve geri sayımlı bir bildirimle uyarır. Alarmı devre dışı bırakmadan da sesi telefondan kapatabilirsiniz.</string>
+    <string name="behavior_entry_enabled">Giriş gecikmesinde uyar</string>
+    <string name="behavior_sound">Ses</string>
+    <string name="behavior_sound_default">Varsayılan alarm sesi</string>
+    <string name="behavior_sound_test">Test et</string>
+    <string name="behavior_loud">Sessiz modda da çal</string>
+    <string name="behavior_loud_hint">Alarm ses düzeyini kullanır; böylece telefon sessizdeyken bile duyulur.</string>
+    <string name="behavior_vibrate">Titreşim</string>
+    <string name="behavior_notifications_off">Alarmstrong için bildirimler kapalı, bu yüzden geri sayım bildirimi gösterilemiyor.</string>
+    <string name="behavior_notifications_allow">Bildirimlere izin ver</string>
+    <string name="behavior_background_title">Arka planda</string>
+    <string name="behavior_background">Arka planda izle</string>
+    <string name="behavior_background_hint">Uyarı ve alarm hemen gelsin diye Alarmstrong kapalıyken de Home Assistant bağlantısını açık tutar. Android bu sırada panellerin durumunu gösteren sessiz bir bildirim görüntüler.</string>
+    <string name="behavior_background_off">Uyarı ve alarm yalnızca Alarmstrong açıkken gelir.</string>
+    <string name="behavior_battery_hint">Pil optimizasyonu, telefon boştayken bağlantıyı engelleyebilir; bu yüzden bir uyarı geç gelebilir.</string>
+    <string name="behavior_battery_allow">Pil optimizasyonunu kapat</string>
+    <string name="monitor_channel">Arka planda izleme</string>
+    <string name="monitor_title">Alarmstrong izliyor</string>
+    <string name="monitor_connecting">Home Assistant\'a bağlanılıyor…</string>
+    <string name="monitor_auth_failed">Home Assistant erişim anahtarını reddetti. Ayarlardan kontrol edin.</string>
+
+    <string name="behavior_full_screen">Kilit ekranında göster</string>
+    <string name="behavior_full_screen_hint">Telefon kilitliyken veya ekranı kapalıyken alarm ekranı açar ve tamamını kaplar. Alarmo kod istemiyorsa alarmı devre dışı bırakmadan önce telefonun kilidinin açılması gerekir.</string>
+    <string name="behavior_full_screen_off">Android, Alarmstrong\'un alarmı tam ekran göstermesine izin vermiyor. Yalnızca bildirim görünür.</string>
+    <string name="behavior_full_screen_allow">Tam ekrana izin ver</string>
+
+    <!-- Full-screen alarm -->
+    <string name="alarm_screen_disarm">Devre dışı bırak: %1$s</string>
+    <string name="alarm_screen_muted">Bu telefonda ses kapalı. Alarm, devre dışı bırakılana kadar sürer.</string>
+    <string name="alarm_screen_over">Alarm sona erdi</string>
+    <string name="action_close">Kapat</string>
+
+    <!-- Overview header -->
+    <string name="overview_summary_alarm">Alarm tetiklendi!</string>
+    <string name="overview_summary_pending">Giriş gecikmesi – şimdi devre dışı bırakın</string>
+    <string name="overview_summary_all_armed">Tümü kurulu</string>
+    <string name="overview_summary_none_armed">Tümü devre dışı</string>
+    <string name="overview_summary_armed">Kurulu: %1$d / %2$d</string>
+
+    <!-- Master still triggered after disarming an area -->
+    <string name="master_active_title">Ana panelin alarmı sürüyor</string>
+    <string name="master_active_message">%1$s devre dışı, ancak Alarmo ana paneli “%2$s” hâlâ “%3$s” durumunda. Başka bir bölge kurulu olduğu sürece Alarmo bunu değiştirmez. Ana paneli devre dışı bırakmak tüm bölgeleri devre dışı bırakır.</string>
+    <string name="master_active_disarm">Devre dışı bırak: %1$s</string>
+    <string name="master_active_later">Şimdi değil</string>
+    <string name="detail_target_mode">Mod: %1$s</string>
+
+    <!-- Settings: sharing, panel icons, footer -->
+    <string name="share_title">Yapılandırmayı paylaş</string>
+    <string name="share_export_password_title">Dosya için parola</string>
+    <string name="share_next">İleri</string>
+    <string name="connection_title">Home Assistant</string>
+    <string name="panels_icon_label">Simge</string>
+    <string name="panels_icon_none">Simge yok</string>
+    <string name="behavior_master">Ana paneli otomatik devre dışı bırak</string>
+    <string name="behavior_master_hint">Bir bölgeyi devre dışı bıraktıktan sonra Alarmo ana paneli tetiklenmiş kalırsa Alarmstrong onu sormadan devre dışı bırakır. Bu, diğer tüm bölgeleri de devre dışı bırakır. Bilinmeyen bir kod gerekiyorsa uygulama yine de sorar.</string>
+    <string name="privacy_policy">Gizlilik politikası</string>
+    <string name="panel_icon_house">Ev</string>
+    <string name="panel_icon_apartment">Daire</string>
+    <string name="panel_icon_cottage">Yazlık</string>
+    <string name="panel_icon_living_room">Oturma odası</string>
+    <string name="panel_icon_bedroom">Yatak odası</string>
+    <string name="panel_icon_children">Çocuk odası</string>
+    <string name="panel_icon_kitchen">Mutfak</string>
+    <string name="panel_icon_basement">Bodrum</string>
+    <string name="panel_icon_attic">Çatı katı</string>
+    <string name="panel_icon_door">Kapı</string>
+    <string name="panel_icon_garage">Garaj</string>
+    <string name="panel_icon_car">Araba</string>
+    <string name="panel_icon_garden">Bahçe</string>
+    <string name="panel_icon_terrace">Teras</string>
+    <string name="panel_icon_pool">Havuz</string>
+    <string name="panel_icon_office">Ofis</string>
+    <string name="panel_icon_shop">Dükkân</string>
+    <string name="panel_icon_warehouse">Depo</string>
+    <string name="panel_icon_shield">Kalkan</string>
+    <string name="panel_icon_lock">Kilit</string>
+
+    <!-- Support dialog, as in HomeShopList and NavXS -->
+    <string name="support_dialog_title">Alarmstrong\'u destekleyin</string>
+    <string name="support_dialog_body_1">Alarmstrong, boş zamanlarımda severek geliştirdiğim ve sürdürdüğüm bir proje. Yararlı yazılımların her zaman bir fiyat etiketi olması gerekmediğine inanıyorum.</string>
+    <string name="support_dialog_body_2">Alarmstrong\'u severek kullanıyor ve bunu göstermek istiyorsanız, dilerseniz Ko-fi\'de bir kahve ısmarlayarak çalışmamı destekleyebilirsiniz.</string>
+    <string name="support_dialog_body_3">Desteğiniz asla bir beklenti değildir, ama her zaman çok değerlidir.</string>
+    <string name="support_dialog_body_4">Alarmstrong\'u kullandığınız için teşekkürler!</string>
+    <string name="support_dialog_button">Beni Ko-fi\'de destekleyin</string>
+    <string name="support_dialog_browser_hint">Ko-fi web tarayıcınızda açılacak.</string>
+
+    <!-- Mode toggle, collapsible events -->
+    <string name="mode_custom_short">Özel</string>
+    <string name="detail_history_count">Son olaylar (%1$d)</string>
+    <string name="detail_history_show">olayları göster</string>
+    <string name="detail_history_hide">olayları gizle</string>
+
+    <!-- Watch -->
+    <string name="behavior_watch_title">Saat</string>
+    <string name="behavior_watch">Saatte titreşim</string>
+    <string name="behavior_watch_hint">Yukarıda açık olan giriş gecikmesi ve alarm uyarılarını saate iletir. Saatte veya telefonda sessize almak ikisini de durdurur.</string>
+
+    <!-- Explanations behind the "i" buttons -->
+    <string name="help_show">Yardım: %1$s</string>
+    <string name="help_url_field">Adres</string>
+    <string name="help_token_field">Anahtar</string>
+    <string name="help_url_text">Home Assistant\'ınızın tam adresini http:// veya https:// ve gerekiyorsa bağlantı noktası ile birlikte girin. Örnek: https://homeassistant.local:8123\n\nBu, web tarayıcısında da açtığınız adrestir. Alarmstrong\'u ev dışında kullanmak istiyorsanız adrese dışarıdan, örneğin bir VPN veya Home Assistant Cloud üzerinden ulaşılabilmelidir.</string>
+    <string name="help_token_text">1. Home Assistant\'ta profilinizi açın.\n2. “Güvenlik” sekmesini açın.\n3. “Uzun ömürlü erişim anahtarları” bölümüne kadar aşağı kaydırın.\n4. Yeni bir anahtar oluşturun.\n5. Anahtarı hemen kopyalayıp buraya yapıştırın.\n\nHome Assistant anahtarı yalnızca bir kez gösterir. Alarmstrong, alarm sisteminizin durumunu okumak ve sistemi kontrol etmek için bu anahtara ihtiyaç duyar. Anahtar bu cihazda şifrelenmiş olarak saklanır.</string>
+    <string name="help_test_text">Adresi ve anahtarı kontrol eder, Alarmo panellerini arar. Ardından panelleri “Görünüm” sekmesinde seçersiniz.\n\nTest hiçbir şeyi kaydetmez: her şey doğruysa “Kaydet” seçeneğine dokunun.</string>
+</resources>

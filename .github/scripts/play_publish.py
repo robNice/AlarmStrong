@@ -61,6 +61,14 @@ class PlayPublisher:
         listings = self.edits.listings().list(packageName=self.package, editId=self.edit_id).execute()
         return {l["language"] for l in listings.get("listings", [])}
 
+    def sync_details(self, wanted: dict) -> bool:
+        details = self.edits.details()
+        current = details.get(packageName=self.package, editId=self.edit_id).execute()
+        if all(current.get(k) == v for k, v in wanted.items()):
+            return False
+        details.patch(packageName=self.package, editId=self.edit_id, body=wanted).execute()
+        return True
+
     def sync_listing(self, language: str, folder: Path) -> bool:
         data = json.loads((folder / "listing.json").read_text(encoding="utf-8"))
         wanted = {api: data[key] for key, api in LISTING_FIELDS.items() if data.get(key)}
@@ -116,7 +124,29 @@ def read_release_notes(path: Path) -> dict:
     return notes
 
 
+# The Play API has no field for the privacy policy: its address is entered once by hand in the Play Console
+# (App content > Privacy policy). Checked here: the page is public and every store text links to a policy.
+def check_privacy(store_dir: Path, listing: bool):
+    url = json.loads((store_dir / "details.json").read_text(encoding="utf-8"))["privacy_policy_url"]
+    try:
+        urllib.request.urlopen(url, timeout=60).close()
+    except urllib.error.URLError as e:
+        sys.exit(f"Privacy policy is not public: {url} ({e})")
+    if listing:
+        base = url.rsplit("/", 1)[0]
+        missing = [p.parent.name for p in sorted(store_dir.glob("*/listing.json"))
+                   if not any(link in json.loads(p.read_text(encoding="utf-8")).get("full_description", "")
+                              for link in (url, f"{base}/docs/privacy/"))]
+        if missing:
+            sys.exit(f"full_description without a link to the privacy policy: {', '.join(missing)}")
+    print(f"Privacy policy: {url} (has to be the address in the Play Console under App content)")
+
+
 def sync_store(publisher: PlayPublisher, store_dir: Path):
+    details = json.loads((store_dir / "details.json").read_text(encoding="utf-8"))
+    changed = publisher.sync_details({"contactEmail": details["contact_email"],
+                                      "contactWebsite": details["contact_website"]})
+    print(f"Contact details: {'updated' if changed else 'unchanged'}")
     for folder in sorted(p for p in store_dir.iterdir() if (p / "listing.json").is_file()):
         language = folder.name
         changes = []
@@ -189,6 +219,9 @@ def main():
     # sends it, so a test release does not change what everyone sees
     parser.add_argument("--sync-listing", action="store_true")
     args = parser.parse_args()
+
+    if args.command == "publish":
+        check_privacy(args.store_dir, args.sync_listing)
 
     publisher = PlayPublisher(args.package, os.environ["PLAY_SERVICE_ACCOUNT_JSON"])
 

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint">Сначала настройте Alarmstrong на телефоне. Часы переймут подключение.</string>
+    <string name="panels_missing">Ваши панели не найдены в Home Assistant.</string>
+    <string name="route_connecting">Подключение…</string>
+    <string name="route_phone">Через телефон</string>
+    <string name="route_offline">Home Assistant и телефон недоступны.</string>
+    <string name="route_auth_failed">Home Assistant отклонил токен. Проверьте его на телефоне.</string>
+    <string name="state_disarmed">Снято</string>
+    <string name="state_armed">Под охраной</string>
+    <string name="state_arming">Постановка</string>
+    <string name="state_pending">Задержка на вход</string>
+    <string name="state_triggered">Тревога</string>
+    <string name="state_unavailable">Недоступно</string>
+    <string name="mode_home">Дома</string>
+    <string name="mode_away">Нет дома</string>
+    <string name="mode_night">Ночь</string>
+    <string name="mode_vacation">Отпуск</string>
+    <string name="mode_custom">Свой</string>
+    <string name="action_disarm">Снять с охраны</string>
+    <string name="action_mute">Без звука</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="key_delete">Удалить</string>
+    <string name="key_ok">OK</string>
+    <string name="error_invalid_code">Неверный код</string>
+    <string name="error_not_allowed">Alarmo это не разрешает</string>
+    <string name="error_not_connected">Нет связи</string>
+    <string name="error_no_answer">Нет подтверждения от Alarmo. Проверьте состояние.</string>
+    <string name="error_failed">Не получилось</string>
+    <string name="open_sensors_title">Открытые датчики</string>
+    <string name="open_sensors_arm_anyway">Всё равно поставить</string>
+    <string name="signal_channel">Задержка на вход и тревога</string>
+</resources>

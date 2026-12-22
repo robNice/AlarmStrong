@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Actions -->
+    <string name="action_back">Назад</string>
+    <string name="action_cancel">Скасувати</string>
+    <string name="action_save">Зберегти</string>
+
+    <!-- Main screen -->
+    <string name="main_setup_hint">Підключіть Alarmstrong до свого Home Assistant, щоб керувати сигналізацією Alarmo.</string>
+    <string name="main_no_panels_hint">Виберіть панелі Alarmo, якими хочете керувати.</string>
+    <string name="main_open_settings">Відкрити налаштування</string>
+    <string name="main_import_hint">Застосунок уже налаштовано на іншому пристрої?</string>
+    <string name="main_import">Імпортувати конфігурацію</string>
+    <string name="connection_state_connecting">Підключення до Home Assistant…</string>
+    <string name="connection_state_auth_failed">Home Assistant відхилив токен доступу. Перевірте його в налаштуваннях.</string>
+    <string name="connection_state_failed">Немає зв’язку з Home Assistant (%1$s). Повторна спроба…</string>
+
+    <!-- Alarm states -->
+    <string name="state_disarmed">Знято</string>
+    <string name="state_armed_home">Охорона – Вдома</string>
+    <string name="state_armed_away">Охорона – Не вдома</string>
+    <string name="state_armed_night">Охорона – Ніч</string>
+    <string name="state_armed_vacation">Охорона – Відпустка</string>
+    <string name="state_armed_custom_bypass">Охорона – Користувацький</string>
+    <string name="state_arming">Постановка на охорону…</string>
+    <string name="state_pending">Затримка на вхід</string>
+    <string name="state_triggered">Тривога</string>
+    <string name="state_unavailable">Недоступно</string>
+    <string name="state_unknown">Невідомо</string>
+
+    <!-- Modes and actions -->
+    <string name="mode_home">Вдома</string>
+    <string name="mode_away">Не вдома</string>
+    <string name="mode_night">Ніч</string>
+    <string name="mode_vacation">Відпустка</string>
+    <string name="mode_custom">Користувацький</string>
+    <string name="action_disarm">Зняти з охорони</string>
+    <string name="action_arm_mode">Поставити на охорону: %1$s</string>
+    <string name="state_arming_mode">Постановка на охорону: %1$s…</string>
+
+    <!-- Code entry -->
+    <string name="code_prompt">Введіть код Alarmo для панелі «%1$s».</string>
+    <string name="code_label">Код</string>
+    <string name="code_empty">Введіть код</string>
+    <string name="code_digits_entered">Введено цифр: %1$d</string>
+    <string name="code_clear">Очистити</string>
+    <string name="code_backspace">Видалити останню цифру</string>
+    <string name="code_confirm">OK</string>
+
+    <!-- Results -->
+    <string name="error_invalid_code">Неправильний код.</string>
+    <string name="error_not_allowed">Alarmo не дозволяє цю дію.</string>
+    <string name="error_not_connected">Немає зв’язку з Home Assistant.</string>
+    <string name="error_command_failed">Не вдалося виконати команду: %1$s</string>
+    <string name="open_sensors_title">Відкриті датчики</string>
+    <string name="open_sensors_message">Панель «%1$s» не можна поставити на охорону (%2$s), бо відкриті ці датчики:</string>
+    <string name="open_sensors_arm_anyway">Усе одно поставити на охорону</string>
+
+    <!-- Panel details -->
+    <string name="page_indicator">Сторінка %1$d з %2$d</string>
+    <string name="page_overview">Огляд</string>
+    <string name="detail_sensors">Датчики</string>
+    <string name="main_panel_missing">Цієї панелі немає в підключеному Home Assistant. Перевірте вибір панелей у налаштуваннях.</string>
+    <string name="detail_sensors_count">Датчики (%1$d)</string>
+    <string name="detail_no_sensors">В Alarmo для цієї панелі не налаштовано датчиків.</string>
+    <string name="detail_history">Останні події</string>
+    <string name="detail_no_history">За останні 7 днів подій немає.</string>
+    <string name="detail_history_failed">Не вдалося завантажити історію.</string>
+    <string name="detail_changed_by">користувач: %1$s</string>
+    <string name="detail_countdown">залишилося %1$s</string>
+    <string name="history_panel_by">%1$s (%2$s)</string>
+    <string name="history_sensor">%1$s: %2$s</string>
+    <string name="time_just_now">щойно</string>
+    <string name="sensor_state_since">%1$s · %2$s</string>
+    <string name="sensor_watched_in">Відстежується: %1$s</string>
+    <string name="sensor_always_on">Відстежується завжди</string>
+    <string name="sensor_not_watched">Не відстежується</string>
+    <string name="sensor_bypassed">Виключено з охорони</string>
+    <string name="sensor_unavailable">Недоступно</string>
+    <string name="sensor_open">Відчинено</string>
+    <string name="sensor_closed">Зачинено</string>
+    <string name="sensor_motion">Виявлено рух</string>
+    <string name="sensor_no_motion">Немає руху</string>
+    <string name="sensor_tamper">Виявлено втручання</string>
+    <string name="sensor_alarm">Тривога</string>
+    <string name="sensor_ok">OK</string>
+    <string name="sensor_active">Активно</string>
+    <string name="sensor_inactive">Неактивно</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Налаштування</string>
+    <string name="settings_tab_connection">Підключення</string>
+    <string name="panels_text">Виберіть панелі, які показує Alarmstrong. Їхній порядок і назви діють в огляді та на сторінках із подробицями.</string>
+    <string name="panels_move_up">Перемістити вгору</string>
+    <string name="panels_move_down">Перемістити вниз</string>
+    <string name="panels_rename">Змінити панель</string>
+    <string name="panels_name_label">Назва</string>
+    <string name="panels_original_name">Початкова назва: %1$s</string>
+    <string name="panels_use_original">Використати початкову назву</string>
+    <string name="panels_rename_apply">Застосувати</string>
+    <string name="panels_restore_all">Відновити всі початкові назви</string>
+    <string name="panels_drag_hint">Щоб змінити порядок, перетягніть панель за маркер.</string>
+    <string name="settings_tab_display">Вигляд</string>
+    <string name="settings_tab_behavior">Поведінка</string>
+    <string name="settings_tab_share">Поділитися</string>
+    <string name="settings_tab_help">Довідка</string>
+
+    <string name="connection_url_label">URL-адреса Home Assistant</string>
+    <string name="connection_url_hint">З http:// або https:// і портом, якщо він потрібен</string>
+    <string name="connection_token_label">Довгостроковий токен доступу</string>
+    <string name="connection_token_hint">Створюється в Home Assistant у вашому профілі → Безпека</string>
+    <string name="token_show">Показати токен</string>
+    <string name="token_hide">Приховати токен</string>
+    <string name="connection_test">Перевірити підключення</string>
+    <string name="connection_test_success">Підключено. Знайдено панелей Alarmo: %1$d</string>
+    <string name="connection_test_no_panels">Підключено, але панелей Alarmo не знайдено. Чи встановлено й налаштовано інтеграцію Alarmo?</string>
+    <string name="connection_test_auth_failed">Home Assistant відхилив токен доступу.</string>
+    <string name="connection_test_invalid_url">Це неприпустима адреса.</string>
+    <string name="connection_test_unreachable">Home Assistant недоступний (%1$s).</string>
+    <string name="connection_panels_title">Панелі Alarmo</string>
+    <string name="connection_panels_empty">Перевірте підключення, щоб побачити панелі Alarmo з вашого Home Assistant.</string>
+    <string name="connection_panel_not_found">Не знайдено в Home Assistant</string>
+
+    <string name="display_theme_title">Тема</string>
+    <string name="display_theme_system">Система</string>
+    <string name="display_theme_light">Світла</string>
+    <string name="display_theme_dark">Темна</string>
+
+    <string name="insecure_url_title">Незашифроване з’єднання</string>
+    <string name="insecure_url_message">Ця адреса використовує http://. Дані з’єднання й токен Home Assistant передаватимуться в незашифрованому вигляді, і їх зможуть прочитати інші користувачі мережі.\n\nВикористовуйте таку адресу лише у власній довіреній домашній мережі. Ви справді хочете використовувати http://?</string>
+    <string name="insecure_url_keep_http">Використовувати http://</string>
+    <string name="insecure_url_use_https">Перейти на https://</string>
+
+    <string name="discard_title">Відхилити зміни?</string>
+    <string name="discard_message">Зміни в налаштуваннях не збережено.</string>
+    <string name="discard_confirm">Відхилити</string>
+    <string name="discard_keep_editing">Продовжити</string>
+
+    <!-- Share -->
+    <string name="share_export_text">Під час експорту адреса Home Assistant, токен і панелі (вибір, назви, значки) зберігаються в зашифрованому файлі. З його допомогою інші зможуть так само налаштувати Alarmstrong. Передавайте файл і пароль лише тим, кому можна керувати вашою сигналізацією.</string>
+    <string name="share_password">Пароль</string>
+    <string name="share_password_repeat">Повторіть пароль</string>
+    <string name="share_password_hint">Мінімальна кількість символів: %1$d</string>
+    <string name="share_password_mismatch">Паролі не збігаються.</string>
+    <string name="share_export_button">Експортувати</string>
+    <string name="share_export_needs_connection">Спершу вкажіть дані підключення.</string>
+    <string name="share_import_text">Імпорт замінює поточне підключення й панелі та набуває чинності після натискання «Зберегти».</string>
+    <string name="share_import_password_title">Пароль файлу</string>
+    <string name="share_import_confirm">Імпортувати</string>
+    <string name="share_working">Зачекайте…</string>
+    <string name="share_exported">Конфігурацію експортовано.</string>
+    <string name="share_imported">Конфігурацію завантажено. Натисніть «Зберегти», щоб застосувати її.</string>
+    <string name="share_wrong_password">Неправильний пароль.</string>
+    <string name="share_invalid_file">Це не файл конфігурації Alarmstrong.</string>
+    <string name="share_failed">Не вдалося: %1$s</string>
+    <string name="password_show">Показати пароль</string>
+    <string name="password_hide">Приховати пароль</string>
+
+    <!-- Entry delay warning -->
+    <string name="entry_delay_title">Триває затримка на вхід</string>
+    <string name="entry_delay_countdown">Тривога через %1$s</string>
+    <string name="entry_delay_text">Виявлено вхід без зняття з охорони. Зніміть з охорони зараз, поки не спрацювала тривога.</string>
+    <string name="entry_delay_mute">Вимкнути звук на цьому телефоні</string>
+    <string name="signal_channel">Затримка на вхід і тривога</string>
+    <string name="alarm_notification_title">%1$s: тривога</string>
+    <string name="alarm_notification_text">Відкрийте Alarmstrong, щоб зняти з охорони або вимкнути звук на цьому телефоні.</string>
+    <string name="alarm_mute">Вимкнути звук тривоги на цьому телефоні</string>
+    <string name="behavior_alarm_title">Тривога</string>
+    <string name="behavior_alarm_text">Коли спрацьовує тривога, телефон теж дзвонить, із власним звуком. Звук можна вимкнути на телефоні; тривога вдома триває до зняття з охорони.</string>
+    <string name="behavior_alarm_enabled">Дзвонити в разі тривоги</string>
+    <string name="entry_warning_notification_title">%1$s: триває затримка на вхід</string>
+    <string name="entry_warning_notification_text">Зніміть з охорони зараз, поки не спрацювала тривога.</string>
+    <string name="behavior_entry_title">Попередження під час затримки на вхід</string>
+    <string name="behavior_entry_text">Якщо хтось заходить, не знявши дім з охорони, в Alarmo починається затримка на вхід. Alarmstrong попереджає звуком, вібрацією та сповіщенням зі зворотним відліком, щоб можна було вчасно зняти дім з охорони. Звук можна вимкнути на телефоні, не знімаючи з охорони.</string>
+    <string name="behavior_entry_enabled">Попереджати під час затримки на вхід</string>
+    <string name="behavior_sound">Звук</string>
+    <string name="behavior_sound_default">Стандартний звук будильника</string>
+    <string name="behavior_sound_test">Перевірити</string>
+    <string name="behavior_loud">Також у беззвучному режимі</string>
+    <string name="behavior_loud_hint">Звук відтворюється з гучністю будильника, тому його чути, навіть коли телефон у беззвучному режимі.</string>
+    <string name="behavior_vibrate">Вібрація</string>
+    <string name="behavior_notifications_off">Сповіщення для Alarmstrong вимкнено, тому сповіщення зі зворотним відліком не з’явиться.</string>
+    <string name="behavior_notifications_allow">Дозволити сповіщення</string>
+    <string name="behavior_background_title">У фоновому режимі</string>
+    <string name="behavior_background">Відстежувати у фоновому режимі</string>
+    <string name="behavior_background_hint">Підтримує з’єднання з Home Assistant, коли Alarmstrong закрито, щоб попередження й тривога надходили одразу. При цьому Android показує беззвучне сповіщення зі станом панелей.</string>
+    <string name="behavior_background_off">Попередження й тривога надходять, лише поки Alarmstrong відкрито.</string>
+    <string name="behavior_battery_hint">Оптимізація батареї може призупиняти з’єднання, поки телефон не використовується, і попередження надійде із запізненням.</string>
+    <string name="behavior_battery_allow">Вимкнути оптимізацію батареї</string>
+    <string name="monitor_channel">Відстеження у фоновому режимі</string>
+    <string name="monitor_title">Alarmstrong стежить за охороною</string>
+    <string name="monitor_connecting">Підключення до Home Assistant…</string>
+    <string name="monitor_auth_failed">Home Assistant відхилив токен доступу. Перевірте його в налаштуваннях.</string>
+
+    <string name="behavior_full_screen">Показувати на екрані блокування</string>
+    <string name="behavior_full_screen_hint">Якщо телефон заблоковано або екран вимкнено, тривога вмикає екран і займає його повністю. Якщо Alarmo не вимагає коду, перед зняттям з охорони потрібно розблокувати телефон.</string>
+    <string name="behavior_full_screen_off">Android не дозволяє Alarmstrong показувати тривогу на весь екран. З’явиться лише сповіщення.</string>
+    <string name="behavior_full_screen_allow">Дозволити показ на весь екран</string>
+
+    <!-- Full-screen alarm -->
+    <string name="alarm_screen_disarm">Зняти з охорони: %1$s</string>
+    <string name="alarm_screen_muted">Звук на цьому телефоні вимкнено. Тривога триває до зняття з охорони.</string>
+    <string name="alarm_screen_over">Тривогу завершено</string>
+    <string name="action_close">Закрити</string>
+
+    <!-- Overview header -->
+    <string name="overview_summary_alarm">Тривога!</string>
+    <string name="overview_summary_pending">Затримка на вхід – зніміть з охорони</string>
+    <string name="overview_summary_all_armed">Усі під охороною</string>
+    <string name="overview_summary_none_armed">Усі зняті з охорони</string>
+    <string name="overview_summary_armed">Під охороною: %1$d з %2$d</string>
+
+    <!-- Master still triggered after disarming an area -->
+    <string name="master_active_title">Тривога головної панелі триває</string>
+    <string name="master_active_message">Панель «%1$s» знято з охорони, але головна панель Alarmo «%2$s» досі в стані «%3$s». Alarmo зберігає його, поки під охороною інша зона. Зняття головної панелі з охорони знімає з охорони всі зони.</string>
+    <string name="master_active_disarm">Зняти з охорони: %1$s</string>
+    <string name="master_active_later">Не зараз</string>
+    <string name="detail_target_mode">Режим: %1$s</string>
+
+    <!-- Settings: sharing, panel icons, footer -->
+    <string name="share_title">Поділитися конфігурацією</string>
+    <string name="share_export_password_title">Пароль для файлу</string>
+    <string name="share_next">Далі</string>
+    <string name="connection_title">Home Assistant</string>
+    <string name="panels_icon_label">Значок</string>
+    <string name="panels_icon_none">Без значка</string>
+    <string name="behavior_master">Автоматично знімати головну панель з охорони</string>
+    <string name="behavior_master_hint">Якщо після зняття зони з охорони на головній панелі Alarmo триває тривога, Alarmstrong зніме її з охорони без запиту. При цьому з охорони знімаються й усі інші зони. Якщо потрібен невідомий код, застосунок усе одно його запитає.</string>
+    <string name="privacy_policy">Політика конфіденційності</string>
+    <string name="panel_icon_house">Будинок</string>
+    <string name="panel_icon_apartment">Квартира</string>
+    <string name="panel_icon_cottage">Дача</string>
+    <string name="panel_icon_living_room">Вітальня</string>
+    <string name="panel_icon_bedroom">Спальня</string>
+    <string name="panel_icon_children">Дитяча</string>
+    <string name="panel_icon_kitchen">Кухня</string>
+    <string name="panel_icon_basement">Підвал</string>
+    <string name="panel_icon_attic">Горище</string>
+    <string name="panel_icon_door">Двері</string>
+    <string name="panel_icon_garage">Гараж</string>
+    <string name="panel_icon_car">Автомобіль</string>
+    <string name="panel_icon_garden">Сад</string>
+    <string name="panel_icon_terrace">Тераса</string>
+    <string name="panel_icon_pool">Басейн</string>
+    <string name="panel_icon_office">Офіс</string>
+    <string name="panel_icon_shop">Магазин</string>
+    <string name="panel_icon_warehouse">Склад</string>
+    <string name="panel_icon_shield">Щит</string>
+    <string name="panel_icon_lock">Замок</string>
+
+    <!-- Support dialog, as in HomeShopList and NavXS -->
+    <string name="support_dialog_title">Підтримати Alarmstrong</string>
+    <string name="support_dialog_body_1">Alarmstrong – це проєкт для душі, який я розробляю та підтримую у вільний час. Я вважаю, що корисні програми не завжди мусять мати цінник.</string>
+    <string name="support_dialog_body_2">Якщо вам подобається Alarmstrong і ви хочете висловити вдячність, можете за бажання підтримати мою роботу чашкою кави на Ko-fi.</string>
+    <string name="support_dialog_body_3">Підтримка ніколи не обов’язкова, але завжди цінна для мене.</string>
+    <string name="support_dialog_body_4">Дякую, що користуєтеся Alarmstrong!</string>
+    <string name="support_dialog_button">Підтримати мене на Ko-fi</string>
+    <string name="support_dialog_browser_hint">Ko-fi відкриється у браузері.</string>
+
+    <!-- Mode toggle, collapsible events -->
+    <string name="mode_custom_short">Свій</string>
+    <string name="detail_history_count">Останні події (%1$d)</string>
+    <string name="detail_history_show">показати події</string>
+    <string name="detail_history_hide">приховати події</string>
+
+    <!-- Watch -->
+    <string name="behavior_watch_title">Годинник</string>
+    <string name="behavior_watch">Вібрація на годиннику</string>
+    <string name="behavior_watch_hint">Передає затримку на вхід і тривогу, якщо їх увімкнено вище. Вимкнення звуку на годиннику чи телефоні припиняє сигнал на обох пристроях.</string>
+
+    <!-- Explanations behind the "i" buttons -->
+    <string name="help_show">Довідка: %1$s</string>
+    <string name="help_url_field">Адреса</string>
+    <string name="help_token_field">Токен</string>
+    <string name="help_url_text">Введіть повну адресу свого Home Assistant, з http:// або https:// і портом, якщо він потрібен. Приклад: https://homeassistant.local:8123\n\nЦе та сама адреса, яку ви відкриваєте у браузері. Щоб користуватися Alarmstrong поза домом, адреса має бути доступною ззовні, наприклад через VPN або Home Assistant Cloud.</string>
+    <string name="help_token_text">1. Відкрийте свій профіль у Home Assistant.\n2. Відкрийте вкладку «Безпека».\n3. Прокрутіть униз до розділу «Довгострокові токени доступу».\n4. Створіть новий токен.\n5. Одразу скопіюйте токен і вставте його сюди.\n\nHome Assistant показує токен лише один раз. Він потрібен Alarmstrong, щоб зчитувати стан сигналізації та керувати нею. Токен зберігається на цьому пристрої в зашифрованому вигляді.</string>
+    <string name="help_test_text">Перевіряє адресу й токен і шукає панелі Alarmo. Потім виберіть панелі на вкладці «Вигляд».\n\nПеревірка нічого не зберігає: якщо все правильно, натисніть «Зберегти».</string>
+</resources>

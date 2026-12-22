@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint">Спершу налаштуйте Alarmstrong на телефоні. Годинник перейме підключення.</string>
+    <string name="panels_missing">Ваші панелі не знайдено в Home Assistant.</string>
+    <string name="route_connecting">Підключення…</string>
+    <string name="route_phone">Через телефон</string>
+    <string name="route_offline">Home Assistant і телефон недоступні.</string>
+    <string name="route_auth_failed">Home Assistant відхилив токен. Перевірте його на телефоні.</string>
+    <string name="state_disarmed">Знято</string>
+    <string name="state_armed">Під охороною</string>
+    <string name="state_arming">Постановка</string>
+    <string name="state_pending">Затримка на вхід</string>
+    <string name="state_triggered">Тривога</string>
+    <string name="state_unavailable">Недоступно</string>
+    <string name="mode_home">Вдома</string>
+    <string name="mode_away">Не вдома</string>
+    <string name="mode_night">Ніч</string>
+    <string name="mode_vacation">Відпустка</string>
+    <string name="mode_custom">Свій</string>
+    <string name="action_disarm">Зняти з охорони</string>
+    <string name="action_mute">Без звуку</string>
+    <string name="action_cancel">Скасувати</string>
+    <string name="key_delete">Видалити</string>
+    <string name="key_ok">OK</string>
+    <string name="error_invalid_code">Неправильний код</string>
+    <string name="error_not_allowed">Alarmo цього не дозволяє</string>
+    <string name="error_not_connected">Немає зв’язку</string>
+    <string name="error_no_answer">Немає підтвердження від Alarmo. Перевірте стан.</string>
+    <string name="error_failed">Не вдалося</string>
+    <string name="open_sensors_title">Відкриті датчики</string>
+    <string name="open_sensors_arm_anyway">Усе одно поставити</string>
+    <string name="signal_channel">Затримка на вхід і тривога</string>
+</resources>

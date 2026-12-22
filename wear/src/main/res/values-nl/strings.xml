@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint">Stel Alarmstrong eerst in op je telefoon. Het horloge neemt de verbinding dan over.</string>
+    <string name="panels_missing">Je panelen zijn niet gevonden in Home Assistant.</string>
+    <string name="route_connecting">Verbinden…</string>
+    <string name="route_phone">Via de telefoon</string>
+    <string name="route_offline">Home Assistant en de telefoon zijn niet bereikbaar.</string>
+    <string name="route_auth_failed">Home Assistant heeft het token geweigerd. Controleer het op de telefoon.</string>
+    <string name="state_disarmed">Uit\u00ADgeschakeld</string>
+    <string name="state_armed">Ingeschakeld</string>
+    <string name="state_arming">Wordt ingeschakeld</string>
+    <string name="state_pending">Inloop\u00ADvertraging</string>
+    <string name="state_triggered">Alarm afgegaan</string>
+    <string name="state_unavailable">Niet beschikbaar</string>
+    <string name="mode_home">Thuis</string>
+    <string name="mode_away">Afwezig</string>
+    <string name="mode_night">Nacht</string>
+    <string name="mode_vacation">Vakantie</string>
+    <string name="mode_custom">Eigen</string>
+    <string name="action_disarm">Uitschakelen</string>
+    <string name="action_mute">Dempen</string>
+    <string name="action_cancel">Annuleren</string>
+    <string name="key_delete">Wissen</string>
+    <string name="key_ok">OK</string>
+    <string name="error_invalid_code">Verkeerde code</string>
+    <string name="error_not_allowed">Alarmo staat dit niet toe</string>
+    <string name="error_not_connected">Geen verbinding</string>
+    <string name="error_no_answer">Alarmo heeft dit niet bevestigd. Controleer de status.</string>
+    <string name="error_failed">Dat is niet gelukt</string>
+    <string name="open_sensors_title">Sensoren staan open</string>
+    <string name="open_sensors_arm_anyway">Toch inschakelen</string>
+    <string name="signal_channel">Inloopvertraging en alarm</string>
+</resources>

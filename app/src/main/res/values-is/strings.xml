@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Actions -->
+    <string name="action_back">Til baka</string>
+    <string name="action_cancel">Hætta við</string>
+    <string name="action_save">Vista</string>
+
+    <!-- Main screen -->
+    <string name="main_setup_hint">Tengdu Alarmstrong við Home Assistant til að stjórna Alarmo-öryggiskerfinu þínu.</string>
+    <string name="main_no_panels_hint">Veldu Alarmo-stjórnborðin sem þú vilt stjórna.</string>
+    <string name="main_open_settings">Opna stillingar</string>
+    <string name="main_import_hint">Er þetta þegar uppsett á öðru tæki?</string>
+    <string name="main_import">Flytja inn uppsetningu</string>
+    <string name="connection_state_connecting">Tengist Home Assistant…</string>
+    <string name="connection_state_auth_failed">Home Assistant hafnaði aðgangsteikninu. Athugaðu það í stillingunum.</string>
+    <string name="connection_state_failed">Engin tenging við Home Assistant (%1$s). Reyni aftur…</string>
+
+    <!-- Alarm states -->
+    <string name="state_disarmed">Ekki á verði</string>
+    <string name="state_armed_home">Á verði – Heima</string>
+    <string name="state_armed_away">Á verði – Að heiman</string>
+    <string name="state_armed_night">Á verði – Nótt</string>
+    <string name="state_armed_vacation">Á verði – Frí</string>
+    <string name="state_armed_custom_bypass">Á verði – Sérsniðið</string>
+    <string name="state_arming">Set á vörð…</string>
+    <string name="state_pending">Inngangstöf</string>
+    <string name="state_triggered">Viðvörun í gangi</string>
+    <string name="state_unavailable">Ekki tiltækt</string>
+    <string name="state_unknown">Óþekkt</string>
+
+    <!-- Modes and actions -->
+    <string name="mode_home">Heima</string>
+    <string name="mode_away">Að heiman</string>
+    <string name="mode_night">Nótt</string>
+    <string name="mode_vacation">Frí</string>
+    <string name="mode_custom">Sérsniðið</string>
+    <string name="action_disarm">Taka af verði</string>
+    <string name="action_arm_mode">Setja á vörð: %1$s</string>
+    <string name="state_arming_mode">Set á vörð: %1$s…</string>
+
+    <!-- Code entry -->
+    <string name="code_prompt">Sláðu inn Alarmo-kóðann fyrir %1$s.</string>
+    <string name="code_label">Kóði</string>
+    <string name="code_empty">Sláðu inn kóða</string>
+    <string name="code_digits_entered">Fjöldi innsleginna tölustafa: %1$d</string>
+    <string name="code_clear">Hreinsa</string>
+    <string name="code_backspace">Eyða síðasta tölustaf</string>
+    <string name="code_confirm">Í lagi</string>
+
+    <!-- Results -->
+    <string name="error_invalid_code">Rangur kóði.</string>
+    <string name="error_not_allowed">Alarmo leyfir ekki þessa aðgerð.</string>
+    <string name="error_not_connected">Engin tenging við Home Assistant.</string>
+    <string name="error_command_failed">Skipunin mistókst: %1$s</string>
+    <string name="open_sensors_title">Skynjarar eru opnir</string>
+    <string name="open_sensors_message">Ekki er hægt að setja %1$s á vörð (%2$s) því að þessir skynjarar eru opnir:</string>
+    <string name="open_sensors_arm_anyway">Setja samt á vörð</string>
+
+    <!-- Panel details -->
+    <string name="page_indicator">Síða %1$d af %2$d</string>
+    <string name="page_overview">Yfirlit</string>
+    <string name="detail_sensors">Skynjarar</string>
+    <string name="main_panel_missing">Þetta stjórnborð er ekki til í Home Assistant sem þú tengist. Athugaðu val á stjórnborðum í stillingunum.</string>
+    <string name="detail_sensors_count">Skynjarar (%1$d)</string>
+    <string name="detail_no_sensors">Engir skynjarar eru uppsettir í Alarmo fyrir þetta stjórnborð.</string>
+    <string name="detail_history">Nýlegir atburðir</string>
+    <string name="detail_no_history">Engir atburðir síðustu 7 daga.</string>
+    <string name="detail_history_failed">Ekki tókst að sækja ferilinn.</string>
+    <string name="detail_changed_by">notandi: %1$s</string>
+    <string name="detail_countdown">%1$s eftir</string>
+    <string name="history_panel_by">%1$s (%2$s)</string>
+    <string name="history_sensor">%1$s: %2$s</string>
+    <string name="time_just_now">rétt í þessu</string>
+    <string name="sensor_state_since">%1$s · %2$s</string>
+    <string name="sensor_watched_in">Vaktað: %1$s</string>
+    <string name="sensor_always_on">Alltaf vaktað</string>
+    <string name="sensor_not_watched">Ekki vaktað</string>
+    <string name="sensor_bypassed">Sniðgenginn</string>
+    <string name="sensor_unavailable">Ekki tiltækur</string>
+    <string name="sensor_open">Opið</string>
+    <string name="sensor_closed">Lokað</string>
+    <string name="sensor_motion">Hreyfing greind</string>
+    <string name="sensor_no_motion">Engin hreyfing</string>
+    <string name="sensor_tamper">Átt hefur verið við skynjarann</string>
+    <string name="sensor_alarm">Viðvörun</string>
+    <string name="sensor_ok">Í lagi</string>
+    <string name="sensor_active">Virkur</string>
+    <string name="sensor_inactive">Óvirkur</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Stillingar</string>
+    <string name="settings_tab_connection">Tenging</string>
+    <string name="panels_text">Veldu stjórnborðin sem Alarmstrong á að sýna. Röð og heiti gilda bæði í yfirlitinu og á upplýsingasíðunum.</string>
+    <string name="panels_move_up">Færa upp</string>
+    <string name="panels_move_down">Færa niður</string>
+    <string name="panels_rename">Breyta stjórnborði</string>
+    <string name="panels_name_label">Heiti</string>
+    <string name="panels_original_name">Upprunalegt: %1$s</string>
+    <string name="panels_use_original">Nota upprunalegt heiti</string>
+    <string name="panels_rename_apply">Nota</string>
+    <string name="panels_restore_all">Endurheimta öll upprunaleg heiti</string>
+    <string name="panels_drag_hint">Dragðu stjórnborð á handfanginu til að breyta röðinni.</string>
+    <string name="settings_tab_display">Birting</string>
+    <string name="settings_tab_behavior">Hegðun</string>
+    <string name="settings_tab_share">Deila</string>
+    <string name="settings_tab_help">Hjálp</string>
+
+    <string name="connection_url_label">Vefslóð Home Assistant</string>
+    <string name="connection_url_hint">Með http:// eða https:// og gátt ef þarf</string>
+    <string name="connection_token_label">Langlíft aðgangsteikn</string>
+    <string name="connection_token_hint">Búðu hann til í Home Assistant undir prófílnum þínum → Öryggi</string>
+    <string name="token_show">Sýna teikn</string>
+    <string name="token_hide">Fela teikn</string>
+    <string name="connection_test">Prófa tengingu</string>
+    <string name="connection_test_success">Tenging tókst. Fjöldi Alarmo-stjórnborða: %1$d</string>
+    <string name="connection_test_no_panels">Tenging tókst en ekkert Alarmo-stjórnborð fannst. Er Alarmo uppsett og stillt?</string>
+    <string name="connection_test_auth_failed">Home Assistant hafnaði aðgangsteikninu.</string>
+    <string name="connection_test_invalid_url">Þetta er ekki gild slóð.</string>
+    <string name="connection_test_unreachable">Ekki næst samband við Home Assistant (%1$s).</string>
+    <string name="connection_panels_title">Alarmo-stjórnborð</string>
+    <string name="connection_panels_empty">Prófaðu tenginguna til að sjá Alarmo-stjórnborðin í Home Assistant.</string>
+    <string name="connection_panel_not_found">Fannst ekki í Home Assistant</string>
+
+    <string name="display_theme_title">Þema</string>
+    <string name="display_theme_system">Kerfi</string>
+    <string name="display_theme_light">Ljóst</string>
+    <string name="display_theme_dark">Dökkt</string>
+
+    <string name="insecure_url_title">Ódulkóðuð tenging</string>
+    <string name="insecure_url_message">Þessi slóð notar http://. Tengingin og Home Assistant-teiknið þitt eru send ódulkóðuð og aðrir á netinu gætu lesið þau.\n\nNotaðu þetta aðeins á þínu eigin heimaneti sem þú treystir. Viltu örugglega nota http://?</string>
+    <string name="insecure_url_keep_http">Nota http://</string>
+    <string name="insecure_url_use_https">Skipta yfir í https://</string>
+
+    <string name="discard_title">Henda breytingum?</string>
+    <string name="discard_message">Breytingarnar á stillingunum hafa ekki verið vistaðar.</string>
+    <string name="discard_confirm">Henda</string>
+    <string name="discard_keep_editing">Halda áfram að breyta</string>
+
+    <!-- Share -->
+    <string name="share_export_text">Útflutningur vistar slóð Home Assistant, teiknið og stjórnborðin (val, heiti, tákn) í dulkóðaðri skrá. Með henni geta aðrir sett Alarmstrong upp á sama hátt. Láttu aðeins þá fá skrána og lykilorðið sem mega stjórna öryggiskerfinu þínu.</string>
+    <string name="share_password">Lykilorð</string>
+    <string name="share_password_repeat">Endurtaka lykilorð</string>
+    <string name="share_password_hint">Lágmarksfjöldi stafa: %1$d</string>
+    <string name="share_password_mismatch">Lykilorðin stemma ekki.</string>
+    <string name="share_export_button">Flytja út</string>
+    <string name="share_export_needs_connection">Skráðu fyrst tengingu.</string>
+    <string name="share_import_text">Innflutningur kemur í stað núverandi tengingar og stjórnborða og tekur gildi þegar þú ýtir á „Vista“.</string>
+    <string name="share_import_password_title">Lykilorð skrárinnar</string>
+    <string name="share_import_confirm">Flytja inn</string>
+    <string name="share_working">Augnablik…</string>
+    <string name="share_exported">Uppsetningin var flutt út.</string>
+    <string name="share_imported">Uppsetningin var sótt. Ýttu á „Vista“ til að virkja hana.</string>
+    <string name="share_wrong_password">Rangt lykilorð.</string>
+    <string name="share_invalid_file">Þetta er ekki uppsetningarskrá frá Alarmstrong.</string>
+    <string name="share_failed">Þetta tókst ekki: %1$s</string>
+    <string name="password_show">Sýna lykilorð</string>
+    <string name="password_hide">Fela lykilorð</string>
+
+    <!-- Entry delay warning -->
+    <string name="entry_delay_title">Inngangstöf í gangi</string>
+    <string name="entry_delay_countdown">Viðvörun eftir %1$s</string>
+    <string name="entry_delay_text">Einhver kom inn án þess að taka kerfið af verði. Taktu það af verði núna, áður en viðvörunin fer í gang.</string>
+    <string name="entry_delay_mute">Slökkva á hljóðinu í þessum síma</string>
+    <string name="signal_channel">Inngangstöf og viðvörun</string>
+    <string name="alarm_notification_title">%1$s: viðvörun í gangi</string>
+    <string name="alarm_notification_text">Opnaðu Alarmstrong til að taka kerfið af verði eða slökkva á hljóðinu í þessum síma.</string>
+    <string name="alarm_mute">Slökkva á viðvörunarhljóðinu í þessum síma</string>
+    <string name="behavior_alarm_title">Viðvörun</string>
+    <string name="behavior_alarm_text">Þegar viðvörunin fer í gang hringir síminn líka, með sínu eigin hljóði. Hægt er að slökkva á hljóðinu í símanum; viðvörunin heima heldur áfram þar til kerfið er tekið af verði.</string>
+    <string name="behavior_alarm_enabled">Hringja þegar viðvörun fer í gang</string>
+    <string name="entry_warning_notification_title">%1$s: inngangstöf í gangi</string>
+    <string name="entry_warning_notification_text">Taktu kerfið af verði núna, áður en viðvörunin fer í gang.</string>
+    <string name="behavior_entry_title">Áminning við inngangstöf</string>
+    <string name="behavior_entry_text">Ef einhver kemur inn án þess að taka kerfið fyrst af verði hefst inngangstöfin í Alarmo. Alarmstrong lætur þá vita með hljóði, titringi og tilkynningu með niðurtalningu, svo að hægt sé að taka kerfið af verði í tæka tíð. Hægt er að slökkva á hljóðinu í símanum án þess að taka kerfið af verði.</string>
+    <string name="behavior_entry_enabled">Láta vita við inngangstöf</string>
+    <string name="behavior_sound">Hljóð</string>
+    <string name="behavior_sound_default">Sjálfgefið vekjarahljóð</string>
+    <string name="behavior_sound_test">Prófa</string>
+    <string name="behavior_loud">Líka í hljóðlausri stillingu</string>
+    <string name="behavior_loud_hint">Spilast á hljóðstyrk vekjarans og heyrist því þótt síminn sé stilltur á hljóðlaust.</string>
+    <string name="behavior_vibrate">Titra</string>
+    <string name="behavior_notifications_off">Slökkt er á tilkynningum fyrir Alarmstrong og því getur tilkynningin með niðurtalningu ekki birst.</string>
+    <string name="behavior_notifications_allow">Leyfa tilkynningar</string>
+    <string name="behavior_background_title">Í bakgrunni</string>
+    <string name="behavior_background">Vakta í bakgrunni</string>
+    <string name="behavior_background_hint">Heldur tengingunni við Home Assistant opinni þegar Alarmstrong er lokað, svo að áminning og viðvörun berist strax. Android sýnir þá hljóðláta tilkynningu með stöðu stjórnborðanna.</string>
+    <string name="behavior_background_off">Áminning og viðvörun berast aðeins á meðan Alarmstrong er opið.</string>
+    <string name="behavior_battery_hint">Rafhlöðusparnaður getur tafið tenginguna á meðan síminn er óvirkur og áminning gæti því borist of seint.</string>
+    <string name="behavior_battery_allow">Slökkva á rafhlöðusparnaði</string>
+    <string name="monitor_channel">Vöktun í bakgrunni</string>
+    <string name="monitor_title">Alarmstrong vaktar</string>
+    <string name="monitor_connecting">Tengist Home Assistant…</string>
+    <string name="monitor_auth_failed">Home Assistant hafnaði aðgangsteikninu. Athugaðu það í stillingunum.</string>
+
+    <string name="behavior_full_screen">Sýna yfir lásskjánum</string>
+    <string name="behavior_full_screen_hint">Þegar síminn er læstur eða slökkt er á skjánum kveikir viðvörunin á honum og fyllir hann. Ef enginn kóði er notaður þarf að opna símann áður en hægt er að taka kerfið af verði.</string>
+    <string name="behavior_full_screen_off">Android leyfir Alarmstrong ekki að sýna viðvörunina á öllum skjánum. Aðeins tilkynningin birtist.</string>
+    <string name="behavior_full_screen_allow">Leyfa allan skjáinn</string>
+
+    <!-- Full-screen alarm -->
+    <string name="alarm_screen_disarm">Taka af verði: %1$s</string>
+    <string name="alarm_screen_muted">Slökkt er á hljóðinu í þessum síma. Viðvörunin heldur áfram þar til kerfið er tekið af verði.</string>
+    <string name="alarm_screen_over">Viðvöruninni er lokið</string>
+    <string name="action_close">Loka</string>
+
+    <!-- Overview header -->
+    <string name="overview_summary_alarm">Viðvörun í gangi!</string>
+    <string name="overview_summary_pending">Inngangstöf – taktu af verði núna</string>
+    <string name="overview_summary_all_armed">Allt á verði</string>
+    <string name="overview_summary_none_armed">Ekkert á verði</string>
+    <string name="overview_summary_armed">%1$d af %2$d á verði</string>
+
+    <!-- Master still triggered after disarming an area -->
+    <string name="master_active_title">Viðvörun aðalstjórnborðs enn í gangi</string>
+    <string name="master_active_message">%1$s er ekki lengur á verði en aðalstjórnborð Alarmo, „%2$s“, er enn á „%3$s“. Þannig helst það í Alarmo á meðan annað svæði er á verði. Ef aðalstjórnborðið er tekið af verði fara öll svæði af verði.</string>
+    <string name="master_active_disarm">Taka af verði: %1$s</string>
+    <string name="master_active_later">Ekki núna</string>
+    <string name="detail_target_mode">Hamur: %1$s</string>
+
+    <!-- Settings: sharing, panel icons, footer -->
+    <string name="share_title">Deila uppsetningu</string>
+    <string name="share_export_password_title">Lykilorð fyrir skrána</string>
+    <string name="share_next">Áfram</string>
+    <string name="connection_title">Home Assistant</string>
+    <string name="panels_icon_label">Tákn</string>
+    <string name="panels_icon_none">Ekkert tákn</string>
+    <string name="behavior_master">Taka aðalstjórnborðið sjálfkrafa af verði</string>
+    <string name="behavior_master_hint">Ef viðvörun er enn í gangi á aðalstjórnborði Alarmo eftir að þú tekur svæði af verði tekur Alarmstrong það af verði án þess að spyrja. Þá fara líka öll önnur svæði af verði. Ef kóða vantar spyr appið samt.</string>
+    <string name="privacy_policy">Persónuverndarstefna</string>
+    <string name="panel_icon_house">Hús</string>
+    <string name="panel_icon_apartment">Íbúð</string>
+    <string name="panel_icon_cottage">Sumarbústaður</string>
+    <string name="panel_icon_living_room">Stofa</string>
+    <string name="panel_icon_bedroom">Svefnherbergi</string>
+    <string name="panel_icon_children">Barnaherbergi</string>
+    <string name="panel_icon_kitchen">Eldhús</string>
+    <string name="panel_icon_basement">Kjallari</string>
+    <string name="panel_icon_attic">Háaloft</string>
+    <string name="panel_icon_door">Hurð</string>
+    <string name="panel_icon_garage">Bílskúr</string>
+    <string name="panel_icon_car">Bíll</string>
+    <string name="panel_icon_garden">Garður</string>
+    <string name="panel_icon_terrace">Verönd</string>
+    <string name="panel_icon_pool">Sundlaug</string>
+    <string name="panel_icon_office">Skrifstofa</string>
+    <string name="panel_icon_shop">Verslun</string>
+    <string name="panel_icon_warehouse">Vöruhús</string>
+    <string name="panel_icon_shield">Skjöldur</string>
+    <string name="panel_icon_lock">Lás</string>
+
+    <!-- Support dialog, as in HomeShopList and NavXS -->
+    <string name="support_dialog_title">Styrkja Alarmstrong</string>
+    <string name="support_dialog_body_1">Alarmstrong er hjartans verkefni sem ég þróa og held við í frítíma mínum. Mér finnst að gagnlegur hugbúnaður þurfi ekki alltaf að vera með verðmiða.</string>
+    <string name="support_dialog_body_2">Ef þú kannt að meta Alarmstrong og vilt sýna þakklæti geturðu, ef þú vilt, styrkt vinnuna mína með kaffibolla á Ko-fi.</string>
+    <string name="support_dialog_body_3">Ég ætlast aldrei til stuðnings en kann alltaf að meta hann.</string>
+    <string name="support_dialog_body_4">Takk fyrir að nota Alarmstrong!</string>
+    <string name="support_dialog_button">Styrktu mig á Ko-fi</string>
+    <string name="support_dialog_browser_hint">Ko-fi opnast í vafranum þínum.</string>
+
+    <!-- Mode toggle, collapsible events -->
+    <string name="mode_custom_short">Eigin</string>
+    <string name="detail_history_count">Nýlegir atburðir (%1$d)</string>
+    <string name="detail_history_show">sýna atburði</string>
+    <string name="detail_history_hide">fela atburði</string>
+
+    <!-- Watch -->
+    <string name="behavior_watch_title">Úr</string>
+    <string name="behavior_watch">Titra á úrinu</string>
+    <string name="behavior_watch_hint">Sendir inngangstöf og viðvörun áfram eins og kveikt er á hér að ofan. Þegar þú slekkur á hljóðinu í úrinu eða símanum þagna bæði tækin.</string>
+
+    <!-- Explanations behind the "i" buttons -->
+    <string name="help_show">Hjálp: %1$s</string>
+    <string name="help_url_field">Slóð</string>
+    <string name="help_token_field">Teikn</string>
+    <string name="help_url_text">Sláðu inn alla slóðina að Home Assistant, með http:// eða https:// og gátt ef þarf. Dæmi: https://homeassistant.local:8123\n\nÞetta er sama slóð og þú opnar í vafranum. Ef þú vilt nota Alarmstrong utan heimilisins þarf hún að vera aðgengileg utan frá, til dæmis um VPN eða Home Assistant Cloud.</string>
+    <string name="help_token_text">1. Opnaðu prófílinn þinn í Home Assistant.\n2. Opnaðu flipann „Öryggi“.\n3. Skrunaðu niður að „Langlíf aðgangsteikn“.\n4. Búðu til nýtt teikn.\n5. Afritaðu teiknið strax og límdu það hér.\n\nHome Assistant sýnir teiknið aðeins einu sinni. Alarmstrong þarf það til að lesa stöðu öryggiskerfisins og stjórna því. Það er geymt dulkóðað á þessu tæki.</string>
+    <string name="help_test_text">Athugar slóðina og teiknið og leitar að Alarmo-stjórnborðum. Þú velur síðan stjórnborðin undir „Birting“.\n\nPrófunin vistar ekkert: Ýttu á „Vista“ þegar allt er rétt.</string>
+</resources>

@@ -18,10 +18,10 @@ env:
     p=production
   # The watch app goes to the Wear OS track of the same suffix. Closed testing tracks for Wear OS are created by hand
   # in the Play Console; the name after "wear:" has to match the one there.
-  WEAR_TRACKS: |
-    gt=wear:alpha
-    ot=wear:beta
-    p=wear:production
+  # Off until the Wear OS form factor is added in the Play Console: the watch app is only on the GitHub release.
+  # To turn it on: gt=wear:alpha, ot=wear:beta, p=wear:production (one per line, as above), and take the
+  # chapter about the watch in app/src/main/assets/help/*/help.md out of its comment
+  WEAR_TRACKS: ""
   # "draft" uploads a release without rolling it out, e.g. when a declaration has to be sent for review together
   # with it in the Play Console (first version with the foreground service). Otherwise releases roll out right away.
   PLAY_RELEASE_STATUS: completed
@@ -114,6 +114,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Check public privacy policy
+        if: steps.tag.outputs.track != ''
+        run: python store/tools/export_privacy.py --check
 
       - name: Install Play API client
         if: steps.tag.outputs.track != ''
@@ -247,7 +251,7 @@ jobs:
             listing_arg=(--sync-listing)
           fi
           wear_arg=()
-          if [ "${{ steps.tag.outputs.wear_release }}" = "true" ]; then
+          if [ -n "${{ steps.tag.outputs.wear_track }}" ]; then
             wear_arg=(--wear-version-code "${{ steps.tag.outputs.wear_version_code }}"
                       --wear-track "${{ steps.tag.outputs.wear_track }}")
             if [ "${{ steps.play.outputs.bundle_exists }}" != "true" ] && [ "${{ steps.play.outputs.wear_bundle_exists }}" != "true" ]; then

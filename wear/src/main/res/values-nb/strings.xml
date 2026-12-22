@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint">Sett opp Alarmstrong på telefonen først. Klokken overtar så forbindelsen.</string>
+    <string name="panels_missing">Panelene dine ble ikke funnet i Home Assistant.</string>
+    <string name="route_connecting">Oppretter forbindelse…</string>
+    <string name="route_phone">Via telefonen</string>
+    <string name="route_offline">Verken Home Assistant eller telefonen kan nås.</string>
+    <string name="route_auth_failed">Home Assistant avviste tokenet. Sjekk det på telefonen.</string>
+    <string name="state_disarmed">Frakoblet</string>
+    <string name="state_armed">Tilkoblet</string>
+    <string name="state_arming">Kobler til</string>
+    <string name="state_pending">Inngangs\u00ADforsinkelse</string>
+    <string name="state_triggered">Alarm utløst</string>
+    <string name="state_unavailable">Util\u00ADgjengelig</string>
+    <string name="mode_home">Hjemme</string>
+    <string name="mode_away">Borte</string>
+    <string name="mode_night">Natt</string>
+    <string name="mode_vacation">Ferie</string>
+    <string name="mode_custom">Egen</string>
+    <string name="action_disarm">Koble fra</string>
+    <string name="action_mute">Slå av lyd</string>
+    <string name="action_cancel">Avbryt</string>
+    <string name="key_delete">Slett</string>
+    <string name="key_ok">OK</string>
+    <string name="error_invalid_code">Feil kode</string>
+    <string name="error_not_allowed">Alarmo tillater ikke dette</string>
+    <string name="error_not_connected">Ingen forbindelse</string>
+    <string name="error_no_answer">Alarmo har ikke bekreftet dette. Sjekk tilstanden.</string>
+    <string name="error_failed">Det gikk ikke</string>
+    <string name="open_sensors_title">Sensorer er åpne</string>
+    <string name="open_sensors_arm_anyway">Koble til likevel</string>
+    <string name="signal_channel">Inngangsforsinkelse og alarm</string>
+</resources>

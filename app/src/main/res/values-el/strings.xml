@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Actions -->
+    <string name="action_back">Πίσω</string>
+    <string name="action_cancel">Ακύρωση</string>
+    <string name="action_save">Αποθήκευση</string>
+
+    <!-- Main screen -->
+    <string name="main_setup_hint">Συνδέστε το Alarmstrong με το Home Assistant σας για να ελέγχετε το σύστημα συναγερμού Alarmo.</string>
+    <string name="main_no_panels_hint">Επιλέξτε τους πίνακες Alarmo που θέλετε να ελέγχετε.</string>
+    <string name="main_open_settings">Άνοιγμα ρυθμίσεων</string>
+    <string name="main_import_hint">Το έχετε ήδη ρυθμίσει σε άλλη συσκευή;</string>
+    <string name="main_import">Εισαγωγή διαμόρφωσης</string>
+    <string name="connection_state_connecting">Σύνδεση με το Home Assistant…</string>
+    <string name="connection_state_auth_failed">Το Home Assistant απέρριψε το token πρόσβασης. Ελέγξτε το στις ρυθμίσεις.</string>
+    <string name="connection_state_failed">Δεν υπάρχει σύνδεση με το Home Assistant (%1$s). Νέα προσπάθεια…</string>
+
+    <!-- Alarm states -->
+    <string name="state_disarmed">Αφοπλισμένος</string>
+    <string name="state_armed_home">Οπλισμένος – Σπίτι</string>
+    <string name="state_armed_away">Οπλισμένος – Εκτός</string>
+    <string name="state_armed_night">Οπλισμένος – Νύχτα</string>
+    <string name="state_armed_vacation">Οπλισμένος – Διακοπές</string>
+    <string name="state_armed_custom_bypass">Οπλισμένος – Προσαρμοσμένο</string>
+    <string name="state_arming">Γίνεται όπλιση…</string>
+    <string name="state_pending">Καθυστέρηση εισόδου</string>
+    <string name="state_triggered">Ο συναγερμός χτύπησε</string>
+    <string name="state_unavailable">Μη διαθέσιμο</string>
+    <string name="state_unknown">Άγνωστο</string>
+
+    <!-- Modes and actions -->
+    <string name="mode_home">Σπίτι</string>
+    <string name="mode_away">Εκτός</string>
+    <string name="mode_night">Νύχτα</string>
+    <string name="mode_vacation">Διακοπές</string>
+    <string name="mode_custom">Προσαρμοσμένο</string>
+    <string name="action_disarm">Αφόπλιση</string>
+    <string name="action_arm_mode">Όπλιση: %1$s</string>
+    <string name="state_arming_mode">Γίνεται όπλιση: %1$s…</string>
+
+    <!-- Code entry -->
+    <string name="code_prompt">Εισαγάγετε τον κωδικό Alarmo για: %1$s.</string>
+    <string name="code_label">Κωδικός</string>
+    <string name="code_empty">Εισαγωγή κωδικού</string>
+    <string name="code_digits_entered">Ψηφία που εισήχθησαν: %1$d</string>
+    <string name="code_clear">Διαγραφή</string>
+    <string name="code_backspace">Διαγραφή τελευταίου ψηφίου</string>
+    <string name="code_confirm">OK</string>
+
+    <!-- Results -->
+    <string name="error_invalid_code">Λάθος κωδικός.</string>
+    <string name="error_not_allowed">Το Alarmo δεν επιτρέπει αυτή την ενέργεια.</string>
+    <string name="error_not_connected">Δεν υπάρχει σύνδεση με το Home Assistant.</string>
+    <string name="error_command_failed">Η εντολή απέτυχε: %1$s</string>
+    <string name="open_sensors_title">Υπάρχουν ανοιχτοί αισθητήρες</string>
+    <string name="open_sensors_message">Ο πίνακας «%1$s» δεν μπορεί να οπλιστεί (%2$s), επειδή είναι ανοιχτοί αυτοί οι αισθητήρες:</string>
+    <string name="open_sensors_arm_anyway">Όπλιση ούτως ή άλλως</string>
+
+    <!-- Panel details -->
+    <string name="page_indicator">Σελίδα %1$d από %2$d</string>
+    <string name="page_overview">Επισκόπηση</string>
+    <string name="detail_sensors">Αισθητήρες</string>
+    <string name="main_panel_missing">Αυτός ο πίνακας δεν υπάρχει στο συνδεδεμένο Home Assistant. Ελέγξτε την επιλογή πινάκων στις ρυθμίσεις.</string>
+    <string name="detail_sensors_count">Αισθητήρες (%1$d)</string>
+    <string name="detail_no_sensors">Δεν έχουν ρυθμιστεί αισθητήρες στο Alarmo για αυτόν τον πίνακα.</string>
+    <string name="detail_history">Πρόσφατα συμβάντα</string>
+    <string name="detail_no_history">Κανένα συμβάν τις τελευταίες 7 ημέρες.</string>
+    <string name="detail_history_failed">Δεν ήταν δυνατή η φόρτωση του ιστορικού.</string>
+    <string name="detail_changed_by">από: %1$s</string>
+    <string name="detail_countdown">απομένουν %1$s</string>
+    <string name="history_panel_by">%1$s (%2$s)</string>
+    <string name="history_sensor">%1$s: %2$s</string>
+    <string name="time_just_now">μόλις τώρα</string>
+    <string name="sensor_state_since">%1$s · %2$s</string>
+    <string name="sensor_watched_in">Επιτηρείται: %1$s</string>
+    <string name="sensor_always_on">Επιτηρείται πάντα</string>
+    <string name="sensor_not_watched">Δεν επιτηρείται</string>
+    <string name="sensor_bypassed">Παρακάμπτεται</string>
+    <string name="sensor_unavailable">Μη διαθέσιμος</string>
+    <string name="sensor_open">Ανοιχτός</string>
+    <string name="sensor_closed">Κλειστός</string>
+    <string name="sensor_motion">Εντοπίστηκε κίνηση</string>
+    <string name="sensor_no_motion">Καμία κίνηση</string>
+    <string name="sensor_tamper">Εντοπίστηκε δολιοφθορά</string>
+    <string name="sensor_alarm">Συναγερμός</string>
+    <string name="sensor_ok">OK</string>
+    <string name="sensor_active">Ενεργός</string>
+    <string name="sensor_inactive">Ανενεργός</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Ρυθμίσεις</string>
+    <string name="settings_tab_connection">Σύνδεση</string>
+    <string name="panels_text">Επιλέξτε τους πίνακες που εμφανίζει το Alarmstrong. Η σειρά και τα ονόματά τους ισχύουν για την επισκόπηση και τις σελίδες λεπτομερειών.</string>
+    <string name="panels_move_up">Μετακίνηση πάνω</string>
+    <string name="panels_move_down">Μετακίνηση κάτω</string>
+    <string name="panels_rename">Επεξεργασία πίνακα</string>
+    <string name="panels_name_label">Όνομα</string>
+    <string name="panels_original_name">Αρχικό: %1$s</string>
+    <string name="panels_use_original">Χρήση αρχικού ονόματος</string>
+    <string name="panels_rename_apply">Εφαρμογή</string>
+    <string name="panels_restore_all">Επαναφορά όλων των αρχικών ονομάτων</string>
+    <string name="panels_drag_hint">Σύρετε έναν πίνακα από τη λαβή του για να αλλάξετε τη σειρά.</string>
+    <string name="settings_tab_display">Εμφάνιση</string>
+    <string name="settings_tab_behavior">Συμπεριφορά</string>
+    <string name="settings_tab_share">Κοινή χρήση</string>
+    <string name="settings_tab_help">Βοήθεια</string>
+
+    <string name="connection_url_label">URL του Home Assistant</string>
+    <string name="connection_url_hint">Με http:// ή https:// και τη θύρα, αν χρειάζεται</string>
+    <string name="connection_token_label">Token πρόσβασης μακράς διάρκειας</string>
+    <string name="connection_token_hint">Δημιουργήστε το στο Home Assistant, στο προφίλ σας → Ασφάλεια</string>
+    <string name="token_show">Εμφάνιση token</string>
+    <string name="token_hide">Απόκρυψη token</string>
+    <string name="connection_test">Δοκιμή σύνδεσης</string>
+    <string name="connection_test_success">Συνδέθηκε. Πίνακες Alarmo που βρέθηκαν: %1$d</string>
+    <string name="connection_test_no_panels">Συνδέθηκε, αλλά δεν βρέθηκε πίνακας Alarmo. Είναι το Alarmo εγκατεστημένο και ρυθμισμένο;</string>
+    <string name="connection_test_auth_failed">Το Home Assistant απέρριψε το token πρόσβασης.</string>
+    <string name="connection_test_invalid_url">Αυτή δεν είναι έγκυρη διεύθυνση.</string>
+    <string name="connection_test_unreachable">Δεν είναι δυνατή η πρόσβαση στο Home Assistant (%1$s).</string>
+    <string name="connection_panels_title">Πίνακες Alarmo</string>
+    <string name="connection_panels_empty">Δοκιμάστε τη σύνδεση για να δείτε τους πίνακες Alarmo του Home Assistant σας.</string>
+    <string name="connection_panel_not_found">Δεν βρέθηκε στο Home Assistant</string>
+
+    <string name="display_theme_title">Θέμα</string>
+    <string name="display_theme_system">Σύστημα</string>
+    <string name="display_theme_light">Φωτεινό</string>
+    <string name="display_theme_dark">Σκούρο</string>
+
+    <string name="insecure_url_title">Μη κρυπτογραφημένη σύνδεση</string>
+    <string name="insecure_url_message">Αυτή η διεύθυνση χρησιμοποιεί http://. Η σύνδεση και το token σας για το Home Assistant θα μεταδίδονται χωρίς κρυπτογράφηση και θα μπορούσαν να διαβαστούν από άλλους στο δίκτυο.\n\nΧρησιμοποιήστε το μόνο στο δικό σας, αξιόπιστο οικιακό δίκτυο. Θέλετε σίγουρα να χρησιμοποιήσετε http://;</string>
+    <string name="insecure_url_keep_http">Χρήση http://</string>
+    <string name="insecure_url_use_https">Αλλαγή σε https://</string>
+
+    <string name="discard_title">Απόρριψη αλλαγών;</string>
+    <string name="discard_message">Οι αλλαγές σας στις ρυθμίσεις δεν έχουν αποθηκευτεί.</string>
+    <string name="discard_confirm">Απόρριψη</string>
+    <string name="discard_keep_editing">Συνέχεια επεξεργασίας</string>
+
+    <!-- Share -->
+    <string name="share_export_text">Η εξαγωγή αποθηκεύει τη διεύθυνση του Home Assistant, το token και τους πίνακες (επιλογή, ονόματα, εικονίδια) σε ένα κρυπτογραφημένο αρχείο. Με αυτό μπορούν και άλλοι να ρυθμίσουν το Alarmstrong με τον ίδιο τρόπο. Δώστε το αρχείο και τον κωδικό πρόσβασης μόνο σε άτομα που επιτρέπεται να ελέγχουν το σύστημα συναγερμού σας.</string>
+    <string name="share_password">Κωδικός πρόσβασης</string>
+    <string name="share_password_repeat">Επανάληψη κωδικού πρόσβασης</string>
+    <string name="share_password_hint">Τουλάχιστον %1$d χαρακτήρες</string>
+    <string name="share_password_mismatch">Οι κωδικοί πρόσβασης δεν ταιριάζουν.</string>
+    <string name="share_export_button">Εξαγωγή</string>
+    <string name="share_export_needs_connection">Συμπληρώστε πρώτα μια σύνδεση.</string>
+    <string name="share_import_text">Η εισαγωγή αντικαθιστά την τρέχουσα σύνδεση και τους πίνακες και εφαρμόζεται όταν πατήσετε «Αποθήκευση».</string>
+    <string name="share_import_password_title">Κωδικός πρόσβασης του αρχείου</string>
+    <string name="share_import_confirm">Εισαγωγή</string>
+    <string name="share_working">Περιμένετε…</string>
+    <string name="share_exported">Η διαμόρφωση εξήχθη.</string>
+    <string name="share_imported">Η διαμόρφωση φορτώθηκε. Πατήστε «Αποθήκευση» για να εφαρμοστεί.</string>
+    <string name="share_wrong_password">Λάθος κωδικός πρόσβασης.</string>
+    <string name="share_invalid_file">Αυτό δεν είναι αρχείο διαμόρφωσης του Alarmstrong.</string>
+    <string name="share_failed">Κάτι δεν πήγε καλά: %1$s</string>
+    <string name="password_show">Εμφάνιση κωδικού πρόσβασης</string>
+    <string name="password_hide">Απόκρυψη κωδικού πρόσβασης</string>
+
+    <!-- Entry delay warning -->
+    <string name="entry_delay_title">Καθυστέρηση εισόδου σε εξέλιξη</string>
+    <string name="entry_delay_countdown">Συναγερμός σε %1$s</string>
+    <string name="entry_delay_text">Κάποιος μπήκε χωρίς αφόπλιση. Αφοπλίστε τώρα, πριν χτυπήσει ο συναγερμός.</string>
+    <string name="entry_delay_mute">Διακοπή ήχου σε αυτό το τηλέφωνο</string>
+    <string name="signal_channel">Καθυστέρηση εισόδου και συναγερμός</string>
+    <string name="alarm_notification_title">%1$s: ο συναγερμός χτύπησε</string>
+    <string name="alarm_notification_text">Ανοίξτε το Alarmstrong για αφόπλιση ή για διακοπή του ήχου σε αυτό το τηλέφωνο.</string>
+    <string name="alarm_mute">Διακοπή ήχου συναγερμού σε αυτό το τηλέφωνο</string>
+    <string name="behavior_alarm_title">Συναγερμός</string>
+    <string name="behavior_alarm_text">Όταν χτυπά ο συναγερμός, χτυπά και το τηλέφωνο, με δικό του ήχο. Μπορείτε να σταματήσετε τον ήχο στο τηλέφωνο· ο συναγερμός στο σπίτι συνεχίζεται μέχρι την αφόπλιση.</string>
+    <string name="behavior_alarm_enabled">Ήχος όταν χτυπά ο συναγερμός</string>
+    <string name="entry_warning_notification_title">%1$s: καθυστέρηση εισόδου σε εξέλιξη</string>
+    <string name="entry_warning_notification_text">Αφοπλίστε τώρα, πριν χτυπήσει ο συναγερμός.</string>
+    <string name="behavior_entry_title">Προειδοποίηση κατά την καθυστέρηση εισόδου</string>
+    <string name="behavior_entry_text">Αν κάποιος μπει χωρίς να αφοπλίσει πρώτα, ξεκινά η καθυστέρηση εισόδου του Alarmo. Το Alarmstrong προειδοποιεί τότε με ήχο, δόνηση και μια ειδοποίηση με αντίστροφη μέτρηση, ώστε η αφόπλιση να γίνει εγκαίρως. Μπορείτε να σταματήσετε τον ήχο στο τηλέφωνο χωρίς αφόπλιση.</string>
+    <string name="behavior_entry_enabled">Προειδοποίηση στην καθυστέρηση εισόδου</string>
+    <string name="behavior_sound">Ήχος</string>
+    <string name="behavior_sound_default">Προεπιλεγμένος ήχος ξυπνητηριού</string>
+    <string name="behavior_sound_test">Δοκιμή</string>
+    <string name="behavior_loud">Και στην αθόρυβη λειτουργία</string>
+    <string name="behavior_loud_hint">Χρησιμοποιεί την ένταση του ξυπνητηριού, οπότε ακούγεται ακόμα και όταν το τηλέφωνο είναι στο αθόρυβο.</string>
+    <string name="behavior_vibrate">Δόνηση</string>
+    <string name="behavior_notifications_off">Οι ειδοποιήσεις είναι απενεργοποιημένες για το Alarmstrong, οπότε η ειδοποίηση με την αντίστροφη μέτρηση δεν μπορεί να εμφανιστεί.</string>
+    <string name="behavior_notifications_allow">Να επιτρέπονται οι ειδοποιήσεις</string>
+    <string name="behavior_background_title">Στο παρασκήνιο</string>
+    <string name="behavior_background">Επιτήρηση στο παρασκήνιο</string>
+    <string name="behavior_background_hint">Κρατά ανοιχτή τη σύνδεση με το Home Assistant όσο το Alarmstrong είναι κλειστό, ώστε η προειδοποίηση και ο συναγερμός να φτάνουν αμέσως. Το Android εμφανίζει τότε μια αθόρυβη ειδοποίηση με την κατάσταση των πινάκων.</string>
+    <string name="behavior_background_off">Η προειδοποίηση και ο συναγερμός φτάνουν μόνο όσο το Alarmstrong είναι ανοιχτό.</string>
+    <string name="behavior_battery_hint">Η βελτιστοποίηση μπαταρίας μπορεί να εμποδίσει τη σύνδεση όσο το τηλέφωνο είναι αδρανές, οπότε μια προειδοποίηση ίσως φτάσει αργά.</string>
+    <string name="behavior_battery_allow">Απενεργοποίηση βελτιστοποίησης μπαταρίας</string>
+    <string name="monitor_channel">Επιτήρηση στο παρασκήνιο</string>
+    <string name="monitor_title">Το Alarmstrong επιτηρεί</string>
+    <string name="monitor_connecting">Σύνδεση με το Home Assistant…</string>
+    <string name="monitor_auth_failed">Το Home Assistant απέρριψε το token πρόσβασης. Ελέγξτε το στις ρυθμίσεις.</string>
+
+    <string name="behavior_full_screen">Εμφάνιση στην οθόνη κλειδώματος</string>
+    <string name="behavior_full_screen_hint">Όταν το τηλέφωνο είναι κλειδωμένο ή η οθόνη του σβηστή, ο συναγερμός ανάβει την οθόνη και την καλύπτει ολόκληρη. Αν το Alarmo δεν ζητά κωδικό, το τηλέφωνο πρέπει να ξεκλειδωθεί πριν από την αφόπλιση.</string>
+    <string name="behavior_full_screen_off">Το Android δεν επιτρέπει στο Alarmstrong να εμφανίζει τον συναγερμό σε πλήρη οθόνη. Εμφανίζεται μόνο η ειδοποίηση.</string>
+    <string name="behavior_full_screen_allow">Να επιτρέπεται η πλήρης οθόνη</string>
+
+    <!-- Full-screen alarm -->
+    <string name="alarm_screen_disarm">Αφόπλιση: %1$s</string>
+    <string name="alarm_screen_muted">Ο ήχος έχει σταματήσει σε αυτό το τηλέφωνο. Ο συναγερμός συνεχίζεται μέχρι την αφόπλιση.</string>
+    <string name="alarm_screen_over">Ο συναγερμός έληξε</string>
+    <string name="action_close">Κλείσιμο</string>
+
+    <!-- Overview header -->
+    <string name="overview_summary_alarm">Ο συναγερμός χτύπησε!</string>
+    <string name="overview_summary_pending">Καθυστέρηση εισόδου – αφοπλίστε τώρα</string>
+    <string name="overview_summary_all_armed">Όλοι οπλισμένοι</string>
+    <string name="overview_summary_none_armed">Όλοι αφοπλισμένοι</string>
+    <string name="overview_summary_armed">Οπλισμένοι: %1$d από %2$d</string>
+
+    <!-- Master still triggered after disarming an area -->
+    <string name="master_active_title">Ο κύριος συναγερμός συνεχίζεται</string>
+    <string name="master_active_message">Ο πίνακας «%1$s» αφοπλίστηκε, αλλά ο κύριος πίνακας Alarmo «%2$s» είναι ακόμα σε κατάσταση «%3$s». Το Alarmo τον κρατά έτσι όσο είναι οπλισμένη κάποια άλλη περιοχή. Η αφόπλιση του κύριου πίνακα αφοπλίζει όλες τις περιοχές.</string>
+    <string name="master_active_disarm">Αφόπλιση: %1$s</string>
+    <string name="master_active_later">Όχι τώρα</string>
+    <string name="detail_target_mode">Λειτουργία: %1$s</string>
+
+    <!-- Settings: sharing, panel icons, footer -->
+    <string name="share_title">Κοινή χρήση διαμόρφωσης</string>
+    <string name="share_export_password_title">Κωδικός πρόσβασης για το αρχείο</string>
+    <string name="share_next">Επόμενο</string>
+    <string name="connection_title">Home Assistant</string>
+    <string name="panels_icon_label">Εικονίδιο</string>
+    <string name="panels_icon_none">Χωρίς εικονίδιο</string>
+    <string name="behavior_master">Αυτόματη αφόπλιση κύριου πίνακα</string>
+    <string name="behavior_master_hint">Αν ο συναγερμός του κύριου πίνακα Alarmo συνεχίζεται αφού αφοπλίσετε μια περιοχή, το Alarmstrong τον αφοπλίζει χωρίς να ρωτήσει. Έτσι αφοπλίζονται και όλες οι άλλες περιοχές. Αν χρειάζεται κωδικός που δεν είναι γνωστός, η εφαρμογή τον ζητά.</string>
+    <string name="privacy_policy">Πολιτική απορρήτου</string>
+    <string name="panel_icon_house">Σπίτι</string>
+    <string name="panel_icon_apartment">Διαμέρισμα</string>
+    <string name="panel_icon_cottage">Εξοχικό</string>
+    <string name="panel_icon_living_room">Σαλόνι</string>
+    <string name="panel_icon_bedroom">Υπνοδωμάτιο</string>
+    <string name="panel_icon_children">Παιδικό δωμάτιο</string>
+    <string name="panel_icon_kitchen">Κουζίνα</string>
+    <string name="panel_icon_basement">Υπόγειο</string>
+    <string name="panel_icon_attic">Σοφίτα</string>
+    <string name="panel_icon_door">Πόρτα</string>
+    <string name="panel_icon_garage">Γκαράζ</string>
+    <string name="panel_icon_car">Αυτοκίνητο</string>
+    <string name="panel_icon_garden">Κήπος</string>
+    <string name="panel_icon_terrace">Βεράντα</string>
+    <string name="panel_icon_pool">Πισίνα</string>
+    <string name="panel_icon_office">Γραφείο</string>
+    <string name="panel_icon_shop">Κατάστημα</string>
+    <string name="panel_icon_warehouse">Αποθήκη</string>
+    <string name="panel_icon_shield">Ασπίδα</string>
+    <string name="panel_icon_lock">Λουκέτο</string>
+
+    <!-- Support dialog, as in HomeShopList and NavXS -->
+    <string name="support_dialog_title">Υποστηρίξτε το Alarmstrong</string>
+    <string name="support_dialog_body_1">Το Alarmstrong είναι ένα έργο που αγαπώ και το αναπτύσσω και το συντηρώ στον ελεύθερο χρόνο μου. Πιστεύω ότι το χρήσιμο λογισμικό δεν χρειάζεται πάντα να έχει τιμή.</string>
+    <string name="support_dialog_body_2">Αν σας αρέσει το Alarmstrong και θέλετε να δείξετε την εκτίμησή σας, μπορείτε προαιρετικά να υποστηρίξετε τη δουλειά μου με έναν καφέ στο Ko-fi.</string>
+    <string name="support_dialog_body_3">Η υποστήριξή σας δεν είναι ποτέ δεδομένη, αλλά πάντα την εκτιμώ.</string>
+    <string name="support_dialog_body_4">Ευχαριστώ που χρησιμοποιείτε το Alarmstrong!</string>
+    <string name="support_dialog_button">Υποστηρίξτε με στο Ko-fi</string>
+    <string name="support_dialog_browser_hint">Το Ko-fi θα ανοίξει στον περιηγητή ιστού σας.</string>
+
+    <!-- Mode toggle, collapsible events -->
+    <string name="mode_custom_short">Ειδικό</string>
+    <string name="detail_history_count">Πρόσφατα συμβάντα (%1$d)</string>
+    <string name="detail_history_show">εμφάνιση συμβάντων</string>
+    <string name="detail_history_hide">απόκρυψη συμβάντων</string>
+
+    <!-- Watch -->
+    <string name="behavior_watch_title">Ρολόι</string>
+    <string name="behavior_watch">Δόνηση στο ρολόι</string>
+    <string name="behavior_watch_hint">Μεταδίδει την καθυστέρηση εισόδου και τον συναγερμό, όπως έχουν ενεργοποιηθεί παραπάνω. Η σίγαση στο ρολόι ή στο τηλέφωνο σταματά και τα δύο.</string>
+
+    <!-- Explanations behind the "i" buttons -->
+    <string name="help_show">Βοήθεια: %1$s</string>
+    <string name="help_url_field">Διεύθυνση</string>
+    <string name="help_token_field">Token</string>
+    <string name="help_url_text">Εισαγάγετε την πλήρη διεύθυνση του Home Assistant σας, με http:// ή https:// και τη θύρα, αν χρειάζεται. Παράδειγμα: https://homeassistant.local:8123\n\nΕίναι η ίδια διεύθυνση που ανοίγετε και στον περιηγητή ιστού. Αν θέλετε να χρησιμοποιείτε το Alarmstrong εκτός σπιτιού, πρέπει να είναι προσβάσιμη από έξω, για παράδειγμα μέσω VPN ή Home Assistant Cloud.</string>
+    <string name="help_token_text">1. Ανοίξτε το προφίλ σας στο Home Assistant.\n2. Ανοίξτε την καρτέλα «Ασφάλεια».\n3. Κάντε κύλιση προς τα κάτω έως τα «Tokens πρόσβασης μακράς διάρκειας».\n4. Δημιουργήστε ένα νέο token.\n5. Αντιγράψτε αμέσως το token και επικολλήστε το εδώ.\n\nΤο Home Assistant εμφανίζει το token μόνο μία φορά. Το Alarmstrong το χρειάζεται για να διαβάζει την κατάσταση του συστήματος συναγερμού σας και να το ελέγχει. Αποθηκεύεται κρυπτογραφημένο σε αυτή τη συσκευή.</string>
+    <string name="help_test_text">Ελέγχει τη διεύθυνση και το token και αναζητά πίνακες Alarmo. Μετά επιλέγετε τους πίνακες στην καρτέλα «Εμφάνιση».\n\nΗ δοκιμή δεν αποθηκεύει τίποτα: πατήστε «Αποθήκευση» όταν όλα είναι σωστά.</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint">Configurez d\'abord Alarmstrong sur le téléphone. La montre reprend ensuite la connexion.</string>
+    <string name="panels_missing">Vos panneaux sont introuvables dans Home Assistant.</string>
+    <string name="route_connecting">Connexion…</string>
+    <string name="route_phone">Via le téléphone</string>
+    <string name="route_offline">Ni Home Assistant ni le téléphone ne sont joignables.</string>
+    <string name="route_auth_failed">Home Assistant a refusé le jeton. Vérifiez-le sur le téléphone.</string>
+    <string name="state_disarmed">Désarmé</string>
+    <string name="state_armed">Armé</string>
+    <string name="state_arming">Armement</string>
+    <string name="state_pending">Délai d\'entrée</string>
+    <string name="state_triggered">Alarme déclenchée</string>
+    <string name="state_unavailable">Indisponible</string>
+    <string name="mode_home">Présent</string>
+    <string name="mode_away">Absent</string>
+    <string name="mode_night">Nuit</string>
+    <string name="mode_vacation">Vacances</string>
+    <string name="mode_custom">Perso</string>
+    <string name="action_disarm">Désarmer</string>
+    <string name="action_mute">Couper le son</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="key_delete">Effacer</string>
+    <string name="key_ok">OK</string>
+    <string name="error_invalid_code">Code incorrect</string>
+    <string name="error_not_allowed">Alarmo ne l\'autorise pas</string>
+    <string name="error_not_connected">Pas de connexion</string>
+    <string name="error_no_answer">Alarmo n\'a pas confirmé. Vérifiez l\'état.</string>
+    <string name="error_failed">Cela n\'a pas fonctionné</string>
+    <string name="open_sensors_title">Des capteurs sont ouverts</string>
+    <string name="open_sensors_arm_anyway">Armer quand même</string>
+    <string name="signal_channel">Délai d\'entrée et alarme</string>
+</resources>

@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Actions -->
+    <string name="action_back">Tillbaka</string>
+    <string name="action_cancel">Avbryt</string>
+    <string name="action_save">Spara</string>
+
+    <!-- Main screen -->
+    <string name="main_setup_hint">Anslut Alarmstrong till din Home Assistant för att styra ditt Alarmo-larmsystem.</string>
+    <string name="main_no_panels_hint">Välj de Alarmo-paneler du vill styra.</string>
+    <string name="main_open_settings">Öppna inställningar</string>
+    <string name="main_import_hint">Redan konfigurerat på en annan enhet?</string>
+    <string name="main_import">Importera konfiguration</string>
+    <string name="connection_state_connecting">Ansluter till Home Assistant…</string>
+    <string name="connection_state_auth_failed">Home Assistant avvisade åtkomsttoken. Kontrollera den i inställningarna.</string>
+    <string name="connection_state_failed">Ingen anslutning till Home Assistant (%1$s). Försöker igen…</string>
+
+    <!-- Alarm states -->
+    <string name="state_disarmed">Frånkopplat</string>
+    <string name="state_armed_home">Tillkopplat – Hemma</string>
+    <string name="state_armed_away">Tillkopplat – Borta</string>
+    <string name="state_armed_night">Tillkopplat – Natt</string>
+    <string name="state_armed_vacation">Tillkopplat – Semester</string>
+    <string name="state_armed_custom_bypass">Tillkopplat – Anpassat</string>
+    <string name="state_arming">Kopplar till…</string>
+    <string name="state_pending">Inpasseringsfördröjning</string>
+    <string name="state_triggered">Larm utlöst</string>
+    <string name="state_unavailable">Inte tillgängligt</string>
+    <string name="state_unknown">Okänt</string>
+
+    <!-- Modes and actions -->
+    <string name="mode_home">Hemma</string>
+    <string name="mode_away">Borta</string>
+    <string name="mode_night">Natt</string>
+    <string name="mode_vacation">Semester</string>
+    <string name="mode_custom">Anpassat</string>
+    <string name="action_disarm">Koppla från</string>
+    <string name="action_arm_mode">Koppla till: %1$s</string>
+    <string name="state_arming_mode">Kopplar till: %1$s…</string>
+
+    <!-- Code entry -->
+    <string name="code_prompt">Ange Alarmo-koden för %1$s.</string>
+    <string name="code_label">Kod</string>
+    <string name="code_empty">Ange kod</string>
+    <string name="code_digits_entered">Antal angivna siffror: %1$d</string>
+    <string name="code_clear">Rensa</string>
+    <string name="code_backspace">Radera sista siffran</string>
+    <string name="code_confirm">OK</string>
+
+    <!-- Results -->
+    <string name="error_invalid_code">Fel kod.</string>
+    <string name="error_not_allowed">Alarmo tillåter inte den här åtgärden.</string>
+    <string name="error_not_connected">Ingen anslutning till Home Assistant.</string>
+    <string name="error_command_failed">Kommandot misslyckades: %1$s</string>
+    <string name="open_sensors_title">Sensorer är öppna</string>
+    <string name="open_sensors_message">%1$s kan inte kopplas till (%2$s) eftersom dessa sensorer är öppna:</string>
+    <string name="open_sensors_arm_anyway">Koppla till ändå</string>
+
+    <!-- Panel details -->
+    <string name="page_indicator">Sida %1$d av %2$d</string>
+    <string name="page_overview">Översikt</string>
+    <string name="detail_sensors">Sensorer</string>
+    <string name="main_panel_missing">Den här panelen finns inte i den anslutna Home Assistant. Kontrollera valet av paneler i inställningarna.</string>
+    <string name="detail_sensors_count">Sensorer (%1$d)</string>
+    <string name="detail_no_sensors">Inga sensorer är konfigurerade i Alarmo för den här panelen.</string>
+    <string name="detail_history">Senaste händelser</string>
+    <string name="detail_no_history">Inga händelser de senaste 7 dagarna.</string>
+    <string name="detail_history_failed">Historiken kunde inte läsas in.</string>
+    <string name="detail_changed_by">av %1$s</string>
+    <string name="detail_countdown">%1$s kvar</string>
+    <string name="history_panel_by">%1$s (%2$s)</string>
+    <string name="history_sensor">%1$s: %2$s</string>
+    <string name="time_just_now">just nu</string>
+    <string name="sensor_state_since">%1$s · %2$s</string>
+    <string name="sensor_watched_in">Övervakas: %1$s</string>
+    <string name="sensor_always_on">Övervakas alltid</string>
+    <string name="sensor_not_watched">Övervakas inte</string>
+    <string name="sensor_bypassed">Förbikopplad</string>
+    <string name="sensor_unavailable">Inte tillgänglig</string>
+    <string name="sensor_open">Öppen</string>
+    <string name="sensor_closed">Stängd</string>
+    <string name="sensor_motion">Rörelse upptäckt</string>
+    <string name="sensor_no_motion">Ingen rörelse</string>
+    <string name="sensor_tamper">Sabotage upptäckt</string>
+    <string name="sensor_alarm">Larm</string>
+    <string name="sensor_ok">OK</string>
+    <string name="sensor_active">Aktiv</string>
+    <string name="sensor_inactive">Inaktiv</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Inställningar</string>
+    <string name="settings_tab_connection">Anslutning</string>
+    <string name="panels_text">Välj vilka paneler Alarmstrong ska visa. Ordningen och namnen gäller för översikten och detaljsidorna.</string>
+    <string name="panels_move_up">Flytta upp</string>
+    <string name="panels_move_down">Flytta ned</string>
+    <string name="panels_rename">Redigera panel</string>
+    <string name="panels_name_label">Namn</string>
+    <string name="panels_original_name">Ursprungligt: %1$s</string>
+    <string name="panels_use_original">Använd ursprungligt namn</string>
+    <string name="panels_rename_apply">Använd</string>
+    <string name="panels_restore_all">Återställ alla ursprungliga namn</string>
+    <string name="panels_drag_hint">Dra en panel i handtaget för att ändra ordningen.</string>
+    <string name="settings_tab_display">Visning</string>
+    <string name="settings_tab_behavior">Beteende</string>
+    <string name="settings_tab_share">Dela</string>
+    <string name="settings_tab_help">Hjälp</string>
+
+    <string name="connection_url_label">Home Assistant-URL</string>
+    <string name="connection_url_hint">Med http:// eller https:// och porten om det behövs</string>
+    <string name="connection_token_label">Långlivad åtkomsttoken</string>
+    <string name="connection_token_hint">Skapa den i Home Assistant under din profil → Säkerhet</string>
+    <string name="token_show">Visa token</string>
+    <string name="token_hide">Dölj token</string>
+    <string name="connection_test">Testa anslutningen</string>
+    <string name="connection_test_success">Ansluten. Hittade Alarmo-paneler: %1$d</string>
+    <string name="connection_test_no_panels">Ansluten, men ingen Alarmo-panel hittades. Är Alarmo installerat och konfigurerat?</string>
+    <string name="connection_test_auth_failed">Home Assistant avvisade åtkomsttoken.</string>
+    <string name="connection_test_invalid_url">Det här är inte en giltig adress.</string>
+    <string name="connection_test_unreachable">Home Assistant går inte att nå (%1$s).</string>
+    <string name="connection_panels_title">Alarmo-paneler</string>
+    <string name="connection_panels_empty">Testa anslutningen för att se Alarmo-panelerna i din Home Assistant.</string>
+    <string name="connection_panel_not_found">Hittades inte i Home Assistant</string>
+
+    <string name="display_theme_title">Tema</string>
+    <string name="display_theme_system">System</string>
+    <string name="display_theme_light">Ljust</string>
+    <string name="display_theme_dark">Mörkt</string>
+
+    <string name="insecure_url_title">Okrypterad anslutning</string>
+    <string name="insecure_url_message">Den här adressen använder http://. Anslutningen och din Home Assistant-token överförs okrypterat och kan läsas av andra i nätverket.\n\nAnvänd det bara i ditt eget hemnätverk som du litar på. Vill du verkligen använda http://?</string>
+    <string name="insecure_url_keep_http">Använd http://</string>
+    <string name="insecure_url_use_https">Byt till https://</string>
+
+    <string name="discard_title">Ignorera ändringarna?</string>
+    <string name="discard_message">Dina ändringar i inställningarna har inte sparats.</string>
+    <string name="discard_confirm">Ignorera</string>
+    <string name="discard_keep_editing">Fortsätt redigera</string>
+
+    <!-- Share -->
+    <string name="share_export_text">Exporten sparar Home Assistant-adressen, token och panelerna (urval, namn, ikoner) i en krypterad fil. Med den kan andra konfigurera Alarmstrong på samma sätt. Ge bara filen och lösenordet till personer som får styra ditt larmsystem.</string>
+    <string name="share_password">Lösenord</string>
+    <string name="share_password_repeat">Upprepa lösenordet</string>
+    <string name="share_password_hint">Minst %1$d tecken</string>
+    <string name="share_password_mismatch">Lösenorden stämmer inte överens.</string>
+    <string name="share_export_button">Exportera</string>
+    <string name="share_export_needs_connection">Ange en anslutning först.</string>
+    <string name="share_import_text">Importen ersätter den nuvarande anslutningen och panelerna och börjar gälla när du trycker på ”Spara”.</string>
+    <string name="share_import_password_title">Filens lösenord</string>
+    <string name="share_import_confirm">Importera</string>
+    <string name="share_working">Vänta…</string>
+    <string name="share_exported">Konfigurationen har exporterats.</string>
+    <string name="share_imported">Konfigurationen har lästs in. Tryck på ”Spara” för att använda den.</string>
+    <string name="share_wrong_password">Fel lösenord.</string>
+    <string name="share_invalid_file">Det här är inte en konfigurationsfil från Alarmstrong.</string>
+    <string name="share_failed">Det gick inte: %1$s</string>
+    <string name="password_show">Visa lösenord</string>
+    <string name="password_hide">Dölj lösenord</string>
+
+    <!-- Entry delay warning -->
+    <string name="entry_delay_title">Inpasseringsfördröjning pågår</string>
+    <string name="entry_delay_countdown">Larm om %1$s</string>
+    <string name="entry_delay_text">Någon har gått in utan att koppla från. Koppla från nu, innan larmet går.</string>
+    <string name="entry_delay_mute">Stäng av ljudet på den här telefonen</string>
+    <string name="signal_channel">Inpasseringsfördröjning och larm</string>
+    <string name="alarm_notification_title">%1$s: larm utlöst</string>
+    <string name="alarm_notification_text">Öppna Alarmstrong för att koppla från eller stänga av ljudet på den här telefonen.</string>
+    <string name="alarm_mute">Stäng av larmljudet på den här telefonen</string>
+    <string name="behavior_alarm_title">Larm</string>
+    <string name="behavior_alarm_text">När larmet går ringer även telefonen, med ett eget ljud. Ljudet kan stängas av på telefonen; larmet hemma fortsätter tills det kopplas från.</string>
+    <string name="behavior_alarm_enabled">Ring när larmet går</string>
+    <string name="entry_warning_notification_title">%1$s: inpasseringsfördröjning pågår</string>
+    <string name="entry_warning_notification_text">Koppla från nu, innan larmet går.</string>
+    <string name="behavior_entry_title">Varning vid inpasseringsfördröjning</string>
+    <string name="behavior_entry_text">Om någon går in utan att först koppla från startar inpasseringsfördröjningen i Alarmo. Alarmstrong varnar då med ljud, vibration och en avisering med nedräkning, så att larmet kan kopplas från i tid. Ljudet kan stängas av på telefonen utan att larmet kopplas från.</string>
+    <string name="behavior_entry_enabled">Varna vid inpasseringsfördröjning</string>
+    <string name="behavior_sound">Ljud</string>
+    <string name="behavior_sound_default">Standardljud för alarm</string>
+    <string name="behavior_sound_test">Testa</string>
+    <string name="behavior_loud">Även i ljudlöst läge</string>
+    <string name="behavior_loud_hint">Spelas upp med alarmvolymen och hörs därför även när telefonen är ljudlös.</string>
+    <string name="behavior_vibrate">Vibrera</string>
+    <string name="behavior_notifications_off">Aviseringar är avstängda för Alarmstrong, så aviseringen med nedräkning kan inte visas.</string>
+    <string name="behavior_notifications_allow">Tillåt aviseringar</string>
+    <string name="behavior_background_title">I bakgrunden</string>
+    <string name="behavior_background">Övervaka i bakgrunden</string>
+    <string name="behavior_background_hint">Håller anslutningen till Home Assistant öppen medan Alarmstrong är stängt, så att varning och larm kommer direkt. Android visar då en tyst avisering med panelernas status.</string>
+    <string name="behavior_background_off">Varning och larm kommer bara medan Alarmstrong är öppet.</string>
+    <string name="behavior_battery_hint">Batterioptimeringen kan hålla tillbaka anslutningen medan telefonen är inaktiv, så att en varning kommer för sent.</string>
+    <string name="behavior_battery_allow">Stäng av batterioptimering</string>
+    <string name="monitor_channel">Övervakning i bakgrunden</string>
+    <string name="monitor_title">Alarmstrong övervakar</string>
+    <string name="monitor_connecting">Ansluter till Home Assistant…</string>
+    <string name="monitor_auth_failed">Home Assistant avvisade åtkomsttoken. Kontrollera den i inställningarna.</string>
+
+    <string name="behavior_full_screen">Visa över låsskärmen</string>
+    <string name="behavior_full_screen_hint">När telefonen är låst eller skärmen är av tänder larmet skärmen och fyller den helt. Utan kod måste telefonen låsas upp innan du kan koppla från.</string>
+    <string name="behavior_full_screen_off">Android tillåter inte att Alarmstrong visar larmet i helskärm. Bara aviseringen visas.</string>
+    <string name="behavior_full_screen_allow">Tillåt helskärm</string>
+
+    <!-- Full-screen alarm -->
+    <string name="alarm_screen_disarm">Koppla från %1$s</string>
+    <string name="alarm_screen_muted">Ljudet är avstängt på den här telefonen. Larmet fortsätter tills det kopplas från.</string>
+    <string name="alarm_screen_over">Larmet är över</string>
+    <string name="action_close">Stäng</string>
+
+    <!-- Overview header -->
+    <string name="overview_summary_alarm">Larm utlöst!</string>
+    <string name="overview_summary_pending">Inpasseringsfördröjning – koppla från nu</string>
+    <string name="overview_summary_all_armed">Alla tillkopplade</string>
+    <string name="overview_summary_none_armed">Alla frånkopplade</string>
+    <string name="overview_summary_armed">%1$d av %2$d tillkopplade</string>
+
+    <!-- Master still triggered after disarming an area -->
+    <string name="master_active_title">Masterlarmet pågår fortfarande</string>
+    <string name="master_active_message">%1$s är frånkopplat, men Alarmo-mastern ”%2$s” står fortfarande på ”%3$s”. Så förblir det i Alarmo så länge ett annat område är tillkopplat. När du kopplar från mastern kopplas alla områden från.</string>
+    <string name="master_active_disarm">Koppla från %1$s</string>
+    <string name="master_active_later">Inte nu</string>
+    <string name="detail_target_mode">Läge: %1$s</string>
+
+    <!-- Settings: sharing, panel icons, footer -->
+    <string name="share_title">Dela konfiguration</string>
+    <string name="share_export_password_title">Lösenord för filen</string>
+    <string name="share_next">Nästa</string>
+    <string name="connection_title">Home Assistant</string>
+    <string name="panels_icon_label">Ikon</string>
+    <string name="panels_icon_none">Ingen ikon</string>
+    <string name="behavior_master">Koppla från mastern automatiskt</string>
+    <string name="behavior_master_hint">Om Alarmo-mastern fortfarande är utlöst efter att du har kopplat från ett område kopplar Alarmstrong från den utan att fråga. Då kopplas även alla andra områden från. Om en kod saknas frågar appen ändå.</string>
+    <string name="privacy_policy">Integritetspolicy</string>
+    <string name="panel_icon_house">Hus</string>
+    <string name="panel_icon_apartment">Lägenhet</string>
+    <string name="panel_icon_cottage">Stuga</string>
+    <string name="panel_icon_living_room">Vardagsrum</string>
+    <string name="panel_icon_bedroom">Sovrum</string>
+    <string name="panel_icon_children">Barnrum</string>
+    <string name="panel_icon_kitchen">Kök</string>
+    <string name="panel_icon_basement">Källare</string>
+    <string name="panel_icon_attic">Vind</string>
+    <string name="panel_icon_door">Dörr</string>
+    <string name="panel_icon_garage">Garage</string>
+    <string name="panel_icon_car">Bil</string>
+    <string name="panel_icon_garden">Trädgård</string>
+    <string name="panel_icon_terrace">Terrass</string>
+    <string name="panel_icon_pool">Pool</string>
+    <string name="panel_icon_office">Kontor</string>
+    <string name="panel_icon_shop">Butik</string>
+    <string name="panel_icon_warehouse">Lager</string>
+    <string name="panel_icon_shield">Sköld</string>
+    <string name="panel_icon_lock">Lås</string>
+
+    <!-- Support dialog, as in HomeShopList and NavXS -->
+    <string name="support_dialog_title">Stöd Alarmstrong</string>
+    <string name="support_dialog_body_1">Alarmstrong är ett hjärteprojekt som jag utvecklar och underhåller på min fritid. Jag tycker att användbar programvara inte alltid behöver en prislapp.</string>
+    <string name="support_dialog_body_2">Om du gillar Alarmstrong och vill visa din uppskattning kan du frivilligt stödja mitt arbete med en kaffe på Ko-fi.</string>
+    <string name="support_dialog_body_3">Ditt stöd förväntas aldrig, men uppskattas alltid.</string>
+    <string name="support_dialog_body_4">Tack för att du använder Alarmstrong!</string>
+    <string name="support_dialog_button">Stöd mig på Ko-fi</string>
+    <string name="support_dialog_browser_hint">Ko-fi öppnas i din webbläsare.</string>
+
+    <!-- Mode toggle, collapsible events -->
+    <string name="mode_custom_short">Eget</string>
+    <string name="detail_history_count">Senaste händelser (%1$d)</string>
+    <string name="detail_history_show">visa händelser</string>
+    <string name="detail_history_hide">dölj händelser</string>
+
+    <!-- Watch -->
+    <string name="behavior_watch_title">Klocka</string>
+    <string name="behavior_watch">Vibrera på klockan</string>
+    <string name="behavior_watch_hint">Skickar vidare inpasseringsfördröjning och larm enligt valen ovan. När du stänger av ljudet på klockan eller telefonen tystnar båda.</string>
+
+    <!-- Explanations behind the "i" buttons -->
+    <string name="help_show">Hjälp: %1$s</string>
+    <string name="help_url_field">Adress</string>
+    <string name="help_token_field">Token</string>
+    <string name="help_url_text">Ange hela adressen till din Home Assistant, med http:// eller https:// och porten om det behövs. Exempel: https://homeassistant.local:8123\n\nDet är samma adress som du öppnar i webbläsaren. Om du vill använda Alarmstrong när du inte är hemma måste den gå att nå utifrån, till exempel via en VPN eller Home Assistant Cloud.</string>
+    <string name="help_token_text">1. Öppna din profil i Home Assistant.\n2. Öppna fliken ”Säkerhet”.\n3. Rulla ned till ”Långlivade åtkomsttokens”.\n4. Skapa en ny token.\n5. Kopiera den direkt och klistra in den här.\n\nHome Assistant visar din token bara en gång. Alarmstrong behöver den för att läsa larmsystemets status och styra det. Den lagras krypterad på den här enheten.</string>
+    <string name="help_test_text">Kontrollerar adressen och token och söker efter Alarmo-paneler. Panelerna väljer du sedan under ”Visning”.\n\nTestet sparar ingenting: Tryck på ”Spara” när allt stämmer.</string>
+</resources>

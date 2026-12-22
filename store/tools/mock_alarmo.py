@@ -1,6 +1,7 @@
 """Minimal Home Assistant WebSocket API with Alarmo panels, for development and screenshots.
 
-Usage: python mock_alarmo.py [port]          (default port 8123, token "test", code "1234")
+Usage: python mock_alarmo.py [port] [names]  (default port 8123, token "test", code "1234")
+names: file from help_demo/ with panel, sensor and person names for the help screenshots
 The emulator reaches it at http://10.0.2.2:8123.
 
 Serves:
@@ -356,8 +357,27 @@ def console():
             set_state("alarm_control_panel.alarmo", STATES["alarm_control_panel.alarmo"]["state"])
 
 
+def use_demo_names(path):
+    """Translated names and a closed window instead of the busy corridor, for the help screenshots."""
+    with open(path, encoding="utf-8") as f:
+        names = json.load(f)
+    for table in (STATES, SENSORS, PLATFORMS):
+        table["binary_sensor.living_room_window"] = table.pop("binary_sensor.busy_motion")
+    STATES["binary_sensor.living_room_window"]["attributes"]["device_class"] = "window"
+    SENSORS["binary_sensor.living_room_window"].update(type="window", modes=["armed_away", "armed_home"])
+    for entity, key in (("alarm_control_panel.alarmo", "house"), ("alarm_control_panel.alarmo_garage", "garage"),
+                        ("binary_sensor.front_door", "front_door"), ("binary_sensor.hall_motion", "hall_motion"),
+                        ("binary_sensor.smoke", "smoke"), ("binary_sensor.garage_door", "garage_door"),
+                        ("binary_sensor.living_room_window", "living_room_window")):
+        STATES[entity]["attributes"]["friendly_name"] = names[key]
+    STATES["alarm_control_panel.alarmo_garage"]["attributes"]["changed_by"] = names["person"]
+    HISTORY[:] = [(t, e, st, by and names["person"]) for t, e, st, by in HISTORY if e != "binary_sensor.busy_motion"]
+
+
 def main():
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8123
+    if len(sys.argv) > 2:
+        use_demo_names(sys.argv[2])
     server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     server.bind(("0.0.0.0", port))

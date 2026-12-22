@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Actions -->
+    <string name="action_back">رجوع</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_save">حفظ</string>
+
+    <!-- Main screen -->
+    <string name="main_setup_hint">اربط Alarmstrong بخادم Home Assistant للتحكم في نظام الإنذار Alarmo.</string>
+    <string name="main_no_panels_hint">اختر لوحات Alarmo التي تريد التحكم فيها.</string>
+    <string name="main_open_settings">فتح الإعدادات</string>
+    <string name="main_import_hint">هل سبق إعداد التطبيق على جهاز آخر؟</string>
+    <string name="main_import">استيراد التهيئة</string>
+    <string name="connection_state_connecting">جارٍ الاتصال بـ Home Assistant…</string>
+    <string name="connection_state_auth_failed">رفض Home Assistant رمز الوصول. تحقق منه في الإعدادات.</string>
+    <string name="connection_state_failed">لا يوجد اتصال بـ Home Assistant (%1$s). جارٍ إعادة المحاولة…</string>
+
+    <!-- Alarm states -->
+    <string name="state_disarmed">غير مفعّل</string>
+    <string name="state_armed_home">مفعّل – المنزل</string>
+    <string name="state_armed_away">مفعّل – خارج المنزل</string>
+    <string name="state_armed_night">مفعّل – ليل</string>
+    <string name="state_armed_vacation">مفعّل – إجازة</string>
+    <string name="state_armed_custom_bypass">مفعّل – مخصص</string>
+    <string name="state_arming">جارٍ التفعيل…</string>
+    <string name="state_pending">مهلة الدخول</string>
+    <string name="state_triggered">تم إطلاق الإنذار</string>
+    <string name="state_unavailable">غير متاح</string>
+    <string name="state_unknown">غير معروف</string>
+
+    <!-- Modes and actions -->
+    <string name="mode_home">المنزل</string>
+    <string name="mode_away">خارج المنزل</string>
+    <string name="mode_night">ليل</string>
+    <string name="mode_vacation">إجازة</string>
+    <string name="mode_custom">مخصص</string>
+    <string name="action_disarm">إلغاء التفعيل</string>
+    <string name="action_arm_mode">تفعيل: %1$s</string>
+    <string name="state_arming_mode">جارٍ التفعيل: %1$s…</string>
+
+    <!-- Code entry -->
+    <string name="code_prompt">أدخل رمز Alarmo الخاص بـ «%1$s».</string>
+    <string name="code_label">الرمز</string>
+    <string name="code_empty">أدخل الرمز</string>
+    <string name="code_digits_entered">عدد الأرقام المُدخلة: %1$d</string>
+    <string name="code_clear">مسح</string>
+    <string name="code_backspace">حذف الرقم الأخير</string>
+    <string name="code_confirm">موافق</string>
+
+    <!-- Results -->
+    <string name="error_invalid_code">الرمز غير صحيح.</string>
+    <string name="error_not_allowed">لا يسمح Alarmo بهذا الإجراء.</string>
+    <string name="error_not_connected">لا يوجد اتصال بـ Home Assistant.</string>
+    <string name="error_command_failed">فشل تنفيذ الأمر: %1$s</string>
+    <string name="open_sensors_title">توجد مستشعرات مفتوحة</string>
+    <string name="open_sensors_message">يتعذر تفعيل «%1$s» (%2$s) لأن المستشعرات التالية مفتوحة:</string>
+    <string name="open_sensors_arm_anyway">التفعيل على أي حال</string>
+
+    <!-- Panel details -->
+    <string name="page_indicator">الصفحة %1$d من %2$d</string>
+    <string name="page_overview">نظرة عامة</string>
+    <string name="detail_sensors">المستشعرات</string>
+    <string name="main_panel_missing">هذه اللوحة غير موجودة في Home Assistant المتصل. تحقق من اختيار اللوحات في الإعدادات.</string>
+    <string name="detail_sensors_count">المستشعرات (%1$d)</string>
+    <string name="detail_no_sensors">لم يتم إعداد أي مستشعرات لهذه اللوحة في Alarmo.</string>
+    <string name="detail_history">الأحداث الأخيرة</string>
+    <string name="detail_no_history">لا توجد أحداث في آخر 7 أيام.</string>
+    <string name="detail_history_failed">تعذر تحميل السجل.</string>
+    <string name="detail_changed_by">بواسطة %1$s</string>
+    <string name="detail_countdown">المتبقي: %1$s</string>
+    <string name="history_panel_by">%1$s (%2$s)</string>
+    <string name="history_sensor">\u200F%1$s: %2$s</string>
+    <string name="time_just_now">الآن</string>
+    <string name="sensor_state_since">%1$s · %2$s</string>
+    <string name="sensor_watched_in">المراقبة: %1$s</string>
+    <string name="sensor_always_on">مُراقَب دائمًا</string>
+    <string name="sensor_not_watched">غير مُراقَب</string>
+    <string name="sensor_bypassed">تم تجاوزه</string>
+    <string name="sensor_unavailable">غير متاح</string>
+    <string name="sensor_open">مفتوح</string>
+    <string name="sensor_closed">مغلق</string>
+    <string name="sensor_motion">تم رصد حركة</string>
+    <string name="sensor_no_motion">لا توجد حركة</string>
+    <string name="sensor_tamper">تم رصد عبث</string>
+    <string name="sensor_alarm">إنذار</string>
+    <string name="sensor_ok">سليم</string>
+    <string name="sensor_active">نشط</string>
+    <string name="sensor_inactive">غير نشط</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_tab_connection">الاتصال</string>
+    <string name="panels_text">اختر اللوحات التي يعرضها Alarmstrong. ينطبق ترتيبها وأسماؤها على النظرة العامة وصفحات التفاصيل.</string>
+    <string name="panels_move_up">نقل لأعلى</string>
+    <string name="panels_move_down">نقل لأسفل</string>
+    <string name="panels_rename">تعديل اللوحة</string>
+    <string name="panels_name_label">الاسم</string>
+    <string name="panels_original_name">الاسم الأصلي: %1$s</string>
+    <string name="panels_use_original">استخدام الاسم الأصلي</string>
+    <string name="panels_rename_apply">تطبيق</string>
+    <string name="panels_restore_all">استعادة جميع الأسماء الأصلية</string>
+    <string name="panels_drag_hint">اسحب اللوحة من مقبضها لتغيير الترتيب.</string>
+    <string name="settings_tab_display">العرض</string>
+    <string name="settings_tab_behavior">السلوك</string>
+    <string name="settings_tab_share">المشاركة</string>
+    <string name="settings_tab_help">المساعدة</string>
+
+    <string name="connection_url_label">عنوان URL لـ Home Assistant</string>
+    <string name="connection_url_hint">مع http://\u200E أو https://\u200E والمنفذ عند الحاجة</string>
+    <string name="connection_token_label">رمز وصول طويل الأمد</string>
+    <string name="connection_token_hint">أنشئه في Home Assistant ضمن ملفك الشخصي ← الأمان (Security)</string>
+    <string name="token_show">إظهار رمز الوصول</string>
+    <string name="token_hide">إخفاء رمز الوصول</string>
+    <string name="connection_test">اختبار الاتصال</string>
+    <string name="connection_test_success">تم الاتصال. عدد لوحات Alarmo التي عُثر عليها: %1$d</string>
+    <string name="connection_test_no_panels">تم الاتصال، لكن لم يُعثر على أي لوحة Alarmo. هل تم تثبيت Alarmo وإعداده؟</string>
+    <string name="connection_test_auth_failed">رفض Home Assistant رمز الوصول.</string>
+    <string name="connection_test_invalid_url">هذا العنوان غير صالح.</string>
+    <string name="connection_test_unreachable">يتعذر الوصول إلى Home Assistant (%1$s).</string>
+    <string name="connection_panels_title">لوحات Alarmo</string>
+    <string name="connection_panels_empty">اختبر الاتصال لعرض لوحات Alarmo الموجودة في Home Assistant.</string>
+    <string name="connection_panel_not_found">غير موجودة في Home Assistant</string>
+
+    <string name="display_theme_title">المظهر</string>
+    <string name="display_theme_system">النظام</string>
+    <string name="display_theme_light">فاتح</string>
+    <string name="display_theme_dark">داكن</string>
+
+    <string name="insecure_url_title">اتصال غير مشفّر</string>
+    <string name="insecure_url_message">يستخدم هذا العنوان http://\u200E. سيتم نقل البيانات ورمز الوصول إلى Home Assistant دون تشفير، وقد يتمكن آخرون على الشبكة من قراءتها.\n\nاستخدم ذلك فقط في شبكتك المنزلية الموثوقة. هل تريد حقًا استخدام http://\u200E؟</string>
+    <string name="insecure_url_keep_http">استخدام http://\u200E</string>
+    <string name="insecure_url_use_https">التبديل إلى https://\u200E</string>
+
+    <string name="discard_title">هل تريد تجاهل التغييرات؟</string>
+    <string name="discard_message">لم يتم حفظ تغييراتك في الإعدادات.</string>
+    <string name="discard_confirm">تجاهل</string>
+    <string name="discard_keep_editing">متابعة التعديل</string>
+
+    <!-- Share -->
+    <string name="share_export_text">يحفظ التصدير عنوان Home Assistant ورمز الوصول واللوحات (الاختيار والأسماء والأيقونات) في ملف مشفّر. ويمكن للآخرين استخدامه لإعداد Alarmstrong بالطريقة نفسها. لا تعطِ الملف وكلمة المرور إلا لمن يحق لهم التحكم في نظام الإنذار.</string>
+    <string name="share_password">كلمة المرور</string>
+    <string name="share_password_repeat">تكرار كلمة المرور</string>
+    <string name="share_password_hint">الحد الأدنى لعدد الأحرف: %1$d</string>
+    <string name="share_password_mismatch">كلمتا المرور غير متطابقتين.</string>
+    <string name="share_export_button">تصدير</string>
+    <string name="share_export_needs_connection">أدخل بيانات الاتصال أولًا.</string>
+    <string name="share_import_text">يستبدل الاستيراد الاتصال واللوحات الحالية، ويُطبَّق عند النقر على «حفظ».</string>
+    <string name="share_import_password_title">كلمة مرور الملف</string>
+    <string name="share_import_confirm">استيراد</string>
+    <string name="share_working">يُرجى الانتظار…</string>
+    <string name="share_exported">تم تصدير التهيئة.</string>
+    <string name="share_imported">تم تحميل التهيئة. انقر على «حفظ» لتطبيقها.</string>
+    <string name="share_wrong_password">كلمة المرور غير صحيحة.</string>
+    <string name="share_invalid_file">هذا ليس ملف تهيئة لتطبيق Alarmstrong.</string>
+    <string name="share_failed">تعذر إتمام العملية: %1$s</string>
+    <string name="password_show">إظهار كلمة المرور</string>
+    <string name="password_hide">إخفاء كلمة المرور</string>
+
+    <!-- Entry delay warning -->
+    <string name="entry_delay_title">مهلة الدخول جارية</string>
+    <string name="entry_delay_countdown">الإنذار خلال %1$s</string>
+    <string name="entry_delay_text">دخل شخص ما دون إلغاء التفعيل. ألغِ التفعيل الآن قبل أن ينطلق الإنذار.</string>
+    <string name="entry_delay_mute">إيقاف الصوت على هذا الهاتف</string>
+    <string name="signal_channel">مهلة الدخول والإنذار</string>
+    <string name="alarm_notification_title">\u200F%1$s: تم إطلاق الإنذار</string>
+    <string name="alarm_notification_text">افتح Alarmstrong لإلغاء التفعيل أو لإيقاف الصوت على هذا الهاتف.</string>
+    <string name="alarm_mute">إيقاف صوت الإنذار على هذا الهاتف</string>
+    <string name="behavior_alarm_title">الإنذار</string>
+    <string name="behavior_alarm_text">عند انطلاق الإنذار يرن الهاتف أيضًا بصوت خاص به. يمكن إيقاف الصوت على الهاتف، أما الإنذار في المنزل فيستمر حتى إلغاء التفعيل.</string>
+    <string name="behavior_alarm_enabled">الرنين عند انطلاق الإنذار</string>
+    <string name="entry_warning_notification_title">\u200F%1$s: مهلة الدخول جارية</string>
+    <string name="entry_warning_notification_text">ألغِ التفعيل الآن قبل أن ينطلق الإنذار.</string>
+    <string name="behavior_entry_title">التحذير أثناء مهلة الدخول</string>
+    <string name="behavior_entry_text">إذا دخل شخص ما دون إلغاء التفعيل أولًا، تبدأ مهلة الدخول في Alarmo. عندئذٍ يحذّرك Alarmstrong بالصوت والاهتزاز وبإشعار يعرض العد التنازلي، حتى يمكن إلغاء التفعيل في الوقت المناسب. يمكن إيقاف الصوت على الهاتف دون إلغاء التفعيل.</string>
+    <string name="behavior_entry_enabled">التحذير أثناء مهلة الدخول</string>
+    <string name="behavior_sound">الصوت</string>
+    <string name="behavior_sound_default">صوت المنبّه التلقائي</string>
+    <string name="behavior_sound_test">اختبار</string>
+    <string name="behavior_loud">حتى في الوضع الصامت</string>
+    <string name="behavior_loud_hint">يُشغَّل الصوت بمستوى صوت المنبّه، فيُسمع حتى عندما يكون الهاتف صامتًا.</string>
+    <string name="behavior_vibrate">الاهتزاز</string>
+    <string name="behavior_notifications_off">إشعارات Alarmstrong متوقفة، لذا لا يمكن عرض إشعار العد التنازلي.</string>
+    <string name="behavior_notifications_allow">السماح بالإشعارات</string>
+    <string name="behavior_background_title">في الخلفية</string>
+    <string name="behavior_background">المراقبة في الخلفية</string>
+    <string name="behavior_background_hint">يُبقي الاتصال بـ Home Assistant مفتوحًا أثناء إغلاق Alarmstrong، ليصل التحذير والإنذار فورًا. ويعرض Android عندئذٍ إشعارًا صامتًا بحالة اللوحات.</string>
+    <string name="behavior_background_off">لا يصل التحذير والإنذار إلا عندما يكون Alarmstrong مفتوحًا.</string>
+    <string name="behavior_battery_hint">قد يقيّد تحسين البطارية الاتصال أثناء خمول الهاتف، فيصل التحذير متأخرًا.</string>
+    <string name="behavior_battery_allow">إيقاف تحسين البطارية</string>
+    <string name="monitor_channel">المراقبة في الخلفية</string>
+    <string name="monitor_title">يراقب Alarmstrong الآن</string>
+    <string name="monitor_connecting">جارٍ الاتصال بـ Home Assistant…</string>
+    <string name="monitor_auth_failed">رفض Home Assistant رمز الوصول. تحقق منه في الإعدادات.</string>
+
+    <string name="behavior_full_screen">العرض فوق شاشة القفل</string>
+    <string name="behavior_full_screen_hint">إذا كان الهاتف مقفلًا أو كانت شاشته مطفأة، يشغّل الإنذار الشاشة ويملؤها بالكامل. وإذا كان Alarmo لا يطلب رمزًا، فيجب فتح قفل الهاتف قبل إلغاء التفعيل.</string>
+    <string name="behavior_full_screen_off">لا يسمح Android لتطبيق Alarmstrong بعرض الإنذار بملء الشاشة. يظهر الإشعار فقط.</string>
+    <string name="behavior_full_screen_allow">السماح بملء الشاشة</string>
+
+    <!-- Full-screen alarm -->
+    <string name="alarm_screen_disarm">إلغاء تفعيل %1$s</string>
+    <string name="alarm_screen_muted">الصوت متوقف على هذا الهاتف. يستمر الإنذار حتى إلغاء التفعيل.</string>
+    <string name="alarm_screen_over">انتهى الإنذار</string>
+    <string name="action_close">إغلاق</string>
+
+    <!-- Overview header -->
+    <string name="overview_summary_alarm">تم إطلاق الإنذار!</string>
+    <string name="overview_summary_pending">مهلة الدخول – ألغِ التفعيل الآن</string>
+    <string name="overview_summary_all_armed">الكل مفعّل</string>
+    <string name="overview_summary_none_armed">الكل غير مفعّل</string>
+    <string name="overview_summary_armed">المفعّل: %1$d من %2$d</string>
+
+    <!-- Master still triggered after disarming an area -->
+    <string name="master_active_title">إنذار اللوحة الرئيسية مستمر</string>
+    <string name="master_active_message">تم إلغاء تفعيل «%1$s»، لكن لوحة Alarmo الرئيسية «%2$s» ما زالت في حالة «%3$s». يُبقيها Alarmo كذلك ما دامت هناك منطقة أخرى مفعّلة. إلغاء تفعيل اللوحة الرئيسية يلغي تفعيل جميع المناطق.</string>
+    <string name="master_active_disarm">إلغاء تفعيل %1$s</string>
+    <string name="master_active_later">ليس الآن</string>
+    <string name="detail_target_mode">الوضع: %1$s</string>
+
+    <!-- Settings: sharing, panel icons, footer -->
+    <string name="share_title">مشاركة التهيئة</string>
+    <string name="share_export_password_title">كلمة مرور للملف</string>
+    <string name="share_next">التالي</string>
+    <string name="connection_title">Home Assistant</string>
+    <string name="panels_icon_label">الأيقونة</string>
+    <string name="panels_icon_none">بلا أيقونة</string>
+    <string name="behavior_master">إلغاء تفعيل اللوحة الرئيسية تلقائيًا</string>
+    <string name="behavior_master_hint">إذا بقيت لوحة Alarmo الرئيسية في حالة إنذار بعد إلغاء تفعيل إحدى المناطق، يلغي Alarmstrong تفعيلها دون سؤال. يؤدي ذلك أيضًا إلى إلغاء تفعيل جميع المناطق الأخرى. وإذا كان يلزم رمز غير معروف، فسيظل التطبيق يسأل.</string>
+    <string name="privacy_policy">سياسة الخصوصية</string>
+    <string name="panel_icon_house">منزل</string>
+    <string name="panel_icon_apartment">شقة</string>
+    <string name="panel_icon_cottage">بيت عطلات</string>
+    <string name="panel_icon_living_room">غرفة المعيشة</string>
+    <string name="panel_icon_bedroom">غرفة النوم</string>
+    <string name="panel_icon_children">غرفة الأطفال</string>
+    <string name="panel_icon_kitchen">المطبخ</string>
+    <string name="panel_icon_basement">القبو</string>
+    <string name="panel_icon_attic">العلّية</string>
+    <string name="panel_icon_door">باب</string>
+    <string name="panel_icon_garage">المرآب</string>
+    <string name="panel_icon_car">سيارة</string>
+    <string name="panel_icon_garden">الحديقة</string>
+    <string name="panel_icon_terrace">الشرفة</string>
+    <string name="panel_icon_pool">المسبح</string>
+    <string name="panel_icon_office">المكتب</string>
+    <string name="panel_icon_shop">متجر</string>
+    <string name="panel_icon_warehouse">مستودع</string>
+    <string name="panel_icon_shield">درع</string>
+    <string name="panel_icon_lock">قفل</string>
+
+    <!-- Support dialog, as in HomeShopList and NavXS -->
+    <string name="support_dialog_title">دعم Alarmstrong</string>
+    <string name="support_dialog_body_1">تطبيق Alarmstrong مشروع شخصي نابع من الشغف، أطوّره وأعتني به في وقت فراغي. وأؤمن بأن البرامج المفيدة لا تحتاج دائمًا إلى ثمن.</string>
+    <string name="support_dialog_body_2">إذا أعجبك Alarmstrong وأردت التعبير عن تقديرك، فيمكنك اختياريًا دعم عملي بفنجان قهوة عبر Ko-fi.</string>
+    <string name="support_dialog_body_3">دعمك ليس متوقعًا أبدًا، لكنه موضع تقدير دائمًا.</string>
+    <string name="support_dialog_body_4">شكرًا لاستخدامك Alarmstrong!</string>
+    <string name="support_dialog_button">ادعمني على Ko-fi</string>
+    <string name="support_dialog_browser_hint">سيُفتح Ko-fi في متصفح الويب.</string>
+
+    <!-- Mode toggle, collapsible events -->
+    <string name="mode_custom_short">مخصص</string>
+    <string name="detail_history_count">الأحداث الأخيرة (%1$d)</string>
+    <string name="detail_history_show">إظهار الأحداث</string>
+    <string name="detail_history_hide">إخفاء الأحداث</string>
+
+    <!-- Watch -->
+    <string name="behavior_watch_title">الساعة</string>
+    <string name="behavior_watch">الاهتزاز على الساعة</string>
+    <string name="behavior_watch_hint">ينقل تنبيهات مهلة الدخول والإنذار إلى الساعة، بحسب ما تم تشغيله أعلاه. كتم الصوت على الساعة أو الهاتف يوقف كليهما.</string>
+
+    <!-- Explanations behind the "i" buttons -->
+    <string name="help_show">مساعدة: %1$s</string>
+    <string name="help_url_field">العنوان</string>
+    <string name="help_token_field">رمز الوصول</string>
+    <string name="help_url_text">أدخل العنوان الكامل لخادم Home Assistant، مع http://\u200E أو https://\u200E والمنفذ عند الحاجة. مثال: https://homeassistant.local:8123\u200E\n\nإنه العنوان نفسه الذي تفتحه في متصفح الويب. إذا أردت استخدام Alarmstrong خارج المنزل، فيجب أن يكون الوصول إليه ممكنًا من الخارج، مثلًا عبر شبكة VPN أو Home Assistant Cloud.</string>
+    <string name="help_token_text">1. افتح ملفك الشخصي في Home Assistant.\n2. افتح علامة التبويب «الأمان» (Security).\n3. مرّر لأسفل إلى «رموز الوصول طويلة الأمد» (Long-lived access tokens).\n4. أنشئ رمزًا جديدًا.\n5. انسخ الرمز فورًا والصقه هنا.\n\nيعرض Home Assistant الرمز مرة واحدة فقط. يحتاج إليه Alarmstrong لقراءة حالة نظام الإنذار والتحكم فيه. ويُحفظ مشفّرًا على هذا الجهاز.</string>
+    <string name="help_test_text">يتحقق من العنوان ورمز الوصول ويبحث عن لوحات Alarmo. بعد ذلك اختر اللوحات ضمن «العرض».\n\nلا يحفظ الاختبار أي شيء: انقر على «حفظ» عندما يكون كل شيء صحيحًا.</string>
+</resources>

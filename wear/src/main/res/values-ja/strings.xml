@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint">先にスマートフォンでAlarmstrongを設定してください。接続情報はスマートウォッチに引き継がれます。</string>
+    <string name="panels_missing">パネルがHome Assistantに見つかりません。</string>
+    <string name="route_connecting">接続中…</string>
+    <string name="route_phone">スマートフォン経由</string>
+    <string name="route_offline">Home Assistantにもスマートフォンにも接続できません。</string>
+    <string name="route_auth_failed">Home Assistantがトークンを拒否しました。スマートフォンで確認してください。</string>
+    <string name="state_disarmed">解除</string>
+    <string name="state_armed">警戒中</string>
+    <string name="state_arming">警戒を開始中</string>
+    <string name="state_pending">入室猶予時間</string>
+    <string name="state_triggered">アラーム作動</string>
+    <string name="state_unavailable">利用不可</string>
+    <string name="mode_home">在宅</string>
+    <string name="mode_away">外出</string>
+    <string name="mode_night">夜間</string>
+    <string name="mode_vacation">休暇</string>
+    <string name="mode_custom">カスタム</string>
+    <string name="action_disarm">解除する</string>
+    <string name="action_mute">ミュート</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="key_delete">削除</string>
+    <string name="key_ok">OK</string>
+    <string name="error_invalid_code">コードが違います</string>
+    <string name="error_not_allowed">Alarmoで許可されていません</string>
+    <string name="error_not_connected">接続なし</string>
+    <string name="error_no_answer">Alarmoから確認が届きません。状態を確認してください。</string>
+    <string name="error_failed">処理できませんでした</string>
+    <string name="open_sensors_title">センサーが開いています</string>
+    <string name="open_sensors_arm_anyway">このまま警戒する</string>
+    <string name="signal_channel">入室猶予時間とアラーム</string>
+</resources>

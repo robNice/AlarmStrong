@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Actions -->
+    <string name="action_back">Takaisin</string>
+    <string name="action_cancel">Peruuta</string>
+    <string name="action_save">Tallenna</string>
+
+    <!-- Main screen -->
+    <string name="main_setup_hint">Yhdistä Alarmstrong Home Assistantiin, niin voit ohjata Alarmo-hälytysjärjestelmääsi.</string>
+    <string name="main_no_panels_hint">Valitse Alarmo-paneelit, joita haluat ohjata.</string>
+    <string name="main_open_settings">Avaa asetukset</string>
+    <string name="main_import_hint">Onko sovellus jo määritetty toisessa laitteessa?</string>
+    <string name="main_import">Tuo määritykset</string>
+    <string name="connection_state_connecting">Yhdistetään Home Assistantiin…</string>
+    <string name="connection_state_auth_failed">Home Assistant hylkäsi käyttötunnuksen. Tarkista se asetuksista.</string>
+    <string name="connection_state_failed">Ei yhteyttä Home Assistantiin (%1$s). Yritetään uudelleen…</string>
+
+    <!-- Alarm states -->
+    <string name="state_disarmed">Pois päältä</string>
+    <string name="state_armed_home">Viritetty – Kotona</string>
+    <string name="state_armed_away">Viritetty – Poissa</string>
+    <string name="state_armed_night">Viritetty – Yö</string>
+    <string name="state_armed_vacation">Viritetty – Loma</string>
+    <string name="state_armed_custom_bypass">Viritetty – Mukautettu</string>
+    <string name="state_arming">Viritetään…</string>
+    <string name="state_pending">Sisääntuloviive</string>
+    <string name="state_triggered">Hälytys lauennut</string>
+    <string name="state_unavailable">Ei saatavilla</string>
+    <string name="state_unknown">Tuntematon</string>
+
+    <!-- Modes and actions -->
+    <string name="mode_home">Kotona</string>
+    <string name="mode_away">Poissa</string>
+    <string name="mode_night">Yö</string>
+    <string name="mode_vacation">Loma</string>
+    <string name="mode_custom">Mukautettu</string>
+    <string name="action_disarm">Poista viritys</string>
+    <string name="action_arm_mode">Viritä: %1$s</string>
+    <string name="state_arming_mode">Viritetään: %1$s…</string>
+
+    <!-- Code entry -->
+    <string name="code_prompt">Anna paneelin %1$s Alarmo-koodi.</string>
+    <string name="code_label">Koodi</string>
+    <string name="code_empty">Anna koodi</string>
+    <string name="code_digits_entered">Syötettyjä numeroita: %1$d</string>
+    <string name="code_clear">Tyhjennä</string>
+    <string name="code_backspace">Poista viimeinen numero</string>
+    <string name="code_confirm">OK</string>
+
+    <!-- Results -->
+    <string name="error_invalid_code">Väärä koodi.</string>
+    <string name="error_not_allowed">Alarmo ei salli tätä toimintoa.</string>
+    <string name="error_not_connected">Ei yhteyttä Home Assistantiin.</string>
+    <string name="error_command_failed">Komento epäonnistui: %1$s</string>
+    <string name="open_sensors_title">Antureita on auki</string>
+    <string name="open_sensors_message">Paneelia %1$s ei voi virittää (%2$s), koska nämä anturit ovat auki:</string>
+    <string name="open_sensors_arm_anyway">Viritä silti</string>
+
+    <!-- Panel details -->
+    <string name="page_indicator">Sivu %1$d/%2$d</string>
+    <string name="page_overview">Yleiskuva</string>
+    <string name="detail_sensors">Anturit</string>
+    <string name="main_panel_missing">Tätä paneelia ei ole yhdistetyssä Home Assistantissa. Tarkista paneelien valinta asetuksista.</string>
+    <string name="detail_sensors_count">Anturit (%1$d)</string>
+    <string name="detail_no_sensors">Tälle paneelille ei ole määritetty antureita Alarmossa.</string>
+    <string name="detail_history">Viimeisimmät tapahtumat</string>
+    <string name="detail_no_history">Ei tapahtumia viimeisten 7 päivän aikana.</string>
+    <string name="detail_history_failed">Historiaa ei voitu ladata.</string>
+    <string name="detail_changed_by">käyttäjä: %1$s</string>
+    <string name="detail_countdown">%1$s jäljellä</string>
+    <string name="history_panel_by">%1$s (%2$s)</string>
+    <string name="history_sensor">%1$s: %2$s</string>
+    <string name="time_just_now">juuri nyt</string>
+    <string name="sensor_state_since">%1$s · %2$s</string>
+    <string name="sensor_watched_in">Valvotaan: %1$s</string>
+    <string name="sensor_always_on">Valvotaan aina</string>
+    <string name="sensor_not_watched">Ei valvota</string>
+    <string name="sensor_bypassed">Ohitettu</string>
+    <string name="sensor_unavailable">Ei saatavilla</string>
+    <string name="sensor_open">Auki</string>
+    <string name="sensor_closed">Kiinni</string>
+    <string name="sensor_motion">Liikettä havaittu</string>
+    <string name="sensor_no_motion">Ei liikettä</string>
+    <string name="sensor_tamper">Sabotaasi havaittu</string>
+    <string name="sensor_alarm">Hälytys</string>
+    <string name="sensor_ok">OK</string>
+    <string name="sensor_active">Aktiivinen</string>
+    <string name="sensor_inactive">Ei aktiivinen</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Asetukset</string>
+    <string name="settings_tab_connection">Yhteys</string>
+    <string name="panels_text">Valitse paneelit, jotka Alarmstrong näyttää. Järjestys ja nimet koskevat yleiskuvaa ja tietosivuja.</string>
+    <string name="panels_move_up">Siirrä ylös</string>
+    <string name="panels_move_down">Siirrä alas</string>
+    <string name="panels_rename">Muokkaa paneelia</string>
+    <string name="panels_name_label">Nimi</string>
+    <string name="panels_original_name">Alkuperäinen: %1$s</string>
+    <string name="panels_use_original">Käytä alkuperäistä nimeä</string>
+    <string name="panels_rename_apply">Käytä</string>
+    <string name="panels_restore_all">Palauta kaikki alkuperäiset nimet</string>
+    <string name="panels_drag_hint">Muuta järjestystä vetämällä paneelia kahvasta.</string>
+    <string name="settings_tab_display">Näyttö</string>
+    <string name="settings_tab_behavior">Toiminta</string>
+    <string name="settings_tab_share">Jaa</string>
+    <string name="settings_tab_help">Ohje</string>
+
+    <string name="connection_url_label">Home Assistantin URL-osoite</string>
+    <string name="connection_url_hint">Mukaan http:// tai https:// ja tarvittaessa portti</string>
+    <string name="connection_token_label">Pitkäaikainen käyttötunnus</string>
+    <string name="connection_token_hint">Luo se Home Assistantissa: oma profiili → Turvallisuus</string>
+    <string name="token_show">Näytä tunnus</string>
+    <string name="token_hide">Piilota tunnus</string>
+    <string name="connection_test">Testaa yhteys</string>
+    <string name="connection_test_success">Yhdistetty. Löydettyjä Alarmo-paneeleja: %1$d</string>
+    <string name="connection_test_no_panels">Yhdistetty, mutta Alarmo-paneelia ei löytynyt. Onko Alarmo asennettu ja määritetty?</string>
+    <string name="connection_test_auth_failed">Home Assistant hylkäsi käyttötunnuksen.</string>
+    <string name="connection_test_invalid_url">Tämä ei ole kelvollinen osoite.</string>
+    <string name="connection_test_unreachable">Home Assistantiin ei saada yhteyttä (%1$s).</string>
+    <string name="connection_panels_title">Alarmo-paneelit</string>
+    <string name="connection_panels_empty">Testaa yhteys, niin näet Home Assistantisi Alarmo-paneelit.</string>
+    <string name="connection_panel_not_found">Ei löydy Home Assistantista</string>
+
+    <string name="display_theme_title">Teema</string>
+    <string name="display_theme_system">Järjestelmä</string>
+    <string name="display_theme_light">Vaalea</string>
+    <string name="display_theme_dark">Tumma</string>
+
+    <string name="insecure_url_title">Salaamaton yhteys</string>
+    <string name="insecure_url_message">Tämä osoite käyttää http://-yhteyttä. Yhteys ja Home Assistant -tunnuksesi siirretään salaamattomina, ja muut verkon käyttäjät voivat lukea ne.\n\nKäytä tätä vain omassa luotetussa kotiverkossasi. Haluatko varmasti käyttää http://-osoitetta?</string>
+    <string name="insecure_url_keep_http">Käytä http://</string>
+    <string name="insecure_url_use_https">Vaihda: https://</string>
+
+    <string name="discard_title">Hylätäänkö muutokset?</string>
+    <string name="discard_message">Asetuksiin tekemiäsi muutoksia ei ole tallennettu.</string>
+    <string name="discard_confirm">Hylkää</string>
+    <string name="discard_keep_editing">Jatka muokkausta</string>
+
+    <!-- Share -->
+    <string name="share_export_text">Vienti tallentaa Home Assistantin osoitteen, tunnuksen ja paneelit (valinta, nimet, kuvakkeet) salattuun tiedostoon. Sen avulla muut voivat määrittää Alarmstrongin samalla tavalla. Anna tiedosto ja salasana vain henkilöille, jotka saavat ohjata hälytysjärjestelmääsi.</string>
+    <string name="share_password">Salasana</string>
+    <string name="share_password_repeat">Toista salasana</string>
+    <string name="share_password_hint">Vähimmäispituus merkkeinä: %1$d</string>
+    <string name="share_password_mismatch">Salasanat eivät täsmää.</string>
+    <string name="share_export_button">Vie</string>
+    <string name="share_export_needs_connection">Määritä ensin yhteys.</string>
+    <string name="share_import_text">Tuonti korvaa nykyisen yhteyden ja paneelit ja tulee voimaan, kun napautat ”Tallenna”.</string>
+    <string name="share_import_password_title">Tiedoston salasana</string>
+    <string name="share_import_confirm">Tuo</string>
+    <string name="share_working">Odota…</string>
+    <string name="share_exported">Määritykset viety.</string>
+    <string name="share_imported">Määritykset ladattu. Ota ne käyttöön napauttamalla ”Tallenna”.</string>
+    <string name="share_wrong_password">Väärä salasana.</string>
+    <string name="share_invalid_file">Tämä ei ole Alarmstrongin määritystiedosto.</string>
+    <string name="share_failed">Se ei onnistunut: %1$s</string>
+    <string name="password_show">Näytä salasana</string>
+    <string name="password_hide">Piilota salasana</string>
+
+    <!-- Entry delay warning -->
+    <string name="entry_delay_title">Sisääntuloviive käynnissä</string>
+    <string name="entry_delay_countdown">Aikaa hälytykseen: %1$s</string>
+    <string name="entry_delay_text">Joku tuli sisään poistamatta viritystä. Poista viritys nyt, ennen kuin hälytys laukeaa.</string>
+    <string name="entry_delay_mute">Sammuta ääni tästä puhelimesta</string>
+    <string name="signal_channel">Sisääntuloviive ja hälytys</string>
+    <string name="alarm_notification_title">%1$s: hälytys lauennut</string>
+    <string name="alarm_notification_text">Avaa Alarmstrong, niin voit poistaa virityksen tai sammuttaa äänen tästä puhelimesta.</string>
+    <string name="alarm_mute">Sammuta hälytysääni tästä puhelimesta</string>
+    <string name="behavior_alarm_title">Hälytys</string>
+    <string name="behavior_alarm_text">Kun hälytys laukeaa, myös puhelin soi omalla äänellään. Äänen voi sammuttaa puhelimesta; hälytys kotona jatkuu, kunnes viritys poistetaan.</string>
+    <string name="behavior_alarm_enabled">Soi hälytyksen lauetessa</string>
+    <string name="entry_warning_notification_title">%1$s: sisääntuloviive käynnissä</string>
+    <string name="entry_warning_notification_text">Poista viritys nyt, ennen kuin hälytys laukeaa.</string>
+    <string name="behavior_entry_title">Varoitus sisääntuloviiveestä</string>
+    <string name="behavior_entry_text">Jos joku tulee sisään poistamatta ensin viritystä, Alarmon sisääntuloviive käynnistyy. Alarmstrong varoittaa silloin äänellä, värinällä ja ilmoituksella, jossa on ajanlasku, jotta virityksen ehtii poistaa ajoissa. Äänen voi sammuttaa puhelimesta poistamatta viritystä.</string>
+    <string name="behavior_entry_enabled">Varoita sisääntuloviiveestä</string>
+    <string name="behavior_sound">Ääni</string>
+    <string name="behavior_sound_default">Oletusherätysääni</string>
+    <string name="behavior_sound_test">Testaa</string>
+    <string name="behavior_loud">Myös äänettömässä tilassa</string>
+    <string name="behavior_loud_hint">Soi herätysten äänenvoimakkuudella, joten sen kuulee, vaikka puhelin olisi äänettömällä.</string>
+    <string name="behavior_vibrate">Värinä</string>
+    <string name="behavior_notifications_off">Alarmstrongin ilmoitukset on poistettu käytöstä, joten ajanlaskun näyttävä ilmoitus ei voi tulla näkyviin.</string>
+    <string name="behavior_notifications_allow">Salli ilmoitukset</string>
+    <string name="behavior_background_title">Taustalla</string>
+    <string name="behavior_background">Valvo taustalla</string>
+    <string name="behavior_background_hint">Pitää yhteyden Home Assistantiin auki, kun Alarmstrong on suljettu, jotta varoitus ja hälytys tulevat heti. Android näyttää silloin äänettömän ilmoituksen, jossa on paneelien tila.</string>
+    <string name="behavior_background_off">Varoitus ja hälytys tulevat vain, kun Alarmstrong on auki.</string>
+    <string name="behavior_battery_hint">Akun optimointi voi viivästyttää yhteyttä, kun puhelin on käyttämättömänä, jolloin varoitus voi tulla myöhässä.</string>
+    <string name="behavior_battery_allow">Poista akun optimointi käytöstä</string>
+    <string name="monitor_channel">Valvonta taustalla</string>
+    <string name="monitor_title">Alarmstrong valvoo</string>
+    <string name="monitor_connecting">Yhdistetään Home Assistantiin…</string>
+    <string name="monitor_auth_failed">Home Assistant hylkäsi käyttötunnuksen. Tarkista se asetuksista.</string>
+
+    <string name="behavior_full_screen">Näytä lukitusnäytön päällä</string>
+    <string name="behavior_full_screen_hint">Kun puhelin on lukittu tai sen näyttö on sammutettu, hälytys käynnistää näytön ja täyttää sen kokonaan. Jos koodia ei käytetä, puhelimen lukitus on avattava ennen virityksen poistamista.</string>
+    <string name="behavior_full_screen_off">Android ei salli Alarmstrongin näyttää hälytystä koko näytöllä. Vain ilmoitus tulee näkyviin.</string>
+    <string name="behavior_full_screen_allow">Salli koko näyttö</string>
+
+    <!-- Full-screen alarm -->
+    <string name="alarm_screen_disarm">Poista viritys: %1$s</string>
+    <string name="alarm_screen_muted">Ääni on sammutettu tästä puhelimesta. Hälytys jatkuu, kunnes viritys poistetaan.</string>
+    <string name="alarm_screen_over">Hälytys on päättynyt</string>
+    <string name="action_close">Sulje</string>
+
+    <!-- Overview header -->
+    <string name="overview_summary_alarm">Hälytys lauennut!</string>
+    <string name="overview_summary_pending">Sisääntuloviive – poista viritys nyt</string>
+    <string name="overview_summary_all_armed">Kaikki viritetty</string>
+    <string name="overview_summary_none_armed">Kaikki pois päältä</string>
+    <string name="overview_summary_armed">%1$d/%2$d viritetty</string>
+
+    <!-- Master still triggered after disarming an area -->
+    <string name="master_active_title">Pääpaneelin hälytys on yhä käynnissä</string>
+    <string name="master_active_message">Paneelin %1$s viritys on poistettu, mutta Alarmon pääpaneelin ”%2$s” tila on yhä ”%3$s”. Alarmo pitää sen siinä niin kauan kuin jokin toinen alue on viritetty. Pääpaneelin virityksen poistaminen poistaa kaikkien alueiden virityksen.</string>
+    <string name="master_active_disarm">Poista viritys: %1$s</string>
+    <string name="master_active_later">Ei nyt</string>
+    <string name="detail_target_mode">Tila: %1$s</string>
+
+    <!-- Settings: sharing, panel icons, footer -->
+    <string name="share_title">Jaa määritykset</string>
+    <string name="share_export_password_title">Tiedoston salasana</string>
+    <string name="share_next">Seuraava</string>
+    <string name="connection_title">Home Assistant</string>
+    <string name="panels_icon_label">Kuvake</string>
+    <string name="panels_icon_none">Ei kuvaketta</string>
+    <string name="behavior_master">Poista pääpaneelin viritys automaattisesti</string>
+    <string name="behavior_master_hint">Jos Alarmon pääpaneeli jää hälytystilaan, kun olet poistanut alueen virityksen, Alarmstrong poistaa sen virityksen kysymättä. Tämä poistaa myös kaikkien muiden alueiden virityksen. Jos tarvittava koodi puuttuu, sovellus kysyy sitä silti.</string>
+    <string name="privacy_policy">Tietosuojaseloste</string>
+    <string name="panel_icon_house">Talo</string>
+    <string name="panel_icon_apartment">Asunto</string>
+    <string name="panel_icon_cottage">Mökki</string>
+    <string name="panel_icon_living_room">Olohuone</string>
+    <string name="panel_icon_bedroom">Makuuhuone</string>
+    <string name="panel_icon_children">Lastenhuone</string>
+    <string name="panel_icon_kitchen">Keittiö</string>
+    <string name="panel_icon_basement">Kellari</string>
+    <string name="panel_icon_attic">Ullakko</string>
+    <string name="panel_icon_door">Ovi</string>
+    <string name="panel_icon_garage">Autotalli</string>
+    <string name="panel_icon_car">Auto</string>
+    <string name="panel_icon_garden">Puutarha</string>
+    <string name="panel_icon_terrace">Terassi</string>
+    <string name="panel_icon_pool">Uima-allas</string>
+    <string name="panel_icon_office">Toimisto</string>
+    <string name="panel_icon_shop">Myymälä</string>
+    <string name="panel_icon_warehouse">Varasto</string>
+    <string name="panel_icon_shield">Kilpi</string>
+    <string name="panel_icon_lock">Lukko</string>
+
+    <!-- Support dialog, as in HomeShopList and NavXS -->
+    <string name="support_dialog_title">Tue Alarmstrongia</string>
+    <string name="support_dialog_body_1">Alarmstrong on minulle sydämen asia, ja kehitän ja ylläpidän sitä vapaa-ajallani. Mielestäni hyödyllinen ohjelma ei aina tarvitse hintalappua.</string>
+    <string name="support_dialog_body_2">Jos pidät Alarmstrongista ja haluat osoittaa arvostuksesi, voit halutessasi tukea työtäni kahvikupillisella Ko-fissa.</string>
+    <string name="support_dialog_body_3">Tukeasi ei koskaan odoteta, mutta sitä arvostetaan aina.</string>
+    <string name="support_dialog_body_4">Kiitos, että käytät Alarmstrongia!</string>
+    <string name="support_dialog_button">Tue minua Ko-fissa</string>
+    <string name="support_dialog_browser_hint">Ko-fi avautuu verkkoselaimessa.</string>
+
+    <!-- Mode toggle, collapsible events -->
+    <string name="mode_custom_short">Oma</string>
+    <string name="detail_history_count">Viimeisimmät tapahtumat (%1$d)</string>
+    <string name="detail_history_show">näytä tapahtumat</string>
+    <string name="detail_history_hide">piilota tapahtumat</string>
+
+    <!-- Watch -->
+    <string name="behavior_watch_title">Kello</string>
+    <string name="behavior_watch">Värinä kellossa</string>
+    <string name="behavior_watch_hint">Välittää sisääntuloviiveen ja hälytyksen yllä olevien valintojen mukaan. Kun mykistät kellon tai puhelimen, molemmat hiljenevät.</string>
+
+    <!-- Explanations behind the "i" buttons -->
+    <string name="help_show">Ohje: %1$s</string>
+    <string name="help_url_field">Osoite</string>
+    <string name="help_token_field">Tunnus</string>
+    <string name="help_url_text">Anna Home Assistantisi koko osoite, mukaan http:// tai https:// ja tarvittaessa portti. Esimerkki: https://homeassistant.local:8123\n\nSe on sama osoite, jonka avaat verkkoselaimessa. Jos haluat käyttää Alarmstrongia kodin ulkopuolella, osoitteeseen on päästävä myös ulkoverkosta, esimerkiksi VPN:n tai Home Assistant Cloudin kautta.</string>
+    <string name="help_token_text">1. Avaa profiilisi Home Assistantissa.\n2. Avaa välilehti ”Turvallisuus”.\n3. Vieritä alas kohtaan ”Pitkäaikaiset käyttötunnukset”.\n4. Luo uusi tunnus.\n5. Kopioi tunnus heti ja liitä se tähän.\n\nHome Assistant näyttää tunnuksen vain kerran. Alarmstrong tarvitsee sitä hälytysjärjestelmän tilan lukemiseen ja ohjaamiseen. Se tallennetaan salattuna tähän laitteeseen.</string>
+    <string name="help_test_text">Tarkistaa osoitteen ja tunnuksen ja etsii Alarmo-paneelit. Valitse paneelit sen jälkeen välilehdellä ”Näyttö”.\n\nTesti ei tallenna mitään: napauta ”Tallenna”, kun kaikki on kunnossa.</string>
+</resources>

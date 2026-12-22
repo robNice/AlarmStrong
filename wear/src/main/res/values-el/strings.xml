@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint">Ρυθμίστε πρώτα το Alarmstrong στο τηλέφωνο. Το ρολόι παίρνει μετά τη σύνδεση από εκεί.</string>
+    <string name="panels_missing">Οι πίνακές σας δεν βρέθηκαν στο Home Assistant.</string>
+    <string name="route_connecting">Σύνδεση…</string>
+    <string name="route_phone">Μέσω τηλεφώνου</string>
+    <string name="route_offline">Δεν υπάρχει πρόσβαση ούτε στο Home Assistant ούτε στο τηλέφωνο.</string>
+    <string name="route_auth_failed">Το Home Assistant απέρριψε το token. Ελέγξτε το στο τηλέφωνο.</string>
+    <string name="state_disarmed">Αφοπλισμένος</string>
+    <string name="state_armed">Οπλισμένος</string>
+    <string name="state_arming">Γίνεται όπλιση</string>
+    <string name="state_pending">Καθυστέρηση εισόδου</string>
+    <string name="state_triggered">Ο συναγερμός χτύπησε</string>
+    <string name="state_unavailable">Μη διαθέσιμο</string>
+    <string name="mode_home">Σπίτι</string>
+    <string name="mode_away">Εκτός</string>
+    <string name="mode_night">Νύχτα</string>
+    <string name="mode_vacation">Διακοπές</string>
+    <string name="mode_custom">Ειδικό</string>
+    <string name="action_disarm">Αφόπλιση</string>
+    <string name="action_mute">Σίγαση</string>
+    <string name="action_cancel">Ακύρωση</string>
+    <string name="key_delete">Διαγραφή</string>
+    <string name="key_ok">OK</string>
+    <string name="error_invalid_code">Λάθος κωδικός</string>
+    <string name="error_not_allowed">Το Alarmo δεν το επιτρέπει</string>
+    <string name="error_not_connected">Χωρίς σύνδεση</string>
+    <string name="error_no_answer">Το Alarmo δεν το επιβεβαίωσε. Ελέγξτε την κατάσταση.</string>
+    <string name="error_failed">Κάτι δεν πήγε καλά</string>
+    <string name="open_sensors_title">Ανοιχτοί αισθητήρες</string>
+    <string name="open_sensors_arm_anyway">Όπλιση ούτως ή άλλως</string>
+    <string name="signal_channel">Καθυστέρηση εισόδου και συναγερμός</string>
+</resources>

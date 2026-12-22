@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Actions -->
+    <string name="action_back">Terug</string>
+    <string name="action_cancel">Annuleren</string>
+    <string name="action_save">Opslaan</string>
+
+    <!-- Main screen -->
+    <string name="main_setup_hint">Verbind Alarmstrong met je Home Assistant om je Alarmo-alarmsysteem te bedienen.</string>
+    <string name="main_no_panels_hint">Kies de Alarmo-panelen die je wilt bedienen.</string>
+    <string name="main_open_settings">Instellingen openen</string>
+    <string name="main_import_hint">Al ingesteld op een ander apparaat?</string>
+    <string name="main_import">Configuratie importeren</string>
+    <string name="connection_state_connecting">Verbinden met Home Assistant…</string>
+    <string name="connection_state_auth_failed">Home Assistant heeft het toegangstoken geweigerd. Controleer het in de instellingen.</string>
+    <string name="connection_state_failed">Geen verbinding met Home Assistant (%1$s). Nieuwe poging volgt…</string>
+
+    <!-- Alarm states -->
+    <string name="state_disarmed">Uitgeschakeld</string>
+    <string name="state_armed_home">Ingeschakeld – Thuis</string>
+    <string name="state_armed_away">Ingeschakeld – Afwezig</string>
+    <string name="state_armed_night">Ingeschakeld – Nacht</string>
+    <string name="state_armed_vacation">Ingeschakeld – Vakantie</string>
+    <string name="state_armed_custom_bypass">Ingeschakeld – Aangepast</string>
+    <string name="state_arming">Wordt ingeschakeld…</string>
+    <string name="state_pending">Inloopvertraging</string>
+    <string name="state_triggered">Alarm afgegaan</string>
+    <string name="state_unavailable">Niet beschikbaar</string>
+    <string name="state_unknown">Onbekend</string>
+
+    <!-- Modes and actions -->
+    <string name="mode_home">Thuis</string>
+    <string name="mode_away">Afwezig</string>
+    <string name="mode_night">Nacht</string>
+    <string name="mode_vacation">Vakantie</string>
+    <string name="mode_custom">Aangepast</string>
+    <string name="action_disarm">Uitschakelen</string>
+    <string name="action_arm_mode">Inschakelen: %1$s</string>
+    <string name="state_arming_mode">Wordt ingeschakeld: %1$s…</string>
+
+    <!-- Code entry -->
+    <string name="code_prompt">Voer de Alarmo-code voor %1$s in.</string>
+    <string name="code_label">Code</string>
+    <string name="code_empty">Code invoeren</string>
+    <string name="code_digits_entered">Ingevoerde cijfers: %1$d</string>
+    <string name="code_clear">Wissen</string>
+    <string name="code_backspace">Laatste cijfer wissen</string>
+    <string name="code_confirm">OK</string>
+
+    <!-- Results -->
+    <string name="error_invalid_code">Verkeerde code.</string>
+    <string name="error_not_allowed">Alarmo staat deze actie niet toe.</string>
+    <string name="error_not_connected">Geen verbinding met Home Assistant.</string>
+    <string name="error_command_failed">De opdracht is mislukt: %1$s</string>
+    <string name="open_sensors_title">Sensoren staan open</string>
+    <string name="open_sensors_message">%1$s kan niet worden ingeschakeld (%2$s), omdat deze sensoren open zijn:</string>
+    <string name="open_sensors_arm_anyway">Toch inschakelen</string>
+
+    <!-- Panel details -->
+    <string name="page_indicator">Pagina %1$d van %2$d</string>
+    <string name="page_overview">Overzicht</string>
+    <string name="detail_sensors">Sensoren</string>
+    <string name="main_panel_missing">Dit paneel bestaat niet in de verbonden Home Assistant. Controleer de keuze van de panelen in de instellingen.</string>
+    <string name="detail_sensors_count">Sensoren (%1$d)</string>
+    <string name="detail_no_sensors">Voor dit paneel zijn in Alarmo geen sensoren ingesteld.</string>
+    <string name="detail_history">Recente gebeurtenissen</string>
+    <string name="detail_no_history">Geen gebeurtenissen in de afgelopen 7 dagen.</string>
+    <string name="detail_history_failed">De geschiedenis kon niet worden geladen.</string>
+    <string name="detail_changed_by">door %1$s</string>
+    <string name="detail_countdown">nog %1$s</string>
+    <string name="history_panel_by">%1$s (%2$s)</string>
+    <string name="history_sensor">%1$s: %2$s</string>
+    <string name="time_just_now">zojuist</string>
+    <string name="sensor_state_since">%1$s · %2$s</string>
+    <string name="sensor_watched_in">Bewaakt: %1$s</string>
+    <string name="sensor_always_on">Altijd bewaakt</string>
+    <string name="sensor_not_watched">Niet bewaakt</string>
+    <string name="sensor_bypassed">Overbrugd</string>
+    <string name="sensor_unavailable">Niet beschikbaar</string>
+    <string name="sensor_open">Open</string>
+    <string name="sensor_closed">Gesloten</string>
+    <string name="sensor_motion">Beweging gedetecteerd</string>
+    <string name="sensor_no_motion">Geen beweging</string>
+    <string name="sensor_tamper">Sabotage gedetecteerd</string>
+    <string name="sensor_alarm">Alarm</string>
+    <string name="sensor_ok">OK</string>
+    <string name="sensor_active">Actief</string>
+    <string name="sensor_inactive">Inactief</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Instellingen</string>
+    <string name="settings_tab_connection">Verbinding</string>
+    <string name="panels_text">Kies de panelen die Alarmstrong toont. De volgorde en namen gelden voor het overzicht en de detailpagina\'s.</string>
+    <string name="panels_move_up">Omhoog</string>
+    <string name="panels_move_down">Omlaag</string>
+    <string name="panels_rename">Paneel bewerken</string>
+    <string name="panels_name_label">Naam</string>
+    <string name="panels_original_name">Origineel: %1$s</string>
+    <string name="panels_use_original">Originele naam gebruiken</string>
+    <string name="panels_rename_apply">Toepassen</string>
+    <string name="panels_restore_all">Alle originele namen herstellen</string>
+    <string name="panels_drag_hint">Versleep een paneel aan de greep om de volgorde te wijzigen.</string>
+    <string name="settings_tab_display">Weergave</string>
+    <string name="settings_tab_behavior">Gedrag</string>
+    <string name="settings_tab_share">Delen</string>
+    <string name="settings_tab_help">Hulp</string>
+
+    <string name="connection_url_label">Home Assistant-URL</string>
+    <string name="connection_url_hint">Met http:// of https:// en zo nodig de poort</string>
+    <string name="connection_token_label">Toegangstoken met lange levensduur</string>
+    <string name="connection_token_hint">Maak je in Home Assistant aan in je profiel → Beveiliging</string>
+    <string name="token_show">Token tonen</string>
+    <string name="token_hide">Token verbergen</string>
+    <string name="connection_test">Verbinding testen</string>
+    <string name="connection_test_success">Verbonden. Gevonden Alarmo-panelen: %1$d</string>
+    <string name="connection_test_no_panels">Verbonden, maar er is geen Alarmo-paneel gevonden. Is Alarmo geïnstalleerd en ingesteld?</string>
+    <string name="connection_test_auth_failed">Home Assistant heeft het toegangstoken geweigerd.</string>
+    <string name="connection_test_invalid_url">Dit is geen geldig adres.</string>
+    <string name="connection_test_unreachable">Home Assistant is niet bereikbaar (%1$s).</string>
+    <string name="connection_panels_title">Alarmo-panelen</string>
+    <string name="connection_panels_empty">Test de verbinding om de Alarmo-panelen van je Home Assistant te zien.</string>
+    <string name="connection_panel_not_found">Niet gevonden in Home Assistant</string>
+
+    <string name="display_theme_title">Thema</string>
+    <string name="display_theme_system">Systeem</string>
+    <string name="display_theme_light">Licht</string>
+    <string name="display_theme_dark">Donker</string>
+
+    <string name="insecure_url_title">Onversleutelde verbinding</string>
+    <string name="insecure_url_message">Dit adres gebruikt http://. De verbinding en je Home Assistant-token worden onversleuteld verstuurd en kunnen door anderen op het netwerk worden meegelezen.\n\nGebruik dit alleen in je eigen, vertrouwde thuisnetwerk. Wil je echt http:// gebruiken?</string>
+    <string name="insecure_url_keep_http">http:// gebruiken</string>
+    <string name="insecure_url_use_https">Overstappen op https://</string>
+
+    <string name="discard_title">Wijzigingen weggooien?</string>
+    <string name="discard_message">Je wijzigingen in de instellingen zijn nog niet opgeslagen.</string>
+    <string name="discard_confirm">Weggooien</string>
+    <string name="discard_keep_editing">Verder bewerken</string>
+
+    <!-- Share -->
+    <string name="share_export_text">De export slaat het Home Assistant-adres, het token en de panelen (keuze, namen, pictogrammen) op in een versleuteld bestand. Anderen kunnen Alarmstrong daarmee op dezelfde manier instellen. Geef het bestand en het wachtwoord alleen aan mensen die je alarmsysteem mogen bedienen.</string>
+    <string name="share_password">Wachtwoord</string>
+    <string name="share_password_repeat">Wachtwoord herhalen</string>
+    <string name="share_password_hint">Minstens %1$d tekens</string>
+    <string name="share_password_mismatch">De wachtwoorden komen niet overeen.</string>
+    <string name="share_export_button">Exporteren</string>
+    <string name="share_export_needs_connection">Vul eerst een verbinding in.</string>
+    <string name="share_import_text">De import vervangt de huidige verbinding en panelen en wordt toegepast als je op “Opslaan” tikt.</string>
+    <string name="share_import_password_title">Wachtwoord van het bestand</string>
+    <string name="share_import_confirm">Importeren</string>
+    <string name="share_working">Even geduld…</string>
+    <string name="share_exported">Configuratie geëxporteerd.</string>
+    <string name="share_imported">Configuratie geladen. Tik op “Opslaan” om deze toe te passen.</string>
+    <string name="share_wrong_password">Verkeerd wachtwoord.</string>
+    <string name="share_invalid_file">Dit is geen Alarmstrong-configuratiebestand.</string>
+    <string name="share_failed">Dat is niet gelukt: %1$s</string>
+    <string name="password_show">Wachtwoord tonen</string>
+    <string name="password_hide">Wachtwoord verbergen</string>
+
+    <!-- Entry delay warning -->
+    <string name="entry_delay_title">Inloopvertraging loopt</string>
+    <string name="entry_delay_countdown">Alarm over %1$s</string>
+    <string name="entry_delay_text">Er is iemand binnengekomen zonder uit te schakelen. Schakel het alarm nu uit, voordat het afgaat.</string>
+    <string name="entry_delay_mute">Geluid op deze telefoon uitzetten</string>
+    <string name="signal_channel">Inloopvertraging en alarm</string>
+    <string name="alarm_notification_title">%1$s: alarm afgegaan</string>
+    <string name="alarm_notification_text">Open Alarmstrong om het alarm uit te schakelen of het geluid op deze telefoon uit te zetten.</string>
+    <string name="alarm_mute">Alarmgeluid op deze telefoon uitzetten</string>
+    <string name="behavior_alarm_title">Alarm</string>
+    <string name="behavior_alarm_text">Als het alarm afgaat, gaat ook de telefoon over, met een eigen geluid. Het geluid kun je op de telefoon uitzetten; het alarm thuis gaat door totdat het wordt uitgeschakeld.</string>
+    <string name="behavior_alarm_enabled">Geluid geven als het alarm afgaat</string>
+    <string name="entry_warning_notification_title">%1$s: inloopvertraging loopt</string>
+    <string name="entry_warning_notification_text">Schakel het alarm nu uit, voordat het afgaat.</string>
+    <string name="behavior_entry_title">Waarschuwing bij inloopvertraging</string>
+    <string name="behavior_entry_text">Komt iemand binnen zonder eerst uit te schakelen, dan start in Alarmo de inloopvertraging. Alarmstrong waarschuwt dan met geluid, trillen en een melding met aftelling, zodat het alarm op tijd kan worden uitgeschakeld. Het geluid kun je op de telefoon uitzetten zonder het alarm uit te schakelen.</string>
+    <string name="behavior_entry_enabled">Waarschuwen bij inloopvertraging</string>
+    <string name="behavior_sound">Geluid</string>
+    <string name="behavior_sound_default">Standaard wekkergeluid</string>
+    <string name="behavior_sound_test">Testen</string>
+    <string name="behavior_loud">Ook in de stille modus</string>
+    <string name="behavior_loud_hint">Gebruikt het wekkervolume en is daardoor ook te horen als de telefoon op stil staat.</string>
+    <string name="behavior_vibrate">Trillen</string>
+    <string name="behavior_notifications_off">Meldingen staan uit voor Alarmstrong. De melding met aftelling kan daarom niet verschijnen.</string>
+    <string name="behavior_notifications_allow">Meldingen toestaan</string>
+    <string name="behavior_background_title">Op de achtergrond</string>
+    <string name="behavior_background">Op de achtergrond bewaken</string>
+    <string name="behavior_background_hint">Houdt de verbinding met Home Assistant open terwijl Alarmstrong gesloten is, zodat waarschuwing en alarm meteen binnenkomen. Android toont dan een stille melding met de status van de panelen.</string>
+    <string name="behavior_background_off">Waarschuwing en alarm komen alleen binnen zolang Alarmstrong geopend is.</string>
+    <string name="behavior_battery_hint">Batterijoptimalisatie kan de verbinding tegenhouden terwijl de telefoon in rust is. Een waarschuwing komt dan misschien te laat.</string>
+    <string name="behavior_battery_allow">Batterijoptimalisatie uitzetten</string>
+    <string name="monitor_channel">Bewaking op de achtergrond</string>
+    <string name="monitor_title">Alarmstrong bewaakt</string>
+    <string name="monitor_connecting">Verbinden met Home Assistant…</string>
+    <string name="monitor_auth_failed">Home Assistant heeft het toegangstoken geweigerd. Controleer het in de instellingen.</string>
+
+    <string name="behavior_full_screen">Op het vergrendelscherm tonen</string>
+    <string name="behavior_full_screen_hint">Is de telefoon vergrendeld of het scherm uit, dan zet het alarm het scherm aan en vult het helemaal. Vraagt Alarmo geen code, dan moet de telefoon eerst worden ontgrendeld voordat je kunt uitschakelen.</string>
+    <string name="behavior_full_screen_off">Android staat Alarmstrong niet toe het alarm op volledig scherm te tonen. Alleen de melding verschijnt.</string>
+    <string name="behavior_full_screen_allow">Volledig scherm toestaan</string>
+
+    <!-- Full-screen alarm -->
+    <string name="alarm_screen_disarm">%1$s uitschakelen</string>
+    <string name="alarm_screen_muted">Het geluid staat uit op deze telefoon. Het alarm gaat door totdat het wordt uitgeschakeld.</string>
+    <string name="alarm_screen_over">Het alarm is voorbij</string>
+    <string name="action_close">Sluiten</string>
+
+    <!-- Overview header -->
+    <string name="overview_summary_alarm">Alarm afgegaan!</string>
+    <string name="overview_summary_pending">Inloopvertraging – nu uitschakelen</string>
+    <string name="overview_summary_all_armed">Alles ingeschakeld</string>
+    <string name="overview_summary_none_armed">Alles uitgeschakeld</string>
+    <string name="overview_summary_armed">%1$d van %2$d ingeschakeld</string>
+
+    <!-- Master still triggered after disarming an area -->
+    <string name="master_active_title">Masteralarm loopt nog</string>
+    <string name="master_active_message">%1$s is uitgeschakeld, maar de Alarmo-master “%2$s” staat nog op “%3$s”. Alarmo houdt dat zo zolang een ander gebied is ingeschakeld. Als je de master uitschakelt, worden alle gebieden uitgeschakeld.</string>
+    <string name="master_active_disarm">%1$s uitschakelen</string>
+    <string name="master_active_later">Niet nu</string>
+    <string name="detail_target_mode">Modus: %1$s</string>
+
+    <!-- Settings: sharing, panel icons, footer -->
+    <string name="share_title">Configuratie delen</string>
+    <string name="share_export_password_title">Wachtwoord voor het bestand</string>
+    <string name="share_next">Volgende</string>
+    <string name="connection_title">Home Assistant</string>
+    <string name="panels_icon_label">Pictogram</string>
+    <string name="panels_icon_none">Geen pictogram</string>
+    <string name="behavior_master">Master automatisch uitschakelen</string>
+    <string name="behavior_master_hint">Blijft het alarm van de Alarmo-master actief nadat je een gebied hebt uitgeschakeld, dan schakelt Alarmstrong de master zonder te vragen mee uit. Daarmee worden ook alle andere gebieden uitgeschakeld. Is er een code nodig die niet bekend is, dan vraagt de app er toch om.</string>
+    <string name="privacy_policy">Privacybeleid</string>
+    <string name="panel_icon_house">Huis</string>
+    <string name="panel_icon_apartment">Appartement</string>
+    <string name="panel_icon_cottage">Vakantiehuis</string>
+    <string name="panel_icon_living_room">Woonkamer</string>
+    <string name="panel_icon_bedroom">Slaapkamer</string>
+    <string name="panel_icon_children">Kinderkamer</string>
+    <string name="panel_icon_kitchen">Keuken</string>
+    <string name="panel_icon_basement">Kelder</string>
+    <string name="panel_icon_attic">Zolder</string>
+    <string name="panel_icon_door">Deur</string>
+    <string name="panel_icon_garage">Garage</string>
+    <string name="panel_icon_car">Auto</string>
+    <string name="panel_icon_garden">Tuin</string>
+    <string name="panel_icon_terrace">Terras</string>
+    <string name="panel_icon_pool">Zwembad</string>
+    <string name="panel_icon_office">Kantoor</string>
+    <string name="panel_icon_shop">Winkel</string>
+    <string name="panel_icon_warehouse">Magazijn</string>
+    <string name="panel_icon_shield">Schild</string>
+    <string name="panel_icon_lock">Slot</string>
+
+    <!-- Support dialog, as in HomeShopList and NavXS -->
+    <string name="support_dialog_title">Alarmstrong steunen</string>
+    <string name="support_dialog_body_1">Alarmstrong is een passieproject dat ik in mijn vrije tijd ontwikkel en onderhoud. Ik vind dat nuttige software niet altijd een prijskaartje nodig heeft.</string>
+    <string name="support_dialog_body_2">Als je Alarmstrong met plezier gebruikt en je waardering wilt laten zien, kun je mijn werk vrijwillig steunen met een kop koffie op Ko-fi.</string>
+    <string name="support_dialog_body_3">Je steun wordt nooit verwacht, maar altijd gewaardeerd.</string>
+    <string name="support_dialog_body_4">Bedankt dat je Alarmstrong gebruikt!</string>
+    <string name="support_dialog_button">Steun mij op Ko-fi</string>
+    <string name="support_dialog_browser_hint">Ko-fi wordt in je webbrowser geopend.</string>
+
+    <!-- Mode toggle, collapsible events -->
+    <string name="mode_custom_short">Eigen</string>
+    <string name="detail_history_count">Recente gebeurtenissen (%1$d)</string>
+    <string name="detail_history_show">gebeurtenissen tonen</string>
+    <string name="detail_history_hide">gebeurtenissen verbergen</string>
+
+    <!-- Watch -->
+    <string name="behavior_watch_title">Horloge</string>
+    <string name="behavior_watch">Trillen op het horloge</string>
+    <string name="behavior_watch_hint">Geeft de inloopvertraging en het alarm door, voor zover hierboven aangezet. Dempen op het horloge of op de telefoon stopt beide.</string>
+
+    <!-- Explanations behind the "i" buttons -->
+    <string name="help_show">Hulp: %1$s</string>
+    <string name="help_url_field">Adres</string>
+    <string name="help_token_field">Token</string>
+    <string name="help_url_text">Vul het volledige adres van je Home Assistant in, met http:// of https:// en zo nodig de poort. Voorbeeld: https://homeassistant.local:8123\n\nHet is hetzelfde adres dat je ook in de webbrowser opent. Wil je Alarmstrong onderweg gebruiken, dan moet het van buitenaf bereikbaar zijn, bijvoorbeeld via een VPN of Home Assistant Cloud.</string>
+    <string name="help_token_text">1. Open je profiel in Home Assistant.\n2. Open het tabblad “Beveiliging”.\n3. Scrol omlaag naar “Toegangstokens met lange levensduur”.\n4. Maak een nieuw token aan.\n5. Kopieer het token meteen en plak het hier.\n\nHome Assistant toont het token maar één keer. Alarmstrong heeft het nodig om de status van je alarmsysteem te lezen en het te bedienen. Het wordt versleuteld op dit apparaat opgeslagen.</string>
+    <string name="help_test_text">Controleert het adres en het token en zoekt naar Alarmo-panelen. Daarna kies je de panelen onder “Weergave”.\n\nDe test slaat niets op: tik op “Opslaan” als alles klopt.</string>
+</resources>

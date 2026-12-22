@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint">Sæt først Alarmstrong op på telefonen. Uret overtager så forbindelsen.</string>
+    <string name="panels_missing">Dine paneler blev ikke fundet i Home Assistant.</string>
+    <string name="route_connecting">Forbinder…</string>
+    <string name="route_phone">Via telefonen</string>
+    <string name="route_offline">Hverken Home Assistant eller telefonen kan nås.</string>
+    <string name="route_auth_failed">Home Assistant afviste tokenet. Tjek det på telefonen.</string>
+    <string name="state_disarmed">Frakoblet</string>
+    <string name="state_armed">Tilkoblet</string>
+    <string name="state_arming">Tilkobler</string>
+    <string name="state_pending">Indgangs\u00ADforsinkelse</string>
+    <string name="state_triggered">Alarm udløst</string>
+    <string name="state_unavailable">Ikke tilgængelig</string>
+    <string name="mode_home">Hjemme</string>
+    <string name="mode_away">Ude</string>
+    <string name="mode_night">Nat</string>
+    <string name="mode_vacation">Ferie</string>
+    <string name="mode_custom">Egen</string>
+    <string name="action_disarm">Frakobl</string>
+    <string name="action_mute">Slå lyd fra</string>
+    <string name="action_cancel">Annuller</string>
+    <string name="key_delete">Slet</string>
+    <string name="key_ok">OK</string>
+    <string name="error_invalid_code">Forkert kode</string>
+    <string name="error_not_allowed">Alarmo tillader det ikke</string>
+    <string name="error_not_connected">Ingen forbindelse</string>
+    <string name="error_no_answer">Alarmo har ikke bekræftet det. Tjek tilstanden.</string>
+    <string name="error_failed">Det lykkedes ikke</string>
+    <string name="open_sensors_title">Sensorer er åbne</string>
+    <string name="open_sensors_arm_anyway">Tilkobl alligevel</string>
+    <string name="signal_channel">Indgangsforsinkelse og alarm</string>
+</resources>

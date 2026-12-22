@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint">Settu Alarmstrong fyrst upp í símanum. Úrið tekur svo við tengingunni.</string>
+    <string name="panels_missing">Stjórnborðin þín fundust ekki í Home Assistant.</string>
+    <string name="route_connecting">Tengist…</string>
+    <string name="route_phone">Í gegnum símann</string>
+    <string name="route_offline">Hvorki næst í Home Assistant né símann.</string>
+    <string name="route_auth_failed">Home Assistant hafnaði teikninu. Athugaðu það í símanum.</string>
+    <string name="state_disarmed">Ekki á verði</string>
+    <string name="state_armed">Á verði</string>
+    <string name="state_arming">Set á vörð</string>
+    <string name="state_pending">Inngangstöf</string>
+    <string name="state_triggered">Viðvörun í gangi</string>
+    <string name="state_unavailable">Ekki tiltækt</string>
+    <string name="mode_home">Heima</string>
+    <string name="mode_away">Að heiman</string>
+    <string name="mode_night">Nótt</string>
+    <string name="mode_vacation">Frí</string>
+    <string name="mode_custom">Eigin</string>
+    <string name="action_disarm">Taka af verði</string>
+    <string name="action_mute">Þagga</string>
+    <string name="action_cancel">Hætta við</string>
+    <string name="key_delete">Eyða</string>
+    <string name="key_ok">Í lagi</string>
+    <string name="error_invalid_code">Rangur kóði</string>
+    <string name="error_not_allowed">Alarmo leyfir þetta ekki</string>
+    <string name="error_not_connected">Engin tenging</string>
+    <string name="error_no_answer">Alarmo hefur ekki staðfest þetta. Athugaðu stöðuna.</string>
+    <string name="error_failed">Þetta tókst ekki</string>
+    <string name="open_sensors_title">Skynjarar eru opnir</string>
+    <string name="open_sensors_arm_anyway">Setja samt á vörð</string>
+    <string name="signal_channel">Inngangstöf og viðvörun</string>
+</resources>

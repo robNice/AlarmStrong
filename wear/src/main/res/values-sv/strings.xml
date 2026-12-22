@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint">Konfigurera Alarmstrong på telefonen först. Klockan tar sedan över anslutningen.</string>
+    <string name="panels_missing">Dina paneler hittades inte i Home Assistant.</string>
+    <string name="route_connecting">Ansluter…</string>
+    <string name="route_phone">Via telefonen</string>
+    <string name="route_offline">Varken Home Assistant eller telefonen går att nå.</string>
+    <string name="route_auth_failed">Home Assistant avvisade token. Kontrollera den på telefonen.</string>
+    <string name="state_disarmed">Frånkopplat</string>
+    <string name="state_armed">Tillkopplat</string>
+    <string name="state_arming">Kopplar till</string>
+    <string name="state_pending">Inpasserings\u00ADfördröjning</string>
+    <string name="state_triggered">Larm utlöst</string>
+    <string name="state_unavailable">Inte till\u00ADgängligt</string>
+    <string name="mode_home">Hemma</string>
+    <string name="mode_away">Borta</string>
+    <string name="mode_night">Natt</string>
+    <string name="mode_vacation">Semester</string>
+    <string name="mode_custom">Eget</string>
+    <string name="action_disarm">Koppla från</string>
+    <string name="action_mute">Stäng av ljud</string>
+    <string name="action_cancel">Avbryt</string>
+    <string name="key_delete">Radera</string>
+    <string name="key_ok">OK</string>
+    <string name="error_invalid_code">Fel kod</string>
+    <string name="error_not_allowed">Alarmo tillåter inte det</string>
+    <string name="error_not_connected">Ingen anslutning</string>
+    <string name="error_no_answer">Alarmo har inte bekräftat det. Kontrollera statusen.</string>
+    <string name="error_failed">Det gick inte</string>
+    <string name="open_sensors_title">Sensorer är öppna</string>
+    <string name="open_sensors_arm_anyway">Koppla till ändå</string>
+    <string name="signal_channel">Inpasseringsfördröjning och larm</string>
+</resources>

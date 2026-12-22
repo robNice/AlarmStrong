@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Actions -->
+    <string name="action_back">戻る</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_save">保存</string>
+
+    <!-- Main screen -->
+    <string name="main_setup_hint">AlarmstrongをHome Assistantに接続して、Alarmoのアラームシステムを操作しましょう。</string>
+    <string name="main_no_panels_hint">操作したいAlarmoパネルを選択してください。</string>
+    <string name="main_open_settings">設定を開く</string>
+    <string name="main_import_hint">別のデバイスですでに設定済みですか?</string>
+    <string name="main_import">設定データをインポート</string>
+    <string name="connection_state_connecting">Home Assistantに接続中…</string>
+    <string name="connection_state_auth_failed">Home Assistantがアクセストークンを拒否しました。設定で確認してください。</string>
+    <string name="connection_state_failed">Home Assistantに接続できません (%1$s)。再試行中…</string>
+
+    <!-- Alarm states -->
+    <string name="state_disarmed">解除</string>
+    <string name="state_armed_home">警戒中 – 在宅</string>
+    <string name="state_armed_away">警戒中 – 外出</string>
+    <string name="state_armed_night">警戒中 – 夜間</string>
+    <string name="state_armed_vacation">警戒中 – 休暇</string>
+    <string name="state_armed_custom_bypass">警戒中 – カスタム</string>
+    <string name="state_arming">警戒を開始中…</string>
+    <string name="state_pending">入室猶予時間</string>
+    <string name="state_triggered">アラーム作動</string>
+    <string name="state_unavailable">利用不可</string>
+    <string name="state_unknown">不明</string>
+
+    <!-- Modes and actions -->
+    <string name="mode_home">在宅</string>
+    <string name="mode_away">外出</string>
+    <string name="mode_night">夜間</string>
+    <string name="mode_vacation">休暇</string>
+    <string name="mode_custom">カスタム</string>
+    <string name="action_disarm">解除する</string>
+    <string name="action_arm_mode">警戒を開始: %1$s</string>
+    <string name="state_arming_mode">警戒を開始中: %1$s…</string>
+
+    <!-- Code entry -->
+    <string name="code_prompt">「%1$s」のAlarmoコードを入力してください。</string>
+    <string name="code_label">コード</string>
+    <string name="code_empty">コードを入力</string>
+    <string name="code_digits_entered">%1$d桁入力済み</string>
+    <string name="code_clear">クリア</string>
+    <string name="code_backspace">最後の1桁を削除</string>
+    <string name="code_confirm">OK</string>
+
+    <!-- Results -->
+    <string name="error_invalid_code">コードが違います。</string>
+    <string name="error_not_allowed">この操作はAlarmoで許可されていません。</string>
+    <string name="error_not_connected">Home Assistantに接続されていません。</string>
+    <string name="error_command_failed">コマンドを実行できませんでした: %1$s</string>
+    <string name="open_sensors_title">開いているセンサーがあります</string>
+    <string name="open_sensors_message">次のセンサーが開いているため、「%1$s」の警戒を開始できません (%2$s):</string>
+    <string name="open_sensors_arm_anyway">このまま警戒する</string>
+
+    <!-- Panel details -->
+    <string name="page_indicator">%2$dページ中%1$dページ目</string>
+    <string name="page_overview">概要</string>
+    <string name="detail_sensors">センサー</string>
+    <string name="main_panel_missing">このパネルは接続先のHome Assistantに存在しません。設定でパネルの選択を確認してください。</string>
+    <string name="detail_sensors_count">センサー (%1$d)</string>
+    <string name="detail_no_sensors">このパネルにはAlarmoでセンサーが設定されていません。</string>
+    <string name="detail_history">最近のイベント</string>
+    <string name="detail_no_history">過去7日間のイベントはありません。</string>
+    <string name="detail_history_failed">履歴を読み込めませんでした。</string>
+    <string name="detail_changed_by">操作: %1$s</string>
+    <string name="detail_countdown">残り %1$s</string>
+    <string name="history_panel_by">%1$s (%2$s)</string>
+    <string name="history_sensor">%1$s: %2$s</string>
+    <string name="time_just_now">たった今</string>
+    <string name="sensor_state_since">%1$s · %2$s</string>
+    <string name="sensor_watched_in">監視: %1$s</string>
+    <string name="sensor_always_on">常に監視</string>
+    <string name="sensor_not_watched">監視対象外</string>
+    <string name="sensor_bypassed">バイパス中</string>
+    <string name="sensor_unavailable">利用不可</string>
+    <string name="sensor_open">開</string>
+    <string name="sensor_closed">閉</string>
+    <string name="sensor_motion">動きを検知</string>
+    <string name="sensor_no_motion">動きなし</string>
+    <string name="sensor_tamper">不正な操作を検知</string>
+    <string name="sensor_alarm">アラーム</string>
+    <string name="sensor_ok">正常</string>
+    <string name="sensor_active">作動中</string>
+    <string name="sensor_inactive">待機中</string>
+
+    <!-- Settings -->
+    <string name="settings_title">設定</string>
+    <string name="settings_tab_connection">接続</string>
+    <string name="panels_text">Alarmstrongに表示するパネルを選択してください。並び順と名前は概要と詳細ページに反映されます。</string>
+    <string name="panels_move_up">上へ移動</string>
+    <string name="panels_move_down">下へ移動</string>
+    <string name="panels_rename">パネルを編集</string>
+    <string name="panels_name_label">名前</string>
+    <string name="panels_original_name">元の名前: %1$s</string>
+    <string name="panels_use_original">元の名前を使用</string>
+    <string name="panels_rename_apply">適用</string>
+    <string name="panels_restore_all">すべて元の名前に戻す</string>
+    <string name="panels_drag_hint">ハンドルをドラッグすると、パネルを並べ替えられます。</string>
+    <string name="settings_tab_display">表示</string>
+    <string name="settings_tab_behavior">動作</string>
+    <string name="settings_tab_share">共有</string>
+    <string name="settings_tab_help">ヘルプ</string>
+
+    <string name="connection_url_label">Home AssistantのURL</string>
+    <string name="connection_url_hint">http://またはhttps://から入力し、必要に応じてポートも指定</string>
+    <string name="connection_token_label">長期間有効なアクセストークン</string>
+    <string name="connection_token_hint">Home Assistantのプロフィール → セキュリティで作成できます</string>
+    <string name="token_show">トークンを表示</string>
+    <string name="token_hide">トークンを非表示</string>
+    <string name="connection_test">接続をテスト</string>
+    <string name="connection_test_success">接続しました。見つかったAlarmoパネル: %1$d</string>
+    <string name="connection_test_no_panels">接続しましたが、Alarmoパネルが見つかりません。Alarmoはインストールされ、設定されていますか?</string>
+    <string name="connection_test_auth_failed">Home Assistantがアクセストークンを拒否しました。</string>
+    <string name="connection_test_invalid_url">アドレスが正しくありません。</string>
+    <string name="connection_test_unreachable">Home Assistantに到達できません (%1$s)。</string>
+    <string name="connection_panels_title">Alarmoパネル</string>
+    <string name="connection_panels_empty">接続をテストすると、Home AssistantのAlarmoパネルが表示されます。</string>
+    <string name="connection_panel_not_found">Home Assistantに見つかりません</string>
+
+    <string name="display_theme_title">テーマ</string>
+    <string name="display_theme_system">システム</string>
+    <string name="display_theme_light">ライト</string>
+    <string name="display_theme_dark">ダーク</string>
+
+    <string name="insecure_url_title">暗号化されていない接続</string>
+    <string name="insecure_url_message">このアドレスはhttp://を使用しています。通信内容とHome Assistantのトークンは暗号化されずに送信されるため、ネットワーク上の第三者に読み取られるおそれがあります。\n\n信頼できる自宅のネットワークでのみ使用してください。本当にhttp://を使用しますか?</string>
+    <string name="insecure_url_keep_http">http://を使用</string>
+    <string name="insecure_url_use_https">https://に切り替え</string>
+
+    <string name="discard_title">変更を破棄しますか?</string>
+    <string name="discard_message">設定の変更はまだ保存されていません。</string>
+    <string name="discard_confirm">破棄</string>
+    <string name="discard_keep_editing">編集を続ける</string>
+
+    <!-- Share -->
+    <string name="share_export_text">エクスポートすると、Home Assistantのアドレス、トークン、パネル (選択、名前、アイコン) が暗号化されたファイルに保存されます。ほかの人はこのファイルを使って、Alarmstrongを同じように設定できます。ファイルとパスワードは、アラームシステムの操作を許可する人にだけ渡してください。</string>
+    <string name="share_password">パスワード</string>
+    <string name="share_password_repeat">パスワードの再入力</string>
+    <string name="share_password_hint">%1$d文字以上</string>
+    <string name="share_password_mismatch">パスワードが一致しません。</string>
+    <string name="share_export_button">エクスポート</string>
+    <string name="share_export_needs_connection">先に接続情報を入力してください。</string>
+    <string name="share_import_text">インポートすると現在の接続とパネルが置き換えられます。「保存」をタップすると適用されます。</string>
+    <string name="share_import_password_title">ファイルのパスワード</string>
+    <string name="share_import_confirm">インポート</string>
+    <string name="share_working">お待ちください…</string>
+    <string name="share_exported">設定データをエクスポートしました。</string>
+    <string name="share_imported">設定データを読み込みました。適用するには「保存」をタップしてください。</string>
+    <string name="share_wrong_password">パスワードが違います。</string>
+    <string name="share_invalid_file">Alarmstrongの設定データファイルではありません。</string>
+    <string name="share_failed">処理できませんでした: %1$s</string>
+    <string name="password_show">パスワードを表示</string>
+    <string name="password_hide">パスワードを非表示</string>
+
+    <!-- Entry delay warning -->
+    <string name="entry_delay_title">入室猶予時間中</string>
+    <string name="entry_delay_countdown">アラームまで %1$s</string>
+    <string name="entry_delay_text">警戒が解除されないまま、誰かが入室しました。アラームが作動する前に解除してください。</string>
+    <string name="entry_delay_mute">このスマートフォンの音を止める</string>
+    <string name="signal_channel">入室猶予時間とアラーム</string>
+    <string name="alarm_notification_title">%1$s: アラーム作動</string>
+    <string name="alarm_notification_text">Alarmstrongを開いて、警戒を解除するか、このスマートフォンの音を止めてください。</string>
+    <string name="alarm_mute">このスマートフォンのアラーム音を止める</string>
+    <string name="behavior_alarm_title">アラーム</string>
+    <string name="behavior_alarm_text">アラームが作動すると、スマートフォンも専用の音で鳴ります。音はスマートフォンで止められますが、自宅のアラームは解除するまで続きます。</string>
+    <string name="behavior_alarm_enabled">アラーム作動時に鳴らす</string>
+    <string name="entry_warning_notification_title">%1$s: 入室猶予時間中</string>
+    <string name="entry_warning_notification_text">アラームが作動する前に解除してください。</string>
+    <string name="behavior_entry_title">入室猶予時間中の警告</string>
+    <string name="behavior_entry_text">警戒を解除せずに誰かが入室すると、Alarmoの入室猶予時間が始まります。Alarmstrongは音、バイブレーション、カウントダウン付きの通知で警告し、時間内に解除できるようにします。警戒を解除しなくても、音はスマートフォンで止められます。</string>
+    <string name="behavior_entry_enabled">入室猶予時間中に警告する</string>
+    <string name="behavior_sound">音</string>
+    <string name="behavior_sound_default">デフォルトのアラーム音</string>
+    <string name="behavior_sound_test">テスト</string>
+    <string name="behavior_loud">マナーモード中も鳴らす</string>
+    <string name="behavior_loud_hint">アラームの音量で再生するため、マナーモード中でも聞こえます。</string>
+    <string name="behavior_vibrate">バイブレーション</string>
+    <string name="behavior_notifications_off">Alarmstrongの通知がオフになっているため、カウントダウンの通知を表示できません。</string>
+    <string name="behavior_notifications_allow">通知を許可</string>
+    <string name="behavior_background_title">バックグラウンド</string>
+    <string name="behavior_background">バックグラウンドで監視</string>
+    <string name="behavior_background_hint">Alarmstrongを閉じている間もHome Assistantとの接続を維持し、警告とアラームをすぐに受け取れるようにします。その間、Androidにはパネルの状態を示すサイレント通知が表示されます。</string>
+    <string name="behavior_background_off">警告とアラームは、Alarmstrongを開いている間だけ届きます。</string>
+    <string name="behavior_battery_hint">スマートフォンを使っていない間、電池の最適化によって接続が制限され、警告が遅れることがあります。</string>
+    <string name="behavior_battery_allow">電池の最適化をオフにする</string>
+    <string name="monitor_channel">バックグラウンドでの監視</string>
+    <string name="monitor_title">Alarmstrongが監視中です</string>
+    <string name="monitor_connecting">Home Assistantに接続中…</string>
+    <string name="monitor_auth_failed">Home Assistantがアクセストークンを拒否しました。設定で確認してください。</string>
+
+    <string name="behavior_full_screen">ロック画面の上に表示</string>
+    <string name="behavior_full_screen_hint">スマートフォンがロック中または画面がオフのとき、アラームが作動すると画面がオンになり、全画面で表示されます。Alarmoでコードが不要な場合は、解除する前にスマートフォンのロックを解除する必要があります。</string>
+    <string name="behavior_full_screen_off">Androidの設定で、Alarmstrongによるアラームの全画面表示が許可されていません。通知のみが表示されます。</string>
+    <string name="behavior_full_screen_allow">全画面表示を許可</string>
+
+    <!-- Full-screen alarm -->
+    <string name="alarm_screen_disarm">%1$sを解除</string>
+    <string name="alarm_screen_muted">このスマートフォンの音は止まっています。アラームは解除するまで続きます。</string>
+    <string name="alarm_screen_over">アラームは終了しました</string>
+    <string name="action_close">閉じる</string>
+
+    <!-- Overview header -->
+    <string name="overview_summary_alarm">アラーム作動!</string>
+    <string name="overview_summary_pending">入室猶予時間 – 今すぐ解除</string>
+    <string name="overview_summary_all_armed">すべて警戒中</string>
+    <string name="overview_summary_none_armed">すべて解除</string>
+    <string name="overview_summary_armed">%2$d件中%1$d件が警戒中</string>
+
+    <!-- Master still triggered after disarming an area -->
+    <string name="master_active_title">マスターのアラームが継続中</string>
+    <string name="master_active_message">「%1$s」は解除されましたが、Alarmoのマスター「%2$s」はまだ「%3$s」の状態です。ほかのエリアが警戒中の間、Alarmoはこの状態を維持します。マスターを解除すると、すべてのエリアが解除されます。</string>
+    <string name="master_active_disarm">%1$sを解除</string>
+    <string name="master_active_later">後で</string>
+    <string name="detail_target_mode">モード: %1$s</string>
+
+    <!-- Settings: sharing, panel icons, footer -->
+    <string name="share_title">設定データの共有</string>
+    <string name="share_export_password_title">ファイルに設定するパスワード</string>
+    <string name="share_next">次へ</string>
+    <string name="connection_title">Home Assistant</string>
+    <string name="panels_icon_label">アイコン</string>
+    <string name="panels_icon_none">アイコンなし</string>
+    <string name="behavior_master">マスターを自動的に解除</string>
+    <string name="behavior_master_hint">エリアを解除した後もAlarmoのマスターが作動したままの場合、Alarmstrongが確認なしで解除します。ほかのすべてのエリアも解除されます。必要なコードが不明な場合は、これまでどおり確認します。</string>
+    <string name="privacy_policy">プライバシーポリシー</string>
+    <string name="panel_icon_house">家</string>
+    <string name="panel_icon_apartment">マンション</string>
+    <string name="panel_icon_cottage">別荘</string>
+    <string name="panel_icon_living_room">リビング</string>
+    <string name="panel_icon_bedroom">寝室</string>
+    <string name="panel_icon_children">子ども部屋</string>
+    <string name="panel_icon_kitchen">キッチン</string>
+    <string name="panel_icon_basement">地下室</string>
+    <string name="panel_icon_attic">屋根裏</string>
+    <string name="panel_icon_door">ドア</string>
+    <string name="panel_icon_garage">ガレージ</string>
+    <string name="panel_icon_car">車</string>
+    <string name="panel_icon_garden">庭</string>
+    <string name="panel_icon_terrace">テラス</string>
+    <string name="panel_icon_pool">プール</string>
+    <string name="panel_icon_office">オフィス</string>
+    <string name="panel_icon_shop">店舗</string>
+    <string name="panel_icon_warehouse">倉庫</string>
+    <string name="panel_icon_shield">盾</string>
+    <string name="panel_icon_lock">錠</string>
+
+    <!-- Support dialog, as in HomeShopList and NavXS -->
+    <string name="support_dialog_title">Alarmstrongを応援</string>
+    <string name="support_dialog_body_1">Alarmstrongは、私が余暇に開発とメンテナンスを続けている、思い入れのあるプロジェクトです。役に立つソフトウェアに、必ずしも値札は必要ないと考えています。</string>
+    <string name="support_dialog_body_2">Alarmstrongを気に入っていただけたら、Ko-fiでコーヒー1杯分の応援をしていただくこともできます。もちろん任意です。</string>
+    <string name="support_dialog_body_3">応援は決して必須ではありませんが、いつもありがたく思っています。</string>
+    <string name="support_dialog_body_4">Alarmstrongをご利用いただき、ありがとうございます!</string>
+    <string name="support_dialog_button">Ko-fiで応援する</string>
+    <string name="support_dialog_browser_hint">Ko-fiはウェブブラウザで開きます。</string>
+
+    <!-- Mode toggle, collapsible events -->
+    <string name="mode_custom_short">カスタム</string>
+    <string name="detail_history_count">最近のイベント (%1$d)</string>
+    <string name="detail_history_show">イベントを表示</string>
+    <string name="detail_history_hide">イベントを非表示</string>
+
+    <!-- Watch -->
+    <string name="behavior_watch_title">スマートウォッチ</string>
+    <string name="behavior_watch">スマートウォッチを振動させる</string>
+    <string name="behavior_watch_hint">上でオンにした入室猶予時間とアラームの警告を転送します。スマートウォッチまたはスマートフォンでミュートすると、両方とも止まります。</string>
+
+    <!-- Explanations behind the "i" buttons -->
+    <string name="help_show">ヘルプ: %1$s</string>
+    <string name="help_url_field">アドレス</string>
+    <string name="help_token_field">トークン</string>
+    <string name="help_url_text">Home Assistantの完全なアドレスを、http://またはhttps://から入力してください。必要に応じてポートも指定します。例: https://homeassistant.local:8123\n\nウェブブラウザで開くときと同じアドレスです。外出先でもAlarmstrongを使うには、VPNやHome Assistant Cloudなどを利用して、外部からアクセスできるようにする必要があります。</string>
+    <string name="help_token_text">1. Home Assistantでプロフィールを開きます。\n2. 「セキュリティ」タブを開きます。\n3. 「長期間有効なアクセストークン」までスクロールします。\n4. 新しいトークンを作成します。\n5. すぐにトークンをコピーして、ここに貼り付けます。\n\nHome Assistantがトークンを表示するのは一度だけです。Alarmstrongは、アラームシステムの状態の読み取りと操作にこのトークンを使用します。トークンは暗号化してこのデバイスに保存されます。</string>
+    <string name="help_test_text">アドレスとトークンを確認し、Alarmoパネルを検索します。その後、「表示」タブでパネルを選択してください。\n\nテストでは何も保存されません。問題がなければ「保存」をタップしてください。</string>
+</resources>

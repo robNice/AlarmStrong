@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint">Alarmstrong\'u önce telefonda ayarlayın. Saat, bağlantıyı oradan alır.</string>
+    <string name="panels_missing">Panelleriniz Home Assistant\'ta bulunamadı.</string>
+    <string name="route_connecting">Bağlanıyor…</string>
+    <string name="route_phone">Telefon üzerinden</string>
+    <string name="route_offline">Ne Home Assistant\'a ne de telefona ulaşılabiliyor.</string>
+    <string name="route_auth_failed">Home Assistant anahtarı reddetti. Telefonda kontrol edin.</string>
+    <string name="state_disarmed">Devre dışı</string>
+    <string name="state_armed">Kurulu</string>
+    <string name="state_arming">Kuruluyor</string>
+    <string name="state_pending">Giriş gecikmesi</string>
+    <string name="state_triggered">Alarm tetiklendi</string>
+    <string name="state_unavailable">Kullanıla\u00ADmıyor</string>
+    <string name="mode_home">Evde</string>
+    <string name="mode_away">Dışarıda</string>
+    <string name="mode_night">Gece</string>
+    <string name="mode_vacation">Tatil</string>
+    <string name="mode_custom">Özel</string>
+    <string name="action_disarm">Devre dışı bırak</string>
+    <string name="action_mute">Sessize al</string>
+    <string name="action_cancel">İptal</string>
+    <string name="key_delete">Sil</string>
+    <string name="key_ok">Tamam</string>
+    <string name="error_invalid_code">Yanlış kod</string>
+    <string name="error_not_allowed">Alarmo buna izin vermiyor</string>
+    <string name="error_not_connected">Bağlantı yok</string>
+    <string name="error_no_answer">Alarmo bunu onaylamadı. Durumu kontrol edin.</string>
+    <string name="error_failed">İşlem başarısız</string>
+    <string name="open_sensors_title">Açık sensörler var</string>
+    <string name="open_sensors_arm_anyway">Yine de kur</string>
+    <string name="signal_channel">Giriş gecikmesi ve alarm</string>
+</resources>

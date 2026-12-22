@@ -1,6 +1,7 @@
 package de.robnice.alarmstrong.wear.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -19,8 +20,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Backspace
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.foundation.clickable
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,6 +33,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
@@ -42,6 +44,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.material3.Button
@@ -62,7 +65,10 @@ fun CodeEntry(request: CodeRequest, onSubmit: (String) -> Unit) {
         if (request.panel.codeFormat == CodeFormat.TEXT) {
             TextCode(title, code, { code = it }) { if (code.isNotEmpty()) onSubmit(code) }
         } else {
-            Keypad(title, code, { code = it }) { if (code.isNotEmpty()) onSubmit(code) }
+            // 1 2 3 from left to right in right-to-left languages too
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Keypad(title, code, { code = it }) { if (code.isNotEmpty()) onSubmit(code) }
+            }
         }
     }
 }

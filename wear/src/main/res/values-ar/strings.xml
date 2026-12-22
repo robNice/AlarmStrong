@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint">أعدّ Alarmstrong على هاتفك أولًا، ثم تنتقل بيانات الاتصال إلى الساعة.</string>
+    <string name="panels_missing">لم يُعثر على لوحاتك في Home Assistant.</string>
+    <string name="route_connecting">جارٍ الاتصال…</string>
+    <string name="route_phone">عبر الهاتف</string>
+    <string name="route_offline">يتعذر الوصول إلى Home Assistant وإلى الهاتف.</string>
+    <string name="route_auth_failed">رفض Home Assistant رمز الوصول. تحقق منه على الهاتف.</string>
+    <string name="state_disarmed">غير مفعّل</string>
+    <string name="state_armed">مفعّل</string>
+    <string name="state_arming">جارٍ التفعيل</string>
+    <string name="state_pending">مهلة الدخول</string>
+    <string name="state_triggered">تم إطلاق الإنذار</string>
+    <string name="state_unavailable">غير متاح</string>
+    <string name="mode_home">المنزل</string>
+    <string name="mode_away">خارج المنزل</string>
+    <string name="mode_night">ليل</string>
+    <string name="mode_vacation">إجازة</string>
+    <string name="mode_custom">مخصص</string>
+    <string name="action_disarm">إلغاء التفعيل</string>
+    <string name="action_mute">كتم الصوت</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="key_delete">حذف</string>
+    <string name="key_ok">موافق</string>
+    <string name="error_invalid_code">الرمز غير صحيح</string>
+    <string name="error_not_allowed">لا يسمح Alarmo بذلك</string>
+    <string name="error_not_connected">لا يوجد اتصال</string>
+    <string name="error_no_answer">لم يؤكد Alarmo ذلك. تحقق من الحالة.</string>
+    <string name="error_failed">تعذر إتمام العملية</string>
+    <string name="open_sensors_title">توجد مستشعرات مفتوحة</string>
+    <string name="open_sensors_arm_anyway">التفعيل على أي حال</string>
+    <string name="signal_channel">مهلة الدخول والإنذار</string>
+</resources>

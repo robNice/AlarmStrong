@@ -133,7 +133,6 @@ import kotlinx.coroutines.launch
 
 private enum class SettingsTab(val title: Int, val icon: ImageVector) {
     CONNECTION(R.string.settings_tab_connection, Icons.Filled.Link),
-    PANELS(R.string.settings_tab_panels, Icons.Filled.Shield),
     DISPLAY(R.string.settings_tab_display, Icons.Filled.Palette),
     BEHAVIOR(R.string.settings_tab_behavior, Icons.Filled.NotificationsActive),
     SHARE(R.string.settings_tab_share, Icons.Filled.Share),
@@ -155,6 +154,8 @@ fun SettingsScreen(viewModel: SettingsViewModel, openImport: Boolean, onClose: (
         initialPage = when {
             openImport -> SettingsTab.SHARE.ordinal
             saved?.isConnectionSet != true -> SettingsTab.CONNECTION.ordinal
+            // Connected, but nothing chosen yet: the panels are the next step
+            saved?.panels.isNullOrEmpty() -> SettingsTab.DISPLAY.ordinal
             else -> SettingsTab.entries.indexOfFirst { it.name == viewModel.lastTab }.coerceAtLeast(0)
         }
     ) { SettingsTab.entries.size }
@@ -276,15 +277,17 @@ fun SettingsScreen(viewModel: SettingsViewModel, openImport: Boolean, onClose: (
                         onTokenChange = { token -> viewModel.edit { it.copy(haToken = token) } },
                         onTest = viewModel::testConnection
                     )
-                    SettingsTab.PANELS -> PanelsTab(
-                        draft = draft,
-                        knownPanels = knownPanels(test, livePanels.values.toList(), draft, saved),
-                        onToggle = viewModel::togglePanel,
-                        onMove = viewModel::movePanel,
-                        onRename = viewModel::renamePanel,
-                        onIcon = viewModel::setPanelIcon
-                    )
-                    SettingsTab.DISPLAY -> DisplayTab(draft.themeMode) { mode -> viewModel.edit { it.copy(themeMode = mode) } }
+                    SettingsTab.DISPLAY -> {
+                        ThemeCard(draft.themeMode) { mode -> viewModel.edit { it.copy(themeMode = mode) } }
+                        PanelsCard(
+                            draft = draft,
+                            knownPanels = knownPanels(test, livePanels.values.toList(), draft, saved),
+                            onToggle = viewModel::togglePanel,
+                            onMove = viewModel::movePanel,
+                            onRename = viewModel::renamePanel,
+                            onIcon = viewModel::setPanelIcon
+                        )
+                    }
                     SettingsTab.SHARE -> TransferCard(
                         viewModel = viewModel,
                         transfer = transfer,
@@ -298,10 +301,7 @@ fun SettingsScreen(viewModel: SettingsViewModel, openImport: Boolean, onClose: (
                         onPreview = viewModel::previewSound,
                         watchKnown = watchKnown
                     )
-                    SettingsTab.HELP -> SettingsCard(
-                        stringResource(R.string.settings_tab_help),
-                        Icons.AutoMirrored.Filled.HelpOutline
-                    ) { SettingsCardText(stringResource(R.string.settings_coming_soon)) }
+                    SettingsTab.HELP -> HelpSection(scrollState)
                 }
             }
             }
@@ -383,12 +383,14 @@ private fun ConnectionTab(
 ) {
     var urlFocused by remember { mutableStateOf(false) }
     var tokenVisible by rememberSaveable { mutableStateOf(false) }
+    var help by rememberSaveable { mutableStateOf<ConnectionHelp?>(null) }
 
     SettingsCard(stringResource(R.string.connection_title), Icons.Filled.Link) {
+        SettingLabelWithHelp(stringResource(R.string.connection_url_label)) { help = ConnectionHelp.URL }
         OutlinedTextField(
             value = draft.haUrl,
             onValueChange = onUrlChange,
-            label = { Text(stringResource(R.string.connection_url_label)) },
+            label = { Text(stringResource(R.string.help_url_field)) },
             placeholder = { Text("https://homeassistant.local:8123") },
             supportingText = { Text(stringResource(R.string.connection_url_hint)) },
             singleLine = true,
@@ -402,10 +404,11 @@ private fun ConnectionTab(
                 }
         )
         SettingsCardDivider()
+        SettingLabelWithHelp(stringResource(R.string.connection_token_label)) { help = ConnectionHelp.TOKEN }
         OutlinedTextField(
             value = draft.haToken,
             onValueChange = onTokenChange,
-            label = { Text(stringResource(R.string.connection_token_label)) },
+            label = { Text(stringResource(R.string.help_token_field)) },
             supportingText = { Text(stringResource(R.string.connection_token_hint)) },
             singleLine = true,
             visualTransformation = if (tokenVisible) VisualTransformation.None else PasswordVisualTransformation(),
@@ -428,9 +431,22 @@ private fun ConnectionTab(
             ) { Text(stringResource(R.string.connection_test)) }
             Spacer(Modifier.width(12.dp))
             if (test == ConnectionTest.Running) CircularProgressIndicator(Modifier.size(24.dp))
+            Spacer(Modifier.weight(1f))
+            HelpIconButton(stringResource(R.string.connection_test)) { help = ConnectionHelp.TEST }
         }
         TestResultText(test)
     }
+
+    help?.let { topic ->
+        HelpDialog(stringResource(topic.title), stringResource(topic.text)) { help = null }
+    }
+}
+
+/** Explanations behind the "i" buttons of the connection. */
+private enum class ConnectionHelp(val title: Int, val text: Int) {
+    URL(R.string.connection_url_label, R.string.help_url_text),
+    TOKEN(R.string.connection_token_label, R.string.help_token_text),
+    TEST(R.string.connection_test, R.string.help_test_text)
 }
 
 /**
@@ -438,7 +454,7 @@ private fun ConnectionTab(
  * the others follow and can be added.
  */
 @Composable
-private fun PanelsTab(
+private fun PanelsCard(
     draft: Settings,
     knownPanels: List<PanelChoice>,
     onToggle: (String) -> Unit,
@@ -954,7 +970,7 @@ private fun SwitchRow(title: String, subtitle: String?, checked: Boolean, onChan
 }
 
 @Composable
-private fun DisplayTab(themeMode: ThemeMode, onThemeChange: (ThemeMode) -> Unit) {
+private fun ThemeCard(themeMode: ThemeMode, onThemeChange: (ThemeMode) -> Unit) {
     SettingsCard(stringResource(R.string.display_theme_title), Icons.Filled.Palette) {
         val modes = listOf(
             Triple(ThemeMode.SYSTEM, R.string.display_theme_system, Icons.Filled.BrightnessAuto),

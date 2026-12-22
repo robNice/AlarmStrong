@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Actions -->
+    <string name="action_back">Wstecz</string>
+    <string name="action_cancel">Anuluj</string>
+    <string name="action_save">Zapisz</string>
+
+    <!-- Main screen -->
+    <string name="main_setup_hint">Połącz Alarmstrong ze swoim Home Assistant, aby sterować systemem alarmowym Alarmo.</string>
+    <string name="main_no_panels_hint">Wybierz panele Alarmo, którymi chcesz sterować.</string>
+    <string name="main_open_settings">Otwórz ustawienia</string>
+    <string name="main_import_hint">Aplikacja jest już skonfigurowana na innym urządzeniu?</string>
+    <string name="main_import">Importuj konfigurację</string>
+    <string name="connection_state_connecting">Łączenie z Home Assistant…</string>
+    <string name="connection_state_auth_failed">Home Assistant odrzucił token dostępu. Sprawdź go w ustawieniach.</string>
+    <string name="connection_state_failed">Brak połączenia z Home Assistant (%1$s). Ponawianie próby…</string>
+
+    <!-- Alarm states -->
+    <string name="state_disarmed">Rozbrojony</string>
+    <string name="state_armed_home">Uzbrojony – W domu</string>
+    <string name="state_armed_away">Uzbrojony – Poza domem</string>
+    <string name="state_armed_night">Uzbrojony – Noc</string>
+    <string name="state_armed_vacation">Uzbrojony – Urlop</string>
+    <string name="state_armed_custom_bypass">Uzbrojony – Niestandardowy</string>
+    <string name="state_arming">Uzbrajanie…</string>
+    <string name="state_pending">Opóźnienie wejścia</string>
+    <string name="state_triggered">Alarm wyzwolony</string>
+    <string name="state_unavailable">Niedostępny</string>
+    <string name="state_unknown">Nieznany</string>
+
+    <!-- Modes and actions -->
+    <string name="mode_home">W domu</string>
+    <string name="mode_away">Poza domem</string>
+    <string name="mode_night">Noc</string>
+    <string name="mode_vacation">Urlop</string>
+    <string name="mode_custom">Niestandardowy</string>
+    <string name="action_disarm">Rozbrój</string>
+    <string name="action_arm_mode">Uzbrój: %1$s</string>
+    <string name="state_arming_mode">Uzbrajanie: %1$s…</string>
+
+    <!-- Code entry -->
+    <string name="code_prompt">Wpisz kod Alarmo dla panelu „%1$s”.</string>
+    <string name="code_label">Kod</string>
+    <string name="code_empty">Wpisz kod</string>
+    <string name="code_digits_entered">Wpisane cyfry: %1$d</string>
+    <string name="code_clear">Wyczyść</string>
+    <string name="code_backspace">Usuń ostatnią cyfrę</string>
+    <string name="code_confirm">OK</string>
+
+    <!-- Results -->
+    <string name="error_invalid_code">Nieprawidłowy kod.</string>
+    <string name="error_not_allowed">Alarmo nie zezwala na to działanie.</string>
+    <string name="error_not_connected">Brak połączenia z Home Assistant.</string>
+    <string name="error_command_failed">Polecenie nie powiodło się: %1$s</string>
+    <string name="open_sensors_title">Otwarte czujniki</string>
+    <string name="open_sensors_message">Nie można uzbroić panelu „%1$s” (%2$s), ponieważ te czujniki są otwarte:</string>
+    <string name="open_sensors_arm_anyway">Uzbrój mimo to</string>
+
+    <!-- Panel details -->
+    <string name="page_indicator">Strona %1$d z %2$d</string>
+    <string name="page_overview">Przegląd</string>
+    <string name="detail_sensors">Czujniki</string>
+    <string name="main_panel_missing">Tego panelu nie ma w połączonym Home Assistant. Sprawdź wybór paneli w ustawieniach.</string>
+    <string name="detail_sensors_count">Czujniki (%1$d)</string>
+    <string name="detail_no_sensors">W Alarmo nie skonfigurowano czujników dla tego panelu.</string>
+    <string name="detail_history">Ostatnie zdarzenia</string>
+    <string name="detail_no_history">Brak zdarzeń w ciągu ostatnich 7 dni.</string>
+    <string name="detail_history_failed">Nie udało się wczytać historii.</string>
+    <string name="detail_changed_by">użytkownik: %1$s</string>
+    <string name="detail_countdown">pozostało %1$s</string>
+    <string name="history_panel_by">%1$s (%2$s)</string>
+    <string name="history_sensor">%1$s: %2$s</string>
+    <string name="time_just_now">przed chwilą</string>
+    <string name="sensor_state_since">%1$s · %2$s</string>
+    <string name="sensor_watched_in">Monitorowany: %1$s</string>
+    <string name="sensor_always_on">Zawsze monitorowany</string>
+    <string name="sensor_not_watched">Niemonitorowany</string>
+    <string name="sensor_bypassed">Pominięty</string>
+    <string name="sensor_unavailable">Niedostępny</string>
+    <string name="sensor_open">Otwarte</string>
+    <string name="sensor_closed">Zamknięte</string>
+    <string name="sensor_motion">Wykryto ruch</string>
+    <string name="sensor_no_motion">Brak ruchu</string>
+    <string name="sensor_tamper">Wykryto sabotaż</string>
+    <string name="sensor_alarm">Alarm</string>
+    <string name="sensor_ok">OK</string>
+    <string name="sensor_active">Aktywny</string>
+    <string name="sensor_inactive">Nieaktywny</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Ustawienia</string>
+    <string name="settings_tab_connection">Połączenie</string>
+    <string name="panels_text">Wybierz panele, które ma pokazywać Alarmstrong. Ich kolejność i nazwy obowiązują w przeglądzie i na stronach szczegółów.</string>
+    <string name="panels_move_up">Przesuń w górę</string>
+    <string name="panels_move_down">Przesuń w dół</string>
+    <string name="panels_rename">Edytuj panel</string>
+    <string name="panels_name_label">Nazwa</string>
+    <string name="panels_original_name">Oryginalna nazwa: %1$s</string>
+    <string name="panels_use_original">Użyj oryginalnej nazwy</string>
+    <string name="panels_rename_apply">Zastosuj</string>
+    <string name="panels_restore_all">Przywróć wszystkie oryginalne nazwy</string>
+    <string name="panels_drag_hint">Aby zmienić kolejność, przeciągnij panel za uchwyt.</string>
+    <string name="settings_tab_display">Wygląd</string>
+    <string name="settings_tab_behavior">Zachowanie</string>
+    <string name="settings_tab_share">Udostępnianie</string>
+    <string name="settings_tab_help">Pomoc</string>
+
+    <string name="connection_url_label">Adres URL Home Assistant</string>
+    <string name="connection_url_hint">Z http:// lub https:// oraz portem, jeśli jest potrzebny</string>
+    <string name="connection_token_label">Długotrwały token dostępu</string>
+    <string name="connection_token_hint">Utworzysz go w Home Assistant w swoim profilu → Bezpieczeństwo</string>
+    <string name="token_show">Pokaż token</string>
+    <string name="token_hide">Ukryj token</string>
+    <string name="connection_test">Sprawdź połączenie</string>
+    <string name="connection_test_success">Połączono. Znalezione panele Alarmo: %1$d</string>
+    <string name="connection_test_no_panels">Połączono, ale nie znaleziono panelu Alarmo. Czy integracja Alarmo jest zainstalowana i skonfigurowana?</string>
+    <string name="connection_test_auth_failed">Home Assistant odrzucił token dostępu.</string>
+    <string name="connection_test_invalid_url">To nie jest prawidłowy adres.</string>
+    <string name="connection_test_unreachable">Home Assistant jest nieosiągalny (%1$s).</string>
+    <string name="connection_panels_title">Panele Alarmo</string>
+    <string name="connection_panels_empty">Sprawdź połączenie, aby zobaczyć panele Alarmo ze swojego Home Assistant.</string>
+    <string name="connection_panel_not_found">Nie znaleziono w Home Assistant</string>
+
+    <string name="display_theme_title">Motyw</string>
+    <string name="display_theme_system">System</string>
+    <string name="display_theme_light">Jasny</string>
+    <string name="display_theme_dark">Ciemny</string>
+
+    <string name="insecure_url_title">Połączenie nieszyfrowane</string>
+    <string name="insecure_url_message">Ten adres używa http://. Połączenie i token Home Assistant będą przesyłane bez szyfrowania i inne osoby w sieci mogą je odczytać.\n\nUżywaj tego tylko we własnej, zaufanej sieci domowej. Czy na pewno chcesz użyć http://?</string>
+    <string name="insecure_url_keep_http">Użyj http://</string>
+    <string name="insecure_url_use_https">Zmień na https://</string>
+
+    <string name="discard_title">Odrzucić zmiany?</string>
+    <string name="discard_message">Zmiany w ustawieniach nie zostały zapisane.</string>
+    <string name="discard_confirm">Odrzuć</string>
+    <string name="discard_keep_editing">Edytuj dalej</string>
+
+    <!-- Share -->
+    <string name="share_export_text">Eksport zapisuje adres Home Assistant, token i panele (wybór, nazwy, ikony) w zaszyfrowanym pliku. Inne osoby mogą dzięki niemu tak samo skonfigurować Alarmstrong. Przekazuj plik i hasło tylko osobom, które mogą sterować Twoim systemem alarmowym.</string>
+    <string name="share_password">Hasło</string>
+    <string name="share_password_repeat">Powtórz hasło</string>
+    <string name="share_password_hint">Minimalna liczba znaków: %1$d</string>
+    <string name="share_password_mismatch">Hasła nie są zgodne.</string>
+    <string name="share_export_button">Eksportuj</string>
+    <string name="share_export_needs_connection">Najpierw podaj dane połączenia.</string>
+    <string name="share_import_text">Import zastępuje obecne połączenie i panele. Zacznie obowiązywać po dotknięciu „Zapisz”.</string>
+    <string name="share_import_password_title">Hasło pliku</string>
+    <string name="share_import_confirm">Importuj</string>
+    <string name="share_working">Proszę czekać…</string>
+    <string name="share_exported">Konfiguracja wyeksportowana.</string>
+    <string name="share_imported">Konfiguracja wczytana. Dotknij „Zapisz”, aby ją zastosować.</string>
+    <string name="share_wrong_password">Nieprawidłowe hasło.</string>
+    <string name="share_invalid_file">To nie jest plik konfiguracji Alarmstrong.</string>
+    <string name="share_failed">Nie udało się: %1$s</string>
+    <string name="password_show">Pokaż hasło</string>
+    <string name="password_hide">Ukryj hasło</string>
+
+    <!-- Entry delay warning -->
+    <string name="entry_delay_title">Trwa opóźnienie wejścia</string>
+    <string name="entry_delay_countdown">Alarm za %1$s</string>
+    <string name="entry_delay_text">Wykryto wejście bez rozbrojenia. Rozbrój teraz, zanim włączy się alarm.</string>
+    <string name="entry_delay_mute">Wyłącz dźwięk na tym telefonie</string>
+    <string name="signal_channel">Opóźnienie wejścia i alarm</string>
+    <string name="alarm_notification_title">%1$s: alarm wyzwolony</string>
+    <string name="alarm_notification_text">Otwórz Alarmstrong, aby rozbroić system lub wyłączyć dźwięk na tym telefonie.</string>
+    <string name="alarm_mute">Wyłącz dźwięk alarmu na tym telefonie</string>
+    <string name="behavior_alarm_title">Alarm</string>
+    <string name="behavior_alarm_text">Gdy włączy się alarm, dzwoni też telefon, z własnym dźwiękiem. Dźwięk można wyłączyć na telefonie; alarm w domu trwa do rozbrojenia.</string>
+    <string name="behavior_alarm_enabled">Dzwoń, gdy włączy się alarm</string>
+    <string name="entry_warning_notification_title">%1$s: trwa opóźnienie wejścia</string>
+    <string name="entry_warning_notification_text">Rozbrój teraz, zanim włączy się alarm.</string>
+    <string name="behavior_entry_title">Ostrzeżenie podczas opóźnienia wejścia</string>
+    <string name="behavior_entry_text">Gdy ktoś wchodzi bez wcześniejszego rozbrojenia, w Alarmo rozpoczyna się opóźnienie wejścia. Alarmstrong ostrzega wtedy dźwiękiem, wibracją i powiadomieniem z odliczaniem, aby można było rozbroić system na czas. Dźwięk można wyłączyć na telefonie bez rozbrajania.</string>
+    <string name="behavior_entry_enabled">Ostrzegaj podczas opóźnienia wejścia</string>
+    <string name="behavior_sound">Dźwięk</string>
+    <string name="behavior_sound_default">Domyślny dźwięk budzika</string>
+    <string name="behavior_sound_test">Testuj</string>
+    <string name="behavior_loud">Także w trybie cichym</string>
+    <string name="behavior_loud_hint">Dźwięk jest odtwarzany z głośnością budzika, więc słychać go nawet przy wyciszonym telefonie.</string>
+    <string name="behavior_vibrate">Wibracja</string>
+    <string name="behavior_notifications_off">Powiadomienia Alarmstrong są wyłączone, więc powiadomienie z odliczaniem nie może się pojawić.</string>
+    <string name="behavior_notifications_allow">Zezwól na powiadomienia</string>
+    <string name="behavior_background_title">W tle</string>
+    <string name="behavior_background">Monitoruj w tle</string>
+    <string name="behavior_background_hint">Utrzymuje połączenie z Home Assistant, gdy Alarmstrong jest zamknięty, dzięki czemu ostrzeżenie i alarm docierają od razu. Android pokazuje wtedy ciche powiadomienie ze stanem paneli.</string>
+    <string name="behavior_background_off">Ostrzeżenie i alarm docierają tylko wtedy, gdy Alarmstrong jest otwarty.</string>
+    <string name="behavior_battery_hint">Optymalizacja baterii może wstrzymywać połączenie, gdy telefon jest nieużywany, więc ostrzeżenie może dotrzeć za późno.</string>
+    <string name="behavior_battery_allow">Wyłącz optymalizację baterii</string>
+    <string name="monitor_channel">Monitorowanie w tle</string>
+    <string name="monitor_title">Alarmstrong monitoruje</string>
+    <string name="monitor_connecting">Łączenie z Home Assistant…</string>
+    <string name="monitor_auth_failed">Home Assistant odrzucił token dostępu. Sprawdź go w ustawieniach.</string>
+
+    <string name="behavior_full_screen">Pokazuj na ekranie blokady</string>
+    <string name="behavior_full_screen_hint">Gdy telefon jest zablokowany lub ekran jest wyłączony, alarm włącza ekran i zajmuje go w całości. Jeśli Alarmo nie wymaga kodu, przed rozbrojeniem trzeba odblokować telefon.</string>
+    <string name="behavior_full_screen_off">Android nie zezwala Alarmstrong na pokazywanie alarmu na pełnym ekranie. Pojawi się tylko powiadomienie.</string>
+    <string name="behavior_full_screen_allow">Zezwól na pełny ekran</string>
+
+    <!-- Full-screen alarm -->
+    <string name="alarm_screen_disarm">Rozbrój: %1$s</string>
+    <string name="alarm_screen_muted">Dźwięk na tym telefonie jest wyłączony. Alarm trwa do rozbrojenia.</string>
+    <string name="alarm_screen_over">Alarm się zakończył</string>
+    <string name="action_close">Zamknij</string>
+
+    <!-- Overview header -->
+    <string name="overview_summary_alarm">Alarm wyzwolony!</string>
+    <string name="overview_summary_pending">Opóźnienie wejścia – rozbrój teraz</string>
+    <string name="overview_summary_all_armed">Wszystkie uzbrojone</string>
+    <string name="overview_summary_none_armed">Wszystkie rozbrojone</string>
+    <string name="overview_summary_armed">Uzbrojone: %1$d z %2$d</string>
+
+    <!-- Master still triggered after disarming an area -->
+    <string name="master_active_title">Alarm panelu głównego nadal trwa</string>
+    <string name="master_active_message">Panel „%1$s” jest rozbrojony, ale panel główny Alarmo „%2$s” nadal ma stan „%3$s”. Alarmo utrzymuje ten stan, dopóki inna strefa jest uzbrojona. Rozbrojenie panelu głównego rozbraja wszystkie strefy.</string>
+    <string name="master_active_disarm">Rozbrój: %1$s</string>
+    <string name="master_active_later">Nie teraz</string>
+    <string name="detail_target_mode">Tryb: %1$s</string>
+
+    <!-- Settings: sharing, panel icons, footer -->
+    <string name="share_title">Udostępnij konfigurację</string>
+    <string name="share_export_password_title">Hasło do pliku</string>
+    <string name="share_next">Dalej</string>
+    <string name="connection_title">Home Assistant</string>
+    <string name="panels_icon_label">Ikona</string>
+    <string name="panels_icon_none">Bez ikony</string>
+    <string name="behavior_master">Automatycznie rozbrajaj panel główny</string>
+    <string name="behavior_master_hint">Jeśli po rozbrojeniu strefy panel główny Alarmo pozostaje w stanie alarmu, Alarmstrong rozbroi go bez pytania. Rozbraja to także wszystkie inne strefy. Jeśli potrzebny jest nieznany kod, aplikacja nadal o niego zapyta.</string>
+    <string name="privacy_policy">Polityka prywatności</string>
+    <string name="panel_icon_house">Dom</string>
+    <string name="panel_icon_apartment">Mieszkanie</string>
+    <string name="panel_icon_cottage">Domek letniskowy</string>
+    <string name="panel_icon_living_room">Salon</string>
+    <string name="panel_icon_bedroom">Sypialnia</string>
+    <string name="panel_icon_children">Pokój dziecięcy</string>
+    <string name="panel_icon_kitchen">Kuchnia</string>
+    <string name="panel_icon_basement">Piwnica</string>
+    <string name="panel_icon_attic">Strych</string>
+    <string name="panel_icon_door">Drzwi</string>
+    <string name="panel_icon_garage">Garaż</string>
+    <string name="panel_icon_car">Samochód</string>
+    <string name="panel_icon_garden">Ogród</string>
+    <string name="panel_icon_terrace">Taras</string>
+    <string name="panel_icon_pool">Basen</string>
+    <string name="panel_icon_office">Biuro</string>
+    <string name="panel_icon_shop">Sklep</string>
+    <string name="panel_icon_warehouse">Magazyn</string>
+    <string name="panel_icon_shield">Tarcza</string>
+    <string name="panel_icon_lock">Kłódka</string>
+
+    <!-- Support dialog, as in HomeShopList and NavXS -->
+    <string name="support_dialog_title">Wesprzyj Alarmstrong</string>
+    <string name="support_dialog_body_1">Alarmstrong to projekt tworzony z pasji, który rozwijam i utrzymuję w wolnym czasie. Uważam, że przydatne oprogramowanie nie zawsze musi mieć metkę z ceną.</string>
+    <string name="support_dialog_body_2">Jeśli podoba Ci się Alarmstrong i chcesz okazać uznanie, możesz dobrowolnie wesprzeć moją pracę, stawiając mi kawę na Ko-fi.</string>
+    <string name="support_dialog_body_3">Nigdy nie oczekuję wsparcia, ale zawsze je doceniam.</string>
+    <string name="support_dialog_body_4">Dziękuję za korzystanie z Alarmstrong!</string>
+    <string name="support_dialog_button">Wesprzyj mnie na Ko-fi</string>
+    <string name="support_dialog_browser_hint">Ko-fi otworzy się w przeglądarce.</string>
+
+    <!-- Mode toggle, collapsible events -->
+    <string name="mode_custom_short">Własny</string>
+    <string name="detail_history_count">Ostatnie zdarzenia (%1$d)</string>
+    <string name="detail_history_show">pokaż zdarzenia</string>
+    <string name="detail_history_hide">ukryj zdarzenia</string>
+
+    <!-- Watch -->
+    <string name="behavior_watch_title">Zegarek</string>
+    <string name="behavior_watch">Wibracja na zegarku</string>
+    <string name="behavior_watch_hint">Przekazuje opóźnienie wejścia i alarm, jeśli są włączone powyżej. Wyciszenie na zegarku lub telefonie wyłącza sygnał na obu urządzeniach.</string>
+
+    <!-- Explanations behind the "i" buttons -->
+    <string name="help_show">Pomoc: %1$s</string>
+    <string name="help_url_field">Adres</string>
+    <string name="help_token_field">Token</string>
+    <string name="help_url_text">Wpisz pełny adres swojego Home Assistant, z http:// lub https:// oraz portem, jeśli jest potrzebny. Przykład: https://homeassistant.local:8123\n\nTo ten sam adres, który otwierasz w przeglądarce. Jeśli chcesz używać Alarmstrong poza domem, adres musi być osiągalny z zewnątrz, na przykład przez VPN lub Home Assistant Cloud.</string>
+    <string name="help_token_text">1. Otwórz swój profil w Home Assistant.\n2. Otwórz kartę „Bezpieczeństwo”.\n3. Przewiń w dół do sekcji „Długotrwałe tokeny dostępu”.\n4. Utwórz nowy token.\n5. Od razu skopiuj token i wklej go tutaj.\n\nHome Assistant pokazuje token tylko raz. Alarmstrong potrzebuje go, aby odczytywać stan systemu alarmowego i nim sterować. Token jest przechowywany na tym urządzeniu w postaci zaszyfrowanej.</string>
+    <string name="help_test_text">Sprawdza adres i token oraz wyszukuje panele Alarmo. Panele wybierzesz potem na karcie „Wygląd”.\n\nSprawdzenie niczego nie zapisuje: gdy wszystko się zgadza, dotknij „Zapisz”.</string>
+</resources>

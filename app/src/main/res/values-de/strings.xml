@@ -90,7 +90,6 @@
     <!-- Settings -->
     <string name="settings_title">Einstellungen</string>
     <string name="settings_tab_connection">Verbindung</string>
-    <string name="settings_tab_panels">Panels</string>
     <string name="panels_text">Wähle die Panels, die Alarmstrong anzeigt. Reihenfolge und Namen gelten für die Übersicht und die Detailseiten.</string>
     <string name="panels_move_up">Nach oben</string>
     <string name="panels_move_down">Nach unten</string>
@@ -105,7 +104,6 @@
     <string name="settings_tab_behavior">Verhalten</string>
     <string name="settings_tab_share">Teilen</string>
     <string name="settings_tab_help">Hilfe</string>
-    <string name="settings_coming_soon">Kommt in einer der nächsten Versionen.</string>
 
     <string name="connection_url_label">Home-Assistant-URL</string>
     <string name="connection_url_hint">Mit http:// oder https:// und bei Bedarf dem Port</string>
@@ -269,4 +267,12 @@
     <string name="behavior_watch_title">Uhr</string>
     <string name="behavior_watch">Auf der Uhr vibrieren</string>
     <string name="behavior_watch_hint">Meldet Eingangsverzögerung und Alarm weiter, soweit oben eingeschaltet. Stummschalten an Uhr oder Handy beendet beides.</string>
+
+    <!-- Explanations behind the "i" buttons -->
+    <string name="help_show">Hilfe: %1$s</string>
+    <string name="help_url_field">Adresse</string>
+    <string name="help_token_field">Token</string>
+    <string name="help_url_text">Gib die vollständige Adresse deines Home Assistant an, mit http:// oder https:// und bei Bedarf dem Port. Beispiel: https://homeassistant.local:8123\n\nEs ist dieselbe Adresse, die du auch im Browser öffnest. Willst du Alarmstrong unterwegs nutzen, muss sie von außen erreichbar sein, zum Beispiel über ein VPN oder Home Assistant Cloud.</string>
+    <string name="help_token_text">1. Öffne in Home Assistant dein Profil.\n2. Öffne dort den Reiter „Sicherheit“.\n3. Scrolle nach unten zu „Langlebige Zugriffstoken“.\n4. Erstelle einen neuen Token.\n5. Kopiere den Token sofort und füge ihn hier ein.\n\nHome Assistant zeigt den Token nur einmal an. Alarmstrong braucht ihn, um den Zustand deiner Alarmanlage zu lesen und sie zu steuern. Er wird verschlüsselt auf diesem Gerät gespeichert.</string>
+    <string name="help_test_text">Prüft Adresse und Token und sucht nach Alarmo-Panels. Die Panels wählst du danach unter „Anzeige“ aus.\n\nDie Prüfung speichert nichts: Tippe auf „Speichern“, wenn alles stimmt.</string>
 </resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint">Configura prima Alarmstrong sul telefono. L\'orologio userà poi quella connessione.</string>
+    <string name="panels_missing">I tuoi pannelli non sono stati trovati in Home Assistant.</string>
+    <string name="route_connecting">Connessione…</string>
+    <string name="route_phone">Tramite telefono</string>
+    <string name="route_offline">Né Home Assistant né il telefono sono raggiungibili.</string>
+    <string name="route_auth_failed">Home Assistant ha rifiutato il token. Controllalo sul telefono.</string>
+    <string name="state_disarmed">Disinserito</string>
+    <string name="state_armed">Inserito</string>
+    <string name="state_arming">Inserimento</string>
+    <string name="state_pending">Ritardo d\'ingresso</string>
+    <string name="state_triggered">Allarme scattato</string>
+    <string name="state_unavailable">Non disponibile</string>
+    <string name="mode_home">In casa</string>
+    <string name="mode_away">Fuori casa</string>
+    <string name="mode_night">Notte</string>
+    <string name="mode_vacation">Vacanza</string>
+    <string name="mode_custom">Altro</string>
+    <string name="action_disarm">Disinserisci</string>
+    <string name="action_mute">Silenzia</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="key_delete">Cancella</string>
+    <string name="key_ok">OK</string>
+    <string name="error_invalid_code">Codice errato</string>
+    <string name="error_not_allowed">Alarmo non lo consente</string>
+    <string name="error_not_connected">Nessuna connessione</string>
+    <string name="error_no_answer">Alarmo non ha confermato. Controlla lo stato.</string>
+    <string name="error_failed">Non ha funzionato</string>
+    <string name="open_sensors_title">Ci sono sensori aperti</string>
+    <string name="open_sensors_arm_anyway">Inserisci comunque</string>
+    <string name="signal_channel">Ritardo d\'ingresso e allarme</string>
+</resources>

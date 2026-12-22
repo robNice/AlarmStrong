@@ -93,7 +93,6 @@
     <string name="settings_title">Settings</string>
     <string name="settings_title_tab" translatable="false">%1$s · %2$s</string>
     <string name="settings_tab_connection">Connection</string>
-    <string name="settings_tab_panels">Panels</string>
     <string name="panels_text">Choose the panels Alarmstrong shows. Their order and names apply to the overview and the detail pages.</string>
     <string name="panels_move_up">Move up</string>
     <string name="panels_move_down">Move down</string>
@@ -108,7 +107,6 @@
     <string name="settings_tab_behavior">Behavior</string>
     <string name="settings_tab_share">Share</string>
     <string name="settings_tab_help">Help</string>
-    <string name="settings_coming_soon">Coming in one of the next versions.</string>
 
     <string name="connection_url_label">Home Assistant URL</string>
     <string name="connection_url_hint">Including http:// or https:// and the port, if needed</string>
@@ -194,11 +192,11 @@
     <string name="behavior_battery_allow">Turn off battery optimization</string>
     <string name="monitor_channel">Watching in the background</string>
     <string name="monitor_title">Alarmstrong is watching</string>
-    <string name="monitor_connecting">Connecting to Home Assistant …</string>
+    <string name="monitor_connecting">Connecting to Home Assistant…</string>
     <string name="monitor_auth_failed">Home Assistant rejected the access token. Check it in the settings.</string>
 
     <string name="behavior_full_screen">Show over the lock screen</string>
-    <string name="behavior_full_screen_hint">While the phone is locked or its screen is off, the alarm turns the screen on and fills it. Without a code, the phone has to be unlocked before disarming.</string>
+    <string name="behavior_full_screen_hint">While the phone is locked or its screen is off, the alarm turns the screen on and fills it. If Alarmo requires no code, the phone has to be unlocked before disarming.</string>
     <string name="behavior_full_screen_off">Android does not allow Alarmstrong to show the alarm full screen. Only the notification appears.</string>
     <string name="behavior_full_screen_allow">Allow full screen</string>
 
@@ -272,4 +270,12 @@
     <string name="behavior_watch_title">Watch</string>
     <string name="behavior_watch">Vibrate on the watch</string>
     <string name="behavior_watch_hint">Passes on the entry delay and the alarm, as turned on above. Muting on the watch or on the phone stops both.</string>
+
+    <!-- Explanations behind the "i" buttons -->
+    <string name="help_show">Help: %1$s</string>
+    <string name="help_url_field">Address</string>
+    <string name="help_token_field">Token</string>
+    <string name="help_url_text">Enter the full address of your Home Assistant, including http:// or https:// and the port, if needed. Example: https://homeassistant.local:8123\n\nIt is the address you also open in the web browser. If you want to use Alarmstrong away from home, it has to be reachable from outside, for example through a VPN or Home Assistant Cloud.</string>
+    <string name="help_token_text">1. Open your profile in Home Assistant.\n2. Open the Security tab.\n3. Scroll down to Long-lived access tokens.\n4. Create a new token.\n5. Copy the token right away and paste it here.\n\nHome Assistant shows the token only once. Alarmstrong needs it to read the state of your alarm system and to control it. It is stored encrypted on this device.</string>
+    <string name="help_test_text">Checks the address and the token and looks for Alarmo panels. You then choose the panels under Display.\n\nNothing is saved by the test: tap Save when everything is right.</string>
 </resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint">Najpierw skonfiguruj Alarmstrong na telefonie. Zegarek przejmie wtedy połączenie.</string>
+    <string name="panels_missing">Nie znaleziono Twoich paneli w Home Assistant.</string>
+    <string name="route_connecting">Łączenie…</string>
+    <string name="route_phone">Przez telefon</string>
+    <string name="route_offline">Home Assistant i telefon są nieosiągalne.</string>
+    <string name="route_auth_failed">Home Assistant odrzucił token. Sprawdź go na telefonie.</string>
+    <string name="state_disarmed">Rozbrojony</string>
+    <string name="state_armed">Uzbrojony</string>
+    <string name="state_arming">Uzbrajanie</string>
+    <string name="state_pending">Opóźnienie wejścia</string>
+    <string name="state_triggered">Alarm wyzwolony</string>
+    <string name="state_unavailable">Niedostępny</string>
+    <string name="mode_home">W domu</string>
+    <string name="mode_away">Poza domem</string>
+    <string name="mode_night">Noc</string>
+    <string name="mode_vacation">Urlop</string>
+    <string name="mode_custom">Własny</string>
+    <string name="action_disarm">Rozbrój</string>
+    <string name="action_mute">Wycisz</string>
+    <string name="action_cancel">Anuluj</string>
+    <string name="key_delete">Usuń</string>
+    <string name="key_ok">OK</string>
+    <string name="error_invalid_code">Nieprawidłowy kod</string>
+    <string name="error_not_allowed">Alarmo na to nie zezwala</string>
+    <string name="error_not_connected">Brak połączenia</string>
+    <string name="error_no_answer">Brak potwierdzenia z Alarmo. Sprawdź stan.</string>
+    <string name="error_failed">Nie udało się</string>
+    <string name="open_sensors_title">Otwarte czujniki</string>
+    <string name="open_sensors_arm_anyway">Uzbrój mimo to</string>
+    <string name="signal_channel">Opóźnienie wejścia i alarm</string>
+</resources>

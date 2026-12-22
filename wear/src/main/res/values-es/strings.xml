@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint">Configura primero Alarmstrong en el teléfono. El reloj usará después esa conexión.</string>
+    <string name="panels_missing">No se han encontrado tus paneles en Home Assistant.</string>
+    <string name="route_connecting">Conectando…</string>
+    <string name="route_phone">Vía teléfono</string>
+    <string name="route_offline">No se puede acceder ni a Home Assistant ni al teléfono.</string>
+    <string name="route_auth_failed">Home Assistant ha rechazado el token. Compruébalo en el teléfono.</string>
+    <string name="state_disarmed">Desarmado</string>
+    <string name="state_armed">Armado</string>
+    <string name="state_arming">Armando</string>
+    <string name="state_pending">Retardo de entrada</string>
+    <string name="state_triggered">Alarma disparada</string>
+    <string name="state_unavailable">No disponible</string>
+    <string name="mode_home">En casa</string>
+    <string name="mode_away">Ausente</string>
+    <string name="mode_night">Noche</string>
+    <string name="mode_vacation">Vacaciones</string>
+    <string name="mode_custom">Propio</string>
+    <string name="action_disarm">Desarmar</string>
+    <string name="action_mute">Silenciar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="key_delete">Borrar</string>
+    <string name="key_ok">OK</string>
+    <string name="error_invalid_code">Código incorrecto</string>
+    <string name="error_not_allowed">Alarmo no lo permite</string>
+    <string name="error_not_connected">Sin conexión</string>
+    <string name="error_no_answer">Alarmo no lo ha confirmado. Comprueba el estado.</string>
+    <string name="error_failed">No ha funcionado</string>
+    <string name="open_sensors_title">Hay sensores abiertos</string>
+    <string name="open_sensors_arm_anyway">Armar igualmente</string>
+    <string name="signal_channel">Retardo de entrada y alarma</string>
+</resources>

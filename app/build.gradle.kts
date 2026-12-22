@@ -16,8 +16,8 @@ android {
         minSdk = 29
         targetSdk = 36
         // versionCode = major * 1000000 + minor * 1000 + patch; the watch app adds 100000000
-        versionCode = 6000
-        versionName = "0.6.0-mobile"
+        versionCode = 7000
+        versionName = "0.7.0-mobile"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -48,10 +48,6 @@ android {
     androidResources {
         // Languages of the app in the system settings (Android 13+), taken from the values folders
         generateLocaleConfig = true
-    }
-    lint {
-        // The drafts in src/debug/res only cover the main screen
-        informational += "MissingTranslation"
     }
 
     val ksPath = System.getenv("ANDROID_KEYSTORE_PATH")
