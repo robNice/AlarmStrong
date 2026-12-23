@@ -8,7 +8,7 @@ Si la surveillance en arrière-plan est activée, l'application garde cette conn
 ## 3. Données sur l'appareil
 - adresse du serveur Home Assistant
 - jeton d'accès, chiffré avec une clé de l'Android Keystore
-- panneaux choisis avec leurs noms et icônes, et paramètres de l'application
+- panneaux choisis avec leurs noms et icônes, dernier état connu des panneaux (pour les widgets) et paramètres de l'application
 Les codes d'alarme ne sont jamais enregistrés. L'historique est chargé uniquement pour l'affichage et n'est pas enregistré.
 Une configuration exportée contient l'adresse, le jeton et les panneaux, chiffrés avec le mot de passe choisi par l'utilisateur. L'utilisateur décide où le fichier est stocké et qui le reçoit.
 Si une montre avec Alarmstrong est associée, le téléphone envoie l'adresse, le jeton, les panneaux choisis et les avertissements en cours à cette montre par l'intermédiaire des services Google Play (Wear OS). Tant que la montre ne peut pas joindre Home Assistant elle-même, les états, les commandes et un code d'alarme saisi passent aussi par cette voie via le téléphone. La montre enregistre le jeton sous forme chiffrée et n'enregistre jamais les codes d'alarme.

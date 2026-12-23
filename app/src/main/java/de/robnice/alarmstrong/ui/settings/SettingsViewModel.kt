@@ -6,7 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import de.robnice.alarmstrong.AppContainer
 import de.robnice.alarmstrong.core.alarmo.AlarmPanel
-import de.robnice.alarmstrong.core.alarmo.discoverAlarmoPanels
+import de.robnice.alarmstrong.core.alarmo.fetchAlarmo
 import de.robnice.alarmstrong.core.ha.HaException
 import de.robnice.alarmstrong.core.ha.HaWebSocketClient
 import de.robnice.alarmstrong.core.normalizeHaUrl
@@ -14,6 +14,7 @@ import de.robnice.alarmstrong.alarm.SignalSound
 import de.robnice.alarmstrong.data.ConfigTransfer
 import de.robnice.alarmstrong.data.Settings
 import de.robnice.alarmstrong.data.SharedConfig
+import de.robnice.alarmstrong.data.withFound
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -80,7 +81,9 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     /** Writes the connection and panel choice shown on screen, encrypted with [password], to [uri]. */
     fun exportConfig(resolver: ContentResolver, uri: Uri, password: CharArray) {
         val config = _draft.value.let {
-            SharedConfig(normalizeHaUrl(it.haUrl), it.haToken.trim(), it.panels, it.panelNames, it.panelIcons)
+            // Without the missing ones: they count as new if they are back when the file is imported
+            val known = it.knownPanels - it.hiddenPanels.keys
+            SharedConfig(normalizeHaUrl(it.haUrl), it.haToken.trim(), it.panels, it.panelNames, it.panelIcons, known)
         }
         viewModelScope.launch {
             _transfer.value = Transfer.Working
@@ -120,7 +123,9 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
                         haToken = config.haToken,
                         panels = config.panels,
                         panelNames = config.panelNames,
-                        panelIcons = config.panelIcons
+                        panelIcons = config.panelIcons,
+                        knownPanels = config.knownPanels,
+                        hiddenPanels = emptyMap()
                     )
                 }
                 _transfer.value = Transfer.Imported
@@ -145,7 +150,20 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
             val stored = container.settings.filterNotNull().first()
             _saved.value = stored
             _draft.value = stored
+            // The panels can change while the screen is open
+            container.settings.filterNotNull().collect { now ->
+                val before = _saved.value
+                if (now == before) return@collect
+                _saved.value = now
+                _draft.update { draft -> if (draft == before) now else draft.withLivePanels() }
+            }
         }
+    }
+
+    /** Takes over the panels of the running connection, if the draft uses the same one. */
+    private fun Settings.withLivePanels(): Settings {
+        val found = container.alarmo.found.value ?: return this
+        return if (haUrl == found.url && haToken == found.token) withFound(found.panels) else this
     }
 
     fun edit(change: (Settings) -> Settings) {
@@ -215,15 +233,13 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
                 }
                 _test.value = when (outcome) {
                     HaWebSocketClient.State.Connected -> {
-                        val found = discoverAlarmoPanels(client)
-                        // Panels of another server cannot be shown here: drop them from the choice;
-                        // if none is left, take all found ones
-                        val ids = found.map { it.entityId }
+                        val snapshot = fetchAlarmo(client)
+                        // Drops the panels of another server; if none is left, takes all found ones
                         _draft.update { draft ->
-                            val kept = draft.panels.filter { it in ids }
-                            draft.copy(panels = kept.ifEmpty { ids })
+                            val synced = draft.withFound(snapshot.found)
+                            synced.copy(panels = synced.panels.ifEmpty { snapshot.panels.map { it.entityId } })
                         }
-                        ConnectionTest.Success(found)
+                        ConnectionTest.Success(snapshot.panels)
                     }
                     HaWebSocketClient.State.AuthFailed -> ConnectionTest.AuthFailed
                     is HaWebSocketClient.State.Failed ->

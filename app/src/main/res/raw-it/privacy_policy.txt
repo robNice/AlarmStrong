@@ -8,7 +8,7 @@ Se la sorveglianza in background è attiva, l'app mantiene aperta questa conness
 ## 3. Dati sul dispositivo
 - indirizzo del server di Home Assistant
 - token di accesso, cifrato con una chiave dell'Android Keystore
-- pannelli scelti, con i loro nomi e icone, e impostazioni dell'app
+- pannelli scelti, con i loro nomi e icone, ultimo stato noto dei pannelli (per i widget) e impostazioni dell'app
 I codici di allarme non vengono mai salvati. La cronologia viene caricata solo per essere mostrata e non viene salvata.
 Una configurazione esportata contiene l'indirizzo, il token e i pannelli, cifrati con la password scelta dall'utente. L'utente decide dove viene salvato il file e chi lo riceve.
 Se è associato un orologio con Alarmstrong, il telefono invia a questo orologio l'indirizzo, il token, i pannelli scelti e gli avvisi in corso tramite Google Play Services (Wear OS). Finché l'orologio non riesce a raggiungere Home Assistant da solo, anche gli stati, i comandi e un codice di allarme digitato passano per questa via attraverso il telefono. L'orologio salva il token cifrato e non salva mai i codici di allarme.

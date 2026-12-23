@@ -76,6 +76,9 @@ class HaWebSocketClient(
     private var reconnectJob: Job? = null
     private var failedAttempts = 0
 
+    /** Address and token of the last [connect]. */
+    val target: Pair<String, String> get() = synchronized(lock) { baseUrl to token }
+
     fun connect(baseUrl: String, token: String) = synchronized(lock) {
         val changed = baseUrl != this.baseUrl || token != this.token
         this.baseUrl = baseUrl

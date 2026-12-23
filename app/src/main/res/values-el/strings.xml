@@ -275,4 +275,23 @@
     <string name="help_url_text">Εισαγάγετε την πλήρη διεύθυνση του Home Assistant σας, με http:// ή https:// και τη θύρα, αν χρειάζεται. Παράδειγμα: https://homeassistant.local:8123\n\nΕίναι η ίδια διεύθυνση που ανοίγετε και στον περιηγητή ιστού. Αν θέλετε να χρησιμοποιείτε το Alarmstrong εκτός σπιτιού, πρέπει να είναι προσβάσιμη από έξω, για παράδειγμα μέσω VPN ή Home Assistant Cloud.</string>
     <string name="help_token_text">1. Ανοίξτε το προφίλ σας στο Home Assistant.\n2. Ανοίξτε την καρτέλα «Ασφάλεια».\n3. Κάντε κύλιση προς τα κάτω έως τα «Tokens πρόσβασης μακράς διάρκειας».\n4. Δημιουργήστε ένα νέο token.\n5. Αντιγράψτε αμέσως το token και επικολλήστε το εδώ.\n\nΤο Home Assistant εμφανίζει το token μόνο μία φορά. Το Alarmstrong το χρειάζεται για να διαβάζει την κατάσταση του συστήματος συναγερμού σας και να το ελέγχει. Αποθηκεύεται κρυπτογραφημένο σε αυτή τη συσκευή.</string>
     <string name="help_test_text">Ελέγχει τη διεύθυνση και το token και αναζητά πίνακες Alarmo. Μετά επιλέγετε τους πίνακες στην καρτέλα «Εμφάνιση».\n\nΗ δοκιμή δεν αποθηκεύει τίποτα: πατήστε «Αποθήκευση» όταν όλα είναι σωστά.</string>
+
+    <!-- Widget -->
+    <string name="widget_label">Πίνακας συναγερμού</string>
+    <string name="widget_description">Εμφανίζει έναν πίνακα και τον οπλίζει ή τον αφοπλίζει</string>
+    <string name="widget_choose_panel">Επιλέξτε πίνακα για το γραφικό στοιχείο</string>
+    <string name="widget_not_live_hint">Η επιτήρηση στο παρασκήνιο είναι απενεργοποιημένη. Το γραφικό στοιχείο εμφανίζει τότε την τελευταία γνωστή κατάσταση με την ώρα της και συνδέεται όταν το πατήσετε.</string>
+    <string name="widget_state_as_of">%1$s · στις %2$s</string>
+    <string name="widget_refresh">Ανανέωση</string>
+    <string name="widget_busy">Περιμένετε…</string>
+    <string name="widget_open_sensors">Ανοιχτοί αισθητήρες: %1$d – λεπτομέρειες</string>
+    <string name="widget_no_answer">Το Alarmo δεν επιβεβαίωσε την αλλαγή.</string>
+    <string name="widget_card">Κάρτα</string>
+    <string name="widget_opacity">Αδιαφάνεια: %1$d%%</string>
+    <string name="widget_text">Κείμενο</string>
+    <string name="widget_color_default">Προεπιλογή</string>
+    <string name="widget_color_own">Δικό σας χρώμα</string>
+    <string name="widget_color_hue">Απόχρωση</string>
+    <string name="widget_color_saturation">Κορεσμός</string>
+    <string name="widget_color_brightness">Φωτεινότητα</string>
 </resources>

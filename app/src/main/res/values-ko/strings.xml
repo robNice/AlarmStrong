@@ -275,4 +275,23 @@
     <string name="help_url_text">http:// 또는 https://를 포함한 Home Assistant의 전체 주소를 입력하고, 필요하면 포트도 입력하세요. 예: https://homeassistant.local:8123\n\n웹브라우저에서 여는 주소와 같습니다. 집 밖에서도 Alarmstrong을 사용하려면 VPN이나 Home Assistant Cloud 등을 통해 외부에서 접속할 수 있어야 합니다.</string>
     <string name="help_token_text">1. Home Assistant에서 프로필을 엽니다.\n2. “보안” 탭을 엽니다.\n3. “장기 액세스 토큰”까지 아래로 스크롤합니다.\n4. 새 토큰을 만듭니다.\n5. 토큰을 바로 복사하여 여기에 붙여넣습니다.\n\nHome Assistant는 토큰을 한 번만 표시합니다. Alarmstrong은 경보 시스템의 상태를 읽고 제어하는 데 이 토큰이 필요합니다. 토큰은 이 기기에 암호화되어 저장됩니다.</string>
     <string name="help_test_text">주소와 토큰을 확인하고 Alarmo 패널을 찾습니다. 그런 다음 “화면” 탭에서 패널을 선택하세요.\n\n테스트로 저장되는 내용은 없습니다. 모두 올바르면 “저장”을 탭하세요.</string>
+
+    <!-- Widget -->
+    <string name="widget_label">경보 패널</string>
+    <string name="widget_description">패널을 표시하고 경비를 설정하거나 해제합니다</string>
+    <string name="widget_choose_panel">위젯에 표시할 패널 선택</string>
+    <string name="widget_not_live_hint">백그라운드 감시가 꺼져 있습니다. 이 경우 위젯은 마지막으로 확인된 상태와 시각을 표시하고, 탭하면 연결합니다.</string>
+    <string name="widget_state_as_of">%1$s · %2$s 기준</string>
+    <string name="widget_refresh">새로고침</string>
+    <string name="widget_busy">잠시 기다려 주세요…</string>
+    <string name="widget_open_sensors">열린 센서: %1$d – 자세히</string>
+    <string name="widget_no_answer">Alarmo가 변경을 확인하지 않았습니다.</string>
+    <string name="widget_card">카드</string>
+    <string name="widget_opacity">불투명도: %1$d%%</string>
+    <string name="widget_text">글자</string>
+    <string name="widget_color_default">기본값</string>
+    <string name="widget_color_own">사용자 지정 색상</string>
+    <string name="widget_color_hue">색조</string>
+    <string name="widget_color_saturation">채도</string>
+    <string name="widget_color_brightness">밝기</string>
 </resources>

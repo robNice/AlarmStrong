@@ -18,7 +18,7 @@ Jeśli włączone jest monitorowanie w tle, aplikacja utrzymuje to połączenie 
 
 - adres serwera Home Assistant
 - token dostępu, zaszyfrowany kluczem z Android Keystore
-- wybrane panele z nazwami i ikonami oraz ustawienia aplikacji
+- wybrane panele z nazwami i ikonami, ostatni znany stan paneli (dla widżetów) oraz ustawienia aplikacji
 
 Kody alarmu nigdy nie są zapisywane. Historia jest wczytywana tylko do wyświetlenia i nie jest zapisywana.
 

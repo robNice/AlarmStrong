@@ -18,7 +18,7 @@ Om övervakning i bakgrunden är aktiverad håller appen den här anslutningen �
 
 - Home Assistant-serverns adress
 - åtkomsttoken, krypterad med en nyckel från Android Keystore
-- valda paneler med namn och ikoner samt appens inställningar
+- valda paneler med namn och ikoner, panelernas senast kända läge (för widgetarna) samt appens inställningar
 
 Larmkoder lagras aldrig. Historiken hämtas bara för visning och lagras inte.
 

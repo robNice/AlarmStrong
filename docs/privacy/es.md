@@ -18,7 +18,7 @@ Si la vigilancia en segundo plano está activada, la aplicación mantiene abiert
 
 - dirección del servidor de Home Assistant
 - token de acceso, cifrado con una clave del Android Keystore
-- paneles elegidos con sus nombres e iconos, y los ajustes de la aplicación
+- paneles elegidos con sus nombres e iconos, el último estado conocido de los paneles (para los widgets) y los ajustes de la aplicación
 
 Los códigos de alarma nunca se guardan. El historial solo se carga para mostrarlo y no se guarda.
 

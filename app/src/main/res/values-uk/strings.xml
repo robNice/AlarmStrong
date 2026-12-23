@@ -275,4 +275,23 @@
     <string name="help_url_text">Введіть повну адресу свого Home Assistant, з http:// або https:// і портом, якщо він потрібен. Приклад: https://homeassistant.local:8123\n\nЦе та сама адреса, яку ви відкриваєте у браузері. Щоб користуватися Alarmstrong поза домом, адреса має бути доступною ззовні, наприклад через VPN або Home Assistant Cloud.</string>
     <string name="help_token_text">1. Відкрийте свій профіль у Home Assistant.\n2. Відкрийте вкладку «Безпека».\n3. Прокрутіть униз до розділу «Довгострокові токени доступу».\n4. Створіть новий токен.\n5. Одразу скопіюйте токен і вставте його сюди.\n\nHome Assistant показує токен лише один раз. Він потрібен Alarmstrong, щоб зчитувати стан сигналізації та керувати нею. Токен зберігається на цьому пристрої в зашифрованому вигляді.</string>
     <string name="help_test_text">Перевіряє адресу й токен і шукає панелі Alarmo. Потім виберіть панелі на вкладці «Вигляд».\n\nПеревірка нічого не зберігає: якщо все правильно, натисніть «Зберегти».</string>
+
+    <!-- Widget -->
+    <string name="widget_label">Панель охорони</string>
+    <string name="widget_description">Показує панель, ставить її на охорону та знімає з охорони</string>
+    <string name="widget_choose_panel">Виберіть панель для віджета</string>
+    <string name="widget_not_live_hint">Відстеження у фоновому режимі вимкнено. Віджет показує останній відомий стан із часом і підключається після натискання.</string>
+    <string name="widget_state_as_of">%1$s · станом на %2$s</string>
+    <string name="widget_refresh">Оновити</string>
+    <string name="widget_busy">Зачекайте…</string>
+    <string name="widget_open_sensors">Відкриті датчики: %1$d – докладніше</string>
+    <string name="widget_no_answer">Alarmo не підтвердив зміну.</string>
+    <string name="widget_card">Картка</string>
+    <string name="widget_opacity">Непрозорість: %1$d %%</string>
+    <string name="widget_text">Текст</string>
+    <string name="widget_color_default">Типово</string>
+    <string name="widget_color_own">Власний колір</string>
+    <string name="widget_color_hue">Відтінок</string>
+    <string name="widget_color_saturation">Насиченість</string>
+    <string name="widget_color_brightness">Яскравість</string>
 </resources>

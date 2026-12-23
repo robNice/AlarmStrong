@@ -18,7 +18,7 @@ If watching in the background is switched on, the app keeps this connection open
 
 - address of the Home Assistant server
 - access token, encrypted with a key of the Android Keystore
-- chosen panels with their names and icons, and the settings of the app
+- chosen panels with their names and icons, the last known state of the panels (for the widgets), and the settings of the app
 
 Alarm codes are never stored. The history is only loaded for display and not stored.
 

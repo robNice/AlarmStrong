@@ -18,7 +18,9 @@ data class SharedConfig(
     val haToken: String,
     val panels: List<String>,
     val panelNames: Map<String, String> = emptyMap(),
-    val panelIcons: Map<String, String> = emptyMap()
+    val panelIcons: Map<String, String> = emptyMap(),
+    /** Seen panels with their Alarmo area, to recognize them on import even if they were renamed since. */
+    val knownPanels: Map<String, String> = emptyMap()
 )
 
 /**
@@ -52,6 +54,7 @@ object ConfigTransfer {
             .put("panels", JSONArray(config.panels))
             .put("panel_names", JSONObject(config.panelNames as Map<*, *>))
             .put("panel_icons", JSONObject(config.panelIcons as Map<*, *>))
+            .put("known_panels", JSONObject(config.knownPanels as Map<*, *>))
             .toString()
             .toByteArray(Charsets.UTF_8)
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
@@ -99,12 +102,15 @@ object ConfigTransfer {
             val names = json.optJSONObject("panel_names") ?: JSONObject()
             // Missing in files of versions before 0.4.0
             val icons = json.optJSONObject("panel_icons") ?: JSONObject()
+            // Missing in files of versions before 0.8.0
+            val known = json.optJSONObject("known_panels") ?: JSONObject()
             SharedConfig(
                 haUrl = json.getString("ha_url"),
                 haToken = json.getString("ha_token"),
                 panels = (0 until panels.length()).map { panels.getString(it) },
                 panelNames = names.keys().asSequence().associateWith { names.getString(it) },
-                panelIcons = icons.keys().asSequence().associateWith { icons.getString(it) }
+                panelIcons = icons.keys().asSequence().associateWith { icons.getString(it) },
+                knownPanels = known.keys().asSequence().associateWith { known.getString(it) }
             )
         } catch (e: JSONException) {
             throw InvalidFileException(e)

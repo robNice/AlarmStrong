@@ -8,7 +8,7 @@ Se o monitoramento em segundo plano estiver ativado, o app mantém essa conexão
 ## 3. Dados no dispositivo
 - endereço do servidor do Home Assistant
 - token de acesso, criptografado com uma chave do Android Keystore
-- painéis escolhidos, com seus nomes e ícones, e as configurações do app
+- painéis escolhidos, com seus nomes e ícones, o último estado conhecido dos painéis (para os widgets) e as configurações do app
 Os códigos de alarme nunca são armazenados. O histórico só é carregado para exibição e não é armazenado.
 Uma configuração exportada contém o endereço, o token e os painéis, criptografados com a senha escolhida pelo usuário. O usuário decide onde o arquivo fica salvo e quem o recebe.
 Se um relógio com o Alarmstrong estiver pareado, o celular envia a esse relógio o endereço, o token, os painéis escolhidos e os avisos em andamento por meio do Google Play Services (Wear OS). Enquanto o relógio não conseguir acessar o Home Assistant sozinho, os estados, os comandos e um código de alarme digitado também seguem por esse caminho, passando pelo celular. O relógio armazena o token criptografado e nunca armazena códigos de alarme.

@@ -1,6 +1,6 @@
 # Pomoc
 
-Alarmstrong steruje Twoim systemem alarmowym Alarmo w Home Assistant: pokazuje jego stan, uzbraja go i rozbraja oraz ostrzega o opóźnieniu wejścia i alarmie. Aplikacja łączy się bezpośrednio z Twoim Home Assistant, bez żadnego innego serwera po drodze.
+Alarmstrong (wymawiaj „Al Armstrong”) steruje Twoim systemem alarmowym Alarmo w Home Assistant: pokazuje jego stan, uzbraja go i rozbraja oraz ostrzega o opóźnieniu wejścia i alarmie. Aplikacja łączy się bezpośrednio z Twoim Home Assistant, bez żadnego innego serwera po drodze.
 
 [toc] Spis treści
 
@@ -24,7 +24,7 @@ Potrzebujesz Home Assistant ze skonfigurowaną integracją Alarmo. Całą reszt�
 - Na karcie „Wygląd” wybierasz jasny lub ciemny motyw albo motyw zgodny z systemem.
 - Poniżej znajdują się panele Alarmo. Panel to albo pojedyncza strefa, albo panel główny (master), który łączy wszystkie strefy. Zaznacz każdy panel, którym chcesz sterować.
 - Aby zmienić kolejność, przeciągnij panel za uchwyt.
-- Ołówek pozwala nadać panelowi własną nazwę i ikonę. Jego nazwa w Home Assistant się nie zmienia.
+- Ołówek pozwala nadać panelowi własną nazwę i ikonę. Jego nazwa w Home Assistant się nie zmienia. Gdy w Home Assistant panele zostaną dodane, przemianowane lub usunięte, Alarmstrong sam się dostosuje. Niezaznaczony panel pozostaje niezaznaczony.
 
 ## Korzystanie z aplikacji
 
@@ -90,6 +90,14 @@ Nie polegaj wyłącznie na telefonie: bez sieci, przy rozładowanej baterii lub 
 - „Eksportuj” zapisuje adres, token i panele w pliku zaszyfrowanym wybranym przez Ciebie hasłem.
 - „Importuj” wczytuje plik na innym urządzeniu. Potem dotknij „Zapisz”.
 - Przekazuj plik i hasło tylko osobom, które mogą sterować Twoim systemem alarmowym. Plik nigdy nie zawiera kodów alarmu.
+
+## Widżet
+
+- Jako widżetem panelem można sterować także z ekranu głównego, a na telefonach, które oferują tam widżety, również z ekranu blokady. Dodaj widżet dla każdego wybranego panelu. Przy dodawaniu wybierasz też jego motyw, kolor i krycie karty oraz kolor tekstu.
+- Aby go dodać, przytrzymaj puste miejsce na ekranie głównym, wybierz „Widżety”, a następnie Alarmstrong.
+- Jeśli kod nie jest potrzebny, a telefon jest zablokowany, trzeba go odblokować, zanim widżet rozbroi panel lub zmieni tryb. Uzbrajanie działa od razu.
+- Jeśli otwarte czujniki uniemożliwiają uzbrojenie, widżet to zgłasza. Dotknij komunikatu, aby je zobaczyć i w razie potrzeby uzbroić mimo to.
+- Przy włączonym monitorowaniu w tle widżet jest zawsze aktualny. Bez niego pokazuje, kiedy stan był ostatnio znany, i można go odświeżyć dotknięciem.
 
 <!-- Watch app: not on Google Play yet
 ## Zegarek

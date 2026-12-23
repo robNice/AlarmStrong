@@ -1,6 +1,6 @@
 # Ajuda
 
-O Alarmstrong controla seu sistema de alarme Alarmo no Home Assistant: ver o estado, armar, desarmar e receber avisos de um atraso de entrada ou de um alarme. O app se comunica diretamente com seu Home Assistant, sem nenhum outro servidor no meio.
+O Alarmstrong (pronuncia-se “Al Armstrong”) controla seu sistema de alarme Alarmo no Home Assistant: ver o estado, armar, desarmar e receber avisos de um atraso de entrada ou de um alarme. O app se comunica diretamente com seu Home Assistant, sem nenhum outro servidor no meio.
 
 [toc] Conteúdo
 
@@ -24,7 +24,7 @@ Você precisa de um Home Assistant com a integração Alarmo configurada. Todo o
 - Na aba “Aparência” você escolhe um tema claro ou escuro, ou segue o do sistema.
 - Abaixo ficam os painéis do Alarmo. Um painel é uma única área ou o painel mestre, que reúne todas as áreas. Marque todos os painéis que você quer controlar.
 - Arraste um painel pela alça para mudar a ordem.
-- O lápis dá a um painel um nome e um ícone próprios. O nome no Home Assistant não muda.
+- O lápis dá a um painel um nome e um ícone próprios. O nome no Home Assistant não muda. Quando painéis são adicionados, renomeados ou removidos no Home Assistant, o Alarmstrong se adapta sozinho. Um painel que você não marcou continua assim.
 
 ## Como usar o app
 
@@ -90,6 +90,14 @@ Não confie apenas no celular: sem rede, com a bateria descarregada ou desligado
 - “Exportar” salva o endereço, o token e os painéis em um arquivo, criptografado com uma senha que você escolhe.
 - “Importar” lê o arquivo em outro dispositivo. Depois, toque em “Salvar”.
 - Dê o arquivo e a senha somente a quem pode controlar seu sistema de alarme. Os códigos de alarme nunca são incluídos.
+
+## Widget
+
+- Como widget, um painel também pode ser controlado pela tela inicial e, nos celulares que oferecem widgets ali, pela tela de bloqueio. Adicione um widget para cada painel que quiser. Ao adicioná-lo, você também escolhe o tema, a cor e a opacidade do cartão e a cor do texto.
+- Para adicioná-lo, mantenha pressionado um espaço livre da tela inicial, escolha “Widgets” e depois Alarmstrong.
+- Se não for necessário um código e o celular estiver bloqueado, o widget pede para desbloqueá-lo antes de desarmar ou mudar de modo. Armar funciona na hora.
+- Se sensores abertos impedirem de armar, o widget avisa. Toque na mensagem para vê-los e, se quiser, armar mesmo assim.
+- Com o monitoramento em segundo plano ativado, o widget está sempre atualizado. Sem ele, mostra quando o estado foi conhecido pela última vez e pode ser atualizado com um toque.
 
 <!-- Watch app: not on Google Play yet
 ## Relógio

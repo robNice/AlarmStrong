@@ -1,6 +1,6 @@
 # Hilfe
 
-Alarmstrong steuert deine Alarmo-Alarmanlage in Home Assistant: Zustand sehen, scharf schalten, entschärfen und bei Eingangsverzögerung oder Alarm gewarnt werden. Die App spricht direkt mit deinem Home Assistant, ohne Umweg über andere Server.
+Alarmstrong (ausgesprochen „Al Armstrong“) steuert deine Alarmo-Alarmanlage in Home Assistant: Zustand sehen, scharf schalten, entschärfen und bei Eingangsverzögerung oder Alarm gewarnt werden. Die App spricht direkt mit deinem Home Assistant, ohne Umweg über andere Server.
 
 [toc] Inhalt
 
@@ -24,7 +24,7 @@ Du brauchst einen Home Assistant mit eingerichteter Alarmo-Integration. Alles We
 - Im Reiter „Anzeige“ wählst du zwischen hellem und dunklem Design oder folgst dem System.
 - Darunter stehen die Alarmo-Panels. Ein Panel ist entweder ein einzelner Bereich oder der Master, der alle Bereiche zusammenfasst. Setze einen Haken bei jedem Panel, das du steuern möchtest.
 - Ziehe ein Panel am Griff, um die Reihenfolge zu ändern.
-- Der Stift gibt einem Panel einen eigenen Namen und ein Icon. Der Name in Home Assistant ändert sich dadurch nicht.
+- Der Stift gibt einem Panel einen eigenen Namen und ein Icon. Der Name in Home Assistant ändert sich dadurch nicht. Kommen in Home Assistant Panels hinzu, werden umbenannt oder entfernt, übernimmt Alarmstrong das von selbst. Ein Panel ohne Haken bleibt abgewählt.
 
 ## Bedienung
 
@@ -90,6 +90,14 @@ Verlasse dich nicht allein auf das Handy: Ohne Netz, mit leerem Akku oder ausges
 - „Exportieren“ speichert Adresse, Token und Panels in einer Datei, verschlüsselt mit einem Passwort deiner Wahl.
 - „Importieren“ liest die Datei auf einem anderen Gerät ein. Tippe danach auf „Speichern“.
 - Gib Datei und Passwort nur Personen, die deine Alarmanlage steuern dürfen. Alarm-Codes sind nie enthalten.
+
+## Widget
+
+- Als Widget lässt sich ein Panel auch vom Startbildschirm aus schalten und, wenn dein Handy dort Widgets anbietet, vom Sperrbildschirm. Füge für jedes gewünschte Panel ein Widget hinzu. Dabei wählst du auch sein Design, Farbe und Deckkraft der Karte und die Schriftfarbe.
+- Zum Hinzufügen hältst du eine freie Stelle des Startbildschirms gedrückt, wählst „Widgets“ und dann Alarmstrong.
+- Ist kein Code nötig und das Handy gesperrt, musst du es beim Widget erst entsperren, bevor es entschärft oder den Modus wechselt. Scharf schalten geht sofort.
+- Verhindern offene Sensoren das Scharfschalten, meldet das Widget das. Tippe auf die Meldung, um sie zu sehen und auf Wunsch trotzdem scharf zu schalten.
+- Mit der Überwachung im Hintergrund ist das Widget immer aktuell. Ohne sie zeigt es, von wann der Zustand ist, und lässt sich mit einem Tipp aktualisieren.
 
 <!-- Watch app: not on Google Play yet
 ## Uhr

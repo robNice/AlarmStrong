@@ -8,7 +8,7 @@ Jos taustavalvonta on käytössä, sovellus pitää tämän yhteyden auki myös 
 ## 3. Laitteessa olevat tiedot
 - Home Assistant -palvelimen osoite
 - käyttötunnus, salattu Android Keystoren avaimella
-- valitut paneelit nimineen ja kuvakkeineen sekä sovelluksen asetukset
+- valitut paneelit nimineen ja kuvakkeineen, paneelien viimeksi tiedetty tila (widgetejä varten) sekä sovelluksen asetukset
 Hälytyskoodeja ei koskaan tallenneta. Historia ladataan vain näytettäväksi, eikä sitä tallenneta.
 Viedyt määritykset sisältävät osoitteen, tunnuksen ja paneelit salattuina käyttäjän valitsemalla salasanalla. Käyttäjä päättää, minne tiedosto tallennetaan ja kuka sen saa.
 Jos laitepariksi on liitetty kello, jossa on Alarmstrong, puhelin lähettää osoitteen, tunnuksen, valitut paneelit ja käynnissä olevat varoitukset kelloon Google Play Palveluiden (Wear OS) kautta. Kun kello ei itse saa yhteyttä Home Assistantiin, myös tilat, komennot ja syötetty hälytyskoodi kulkevat tätä kautta puhelimen välityksellä. Kello tallentaa tunnuksen salattuna eikä koskaan tallenna hälytyskoodeja.

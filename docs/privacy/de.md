@@ -18,7 +18,7 @@ Ist die Überwachung im Hintergrund eingeschaltet, hält die App diese Verbindun
 
 - Adresse des Home-Assistant-Servers
 - Zugriffstoken, verschlüsselt mit einem Schlüssel des Android Keystore
-- gewählte Panels mit ihren Namen und Icons sowie die Einstellungen der App
+- gewählte Panels mit ihren Namen und Icons, der letzte bekannte Zustand der Panels (für die Widgets) sowie die Einstellungen der App
 
 Alarm-Codes werden nie gespeichert. Der Verlauf wird nur zur Anzeige geladen und nicht gespeichert.
 

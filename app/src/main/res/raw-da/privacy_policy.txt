@@ -8,7 +8,7 @@ Hvis overvågning i baggrunden er slået til, holder appen denne forbindelse åb
 ## 3. Data på enheden
 - Home Assistant-serverens adresse
 - adgangstoken, krypteret med en nøgle fra Android Keystore
-- valgte paneler med navne og ikoner samt appens indstillinger
+- valgte paneler med navne og ikoner, panelernes senest kendte tilstand (til widgets) samt appens indstillinger
 Alarmkoder gemmes aldrig. Historikken hentes kun til visning og gemmes ikke.
 En eksporteret konfiguration indeholder adressen, tokenet og panelerne, krypteret med den adgangskode, brugeren har valgt. Brugeren bestemmer, hvor filen gemmes, og hvem der får den.
 Hvis et ur med Alarmstrong er parret, sender telefonen adressen, tokenet, de valgte paneler og aktuelle advarsler til dette ur via Google Play-tjenester (Wear OS). Når uret ikke selv kan nå Home Assistant, går tilstande, kommandoer og en indtastet alarmkode også denne vej via telefonen. Uret gemmer tokenet krypteret og gemmer aldrig alarmkoder.

@@ -8,7 +8,7 @@ Arka planda izleme açıksa uygulama kapalıyken de bu bağlantıyı açık tuta
 ## 3. Cihazdaki veriler
 - Home Assistant sunucusunun adresi
 - Android Keystore'daki bir anahtarla şifrelenmiş erişim anahtarı
-- seçilen paneller, adları ve simgeleri ile uygulamanın ayarları
+- seçilen paneller, adları ve simgeleri, panellerin bilinen son durumu (widget'lar için) ile uygulamanın ayarları
 Alarm kodları hiçbir zaman saklanmaz. Geçmiş yalnızca gösterilmek için yüklenir ve saklanmaz.
 Dışa aktarılan bir yapılandırma; adresi, anahtarı ve panelleri kullanıcının seçtiği parolayla şifrelenmiş olarak içerir. Dosyanın nerede saklanacağına ve kime verileceğine kullanıcı karar verir.
 Alarmstrong yüklü bir saat eşlenmişse telefon; adresi, anahtarı, seçilen panelleri ve süren uyarıları Google Play Hizmetleri (Wear OS) aracılığıyla bu saate gönderir. Saat Home Assistant'a kendisi ulaşamadığı sürece durumlar, komutlar ve girilen alarm kodu da bu yolla telefon üzerinden iletilir. Saat, anahtarı şifrelenmiş olarak saklar ve alarm kodlarını hiçbir zaman saklamaz.

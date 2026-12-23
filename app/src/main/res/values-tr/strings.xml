@@ -275,4 +275,23 @@
     <string name="help_url_text">Home Assistant\'ınızın tam adresini http:// veya https:// ve gerekiyorsa bağlantı noktası ile birlikte girin. Örnek: https://homeassistant.local:8123\n\nBu, web tarayıcısında da açtığınız adrestir. Alarmstrong\'u ev dışında kullanmak istiyorsanız adrese dışarıdan, örneğin bir VPN veya Home Assistant Cloud üzerinden ulaşılabilmelidir.</string>
     <string name="help_token_text">1. Home Assistant\'ta profilinizi açın.\n2. “Güvenlik” sekmesini açın.\n3. “Uzun ömürlü erişim anahtarları” bölümüne kadar aşağı kaydırın.\n4. Yeni bir anahtar oluşturun.\n5. Anahtarı hemen kopyalayıp buraya yapıştırın.\n\nHome Assistant anahtarı yalnızca bir kez gösterir. Alarmstrong, alarm sisteminizin durumunu okumak ve sistemi kontrol etmek için bu anahtara ihtiyaç duyar. Anahtar bu cihazda şifrelenmiş olarak saklanır.</string>
     <string name="help_test_text">Adresi ve anahtarı kontrol eder, Alarmo panellerini arar. Ardından panelleri “Görünüm” sekmesinde seçersiniz.\n\nTest hiçbir şeyi kaydetmez: her şey doğruysa “Kaydet” seçeneğine dokunun.</string>
+
+    <!-- Widget -->
+    <string name="widget_label">Alarm paneli</string>
+    <string name="widget_description">Bir paneli gösterir, kurar veya devre dışı bırakır</string>
+    <string name="widget_choose_panel">Widget için bir panel seçin</string>
+    <string name="widget_not_live_hint">Arka planda izleme kapalı. Widget bu durumda bilinen son durumu saatiyle gösterir ve dokunduğunuzda bağlanır.</string>
+    <string name="widget_state_as_of">%1$s · saat %2$s</string>
+    <string name="widget_refresh">Yenile</string>
+    <string name="widget_busy">Lütfen bekleyin…</string>
+    <string name="widget_open_sensors">Açık sensörler: %1$d – ayrıntılar</string>
+    <string name="widget_no_answer">Alarmo değişikliği onaylamadı.</string>
+    <string name="widget_card">Kart</string>
+    <string name="widget_opacity">Opaklık: %%%1$d</string>
+    <string name="widget_text">Metin</string>
+    <string name="widget_color_default">Varsayılan</string>
+    <string name="widget_color_own">Özel renk</string>
+    <string name="widget_color_hue">Renk tonu</string>
+    <string name="widget_color_saturation">Doygunluk</string>
+    <string name="widget_color_brightness">Parlaklık</string>
 </resources>

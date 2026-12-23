@@ -18,7 +18,7 @@ Se a vigilância em segundo plano estiver ativada, a aplicação mantém esta li
 
 - endereço do servidor do Home Assistant
 - token de acesso, encriptado com uma chave do Android Keystore
-- painéis escolhidos, com os seus nomes e ícones, e as definições da aplicação
+- painéis escolhidos, com os seus nomes e ícones, o último estado conhecido dos painéis (para os widgets) e as definições da aplicação
 
 Os códigos de alarme nunca são guardados. O histórico só é carregado para ser mostrado e não é guardado.
 

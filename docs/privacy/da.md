@@ -18,7 +18,7 @@ Hvis overvågning i baggrunden er slået til, holder appen denne forbindelse åb
 
 - Home Assistant-serverens adresse
 - adgangstoken, krypteret med en nøgle fra Android Keystore
-- valgte paneler med navne og ikoner samt appens indstillinger
+- valgte paneler med navne og ikoner, panelernes senest kendte tilstand (til widgets) samt appens indstillinger
 
 Alarmkoder gemmes aldrig. Historikken hentes kun til visning og gemmes ikke.
 

@@ -11,7 +11,8 @@ class ConfigTransferTest {
         haToken = "secret-token",
         panels = listOf("alarm_control_panel.master", "alarm_control_panel.keller"),
         panelNames = mapOf("alarm_control_panel.keller" to "Hobbyraum"),
-        panelIcons = mapOf("alarm_control_panel.keller" to "BASEMENT")
+        panelIcons = mapOf("alarm_control_panel.keller" to "BASEMENT"),
+        knownPanels = mapOf("alarm_control_panel.master" to "0", "alarm_control_panel.keller" to "1766350000")
     )
 
     @Test

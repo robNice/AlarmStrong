@@ -1,6 +1,6 @@
 # Hjálp
 
-Alarmstrong stjórnar Alarmo-öryggiskerfinu þínu í Home Assistant: Sjáðu stöðuna, settu kerfið á vörð, taktu það af verði og fáðu að vita af inngangstöf eða viðvörun. Appið talar beint við Home Assistant, án annarra þjóna á milli.
+Alarmstrong (borið fram „Al Armstrong“) stjórnar Alarmo-öryggiskerfinu þínu í Home Assistant: Sjáðu stöðuna, settu kerfið á vörð, taktu það af verði og fáðu að vita af inngangstöf eða viðvörun. Appið talar beint við Home Assistant, án annarra þjóna á milli.
 
 [toc] Efnisyfirlit
 
@@ -24,7 +24,7 @@ Alarmstrong stjórnar Alarmo-öryggiskerfinu þínu í Home Assistant: Sjáðu s
 - Á flipanum „Birting“ velurðu ljóst eða dökkt þema eða fylgir kerfinu.
 - Þar fyrir neðan eru Alarmo-stjórnborðin. Stjórnborð er annaðhvort eitt svæði eða aðalstjórnborðið (master), sem sameinar öll svæði. Hakaðu við hvert stjórnborð sem þú vilt stjórna.
 - Dragðu stjórnborð á handfanginu til að breyta röðinni.
-- Með blýantinum gefurðu stjórnborði eigið heiti og tákn. Heitið í Home Assistant breytist ekki.
+- Með blýantinum gefurðu stjórnborði eigið heiti og tákn. Heitið í Home Assistant breytist ekki. Þegar stjórnborðum er bætt við, þau endurnefnd eða fjarlægð í Home Assistant fylgir Alarmstrong því sjálfkrafa. Stjórnborð sem þú hefur ekki hakað við helst þannig.
 
 ## Notkun appsins
 
@@ -90,6 +90,14 @@ Ekki treysta eingöngu á símann: Án nettengingar, með tóma rafhlöðu eða 
 - „Flytja út“ vistar slóðina, teiknið og stjórnborðin í skrá, dulkóðaðri með lykilorði að eigin vali.
 - „Flytja inn“ les skrána á öðru tæki. Ýttu á „Vista“ á eftir.
 - Láttu aðeins þá fá skrána og lykilorðið sem mega stjórna öryggiskerfinu þínu. Öryggiskóðar fylgja aldrei með.
+
+## Græja
+
+- Sem græju má líka stjórna stjórnborði af heimaskjánum og, í símum sem bjóða upp á græjur þar, af lásskjánum. Bættu við einni græju fyrir hvert stjórnborð sem þú vilt. Þegar þú bætir henni við velurðu líka þema hennar, lit og ógagnsæi spjaldsins og lit textans.
+- Til að bæta við græju heldurðu fingri á auðum stað á heimaskjánum, velur „Græjur“ og síðan Alarmstrong.
+- Ef ekki þarf kóða og síminn er læstur þarf að aflæsa honum áður en græjan tekur af verði eða skiptir um ham. Að setja á vörð virkar strax.
+- Ef opnir skynjarar koma í veg fyrir að hægt sé að setja á vörð lætur græjan vita. Ýttu á skilaboðin til að sjá þá og setja samt á vörð ef þú vilt.
+- Þegar kveikt er á vöktun í bakgrunni er græjan alltaf uppfærð. Án hennar sýnir hún hvenær staðan var síðast þekkt og uppfærist þegar ýtt er á hana.
 
 <!-- Watch app: not on Google Play yet
 ## Úr

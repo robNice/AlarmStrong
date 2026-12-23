@@ -8,7 +8,7 @@ Ef kveikt er á vöktun í bakgrunni heldur appið þessari tengingu opinni þó
 ## 3. Gögn á tækinu
 - slóð Home Assistant-þjónsins
 - aðgangsteikn, dulkóðað með lykli úr Android Keystore
-- valin stjórnborð með heitum og táknum, og stillingar appsins
+- valin stjórnborð með heitum og táknum, síðasta þekkta staða stjórnborðanna (fyrir græjurnar) og stillingar appsins
 Öryggiskóðar eru aldrei geymdir. Ferillinn er aðeins sóttur til birtingar og ekki geymdur.
 Útflutt uppsetning inniheldur slóðina, teiknið og stjórnborðin, dulkóðuð með lykilorðinu sem notandinn valdi. Notandinn ákveður hvar skráin er geymd og hver fær hana.
 Ef úr með Alarmstrong er parað sendir síminn slóðina, teiknið, valin stjórnborð og yfirstandandi viðvaranir í úrið í gegnum þjónustu Google Play (Wear OS). Þegar úrið nær ekki sjálft sambandi við Home Assistant fara staða, skipanir og innsleginn öryggiskóði líka þessa leið í gegnum símann. Úrið geymir teiknið dulkóðað og geymir aldrei öryggiskóða.

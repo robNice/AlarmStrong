@@ -18,7 +18,7 @@ Arka planda izleme açıksa uygulama kapalıyken de bu bağlantıyı açık tuta
 
 - Home Assistant sunucusunun adresi
 - Android Keystore'daki bir anahtarla şifrelenmiş erişim anahtarı
-- seçilen paneller, adları ve simgeleri ile uygulamanın ayarları
+- seçilen paneller, adları ve simgeleri, panellerin bilinen son durumu (widget'lar için) ile uygulamanın ayarları
 
 Alarm kodları hiçbir zaman saklanmaz. Geçmiş yalnızca gösterilmek için yüklenir ve saklanmaz.
 

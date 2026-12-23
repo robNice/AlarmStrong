@@ -49,7 +49,7 @@ import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Luggage
-import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -236,23 +236,29 @@ fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings
     }
 
     openSensors?.let { open ->
-        AlertDialog(
-            onDismissRequest = viewModel::dismissOpenSensors,
-            title = { Text(stringResource(R.string.open_sensors_title)) },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(stringResource(R.string.open_sensors_message, open.panelName, stringResource(modeLabel(open.mode))))
-                    open.sensorNames.forEach { Text("• $it", style = MaterialTheme.typography.bodyLarge) }
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = viewModel::armAnyway) { Text(stringResource(R.string.open_sensors_arm_anyway)) }
-            },
-            dismissButton = {
-                TextButton(onClick = viewModel::dismissOpenSensors) { Text(stringResource(R.string.action_cancel)) }
-            }
-        )
+        OpenSensorsDialog(open, onArmAnyway = viewModel::armAnyway, onDismiss = viewModel::dismissOpenSensors)
     }
+}
+
+/** Names the open sensors that prevent arming and offers to arm anyway. */
+@Composable
+fun OpenSensorsDialog(open: OpenSensors, onArmAnyway: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.open_sensors_title)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.open_sensors_message, open.panelName, stringResource(modeLabel(open.mode))))
+                open.sensorNames.forEach { Text("• $it", style = MaterialTheme.typography.bodyLarge) }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onArmAnyway) { Text(stringResource(R.string.open_sensors_arm_anyway)) }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+        }
+    )
 }
 
 fun messageText(context: Context, message: UserMessage): String = when (message) {
@@ -559,7 +565,7 @@ fun modeIcon(mode: ArmMode): ImageVector = when (mode) {
     ArmMode.AWAY -> Icons.AutoMirrored.Filled.DirectionsWalk
     ArmMode.NIGHT -> Icons.Filled.Bedtime
     ArmMode.VACATION -> Icons.Filled.Luggage
-    ArmMode.CUSTOM_BYPASS -> Icons.Filled.Tune
+    ArmMode.CUSTOM_BYPASS -> Icons.Filled.Star
 }
 
 fun stateColor(state: AlarmState): Color = when {

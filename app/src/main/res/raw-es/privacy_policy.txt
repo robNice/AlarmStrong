@@ -8,7 +8,7 @@ Si la vigilancia en segundo plano está activada, la aplicación mantiene abiert
 ## 3. Datos en el dispositivo
 - dirección del servidor de Home Assistant
 - token de acceso, cifrado con una clave del Android Keystore
-- paneles elegidos con sus nombres e iconos, y los ajustes de la aplicación
+- paneles elegidos con sus nombres e iconos, el último estado conocido de los paneles (para los widgets) y los ajustes de la aplicación
 Los códigos de alarma nunca se guardan. El historial solo se carga para mostrarlo y no se guarda.
 Una configuración exportada contiene la dirección, el token y los paneles, cifrados con la contraseña elegida por el usuario. El usuario decide dónde se guarda el archivo y quién lo recibe.
 Si hay un reloj con Alarmstrong vinculado, el teléfono envía a ese reloj la dirección, el token, los paneles elegidos y los avisos en curso a través de los servicios de Google Play (Wear OS). Mientras el reloj no pueda acceder a Home Assistant por sí mismo, los estados, los comandos y un código de alarma introducido también pasan por esta vía a través del teléfono. El reloj guarda el token cifrado y nunca guarda códigos de alarma.

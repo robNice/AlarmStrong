@@ -44,6 +44,7 @@ play-service-account*.json
 
 # ---- Claude / Agenten ----
 .claude/
+/CLAUDE.md
 
 # ---- Python (Store-/Publish-Skripte) ----
 __pycache__/

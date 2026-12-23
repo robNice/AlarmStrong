@@ -1,6 +1,6 @@
 # Help
 
-Alarmstrong controls your Alarmo alarm system in Home Assistant: see its state, arm it, disarm it and be warned of an entry delay or an alarm. The app talks directly to your Home Assistant, without any other server in between.
+Alarmstrong (pronounced “Al Armstrong”) controls your Alarmo alarm system in Home Assistant: see its state, arm it, disarm it and be warned of an entry delay or an alarm. The app talks directly to your Home Assistant, without any other server in between.
 
 [toc] Contents
 
@@ -24,7 +24,7 @@ You need a Home Assistant with the Alarmo integration set up. Everything else is
 - In the “Display” tab you choose a light or dark theme, or follow the system.
 - Below are the Alarmo panels. A panel is either a single area or the master, which combines all areas. Tick every panel you want to control.
 - Drag a panel by its handle to change the order.
-- The pencil gives a panel its own name and icon. Its name in Home Assistant does not change.
+- The pencil gives a panel its own name and icon. Its name in Home Assistant does not change. When panels are added, renamed or removed in Home Assistant, Alarmstrong follows on its own. A panel you have not ticked stays that way.
 
 ## Using the app
 
@@ -90,6 +90,14 @@ Do not rely on the phone alone: without a network, with an empty battery or whil
 - “Export” saves the address, the token and the panels in a file, encrypted with a password of your choice.
 - “Import” reads the file on another device. Tap “Save” afterwards.
 - Only give the file and the password to people who may control your alarm system. Alarm codes are never included.
+
+## Widget
+
+- As a widget, a panel can also be switched from the home screen and, on phones that offer widgets there, from the lock screen. Add one widget for each panel you want. When adding it, you also choose its theme, the color and opacity of the card and the color of the text.
+- To add one, hold an empty spot of the home screen, choose “Widgets” and then Alarmstrong.
+- If no code is needed and the phone is locked, the widget has it unlocked before it disarms or changes the mode. Arming works right away.
+- If open sensors prevent arming, the widget says so. Tap the message to see them and to arm anyway if you like.
+- With watching in the background turned on, the widget is always up to date. Without it, it shows when the state was last known, and a tap refreshes it.
 
 <!-- Watch app: not on Google Play yet
 ## Watch

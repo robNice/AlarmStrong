@@ -6,7 +6,7 @@
 
 Android and Wear OS app for the alarm system [Alarmo](https://github.com/nielsfaber/alarmo) in [Home Assistant](https://www.home-assistant.io): see the state, arm, disarm, and be warned on your phone and on your wrist.
 
-Alarmstrong talks directly to your own Home Assistant. No account, no server in between, no analytics, no advertising.
+Alarmstrong (pronounced "Al Armstrong") talks directly to your own Home Assistant. No account, no server in between, no analytics, no advertising.
 
 ## Table of Contents
 
@@ -31,6 +31,7 @@ Alarmstrong talks directly to your own Home Assistant. No account, no server in 
 - Open sensors are named, with the choice to arm anyway
 - Sensors and the events of the last 7 days for each panel
 - Warning during the entry delay and ringing when the alarm goes off, each with its own sound, also in silent mode and over the lock screen
+- Widget for the home screen and, where the device offers it, the lock screen
 - Watch app for Wear OS with vibration on the wrist
 - Encrypted configuration file to set up more devices
 - Light and dark theme, help with screenshots in the app

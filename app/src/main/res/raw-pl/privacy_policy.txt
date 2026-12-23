@@ -8,7 +8,7 @@ Jeśli włączone jest monitorowanie w tle, aplikacja utrzymuje to połączenie 
 ## 3. Dane na urządzeniu
 - adres serwera Home Assistant
 - token dostępu, zaszyfrowany kluczem z Android Keystore
-- wybrane panele z nazwami i ikonami oraz ustawienia aplikacji
+- wybrane panele z nazwami i ikonami, ostatni znany stan paneli (dla widżetów) oraz ustawienia aplikacji
 Kody alarmu nigdy nie są zapisywane. Historia jest wczytywana tylko do wyświetlenia i nie jest zapisywana.
 Wyeksportowana konfiguracja zawiera adres, token i panele, zaszyfrowane hasłem wybranym przez użytkownika. Użytkownik decyduje, gdzie plik jest przechowywany i kto go otrzyma.
 Jeśli sparowany jest zegarek z Alarmstrong, telefon przesyła do niego adres, token, wybrane panele i trwające ostrzeżenia przez Usługi Google Play (Wear OS). Gdy zegarek nie może sam połączyć się z Home Assistant, tą samą drogą przez telefon przesyłane są także stany, polecenia i wpisany kod alarmu. Zegarek przechowuje token w postaci zaszyfrowanej, a kodów alarmu nigdy nie zapisuje.

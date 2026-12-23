@@ -275,4 +275,23 @@
     <string name="help_url_text">Gib die vollständige Adresse deines Home Assistant an, mit http:// oder https:// und bei Bedarf dem Port. Beispiel: https://homeassistant.local:8123\n\nEs ist dieselbe Adresse, die du auch im Browser öffnest. Willst du Alarmstrong unterwegs nutzen, muss sie von außen erreichbar sein, zum Beispiel über ein VPN oder Home Assistant Cloud.</string>
     <string name="help_token_text">1. Öffne in Home Assistant dein Profil.\n2. Öffne dort den Reiter „Sicherheit“.\n3. Scrolle nach unten zu „Langlebige Zugriffstoken“.\n4. Erstelle einen neuen Token.\n5. Kopiere den Token sofort und füge ihn hier ein.\n\nHome Assistant zeigt den Token nur einmal an. Alarmstrong braucht ihn, um den Zustand deiner Alarmanlage zu lesen und sie zu steuern. Er wird verschlüsselt auf diesem Gerät gespeichert.</string>
     <string name="help_test_text">Prüft Adresse und Token und sucht nach Alarmo-Panels. Die Panels wählst du danach unter „Anzeige“ aus.\n\nDie Prüfung speichert nichts: Tippe auf „Speichern“, wenn alles stimmt.</string>
+
+    <!-- Widget -->
+    <string name="widget_label">Alarm-Panel</string>
+    <string name="widget_description">Zeigt ein Panel und schaltet es scharf oder unscharf</string>
+    <string name="widget_choose_panel">Panel für das Widget wählen</string>
+    <string name="widget_not_live_hint">Die Überwachung im Hintergrund ist aus. Das Widget zeigt dann den letzten bekannten Zustand mit Uhrzeit und verbindet sich beim Antippen.</string>
+    <string name="widget_state_as_of">%1$s · Stand %2$s</string>
+    <string name="widget_refresh">Aktualisieren</string>
+    <string name="widget_busy">Bitte warten…</string>
+    <string name="widget_open_sensors">Offene Sensoren: %1$d – Details</string>
+    <string name="widget_no_answer">Alarmo hat die Änderung nicht bestätigt.</string>
+    <string name="widget_card">Karte</string>
+    <string name="widget_opacity">Deckkraft: %1$d %%</string>
+    <string name="widget_text">Schrift</string>
+    <string name="widget_color_default">Standard</string>
+    <string name="widget_color_own">Eigene Farbe</string>
+    <string name="widget_color_hue">Farbton</string>
+    <string name="widget_color_saturation">Sättigung</string>
+    <string name="widget_color_brightness">Helligkeit</string>
 </resources>

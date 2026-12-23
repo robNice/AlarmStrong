@@ -1,6 +1,6 @@
 # Aide
 
-Alarmstrong commande votre système d'alarme Alarmo dans Home Assistant : voir son état, l'armer, le désarmer et être averti d'un délai d'entrée ou d'une alarme. L'application communique directement avec votre Home Assistant, sans passer par un autre serveur.
+Alarmstrong (prononcé « Al Armstrong ») commande votre système d'alarme Alarmo dans Home Assistant : voir son état, l'armer, le désarmer et être averti d'un délai d'entrée ou d'une alarme. L'application communique directement avec votre Home Assistant, sans passer par un autre serveur.
 
 [toc] Sommaire
 
@@ -24,7 +24,7 @@ Il vous faut un Home Assistant avec l'intégration Alarmo configurée. Tout le r
 - Dans l'onglet « Affichage », vous choisissez un thème clair ou sombre, ou suivez celui du système.
 - Les panneaux Alarmo se trouvent en dessous. Un panneau est soit une zone individuelle, soit le maître, qui regroupe toutes les zones. Cochez chaque panneau que vous souhaitez commander.
 - Faites glisser un panneau par sa poignée pour changer l'ordre.
-- Le crayon permet de donner à un panneau son propre nom et une icône. Son nom dans Home Assistant ne change pas.
+- Le crayon permet de donner à un panneau son propre nom et une icône. Son nom dans Home Assistant ne change pas. Quand des panneaux sont ajoutés, renommés ou supprimés dans Home Assistant, Alarmstrong s'adapte tout seul. Un panneau que vous n'avez pas coché le reste.
 
 ## Utilisation
 
@@ -90,6 +90,14 @@ Ne comptez pas uniquement sur le téléphone : sans réseau, avec une batterie 
 - « Exporter » enregistre l'adresse, le jeton et les panneaux dans un fichier, chiffré avec un mot de passe de votre choix.
 - « Importer » lit le fichier sur un autre appareil. Appuyez ensuite sur « Enregistrer ».
 - Ne donnez le fichier et le mot de passe qu'à des personnes autorisées à commander votre système d'alarme. Les codes d'alarme n'y figurent jamais.
+
+## Widget
+
+- Sous forme de widget, un panneau se commande aussi depuis l'écran d'accueil et, sur les téléphones qui y proposent des widgets, depuis l'écran de verrouillage. Ajoutez un widget pour chaque panneau souhaité. En l'ajoutant, vous choisissez aussi son thème, la couleur et l'opacité de la carte ainsi que la couleur du texte.
+- Pour l'ajouter, appuyez longuement sur un emplacement libre de l'écran d'accueil, choisissez « Widgets », puis Alarmstrong.
+- Si aucun code n'est nécessaire et que le téléphone est verrouillé, le widget demande de le déverrouiller avant de désarmer ou de changer de mode. L'armement est immédiat.
+- Si des capteurs ouverts empêchent l'armement, le widget le signale. Touchez le message pour les voir et, si vous le souhaitez, armer quand même.
+- Avec la surveillance en arrière-plan, le widget est toujours à jour. Sans elle, il indique quand l'état a été connu pour la dernière fois et s'actualise d'une simple pression.
 
 <!-- Watch app: not on Google Play yet
 ## Montre

@@ -16,8 +16,8 @@ android {
         minSdk = 29
         targetSdk = 36
         // versionCode = major * 1000000 + minor * 1000 + patch; the watch app adds 100000000
-        versionCode = 7002
-        versionName = "0.7.2-mobile"
+        versionCode = 8000
+        versionName = "0.8.0-mobile"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -91,6 +91,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.glance.appwidget)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)

@@ -18,7 +18,7 @@ Ef kveikt er á vöktun í bakgrunni heldur appið þessari tengingu opinni þó
 
 - slóð Home Assistant-þjónsins
 - aðgangsteikn, dulkóðað með lykli úr Android Keystore
-- valin stjórnborð með heitum og táknum, og stillingar appsins
+- valin stjórnborð með heitum og táknum, síðasta þekkta staða stjórnborðanna (fyrir græjurnar) og stillingar appsins
 
 Öryggiskóðar eru aldrei geymdir. Ferillinn er aðeins sóttur til birtingar og ekki geymdur.
 

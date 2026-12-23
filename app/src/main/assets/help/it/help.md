@@ -1,6 +1,6 @@
 # Aiuto
 
-Alarmstrong controlla il tuo sistema di allarme Alarmo in Home Assistant: vedi lo stato, lo inserisci, lo disinserisci e ricevi un avviso in caso di ritardo d'ingresso o di allarme. L'app comunica direttamente con il tuo Home Assistant, senza altri server in mezzo.
+Alarmstrong (si pronuncia “Al Armstrong”) controlla il tuo sistema di allarme Alarmo in Home Assistant: vedi lo stato, lo inserisci, lo disinserisci e ricevi un avviso in caso di ritardo d'ingresso o di allarme. L'app comunica direttamente con il tuo Home Assistant, senza altri server in mezzo.
 
 [toc] Indice
 
@@ -24,7 +24,7 @@ Ti serve un Home Assistant con l'integrazione Alarmo configurata. Tutto il resto
 - Nella scheda «Aspetto» scegli un tema chiaro o scuro, oppure segui quello del sistema.
 - Sotto ci sono i pannelli di Alarmo. Un pannello è una singola area oppure il pannello master, che riunisce tutte le aree. Seleziona tutti i pannelli che vuoi controllare.
 - Trascina un pannello dalla maniglia per cambiare l'ordine.
-- La matita dà a un pannello un nome e un'icona propri. Il suo nome in Home Assistant non cambia.
+- La matita dà a un pannello un nome e un'icona propri. Il suo nome in Home Assistant non cambia. Quando in Home Assistant si aggiungono, rinominano o rimuovono pannelli, Alarmstrong si adegua da solo. Un pannello che non hai selezionato resta tale.
 
 ## Usare l'app
 
@@ -90,6 +90,14 @@ Non affidarti solo al telefono: senza rete, con la batteria scarica o da spento,
 - «Esporta» salva l'indirizzo, il token e i pannelli in un file, cifrato con una password a tua scelta.
 - «Importa» legge il file su un altro dispositivo. Poi tocca «Salva».
 - Dai il file e la password solo a chi può controllare il tuo sistema di allarme. I codici di allarme non sono mai inclusi.
+
+## Widget
+
+- Come widget, un pannello si può controllare anche dalla schermata Home e, sui telefoni che lì offrono i widget, dalla schermata di blocco. Aggiungi un widget per ogni pannello che vuoi. Quando lo aggiungi scegli anche il tema, il colore e l'opacità della scheda e il colore del testo.
+- Per aggiungerlo, tieni premuto un punto libero della schermata Home, scegli “Widget” e poi Alarmstrong.
+- Se non serve un codice e il telefono è bloccato, il widget chiede di sbloccarlo prima di disinserire o cambiare modalità. L'inserimento è immediato.
+- Se dei sensori aperti impediscono l'inserimento, il widget lo segnala. Tocca il messaggio per vederli e, se vuoi, inserire comunque.
+- Con la sorveglianza in background attiva, il widget è sempre aggiornato. Senza, mostra quando lo stato era noto l'ultima volta e si aggiorna con un tocco.
 
 <!-- Watch app: not on Google Play yet
 ## Orologio

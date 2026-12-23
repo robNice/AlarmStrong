@@ -275,4 +275,23 @@
     <string name="help_url_text">Vul het volledige adres van je Home Assistant in, met http:// of https:// en zo nodig de poort. Voorbeeld: https://homeassistant.local:8123\n\nHet is hetzelfde adres dat je ook in de webbrowser opent. Wil je Alarmstrong onderweg gebruiken, dan moet het van buitenaf bereikbaar zijn, bijvoorbeeld via een VPN of Home Assistant Cloud.</string>
     <string name="help_token_text">1. Open je profiel in Home Assistant.\n2. Open het tabblad “Beveiliging”.\n3. Scrol omlaag naar “Toegangstokens met lange levensduur”.\n4. Maak een nieuw token aan.\n5. Kopieer het token meteen en plak het hier.\n\nHome Assistant toont het token maar één keer. Alarmstrong heeft het nodig om de status van je alarmsysteem te lezen en het te bedienen. Het wordt versleuteld op dit apparaat opgeslagen.</string>
     <string name="help_test_text">Controleert het adres en het token en zoekt naar Alarmo-panelen. Daarna kies je de panelen onder “Weergave”.\n\nDe test slaat niets op: tik op “Opslaan” als alles klopt.</string>
+
+    <!-- Widget -->
+    <string name="widget_label">Alarmpaneel</string>
+    <string name="widget_description">Toont een paneel en schakelt het in of uit</string>
+    <string name="widget_choose_panel">Kies een paneel voor de widget</string>
+    <string name="widget_not_live_hint">Bewaken op de achtergrond staat uit. De widget toont dan de laatst bekende status met de tijd en maakt verbinding als je erop tikt.</string>
+    <string name="widget_state_as_of">%1$s · stand %2$s</string>
+    <string name="widget_refresh">Vernieuwen</string>
+    <string name="widget_busy">Even geduld…</string>
+    <string name="widget_open_sensors">Open sensoren: %1$d – details</string>
+    <string name="widget_no_answer">Alarmo heeft de wijziging niet bevestigd.</string>
+    <string name="widget_card">Kaart</string>
+    <string name="widget_opacity">Dekking: %1$d%%</string>
+    <string name="widget_text">Tekst</string>
+    <string name="widget_color_default">Standaard</string>
+    <string name="widget_color_own">Eigen kleur</string>
+    <string name="widget_color_hue">Tint</string>
+    <string name="widget_color_saturation">Verzadiging</string>
+    <string name="widget_color_brightness">Helderheid</string>
 </resources>

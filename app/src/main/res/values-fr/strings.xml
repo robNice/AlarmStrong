@@ -275,4 +275,23 @@
     <string name="help_url_text">Saisissez l\'adresse complète de votre Home Assistant, avec http:// ou https:// et le port, si nécessaire. Exemple : https://homeassistant.local:8123\n\nC\'est l\'adresse que vous ouvrez aussi dans le navigateur web. Si vous voulez utiliser Alarmstrong en déplacement, elle doit être accessible de l\'extérieur, par exemple via un VPN ou Home Assistant Cloud.</string>
     <string name="help_token_text">1. Ouvrez votre profil dans Home Assistant.\n2. Ouvrez l\'onglet « Sécurité ».\n3. Faites défiler jusqu\'à « Jetons d\'accès longue durée ».\n4. Créez un nouveau jeton.\n5. Copiez le jeton aussitôt et collez-le ici.\n\nHome Assistant n\'affiche le jeton qu\'une seule fois. Alarmstrong en a besoin pour lire l\'état de votre système d\'alarme et le commander. Il est enregistré chiffré sur cet appareil.</string>
     <string name="help_test_text">Vérifie l\'adresse et le jeton et recherche les panneaux Alarmo. Vous choisissez ensuite les panneaux sous « Affichage ».\n\nLe test n\'enregistre rien : appuyez sur « Enregistrer » quand tout est correct.</string>
+
+    <!-- Widget -->
+    <string name="widget_label">Panneau d\'alarme</string>
+    <string name="widget_description">Affiche un panneau et l\'arme ou le désarme</string>
+    <string name="widget_choose_panel">Choisissez un panneau pour le widget</string>
+    <string name="widget_not_live_hint">La surveillance en arrière-plan est désactivée. Le widget affiche alors le dernier état connu avec son heure et se connecte quand vous le touchez.</string>
+    <string name="widget_state_as_of">%1$s · à %2$s</string>
+    <string name="widget_refresh">Actualiser</string>
+    <string name="widget_busy">Veuillez patienter…</string>
+    <string name="widget_open_sensors">Capteurs ouverts : %1$d – détails</string>
+    <string name="widget_no_answer">Alarmo n\'a pas confirmé la modification.</string>
+    <string name="widget_card">Carte</string>
+    <string name="widget_opacity">Opacité : %1$d %%</string>
+    <string name="widget_text">Texte</string>
+    <string name="widget_color_default">Par défaut</string>
+    <string name="widget_color_own">Couleur personnalisée</string>
+    <string name="widget_color_hue">Teinte</string>
+    <string name="widget_color_saturation">Saturation</string>
+    <string name="widget_color_brightness">Luminosité</string>
 </resources>

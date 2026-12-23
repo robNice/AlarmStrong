@@ -18,7 +18,7 @@ Si la surveillance en arrière-plan est activée, l'application garde cette conn
 
 - adresse du serveur Home Assistant
 - jeton d'accès, chiffré avec une clé de l'Android Keystore
-- panneaux choisis avec leurs noms et icônes, et paramètres de l'application
+- panneaux choisis avec leurs noms et icônes, dernier état connu des panneaux (pour les widgets) et paramètres de l'application
 
 Les codes d'alarme ne sont jamais enregistrés. L'historique est chargé uniquement pour l'affichage et n'est pas enregistré.
 

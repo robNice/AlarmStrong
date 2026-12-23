@@ -18,7 +18,7 @@ Se o monitoramento em segundo plano estiver ativado, o app mantém essa conexão
 
 - endereço do servidor do Home Assistant
 - token de acesso, criptografado com uma chave do Android Keystore
-- painéis escolhidos, com seus nomes e ícones, e as configurações do app
+- painéis escolhidos, com seus nomes e ícones, o último estado conhecido dos painéis (para os widgets) e as configurações do app
 
 Os códigos de alarme nunca são armazenados. O histórico só é carregado para exibição e não é armazenado.
 

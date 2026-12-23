@@ -275,4 +275,23 @@
     <string name="help_url_text">Home Assistantの完全なアドレスを、http://またはhttps://から入力してください。必要に応じてポートも指定します。例: https://homeassistant.local:8123\n\nウェブブラウザで開くときと同じアドレスです。外出先でもAlarmstrongを使うには、VPNやHome Assistant Cloudなどを利用して、外部からアクセスできるようにする必要があります。</string>
     <string name="help_token_text">1. Home Assistantでプロフィールを開きます。\n2. 「セキュリティ」タブを開きます。\n3. 「長期間有効なアクセストークン」までスクロールします。\n4. 新しいトークンを作成します。\n5. すぐにトークンをコピーして、ここに貼り付けます。\n\nHome Assistantがトークンを表示するのは一度だけです。Alarmstrongは、アラームシステムの状態の読み取りと操作にこのトークンを使用します。トークンは暗号化してこのデバイスに保存されます。</string>
     <string name="help_test_text">アドレスとトークンを確認し、Alarmoパネルを検索します。その後、「表示」タブでパネルを選択してください。\n\nテストでは何も保存されません。問題がなければ「保存」をタップしてください。</string>
+
+    <!-- Widget -->
+    <string name="widget_label">アラームパネル</string>
+    <string name="widget_description">パネルを表示し、警戒の開始と解除を行います</string>
+    <string name="widget_choose_panel">ウィジェットのパネルを選択</string>
+    <string name="widget_not_live_hint">バックグラウンドでの監視はオフです。ウィジェットには最後に確認した状態と時刻が表示され、タップすると接続します。</string>
+    <string name="widget_state_as_of">%1$s・%2$s時点</string>
+    <string name="widget_refresh">更新</string>
+    <string name="widget_busy">お待ちください…</string>
+    <string name="widget_open_sensors">開いているセンサー: %1$d – 詳細</string>
+    <string name="widget_no_answer">Alarmoが変更を確認していません。</string>
+    <string name="widget_card">カード</string>
+    <string name="widget_opacity">不透明度: %1$d%%</string>
+    <string name="widget_text">文字</string>
+    <string name="widget_color_default">標準</string>
+    <string name="widget_color_own">カスタムカラー</string>
+    <string name="widget_color_hue">色相</string>
+    <string name="widget_color_saturation">彩度</string>
+    <string name="widget_color_brightness">明るさ</string>
 </resources>

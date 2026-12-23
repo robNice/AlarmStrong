@@ -10,8 +10,8 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.Luggage
 import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Timer
-import androidx.compose.material.icons.filled.Tune
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -64,7 +64,7 @@ fun modeIcon(mode: ArmMode): ImageVector = when (mode) {
     ArmMode.AWAY -> Icons.AutoMirrored.Filled.DirectionsWalk
     ArmMode.NIGHT -> Icons.Filled.Bedtime
     ArmMode.VACATION -> Icons.Filled.Luggage
-    ArmMode.CUSTOM_BYPASS -> Icons.Filled.Tune
+    ArmMode.CUSTOM_BYPASS -> Icons.Filled.Star
 }
 
 @StringRes

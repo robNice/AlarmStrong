@@ -1,6 +1,6 @@
 # Ohje
 
-Alarmstrong ohjaa Alarmo-hälytysjärjestelmääsi Home Assistantissa: näet sen tilan, voit virittää sen ja poistaa virityksen ja saat varoituksen sisääntuloviiveestä tai hälytyksestä. Sovellus on suoraan yhteydessä Home Assistantiisi ilman muita palvelimia välissä.
+Alarmstrong (lausutaan ”Al Armstrong”) ohjaa Alarmo-hälytysjärjestelmääsi Home Assistantissa: näet sen tilan, voit virittää sen ja poistaa virityksen ja saat varoituksen sisääntuloviiveestä tai hälytyksestä. Sovellus on suoraan yhteydessä Home Assistantiisi ilman muita palvelimia välissä.
 
 [toc] Sisältö
 
@@ -24,7 +24,7 @@ Tarvitset Home Assistantin, jossa Alarmo-integraatio on määritetty. Kaikki muu
 - Välilehdellä ”Näyttö” valitset vaalean tai tumman teeman tai järjestelmän mukaisen teeman.
 - Alempana ovat Alarmo-paneelit. Paneeli on joko yksittäinen alue tai pääpaneeli (master), joka yhdistää kaikki alueet. Valitse jokainen paneeli, jota haluat ohjata.
 - Muuta järjestystä vetämällä paneelia kahvasta.
-- Kynäkuvakkeesta annat paneelille oman nimen ja kuvakkeen. Sen nimi Home Assistantissa ei muutu.
+- Kynäkuvakkeesta annat paneelille oman nimen ja kuvakkeen. Sen nimi Home Assistantissa ei muutu. Kun Home Assistantissa lisätään, nimetään uudelleen tai poistetaan paneeleja, Alarmstrong mukautuu itsestään. Paneeli, jota et ole valinnut, pysyy valitsematta.
 
 ## Sovelluksen käyttö
 
@@ -90,6 +90,14 @@ Jotta varoitukset ja hälytykset tulevat perille sovelluksen ollessa suljettuna,
 - ”Vie” tallentaa osoitteen, tunnuksen ja paneelit tiedostoon, joka salataan valitsemallasi salasanalla.
 - ”Tuo” lukee tiedoston toisessa laitteessa. Napauta sen jälkeen ”Tallenna”.
 - Anna tiedosto ja salasana vain henkilöille, jotka saavat ohjata hälytysjärjestelmääsi. Hälytyskoodit eivät koskaan ole mukana.
+
+## Widget
+
+- Widgetinä paneelia voi ohjata myös aloitusnäytöltä ja lukitusnäytöltä, jos puhelin tarjoaa siellä widgetejä. Lisää oma widget jokaiselle haluamallesi paneelille. Lisätessäsi valitset myös sen teeman, kortin värin ja peittävyyden sekä tekstin värin.
+- Lisää widget painamalla pitkään aloitusnäytön tyhjää kohtaa, valitsemalla ”Widgetit” ja sitten Alarmstrong.
+- Jos koodia ei tarvita ja puhelin on lukittu, widget pyytää avaamaan lukituksen ennen virityksen poistamista tai tilan vaihtamista. Virittäminen onnistuu heti.
+- Jos avoimet anturit estävät virittämisen, widget kertoo siitä. Napauta viestiä, niin näet ne ja voit halutessasi virittää silti.
+- Kun valvonta taustalla on päällä, widget on aina ajan tasalla. Ilman sitä se näyttää, milloin tila on viimeksi tiedetty, ja päivittyy napautuksella.
 
 <!-- Watch app: not on Google Play yet
 ## Kello

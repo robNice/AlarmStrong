@@ -1,6 +1,6 @@
 # Hulp
 
-Met Alarmstrong bedien je je Alarmo-alarmsysteem in Home Assistant: de status zien, inschakelen, uitschakelen en gewaarschuwd worden bij een inloopvertraging of een alarm. De app praat rechtstreeks met je Home Assistant, zonder andere server ertussen.
+Met Alarmstrong (uitgesproken als ‘Al Armstrong’) bedien je je Alarmo-alarmsysteem in Home Assistant: de status zien, inschakelen, uitschakelen en gewaarschuwd worden bij een inloopvertraging of een alarm. De app praat rechtstreeks met je Home Assistant, zonder andere server ertussen.
 
 [toc] Inhoud
 
@@ -24,7 +24,7 @@ Je hebt een Home Assistant nodig waarin de Alarmo-integratie is ingesteld. Al he
 - Op het tabblad “Weergave” kies je een licht of donker thema, of volg je het systeem.
 - Daaronder staan de Alarmo-panelen. Een paneel is een afzonderlijk gebied of de master, die alle gebieden samenvoegt. Vink elk paneel aan dat je wilt bedienen.
 - Versleep een paneel aan de greep om de volgorde te wijzigen.
-- Met het potlood geef je een paneel een eigen naam en pictogram. De naam in Home Assistant verandert daardoor niet.
+- Met het potlood geef je een paneel een eigen naam en pictogram. De naam in Home Assistant verandert daardoor niet. Worden er in Home Assistant panelen toegevoegd, hernoemd of verwijderd, dan neemt Alarmstrong dat vanzelf over. Een paneel dat je niet hebt aangevinkt, blijft zo.
 
 ## De app gebruiken
 
@@ -90,6 +90,14 @@ Vertrouw niet alleen op de telefoon: zonder netwerk, met een lege batterij of al
 - “Exporteren” slaat het adres, het token en de panelen op in een bestand, versleuteld met een wachtwoord naar keuze.
 - “Importeren” leest het bestand in op een ander apparaat. Tik daarna op “Opslaan”.
 - Geef het bestand en het wachtwoord alleen aan mensen die je alarmsysteem mogen bedienen. Alarmcodes zitten er nooit in.
+
+## Widget
+
+- Als widget kun je een paneel ook bedienen vanaf het startscherm en, op telefoons die daar widgets aanbieden, vanaf het vergrendelscherm. Voeg voor elk gewenst paneel een widget toe. Bij het toevoegen kies je ook het thema, de kleur en dekking van de kaart en de tekstkleur.
+- Om er een toe te voegen houd je een lege plek op het startscherm ingedrukt, kies je ‘Widgets’ en daarna Alarmstrong.
+- Is er geen code nodig en is de telefoon vergrendeld, dan moet je hem ontgrendelen voordat de widget uitschakelt of van modus wisselt. Inschakelen werkt meteen.
+- Als open sensoren het inschakelen verhinderen, meldt de widget dat. Tik op de melding om ze te zien en desgewenst toch in te schakelen.
+- Met bewaking op de achtergrond is de widget altijd actueel. Zonder toont hij wanneer de status voor het laatst bekend was en ververs je hem met een tik.
 
 <!-- Watch app: not on Google Play yet
 ## Horloge

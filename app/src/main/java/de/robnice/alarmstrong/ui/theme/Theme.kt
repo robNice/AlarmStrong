@@ -11,7 +11,7 @@ import androidx.compose.ui.graphics.Color
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
 // Colors of the logo (turquoise on dark blue), like on the watch; they do not follow Material You
-private val LightColors = lightColorScheme(
+internal val LightColors = lightColorScheme(
     primary = Color(0xFF006A6A),
     onPrimary = Color.White,
     primaryContainer = Color(0xFFB2EBE8),
@@ -44,7 +44,7 @@ private val LightColors = lightColorScheme(
     surfaceContainerHigh = Color(0xFFE0EAEE),
     surfaceContainerHighest = Color(0xFFD9E4E8)
 )
-private val DarkColors = darkColorScheme(
+internal val DarkColors = darkColorScheme(
     primary = Color(0xFF00E8D6),
     onPrimary = Color(0xFF003735),
     primaryContainer = Color(0xFF004F4E),

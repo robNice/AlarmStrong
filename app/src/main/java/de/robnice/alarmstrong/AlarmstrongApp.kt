@@ -12,11 +12,13 @@ import de.robnice.alarmstrong.core.ha.haHttpClient
 import de.robnice.alarmstrong.data.Settings
 import de.robnice.alarmstrong.data.SettingsRepository
 import de.robnice.alarmstrong.sync.WatchSync
+import de.robnice.alarmstrong.widget.PanelWidgets
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
@@ -51,6 +53,8 @@ class AppContainer(context: Context) {
 
     val watchSync = WatchSync(appContext, haClient, alarmo, settings, signaler, scope)
 
+    val widgets = PanelWidgets(appContext, haClient, alarmo, settings, scope)
+
     /** Small UI state that only matters on this phone (not part of the settings or their export). */
     val uiPrefs = appContext.getSharedPreferences("ui", Context.MODE_PRIVATE)
 
@@ -63,6 +67,11 @@ class AppContainer(context: Context) {
                 .collect { (url, token) ->
                     if (url.isNotBlank() && token.isNotBlank()) haClient.connect(url, token) else haClient.disconnect()
                 }
+        }
+        // Takes over new, renamed and missing panels of Home Assistant
+        scope.launch {
+            combine(alarmo.found.filterNotNull(), settings.filterNotNull()) { found, _ -> found }
+                .collect(settingsRepository::syncPanels)
         }
         // Remembers the names, so that they are there at the next start before the connection is
         scope.launch {

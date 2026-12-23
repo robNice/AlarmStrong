@@ -1,6 +1,6 @@
 # Yardım
 
-Alarmstrong, Home Assistant'taki Alarmo alarm sisteminizi kontrol eder: durumunu görün, kurun, devre dışı bırakın ve giriş gecikmesinde veya alarmda uyarı alın. Uygulama, arada başka bir sunucu olmadan doğrudan Home Assistant'ınızla iletişim kurar.
+Alarmstrong (“Al Armstrong” diye okunur), Home Assistant'taki Alarmo alarm sisteminizi kontrol eder: durumunu görün, kurun, devre dışı bırakın ve giriş gecikmesinde veya alarmda uyarı alın. Uygulama, arada başka bir sunucu olmadan doğrudan Home Assistant'ınızla iletişim kurar.
 
 [toc] İçindekiler
 
@@ -24,7 +24,7 @@ Alarmo entegrasyonu ayarlanmış bir Home Assistant'a ihtiyacınız var. Geri ka
 - “Görünüm” sekmesinde açık veya koyu temayı seçer ya da sistem ayarını kullanırsınız.
 - Alarmo panelleri bunun altındadır. Bir panel ya tek bir bölgedir ya da tüm bölgeleri birleştiren ana paneldir (master). Kontrol etmek istediğiniz her paneli işaretleyin.
 - Sırayı değiştirmek için paneli tutamacından sürükleyin.
-- Kalem simgesiyle bir panele kendi adını ve simgesini verirsiniz. Home Assistant'taki adı değişmez.
+- Kalem simgesiyle bir panele kendi adını ve simgesini verirsiniz. Home Assistant'taki adı değişmez. Home Assistant'ta panel eklendiğinde, yeniden adlandırıldığında veya kaldırıldığında Alarmstrong bunu kendiliğinden uygular. İşaretlemediğiniz bir panel öyle kalır.
 
 ## Uygulamanın kullanımı
 
@@ -90,6 +90,14 @@ Yalnızca telefona güvenmeyin: ağ yoksa, pil bittiyse veya telefon kapalıysa 
 - “Dışa aktar” adresi, anahtarı ve panelleri, seçtiğiniz bir parolayla şifrelenmiş bir dosyaya kaydeder.
 - “İçe aktar” dosyayı başka bir cihazda okur. Ardından “Kaydet” seçeneğine dokunun.
 - Dosyayı ve parolayı yalnızca alarm sisteminizi kontrol etmesine izin verdiğiniz kişilere verin. Alarm kodları hiçbir zaman dosyada yer almaz.
+
+## Widget
+
+- Bir panel, widget olarak ana ekrandan ve kilit ekranında widget sunan telefonlarda kilit ekranından da kontrol edilebilir. İstediğiniz her panel için bir widget ekleyin. Eklerken temasını, kartın rengini ve opaklığını ve metin rengini de seçersiniz.
+- Eklemek için ana ekranda boş bir yere basılı tutun, “Widget'lar”ı ve ardından Alarmstrong'u seçin.
+- Kod gerekmiyorsa ve telefon kilitliyse, widget devre dışı bırakmadan veya modu değiştirmeden önce telefonun kilidini açmanızı ister. Kurma hemen çalışır.
+- Açık sensörler kurmayı engelliyorsa widget bunu bildirir. Sensörleri görmek ve isterseniz yine de kurmak için mesaja dokunun.
+- Arka planda izleme açıkken widget her zaman günceldir. Kapalıyken durumun en son ne zaman bilindiğini gösterir ve dokunarak yenilenebilir.
 
 <!-- Watch app: not on Google Play yet
 ## Saat

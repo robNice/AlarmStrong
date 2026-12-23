@@ -18,7 +18,7 @@ Als bewaking op de achtergrond aanstaat, houdt de app deze verbinding ook open t
 
 - adres van de Home Assistant-server
 - toegangstoken, versleuteld met een sleutel uit de Android Keystore
-- gekozen panelen met hun namen en pictogrammen, en de instellingen van de app
+- gekozen panelen met hun namen en pictogrammen, de laatst bekende status van de panelen (voor de widgets) en de instellingen van de app
 
 Alarmcodes worden nooit opgeslagen. De geschiedenis wordt alleen geladen om te tonen en niet opgeslagen.
 

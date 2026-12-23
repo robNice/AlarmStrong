@@ -586,7 +586,7 @@ private fun PanelsCard(
                 }
             }
         }
-        if (draft.panelNames.isNotEmpty()) {
+        if (knownPanels.any { it.entityId in draft.panelNames }) {
             OutlinedButton(onClick = { draft.panelNames.keys.forEach { onRename(it, null) } }) {
                 Icon(Icons.Filled.Restore, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))

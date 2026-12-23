@@ -275,4 +275,23 @@
     <string name="help_url_text">Anna Home Assistantisi koko osoite, mukaan http:// tai https:// ja tarvittaessa portti. Esimerkki: https://homeassistant.local:8123\n\nSe on sama osoite, jonka avaat verkkoselaimessa. Jos haluat käyttää Alarmstrongia kodin ulkopuolella, osoitteeseen on päästävä myös ulkoverkosta, esimerkiksi VPN:n tai Home Assistant Cloudin kautta.</string>
     <string name="help_token_text">1. Avaa profiilisi Home Assistantissa.\n2. Avaa välilehti ”Turvallisuus”.\n3. Vieritä alas kohtaan ”Pitkäaikaiset käyttötunnukset”.\n4. Luo uusi tunnus.\n5. Kopioi tunnus heti ja liitä se tähän.\n\nHome Assistant näyttää tunnuksen vain kerran. Alarmstrong tarvitsee sitä hälytysjärjestelmän tilan lukemiseen ja ohjaamiseen. Se tallennetaan salattuna tähän laitteeseen.</string>
     <string name="help_test_text">Tarkistaa osoitteen ja tunnuksen ja etsii Alarmo-paneelit. Valitse paneelit sen jälkeen välilehdellä ”Näyttö”.\n\nTesti ei tallenna mitään: napauta ”Tallenna”, kun kaikki on kunnossa.</string>
+
+    <!-- Widget -->
+    <string name="widget_label">Hälytyspaneeli</string>
+    <string name="widget_description">Näyttää paneelin ja virittää sen tai poistaa virityksen</string>
+    <string name="widget_choose_panel">Valitse widgetin paneeli</string>
+    <string name="widget_not_live_hint">Taustavalvonta on pois päältä. Widget näyttää silloin viimeksi tiedetyn tilan ja sen ajankohdan ja muodostaa yhteyden, kun napautat sitä.</string>
+    <string name="widget_state_as_of">%1$s · tilanne %2$s</string>
+    <string name="widget_refresh">Päivitä</string>
+    <string name="widget_busy">Odota…</string>
+    <string name="widget_open_sensors">Avoimia antureita: %1$d – tiedot</string>
+    <string name="widget_no_answer">Alarmo ei vahvistanut muutosta.</string>
+    <string name="widget_card">Kortti</string>
+    <string name="widget_opacity">Peittävyys: %1$d %%</string>
+    <string name="widget_text">Teksti</string>
+    <string name="widget_color_default">Oletus</string>
+    <string name="widget_color_own">Oma väri</string>
+    <string name="widget_color_hue">Sävy</string>
+    <string name="widget_color_saturation">Kylläisyys</string>
+    <string name="widget_color_brightness">Kirkkaus</string>
 </resources>

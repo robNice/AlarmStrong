@@ -275,4 +275,23 @@
     <string name="help_url_text">Introduza o endereço completo do seu Home Assistant, com http:// ou https:// e a porta, se necessário. Exemplo: https://homeassistant.local:8123\n\nÉ o mesmo endereço que abre no navegador. Se quiser usar o Alarmstrong fora de casa, tem de estar acessível a partir do exterior, por exemplo através de uma VPN ou do Home Assistant Cloud.</string>
     <string name="help_token_text">1. Abra o seu perfil no Home Assistant.\n2. Abra o separador «Segurança».\n3. Desça até «Tokens de acesso de longa duração».\n4. Crie um novo token.\n5. Copie logo o token e cole-o aqui.\n\nO Home Assistant mostra o token apenas uma vez. O Alarmstrong precisa dele para ler o estado do seu sistema de alarme e para o controlar. Fica guardado de forma encriptada neste dispositivo.</string>
     <string name="help_test_text">Verifica o endereço e o token e procura painéis do Alarmo. Depois, escolha os painéis em «Aparência».\n\nO teste não guarda nada: toque em «Guardar» quando estiver tudo certo.</string>
+
+    <!-- Widget -->
+    <string name="widget_label">Painel de alarme</string>
+    <string name="widget_description">Mostra um painel e arma-o ou desarma-o</string>
+    <string name="widget_choose_panel">Escolha um painel para o widget</string>
+    <string name="widget_not_live_hint">A vigilância em segundo plano está desligada. O widget mostra então o último estado conhecido com a hora e liga-se quando lhe toca.</string>
+    <string name="widget_state_as_of">%1$s · às %2$s</string>
+    <string name="widget_refresh">Atualizar</string>
+    <string name="widget_busy">Aguarde…</string>
+    <string name="widget_open_sensors">Sensores abertos: %1$d – detalhes</string>
+    <string name="widget_no_answer">O Alarmo não confirmou a alteração.</string>
+    <string name="widget_card">Cartão</string>
+    <string name="widget_opacity">Opacidade: %1$d%%</string>
+    <string name="widget_text">Texto</string>
+    <string name="widget_color_default">Predefinição</string>
+    <string name="widget_color_own">Cor personalizada</string>
+    <string name="widget_color_hue">Matiz</string>
+    <string name="widget_color_saturation">Saturação</string>
+    <string name="widget_color_brightness">Luminosidade</string>
 </resources>

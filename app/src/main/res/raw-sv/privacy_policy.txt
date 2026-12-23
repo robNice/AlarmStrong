@@ -8,7 +8,7 @@ Om övervakning i bakgrunden är aktiverad håller appen den här anslutningen �
 ## 3. Data på enheten
 - Home Assistant-serverns adress
 - åtkomsttoken, krypterad med en nyckel från Android Keystore
-- valda paneler med namn och ikoner samt appens inställningar
+- valda paneler med namn och ikoner, panelernas senast kända läge (för widgetarna) samt appens inställningar
 Larmkoder lagras aldrig. Historiken hämtas bara för visning och lagras inte.
 En exporterad konfiguration innehåller adressen, token och panelerna, krypterade med det lösenord som användaren har valt. Användaren bestämmer var filen sparas och vem som får den.
 Om en klocka med Alarmstrong är parkopplad skickar telefonen adressen, token, de valda panelerna och pågående varningar till klockan via Google Play-tjänster (Wear OS). När klockan inte själv kan nå Home Assistant går även status, kommandon och en angiven larmkod den här vägen via telefonen. Klockan lagrar token krypterad och lagrar aldrig larmkoder.

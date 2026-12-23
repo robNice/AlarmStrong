@@ -2,12 +2,14 @@ package de.robnice.alarmstrong.data
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import de.robnice.alarmstrong.core.SecretCipher
+import de.robnice.alarmstrong.core.alarmo.FoundPanels
 import de.robnice.alarmstrong.ui.theme.ThemeMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -24,6 +26,10 @@ data class Settings(
     val panelNames: Map<String, String> = emptyMap(),
     /** Icons of panels by entity id (names of [de.robnice.alarmstrong.ui.PanelIcon]); panels without one show none. */
     val panelIcons: Map<String, String> = emptyMap(),
+    /** All panels seen so far, also deselected ones, with their Alarmo area (empty = not known). */
+    val knownPanels: Map<String, String> = emptyMap(),
+    /** Chosen panels that Home Assistant does not have right now, with their place in [panels]. */
+    val hiddenPanels: Map<String, Int> = emptyMap(),
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     /** Warn on the phone while Alarmo's entry delay runs (state "pending"). */
     val entryWarning: Boolean = true,
@@ -55,13 +61,17 @@ data class Settings(
 /** App settings in DataStore; the token is stored encrypted with a key of the Android Keystore. */
 class SettingsRepository(private val context: Context, private val cipher: SecretCipher = SecretCipher()) {
 
-    val settings: Flow<Settings> = context.dataStore.data.map { prefs ->
+    val settings: Flow<Settings> = context.dataStore.data.map(::read)
+
+    private fun read(prefs: Preferences) =
         Settings(
             haUrl = prefs[HA_URL].orEmpty(),
             haToken = prefs[HA_TOKEN]?.let(cipher::decrypt).orEmpty(),
             panels = prefs[PANELS]?.split(PANEL_SEPARATOR)?.filter(String::isNotBlank).orEmpty(),
             panelNames = prefs[PANEL_NAMES]?.let(::parseNames).orEmpty(),
             panelIcons = prefs[PANEL_ICONS]?.let(::parseNames).orEmpty(),
+            knownPanels = prefs[KNOWN_PANELS]?.let(::parseNames).orEmpty(),
+            hiddenPanels = prefs[HIDDEN_PANELS]?.let(::parseNames).orEmpty().mapValues { it.value.toIntOrNull() ?: 0 },
             themeMode = prefs[THEME]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: ThemeMode.SYSTEM,
             entryWarning = prefs[ENTRY_WARNING] ?: true,
             entryWarningSound = prefs[ENTRY_WARNING_SOUND]?.takeIf { it.isNotEmpty() },
@@ -77,15 +87,30 @@ class SettingsRepository(private val context: Context, private val cipher: Secre
             autoDisarmMaster = prefs[AUTO_DISARM_MASTER] ?: false,
             watchAlarm = prefs[WATCH_ALARM] ?: true
         )
+
+    /** Takes over the panels of the Home Assistant in the settings; those of another one are ignored. */
+    suspend fun syncPanels(found: FoundPanels) {
+        context.dataStore.edit { prefs ->
+            val before = read(prefs)
+            if (before.haUrl != found.url || before.haToken != found.token) return@edit
+            val after = before.withFound(found.panels)
+            if (after != before) writePanels(prefs, after)
+        }
+    }
+
+    private fun writePanels(prefs: MutablePreferences, settings: Settings) {
+        prefs[PANELS] = settings.panels.joinToString(PANEL_SEPARATOR)
+        prefs[PANEL_NAMES] = JSONObject(settings.panelNames as Map<*, *>).toString()
+        prefs[PANEL_ICONS] = JSONObject(settings.panelIcons as Map<*, *>).toString()
+        prefs[KNOWN_PANELS] = JSONObject(settings.knownPanels as Map<*, *>).toString()
+        prefs[HIDDEN_PANELS] = JSONObject(settings.hiddenPanels as Map<*, *>).toString()
     }
 
     suspend fun save(settings: Settings) {
         context.dataStore.edit { prefs ->
             prefs[HA_URL] = settings.haUrl
             prefs[HA_TOKEN] = cipher.encrypt(settings.haToken)
-            prefs[PANELS] = settings.panels.joinToString(PANEL_SEPARATOR)
-            prefs[PANEL_NAMES] = JSONObject(settings.panelNames as Map<*, *>).toString()
-            prefs[PANEL_ICONS] = JSONObject(settings.panelIcons as Map<*, *>).toString()
+            writePanels(prefs, settings)
             prefs[THEME] = settings.themeMode.name
             prefs[ENTRY_WARNING] = settings.entryWarning
             prefs[ENTRY_WARNING_SOUND] = settings.entryWarningSound.orEmpty()
@@ -114,6 +139,8 @@ class SettingsRepository(private val context: Context, private val cipher: Secre
         val PANELS = stringPreferencesKey("panels")
         val PANEL_NAMES = stringPreferencesKey("panel_names")
         val PANEL_ICONS = stringPreferencesKey("panel_icons")
+        val KNOWN_PANELS = stringPreferencesKey("known_panels")
+        val HIDDEN_PANELS = stringPreferencesKey("hidden_panels")
         val THEME = stringPreferencesKey("theme_mode")
         val ENTRY_WARNING = booleanPreferencesKey("entry_warning")
         val ENTRY_WARNING_SOUND = stringPreferencesKey("entry_warning_sound")

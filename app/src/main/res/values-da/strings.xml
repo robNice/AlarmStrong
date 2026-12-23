@@ -275,4 +275,23 @@
     <string name="help_url_text">Angiv den fulde adresse på din Home Assistant, med http:// eller https:// og eventuelt porten. Eksempel: https://homeassistant.local:8123\n\nDet er den samme adresse, som du åbner i webbrowseren. Hvis du vil bruge Alarmstrong, når du ikke er hjemme, skal den kunne nås udefra, for eksempel via en VPN eller Home Assistant Cloud.</string>
     <string name="help_token_text">1. Åbn din profil i Home Assistant.\n2. Åbn fanen ”Sikkerhed”.\n3. Rul ned til ”Langlivede adgangstokens”.\n4. Opret et nyt token.\n5. Kopiér tokenet med det samme, og indsæt det her.\n\nHome Assistant viser kun tokenet én gang. Alarmstrong skal bruge det til at læse alarmsystemets tilstand og styre det. Det gemmes krypteret på denne enhed.</string>
     <string name="help_test_text">Tjekker adressen og tokenet og leder efter Alarmo-paneler. Panelerne vælger du bagefter under ”Visning”.\n\nTesten gemmer ikke noget: Tryk på ”Gem”, når alt er rigtigt.</string>
+
+    <!-- Widget -->
+    <string name="widget_label">Alarmpanel</string>
+    <string name="widget_description">Viser et panel og kobler det til eller fra</string>
+    <string name="widget_choose_panel">Vælg et panel til widgetten</string>
+    <string name="widget_not_live_hint">Overvågning i baggrunden er slået fra. Widgetten viser så den senest kendte tilstand med tidspunkt og opretter forbindelse, når du trykker på den.</string>
+    <string name="widget_state_as_of">%1$s · pr. %2$s</string>
+    <string name="widget_refresh">Opdater</string>
+    <string name="widget_busy">Vent venligst…</string>
+    <string name="widget_open_sensors">Åbne sensorer: %1$d – detaljer</string>
+    <string name="widget_no_answer">Alarmo har ikke bekræftet ændringen.</string>
+    <string name="widget_card">Kort</string>
+    <string name="widget_opacity">Dækkevne: %1$d %%</string>
+    <string name="widget_text">Tekst</string>
+    <string name="widget_color_default">Standard</string>
+    <string name="widget_color_own">Egen farve</string>
+    <string name="widget_color_hue">Farvetone</string>
+    <string name="widget_color_saturation">Mætning</string>
+    <string name="widget_color_brightness">Lysstyrke</string>
 </resources>

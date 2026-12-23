@@ -9,7 +9,9 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -30,6 +32,18 @@ import org.json.JSONObject
 /** Alarmo refused to arm, e.g. because of open sensors or a wrong code. */
 data class FailedToArm(val entityId: String?, val reason: String, val sensors: List<String>)
 
+/** A panel that Home Assistant has right now. */
+data class FoundPanel(
+    val entityId: String,
+    /** Alarmo's area ("0" = master). Unlike the entity id it stays when the panel is renamed; null = not known. */
+    val area: String? = null,
+    /** Home Assistant still lists the entity, but it does not work and Alarmo does not know it (any more). */
+    val orphan: Boolean = false
+)
+
+/** The panels of the Home Assistant at [url], read with [token]. */
+class FoundPanels(val url: String, val token: String, val panels: List<FoundPanel>)
+
 /**
  * All Alarmo panels of the connected Home Assistant, kept up to date.
  *
@@ -48,6 +62,10 @@ class AlarmoRepository(
     private val _entityNames = MutableStateFlow<Map<String, String>>(emptyMap())
     /** Friendly names of all entities, e.g. for the open sensors. */
     val entityNames: StateFlow<Map<String, String>> = _entityNames.asStateFlow()
+
+    private val _found = MutableStateFlow<FoundPanels?>(null)
+    /** The panels as last listed by Home Assistant; null before the first time and with [knownPanels]. */
+    val found: StateFlow<FoundPanels?> = _found.asStateFlow()
 
     private val _loaded = MutableStateFlow(false)
     /** The panels of the current connection are known (until then [panels] may be stale or empty). */
@@ -75,6 +93,12 @@ class AlarmoRepository(
     @Volatile private var stateSubscription = -1
     @Volatile private var sensorSubscription = -1
     @Volatile private var failedSubscription = -1
+    @Volatile private var registrySubscription = -1
+    private var followedPanels: Set<String> = emptySet()
+    private var followedSensors: Set<String> = emptySet()
+
+    /** Panels were added, renamed or removed while connected. */
+    private val panelsChanged = Channel<Unit>(Channel.CONFLATED)
 
     init {
         scope.launch {
@@ -89,12 +113,12 @@ class AlarmoRepository(
         scope.launch {
             client.session.collectLatest { session ->
                 if (session > 0) {
-                    try {
-                        load()
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        // Connection lost meanwhile: the next session loads again
+                    panelsChanged.tryReceive()
+                    tryLoad(again = false)
+                    for (change in panelsChanged) {
+                        // Alarmo removes a panel and adds it again to rename it: wait for both
+                        delay(PANELS_CHANGED_MILLIS)
+                        tryLoad(again = _loaded.value)
                     }
                 }
             }
@@ -102,9 +126,24 @@ class AlarmoRepository(
         scope.launch { client.events.collect(::onEvent) }
     }
 
-    private suspend fun load() {
-        _loaded.value = false
-        _sensorsLoaded.value = false
+    private suspend fun tryLoad(again: Boolean) {
+        try {
+            load(again)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // Connection lost meanwhile: the next session loads again
+        }
+    }
+
+    /** Reads the panels and follows them; [again] = on the same connection, which keeps running meanwhile. */
+    private suspend fun load(again: Boolean) {
+        if (!again) {
+            _loaded.value = false
+            _sensorsLoaded.value = false
+            followedPanels = emptySet()
+            followedSensors = emptySet()
+        }
         if (knownPanels != null) {
             synchronized(this) {
                 rawStates.clear()
@@ -116,30 +155,65 @@ class AlarmoRepository(
             if (ids.isNotEmpty()) subscribeEntities(ids) { stateSubscription = it }
             return
         }
+        val (url, token) = client.target
         val snapshot = fetchAlarmo(client)
-        val found = snapshot.panels
+        val ids = snapshot.panels.map { it.entityId }.toSet()
+        panelAreas = snapshot.areas.mapValues { (_, area) -> area.takeIf { it != MASTER_AREA } }
         synchronized(this) {
-            rawStates.clear()
-            sensorConfig = emptyMap()
-            _sensors.value = emptyMap()
+            if (again) {
+                rawStates.keys.retainAll(ids + sensorConfig.keys)
+            } else {
+                rawStates.clear()
+                sensorConfig = emptyMap()
+                _sensors.value = emptyMap()
+            }
+            // What is already followed is newer than the snapshot
+            _panels.value = snapshot.panels.associate { panel ->
+                panel.entityId to (rawStates[panel.entityId]?.let { AlarmPanel.fromCompressed(panel.entityId, it) } ?: panel)
+            }
         }
         _entityNames.value = snapshot.names
-        _panels.value = found.associateBy { it.entityId }
+        _found.value = FoundPanels(url, token, snapshot.found)
         _loaded.value = true
-        client.subscribeEvents(EVENT_FAILED_TO_ARM) { failedSubscription = it }
+        if (!again) {
+            client.subscribeEvents(EVENT_FAILED_TO_ARM) { failedSubscription = it }
+            try {
+                client.subscribeEvents(EVENT_REGISTRY_UPDATED) { registrySubscription = it }
+            } catch (e: HaException) {
+                if (e.code == HaException.NOT_CONNECTED) throw e
+                // Then changes are noticed with the next connection
+            }
+        }
         // Only the Alarmo panels and their sensors, not every state change of Home Assistant:
         // saves battery and data
-        if (found.isNotEmpty()) subscribeEntities(found.map { it.entityId }) { stateSubscription = it }
+        if (ids != followedPanels) {
+            val before = stateSubscription.takeIf { followedPanels.isNotEmpty() }
+            if (ids.isNotEmpty()) subscribeEntities(ids.toList()) { stateSubscription = it } else stateSubscription = -1
+            followedPanels = ids
+            before?.let { unsubscribe(it) }
+        }
 
         // Sensors afterwards: the panels can already be used meanwhile
         val config = fetchSensorConfig()
-        panelAreas = fetchPanelAreas()
         synchronized(this) {
             sensorConfig = config
             _sensors.value = config.mapValues { (id, c) -> AlarmoSensor.from(c, rawStates[id]) }
         }
-        if (config.isNotEmpty()) subscribeEntities(config.keys.toList()) { sensorSubscription = it }
+        if (config.keys != followedSensors) {
+            val before = sensorSubscription.takeIf { followedSensors.isNotEmpty() }
+            if (config.isNotEmpty()) subscribeEntities(config.keys.toList()) { sensorSubscription = it } else sensorSubscription = -1
+            followedSensors = config.keys.toSet()
+            before?.let { unsubscribe(it) }
+        }
         _sensorsLoaded.value = true
+    }
+
+    private suspend fun unsubscribe(subscription: Int) {
+        try {
+            client.request(JSONObject().put("type", "unsubscribe_events").put("subscription", subscription))
+        } catch (e: HaException) {
+            // Its events are ignored, and it ends with the connection
+        }
     }
 
     /**
@@ -162,18 +236,6 @@ class AlarmoRepository(
         result?.keys()?.asSequence()?.mapNotNull { id ->
             result.optJSONObject(id)?.takeIf { it.optBoolean("enabled", true) }?.let { id to it.put("entity_id", id) }
         }?.toMap().orEmpty()
-    } catch (e: HaException) {
-        if (e.code == HaException.NOT_CONNECTED) throw e
-        emptyMap()
-    }
-
-    /** Area of each Alarmo panel ("alarmo/entities"); area 0 is the master panel. */
-    private suspend fun fetchPanelAreas(): Map<String, String?> = try {
-        val list = client.request(JSONObject().put("type", "alarmo/entities")).optJSONArray("result") ?: JSONArray()
-        list.objects().associate { entry ->
-            val area = entry.opt("area_id")?.toString()?.takeIf { it != "0" && it != "null" && it.isNotEmpty() }
-            entry.optString("entity_id") to area
-        }
     } catch (e: HaException) {
         if (e.code == HaException.NOT_CONNECTED) throw e
         emptyMap()
@@ -248,6 +310,12 @@ class AlarmoRepository(
         val event = message.optJSONObject("event") ?: return
         when (message.optInt("id")) {
             stateSubscription, sensorSubscription -> applyEntityChanges(event)
+            registrySubscription -> {
+                val data = event.optJSONObject("data") ?: return
+                if (data.optString("entity_id").startsWith(DOMAIN) || data.optString("old_entity_id").startsWith(DOMAIN)) {
+                    panelsChanged.trySend(Unit)
+                }
+            }
             failedSubscription -> {
                 val data = event.optJSONObject("data") ?: return
                 _failedToArm.tryEmit(
@@ -287,6 +355,7 @@ class AlarmoRepository(
         }
         val removed = event.optJSONArray("r")?.let { r -> (0 until r.length()).map { r.optString(it) } }.orEmpty()
         removed.forEach { rawStates.remove(it) }
+        if (knownPanels == null && removed.any { it.startsWith(DOMAIN) }) panelsChanged.trySend(Unit)
         val panelIds = knownPanels?.invoke()?.toSet() ?: _panels.value.keys
         _panels.update { panels ->
             panels.filterKeys { it !in removed } +
@@ -392,6 +461,8 @@ class AlarmoRepository(
         }
 
         const val EVENT_FAILED_TO_ARM = "alarmo_failed_to_arm"
+        private const val EVENT_REGISTRY_UPDATED = "entity_registry_updated"
+        private const val PANELS_CHANGED_MILLIS = 1_500L
         private const val NAMES_MILLIS = 3_000L
 
         /** Growing history windows for sensors, in hours; the last one is the full period. */
@@ -399,17 +470,27 @@ class AlarmoRepository(
     }
 }
 
-/** Alarmo panels and the friendly names of all entities, from one get_states. */
-class AlarmoSnapshot(val panels: List<AlarmPanel>, val names: Map<String, String>)
-
-suspend fun discoverAlarmoPanels(client: HaWebSocketClient): List<AlarmPanel> = fetchAlarmo(client).panels
+/**
+ * Alarmo panels and the friendly names of all entities, from one get_states. [areas] has Alarmo's
+ * area of each panel; empty if Alarmo does not tell them.
+ */
+class AlarmoSnapshot(val panels: List<AlarmPanel>, val names: Map<String, String>, val areas: Map<String, String>) {
+    val found: List<FoundPanel> = panels.map { panel ->
+        FoundPanel(
+            entityId = panel.entityId,
+            area = areas[panel.entityId],
+            orphan = areas.isNotEmpty() && panel.entityId !in areas && panel.state == AlarmState.UNAVAILABLE
+        )
+    }
+}
 
 /**
  * Finds all Alarmo panels: alarm_control_panel entities of the platform "alarmo" in the entity
  * registry. If the registry cannot be read (e.g. user without admin rights), Alarmo's own
  * attributes decide.
  */
-suspend fun fetchAlarmo(client: HaWebSocketClient): AlarmoSnapshot {
+suspend fun fetchAlarmo(client: HaWebSocketClient): AlarmoSnapshot = coroutineScope {
+    val areas = async { fetchPanelAreas(client) }
     val alarmoIds: Set<String>? = try {
         val entries = client.request(JSONObject().put("type", "config/entity_registry/list")).optJSONArray("result")
         entries?.objects()
@@ -430,9 +511,23 @@ suspend fun fetchAlarmo(client: HaWebSocketClient): AlarmoSnapshot {
         val name = state.optJSONObject("attributes")?.optStringOrNull("friendly_name") ?: return@mapNotNull null
         state.optString("entity_id") to name
     }.toMap()
-    return AlarmoSnapshot(panels, names)
+    AlarmoSnapshot(panels, names, areas.await())
+}
+
+/** Area of each Alarmo panel ("alarmo/entities"). */
+private suspend fun fetchPanelAreas(client: HaWebSocketClient): Map<String, String> = try {
+    val list = client.request(JSONObject().put("type", "alarmo/entities")).optJSONArray("result") ?: JSONArray()
+    list.objects().associate { entry ->
+        entry.optString("entity_id") to (entry.optStringOrNull("area_id") ?: MASTER_AREA)
+    }
+} catch (e: HaException) {
+    if (e.code == HaException.NOT_CONNECTED) throw e
+    emptyMap()
 }
 
 private const val DOMAIN = "alarm_control_panel."
+
+/** Alarmo's area id of the master panel. */
+private const val MASTER_AREA = "0"
 
 private fun JSONArray.objects(): List<JSONObject> = (0 until length()).mapNotNull { optJSONObject(it) }

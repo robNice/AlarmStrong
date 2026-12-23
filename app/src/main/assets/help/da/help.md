@@ -1,6 +1,6 @@
 # Hjælp
 
-Alarmstrong styrer dit Alarmo-alarmsystem i Home Assistant: Se tilstanden, tilkobl, frakobl, og bliv advaret ved indgangsforsinkelse eller alarm. Appen taler direkte med din Home Assistant uden andre servere imellem.
+Alarmstrong (udtales “Al Armstrong”) styrer dit Alarmo-alarmsystem i Home Assistant: Se tilstanden, tilkobl, frakobl, og bliv advaret ved indgangsforsinkelse eller alarm. Appen taler direkte med din Home Assistant uden andre servere imellem.
 
 [toc] Indhold
 
@@ -24,7 +24,7 @@ Du skal bruge en Home Assistant, hvor Alarmo-integrationen er sat op. Alt andet 
 - På fanen ”Visning” vælger du et lyst eller mørkt tema eller følger systemet.
 - Nedenunder står Alarmo-panelerne. Et panel er enten et enkelt område eller masteren, som samler alle områder. Sæt flueben ved hvert panel, du vil styre.
 - Træk et panel i håndtaget for at ændre rækkefølgen.
-- Med blyanten giver du et panel dets eget navn og ikon. Navnet i Home Assistant ændres ikke.
+- Med blyanten giver du et panel dets eget navn og ikon. Navnet i Home Assistant ændres ikke. Når paneler tilføjes, omdøbes eller fjernes i Home Assistant, følger Alarmstrong selv med. Et panel uden flueben forbliver fravalgt.
 
 ## Brug af appen
 
@@ -90,6 +90,14 @@ Stol ikke kun på telefonen: Uden netværk, med tomt batteri eller når den er s
 - ”Eksportér” gemmer adressen, tokenet og panelerne i en fil, krypteret med en adgangskode, du selv vælger.
 - ”Importér” indlæser filen på en anden enhed. Tryk bagefter på ”Gem”.
 - Giv kun filen og adgangskoden til personer, der må styre dit alarmsystem. Alarmkoder er aldrig med.
+
+## Widget
+
+- Som widget kan et panel også styres fra startskærmen og, på telefoner der tilbyder widgets dér, fra låseskærmen. Tilføj en widget for hvert panel, du ønsker. Når du tilføjer den, vælger du også dens tema, kortets farve og dækkevne samt tekstfarven.
+- For at tilføje en widget holder du fingeren på et tomt sted på startskærmen, vælger “Widgets” og derefter Alarmstrong.
+- Hvis der ikke skal bruges en kode, og telefonen er låst, skal du låse den op, før widgetten frakobler eller skifter tilstand. Tilkobling virker med det samme.
+- Hvis åbne sensorer forhindrer tilkobling, viser widgetten det. Tryk på beskeden for at se dem og eventuelt tilkoble alligevel.
+- Når overvågning i baggrunden er slået til, er widgetten altid opdateret. Uden den viser den, hvornår tilstanden sidst var kendt, og kan opdateres med et tryk.
 
 <!-- Watch app: not on Google Play yet
 ## Ur

@@ -275,4 +275,23 @@
     <string name="help_url_text">Wpisz pełny adres swojego Home Assistant, z http:// lub https:// oraz portem, jeśli jest potrzebny. Przykład: https://homeassistant.local:8123\n\nTo ten sam adres, który otwierasz w przeglądarce. Jeśli chcesz używać Alarmstrong poza domem, adres musi być osiągalny z zewnątrz, na przykład przez VPN lub Home Assistant Cloud.</string>
     <string name="help_token_text">1. Otwórz swój profil w Home Assistant.\n2. Otwórz kartę „Bezpieczeństwo”.\n3. Przewiń w dół do sekcji „Długotrwałe tokeny dostępu”.\n4. Utwórz nowy token.\n5. Od razu skopiuj token i wklej go tutaj.\n\nHome Assistant pokazuje token tylko raz. Alarmstrong potrzebuje go, aby odczytywać stan systemu alarmowego i nim sterować. Token jest przechowywany na tym urządzeniu w postaci zaszyfrowanej.</string>
     <string name="help_test_text">Sprawdza adres i token oraz wyszukuje panele Alarmo. Panele wybierzesz potem na karcie „Wygląd”.\n\nSprawdzenie niczego nie zapisuje: gdy wszystko się zgadza, dotknij „Zapisz”.</string>
+
+    <!-- Widget -->
+    <string name="widget_label">Panel alarmowy</string>
+    <string name="widget_description">Pokazuje panel oraz uzbraja go i rozbraja</string>
+    <string name="widget_choose_panel">Wybierz panel dla widżetu</string>
+    <string name="widget_not_live_hint">Monitorowanie w tle jest wyłączone. Widżet pokazuje wtedy ostatni znany stan z godziną i łączy się po dotknięciu.</string>
+    <string name="widget_state_as_of">%1$s · stan z %2$s</string>
+    <string name="widget_refresh">Odśwież</string>
+    <string name="widget_busy">Proszę czekać…</string>
+    <string name="widget_open_sensors">Otwarte czujniki: %1$d – szczegóły</string>
+    <string name="widget_no_answer">Alarmo nie potwierdziło zmiany.</string>
+    <string name="widget_card">Karta</string>
+    <string name="widget_opacity">Krycie: %1$d%%</string>
+    <string name="widget_text">Tekst</string>
+    <string name="widget_color_default">Domyślny</string>
+    <string name="widget_color_own">Własny kolor</string>
+    <string name="widget_color_hue">Odcień</string>
+    <string name="widget_color_saturation">Nasycenie</string>
+    <string name="widget_color_brightness">Jasność</string>
 </resources>

@@ -8,7 +8,7 @@ Ist die Überwachung im Hintergrund eingeschaltet, hält die App diese Verbindun
 ## 3. Daten auf dem Gerät
 - Adresse des Home-Assistant-Servers
 - Zugriffstoken, verschlüsselt mit einem Schlüssel des Android Keystore
-- gewählte Panels mit ihren Namen und Icons sowie die Einstellungen der App
+- gewählte Panels mit ihren Namen und Icons, der letzte bekannte Zustand der Panels (für die Widgets) sowie die Einstellungen der App
 Alarm-Codes werden nie gespeichert. Der Verlauf wird nur zur Anzeige geladen und nicht gespeichert.
 Eine exportierte Konfiguration enthält Adresse, Token und Panels, verschlüsselt mit dem vom Nutzer gewählten Passwort. Der Nutzer entscheidet, wo die Datei liegt und wer sie bekommt.
 Ist eine Uhr mit Alarmstrong gekoppelt, überträgt das Handy Adresse, Token, gewählte Panels sowie laufende Warnungen über die Google-Play-Dienste (Wear OS) an diese Uhr. Kann die Uhr Home Assistant nicht selbst erreichen, laufen auch Zustände, Befehle und ein eingegebener Alarm-Code auf diesem Weg über das Handy. Die Uhr speichert den Token verschlüsselt, Alarm-Codes speichert sie nie.

@@ -6,7 +6,7 @@
 
 Android- und Wear-OS-App für die Alarmanlage [Alarmo](https://github.com/nielsfaber/alarmo) in [Home Assistant](https://www.home-assistant.io): Zustand sehen, scharf schalten, entschärfen und am Handy wie am Handgelenk gewarnt werden.
 
-Alarmstrong spricht direkt mit deinem eigenen Home Assistant. Kein Konto, kein Server dazwischen, keine Analyse-Tools, keine Werbung.
+Alarmstrong (ausgesprochen "Al Armstrong") spricht direkt mit deinem eigenen Home Assistant. Kein Konto, kein Server dazwischen, keine Analyse-Tools, keine Werbung.
 
 ## Inhaltsverzeichnis
 
@@ -31,6 +31,7 @@ Alarmstrong spricht direkt mit deinem eigenen Home Assistant. Kein Konto, kein S
 - Offene Sensoren werden genannt, auf Wunsch wird trotzdem scharf geschaltet
 - Sensoren und Ereignisse der letzten 7 Tage zu jedem Panel
 - Warnung bei Eingangsverzögerung und Klingeln bei Alarm, jeweils mit eigenem Ton, auch im Lautlos-Modus und über dem Sperrbildschirm
+- Widget für den Startbildschirm und, wo das Gerät es anbietet, den Sperrbildschirm
 - Uhr-App für Wear OS mit Vibration am Handgelenk
 - Verschlüsselte Konfigurationsdatei, um weitere Geräte einzurichten
 - Helles und dunkles Design, Hilfe mit Screenshots in der App

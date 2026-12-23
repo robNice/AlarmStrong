@@ -18,7 +18,7 @@ Se la sorveglianza in background è attiva, l'app mantiene aperta questa conness
 
 - indirizzo del server di Home Assistant
 - token di accesso, cifrato con una chiave dell'Android Keystore
-- pannelli scelti, con i loro nomi e icone, e impostazioni dell'app
+- pannelli scelti, con i loro nomi e icone, ultimo stato noto dei pannelli (per i widget) e impostazioni dell'app
 
 I codici di allarme non vengono mai salvati. La cronologia viene caricata solo per essere mostrata e non viene salvata.
 

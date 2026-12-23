@@ -18,7 +18,7 @@ Jos taustavalvonta on käytössä, sovellus pitää tämän yhteyden auki myös 
 
 - Home Assistant -palvelimen osoite
 - käyttötunnus, salattu Android Keystoren avaimella
-- valitut paneelit nimineen ja kuvakkeineen sekä sovelluksen asetukset
+- valitut paneelit nimineen ja kuvakkeineen, paneelien viimeksi tiedetty tila (widgetejä varten) sekä sovelluksen asetukset
 
 Hälytyskoodeja ei koskaan tallenneta. Historia ladataan vain näytettäväksi, eikä sitä tallenneta.
 

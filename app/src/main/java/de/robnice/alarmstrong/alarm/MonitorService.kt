@@ -118,7 +118,9 @@ class MonitorService : Service() {
 
         /** Whether the settings ask for watching in the background (and there is something to watch). */
         fun wanted(settings: Settings): Boolean =
-            settings.isConnectionSet && settings.panels.isNotEmpty() && settings.backgroundMonitoring &&
+            // Also for panels that are missing right now, to notice when they are back
+            settings.isConnectionSet && (settings.panels.isNotEmpty() || settings.hiddenPanels.isNotEmpty()) &&
+                settings.backgroundMonitoring &&
                 (settings.entryWarning || settings.alarmSignal)
 
         /**
