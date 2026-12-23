@@ -21,6 +21,7 @@ Alarmstrong (pronounced "Al Armstrong") talks directly to your own Home Assistan
 - [Languages](#languages)
 - [Privacy](#privacy)
 - [Building from source](#building-from-source)
+- [Test tool: Sensor-Web](#test-tool-sensor-web)
 - [Support](#support)
 - [License](#license)
 
@@ -109,6 +110,12 @@ JDK 17 and the Android SDK are needed.
 ```
 
 For development without an alarm system, `store/tools/mock_alarmo.py` imitates a Home Assistant with Alarmo.
+
+## Test tool: Sensor-Web
+
+Sensor-Web is a small web page to switch test sensors in Home Assistant: open a door, report motion or set off a smoke detector with one click. It is for developers and testers who want to see how Alarmo and Alarmstrong react without triggering real sensors. It reads the sensors from Alarmo and shows them by panel. You do not need it to use the app, and it belongs on a test system.
+
+Setup, configuration, starting and stopping: [tools/sensor-web/README.md](tools/sensor-web/README.md).
 
 ## Support
 

@@ -1,0 +1,11 @@
+services:
+  sensor-web:
+    build: .
+    container_name: sensor-web
+    restart: unless-stopped
+    env_file: config.env
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8090
+    ports:
+      - "8090:8090"  # another port: change the first number
