@@ -2,7 +2,7 @@
 
 **English** | [Deutsch](README.de.md)
 
-A small web page to switch the test sensors of a Home Assistant with [Alarmo](https://github.com/nielsfaber/alarmo). Open a door or set off a smoke detector with one click and watch how Alarmo and the Alarmstrong app react, without walking through the house.
+A small web page to switch test sensors in Home Assistant. Open a door or set off a smoke detector with one click and watch how the alarm system [Alarmo](https://github.com/nielsfaber/alarmo) and the Alarmstrong app react, without walking through the house.
 
 It is meant for developers and testers with a **test system**. An alarm triggered here is a real one for Alarmo, including sirens and notifications.
 

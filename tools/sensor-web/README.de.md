@@ -2,7 +2,7 @@
 
 [English](README.md) | **Deutsch**
 
-Eine kleine Webseite, mit der du die Testsensoren eines Home Assistant mit [Alarmo](https://github.com/nielsfaber/alarmo) schaltest. Mit einem Klick öffnest du eine Tür oder löst einen Rauchmelder aus und siehst, wie Alarmo und die App Alarmstrong reagieren, ohne durchs Haus zu laufen.
+Eine kleine Webseite, mit der du Testsensoren in Home Assistant schaltest. Mit einem Klick öffnest du eine Tür oder löst einen Rauchmelder aus und siehst, wie die Alarmanlage [Alarmo](https://github.com/nielsfaber/alarmo) und die App Alarmstrong reagieren, ohne durchs Haus zu laufen.
 
 Gedacht ist das Tool für Entwickler und Tester mit einem **Testsystem**. Ein hier ausgelöster Alarm ist für Alarmo ein echter, mit Sirenen und Benachrichtigungen. Die Oberfläche ist Englisch.
 
