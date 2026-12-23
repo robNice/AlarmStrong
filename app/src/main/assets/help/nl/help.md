@@ -55,7 +55,7 @@ Of er een code nodig is, stel je in Alarmo in, apart voor inschakelen, uitschake
 
 ![Melding over open sensoren](open_sensors.webp)
 
-Verhindert een open raam of deur het inschakelen, dan noemt de app de sensoren. Sluit ze en probeer het opnieuw, of tik op “Toch inschakelen”. Open sensoren worden dan niet bewaakt.
+Verhindert een open raam of deur het inschakelen, dan noemt de app de sensoren. Sluit ze en probeer het opnieuw, of tik op “Toch inschakelen”. Open sensoren worden dan niet bewaakt. Alarmo controleert de sensoren aan het einde van de uitloopvertraging opnieuw, dus de melding kan ook pas dan komen. Ze verschijnt alleen op het apparaat waarmee je hebt ingeschakeld.
 
 ### Master en gebieden
 
@@ -93,7 +93,7 @@ Vertrouw niet alleen op de telefoon: zonder netwerk, met een lege batterij of al
 
 ## Widget
 
-- Als widget kun je een paneel ook bedienen vanaf het startscherm en, op telefoons die daar widgets aanbieden, vanaf het vergrendelscherm. Voeg voor elk gewenst paneel een widget toe. Bij het toevoegen kies je ook het thema, de kleur en dekking van de kaart en de tekstkleur.
+- Als widget kun je een paneel ook bedienen vanaf het startscherm en, op telefoons die daar widgets aanbieden, vanaf het vergrendelscherm. Voeg voor elk gewenst paneel een widget toe. Bij het toevoegen kies je ook het thema, de kleur en dekking van de kaart en de tekstkleur. Samsung-telefoons bieden hem niet aan op het vergrendelscherm.
 - Om er een toe te voegen houd je een lege plek op het startscherm ingedrukt, kies je ‘Widgets’ en daarna Alarmstrong.
 - Is er geen code nodig en is de telefoon vergrendeld, dan moet je hem ontgrendelen voordat de widget uitschakelt of van modus wisselt. Inschakelen werkt meteen.
 - Als open sensoren het inschakelen verhinderen, meldt de widget dat. Tik op de melding om ze te zien en desgewenst toch in te schakelen.

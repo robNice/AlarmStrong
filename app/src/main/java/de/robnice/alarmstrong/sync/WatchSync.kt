@@ -85,9 +85,14 @@ class WatchSync(
         }
     }
 
-    /** A watch asked: it has Alarmstrong, even if its capability has not reached the phone yet. */
+    /**
+     * The app on the watch was opened: it has Alarmstrong, even if its capability has not reached the
+     * phone yet. Connecting also finds panels that were added, renamed or removed in Home Assistant
+     * while the phone was not watching; the changed settings are then published like any other change.
+     */
     suspend fun publishNow() {
         publish(connection(settings.filterNotNull().first()))
+        awaitLoaded()
     }
 
     /** The chosen panels for a watch without its own connection; null while the phone has none either. */

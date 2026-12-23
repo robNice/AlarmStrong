@@ -1,27 +1,30 @@
 package de.robnice.alarmstrong.ui.main
 
-import kotlinx.coroutines.delay
-import de.robnice.alarmstrong.core.alarmo.AlarmState
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import de.robnice.alarmstrong.AppContainer
 import de.robnice.alarmstrong.alarm.PanelSignal
 import de.robnice.alarmstrong.core.alarmo.AlarmPanel
+import de.robnice.alarmstrong.core.alarmo.AlarmState
 import de.robnice.alarmstrong.core.alarmo.AlarmoSensor
-import de.robnice.alarmstrong.core.alarmo.Countdown
-import de.robnice.alarmstrong.core.alarmo.HistoryEntry
 import de.robnice.alarmstrong.core.alarmo.ArmMode
 import de.robnice.alarmstrong.core.alarmo.CodeFormat
+import de.robnice.alarmstrong.core.alarmo.Countdown
+import de.robnice.alarmstrong.core.alarmo.HistoryEntry
+import de.robnice.alarmstrong.core.alarmo.awaitArmingEnd
 import de.robnice.alarmstrong.core.ha.HaException
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -30,7 +33,8 @@ import kotlinx.coroutines.launch
 sealed interface PanelAction {
     val entityId: String
 
-    data class Arm(override val entityId: String, val mode: ArmMode) : PanelAction
+    /** [force]: despite open sensors. */
+    data class Arm(override val entityId: String, val mode: ArmMode, val force: Boolean = false) : PanelAction
     data class Disarm(override val entityId: String) : PanelAction
 }
 
@@ -118,6 +122,10 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
 
     // Last arm command, to offer "Arm anyway" when Alarmo reports open sensors right after it
     private var lastArm: Triple<String, ArmMode, String?>? = null
+    // Panel of the last command of this app, until Alarmo is done with it. Alarmo reports failures to
+    // everybody, but only who gave the command should see them
+    private var ownPanel: String? = null
+    private var ownJob: Job? = null
 
     init {
         viewModelScope.launch {
@@ -137,6 +145,8 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
         }
         viewModelScope.launch {
             alarmo.failedToArm.collect { failure ->
+                val own = ownPanel ?: return@collect
+                if (failure.entityId != null && failure.entityId != own) return@collect
                 val last = lastArm
                 when (failure.reason) {
                     "open_sensors" -> {
@@ -222,7 +232,14 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
     fun armAnyway() {
         val open = _openSensors.value ?: return
         _openSensors.value = null
-        run(open.entityId) { alarmo.forceArm(open.entityId, open.mode, open.code) }
+        val action = PanelAction.Arm(open.entityId, open.mode, force = true)
+        // Without a code: none is needed, or arming was started in the widget
+        if (open.code == null) request(action) else execute(action, open.code)
+    }
+
+    /** Arming, started in the widget, failed after the exit delay because of [names]. */
+    fun askOpenSensors(panelId: String, mode: ArmMode, names: List<String>) {
+        _openSensors.value = OpenSensors(panelId, panelName(panelId), mode, names, code = null)
     }
 
     fun dismissOpenSensors() {
@@ -272,10 +289,23 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
     }
 
     private fun execute(action: PanelAction, code: String?) {
+        ownPanel = action.entityId
+        lastArm = null
+        ownJob?.cancel()
+        ownJob = viewModelScope.launch {
+            awaitArmingEnd(panels.map { it[action.entityId] })
+            // Alarmo's event can come after the state
+            delay(OWN_MILLIS)
+            ownPanel = null
+            lastArm = null
+        }
         when (action) {
             is PanelAction.Arm -> {
                 lastArm = Triple(action.entityId, action.mode, code)
-                run(action.entityId) { alarmo.arm(action.entityId, action.mode, code) }
+                run(action.entityId) {
+                    if (action.force) alarmo.forceArm(action.entityId, action.mode, code)
+                    else alarmo.arm(action.entityId, action.mode, code)
+                }
             }
             is PanelAction.Disarm -> run(action.entityId) {
                 alarmo.disarm(action.entityId, code)
@@ -310,6 +340,7 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
 
     private companion object {
         const val MASTER_SETTLE_MILLIS = 1_500L
+        const val OWN_MILLIS = 2_000L
         const val HISTORY_LIMIT = 30
     }
 }

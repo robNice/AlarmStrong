@@ -60,13 +60,13 @@ class WidgetActionActivity : ComponentActivity() {
         setContent {
             val settings by container.settings.collectAsStateWithLifecycle()
             AlarmstrongTheme(themeMode = settings?.themeMode ?: ThemeMode.SYSTEM) {
-                Action(viewModel { MainViewModel(container) }, panelId, mode)
+                Action(viewModel { MainViewModel(container) }, panelId, mode, intent.getStringArrayListExtra(EXTRA_SENSORS).orEmpty())
             }
         }
     }
 
     @Composable
-    private fun Action(viewModel: MainViewModel, panelId: String, mode: ArmMode?) {
+    private fun Action(viewModel: MainViewModel, panelId: String, mode: ArmMode?, openNames: List<String>) {
         val codeRequest by viewModel.codeRequest.collectAsStateWithLifecycle()
         val openSensors by viewModel.openSensors.collectAsStateWithLifecycle()
         val master by viewModel.masterStillActive.collectAsStateWithLifecycle()
@@ -86,7 +86,11 @@ class WidgetActionActivity : ComponentActivity() {
                 panel == null -> message = getString(R.string.error_not_connected)
                 WidgetRules.isReached(panel, mode) -> finish()
                 else -> whenAllowed(panel, mode) {
-                    viewModel.request(if (mode == null) PanelAction.Disarm(panelId) else PanelAction.Arm(panelId, mode))
+                    when {
+                        mode == null -> viewModel.request(PanelAction.Disarm(panelId))
+                        openNames.isNotEmpty() -> viewModel.askOpenSensors(panelId, mode, openNames)
+                        else -> viewModel.request(PanelAction.Arm(panelId, mode))
+                    }
                     requested = true
                 }
             }
@@ -103,6 +107,7 @@ class WidgetActionActivity : ComponentActivity() {
                 message = getString(R.string.widget_no_answer)
                 return@LaunchedEffect
             }
+            if (mode != null) container.widgets.followArming(panelId, mode)
             // The question about the master comes shortly after disarming an area
             val alarming = viewModel.panels.value.any { (id, panel) ->
                 id != panelId && (panel.state == AlarmState.TRIGGERED || panel.state == AlarmState.PENDING)
@@ -140,17 +145,19 @@ class WidgetActionActivity : ComponentActivity() {
     companion object {
         private const val EXTRA_PANEL = "panel"
         private const val EXTRA_MODE = "mode"
+        private const val EXTRA_SENSORS = "sensors"
         private const val CONNECT_MILLIS = 10_000L
         private const val ANSWER_MILLIS = 6_000L
         private const val MASTER_MILLIS = 2_000L
 
-        /** Sets a panel to [mode]; null = disarm. */
-        fun intent(context: Context, panelId: String, mode: ArmMode?): Intent =
+        /** Sets a panel to [mode]; null = disarm. With [openNames] first asks whether to arm despite these sensors. */
+        fun intent(context: Context, panelId: String, mode: ArmMode?, openNames: List<String> = emptyList()): Intent =
             Intent(context, WidgetActionActivity::class.java)
                 // Makes the pending intents of the buttons differ
                 .setData(Uri.fromParts("widget", "$panelId/${mode?.name}", null))
                 .putExtra(EXTRA_PANEL, panelId)
                 .putExtra(EXTRA_MODE, mode?.name)
+                .putStringArrayListExtra(EXTRA_SENSORS, ArrayList(openNames))
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
     }
 }

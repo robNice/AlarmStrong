@@ -55,7 +55,7 @@ Kod gerekip gerekmediği Alarmo'da kurma, devre dışı bırakma ve mod değişt
 
 ![Açık sensör uyarısı](open_sensors.webp)
 
-Açık bir pencere veya kapı alarmın kurulmasını engelliyorsa uygulama ilgili sensörleri gösterir. Bunları kapatıp yeniden deneyin veya “Yine de kur” seçeneğine dokunun. Açık sensörler bu durumda izlenmez.
+Açık bir pencere veya kapı alarmın kurulmasını engelliyorsa uygulama ilgili sensörleri gösterir. Bunları kapatıp yeniden deneyin veya “Yine de kur” seçeneğine dokunun. Açık sensörler bu durumda izlenmez. Alarmo, çıkış gecikmesinin sonunda sensörleri yeniden kontrol eder; bu nedenle mesaj ancak o zaman da görünebilir. Mesaj yalnızca alarmı kurduğunuz cihazda görünür.
 
 ### Ana panel ve bölgeler
 
@@ -93,7 +93,7 @@ Yalnızca telefona güvenmeyin: ağ yoksa, pil bittiyse veya telefon kapalıysa 
 
 ## Widget
 
-- Bir panel, widget olarak ana ekrandan ve kilit ekranında widget sunan telefonlarda kilit ekranından da kontrol edilebilir. İstediğiniz her panel için bir widget ekleyin. Eklerken temasını, kartın rengini ve opaklığını ve metin rengini de seçersiniz.
+- Bir panel, widget olarak ana ekrandan ve kilit ekranında widget sunan telefonlarda kilit ekranından da kontrol edilebilir. İstediğiniz her panel için bir widget ekleyin. Eklerken temasını, kartın rengini ve opaklığını ve metin rengini de seçersiniz. Samsung telefonlar bunu kilit ekranında sunmaz.
 - Eklemek için ana ekranda boş bir yere basılı tutun, “Widget'lar”ı ve ardından Alarmstrong'u seçin.
 - Kod gerekmiyorsa ve telefon kilitliyse, widget devre dışı bırakmadan veya modu değiştirmeden önce telefonun kilidini açmanızı ister. Kurma hemen çalışır.
 - Açık sensörler kurmayı engelliyorsa widget bunu bildirir. Sensörleri görmek ve isterseniz yine de kurmak için mesaja dokunun.

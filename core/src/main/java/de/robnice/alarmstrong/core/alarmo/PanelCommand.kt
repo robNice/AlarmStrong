@@ -5,9 +5,11 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.selects.onTimeout
 import kotlinx.coroutines.selects.select
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** Sets a panel to [mode]; null = disarm. [force] arms despite open sensors. */
 data class PanelCommand(val panelId: String, val mode: ArmMode?, val code: String? = null, val force: Boolean = false) {
@@ -72,4 +74,23 @@ suspend fun AlarmoRepository.execute(command: PanelCommand): CommandResult = cor
     }
 }
 
+/**
+ * Waits until arming, just started on this device, is over: Alarmo checks the sensors again after the
+ * exit delay. Returns the open ones (entity ids) if it gave up because of them, otherwise null.
+ * Told by the panel alone: Alarmo keeps the open sensors there, but clears them when somebody disarms.
+ */
+suspend fun lateOpenSensors(panel: Flow<AlarmPanel?>, mode: ArmMode): List<String>? {
+    val end = awaitArmingEnd(panel) ?: return null
+    if (end.state != AlarmState.DISARMED && (!end.state.isArmed || end.state == mode.state)) return null
+    return withTimeoutOrNull(SETTLE_MILLIS) { panel.first { it?.openSensors?.isNotEmpty() == true } }?.openSensors
+}
+
+/** The panel once it is no longer arming; null if it does not start to. */
+suspend fun awaitArmingEnd(panel: Flow<AlarmPanel?>): AlarmPanel? {
+    withTimeoutOrNull(ANSWER_MILLIS) { panel.first { it?.state == AlarmState.ARMING } } ?: return null
+    val passing = setOf(AlarmState.ARMING, AlarmState.UNAVAILABLE, AlarmState.UNKNOWN)
+    return panel.first { it != null && it.state !in passing }
+}
+
 private const val ANSWER_MILLIS = 5_000L
+private const val SETTLE_MILLIS = 2_000L

@@ -31,7 +31,7 @@ Alarmstrong (pronounced "Al Armstrong") talks directly to your own Home Assistan
 - Open sensors are named, with the choice to arm anyway
 - Sensors and the events of the last 7 days for each panel
 - Warning during the entry delay and ringing when the alarm goes off, each with its own sound, also in silent mode and over the lock screen
-- Widget for the home screen and, where the device offers it, the lock screen
+- Widget for the home screen and, where the device offers it, the lock screen (not on Samsung phones)
 - Watch app for Wear OS with vibration on the wrist
 - Encrypted configuration file to set up more devices
 - Light and dark theme, help with screenshots in the app

@@ -55,7 +55,7 @@ Whether a code is needed is set in Alarmo, separately for arming, disarming and 
 
 ![Notice about open sensors](open_sensors.webp)
 
-If an open window or door prevents arming, the app names the sensors. Close them and try again, or tap “Arm anyway”. Open sensors are then not watched.
+If an open window or door prevents arming, the app names the sensors. Close them and try again, or tap “Arm anyway”. Open sensors are then not watched. Alarmo checks the sensors again at the end of the exit delay, so the message can also come only then. It appears only on the device you armed on.
 
 ### Master and areas
 
@@ -93,7 +93,7 @@ Do not rely on the phone alone: without a network, with an empty battery or whil
 
 ## Widget
 
-- As a widget, a panel can also be switched from the home screen and, on phones that offer widgets there, from the lock screen. Add one widget for each panel you want. When adding it, you also choose its theme, the color and opacity of the card and the color of the text.
+- As a widget, a panel can also be switched from the home screen and, on phones that offer widgets there, from the lock screen. Add one widget for each panel you want. When adding it, you also choose its theme, the color and opacity of the card and the color of the text. Samsung phones do not offer it on the lock screen.
 - To add one, hold an empty spot of the home screen, choose “Widgets” and then Alarmstrong.
 - If no code is needed and the phone is locked, the widget has it unlocked before it disarms or changes the mode. Arming works right away.
 - If open sensors prevent arming, the widget says so. Tap the message to see them and to arm anyway if you like.

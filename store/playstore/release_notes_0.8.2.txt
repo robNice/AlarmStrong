@@ -1,0 +1,12 @@
+<en-US>
+• Watch: no more crash when a panel is removed in Home Assistant; panel changes arrive when you open the app
+• Watch and widget: a message with "Arm anyway" if open sensors stop arming after the exit delay
+• Watch: content starts right below the time
+• The help now says that Samsung phones do not offer the widget on the lock screen
+</en-US>
+<de-DE>
+• Uhr: kein Absturz mehr, wenn ein Panel in Home Assistant gelöscht wird; Änderungen an Panels kommen beim Öffnen an
+• Uhr und Widget: Meldung mit „Trotzdem scharf schalten“, wenn offene Sensoren das Scharfschalten nach der Verzögerung stoppen
+• Uhr: Inhalt beginnt direkt unter der Uhrzeit
+• Die Hilfe weist jetzt darauf hin, dass Samsung-Handys das Widget auf dem Sperrbildschirm nicht anbieten
+</de-DE>

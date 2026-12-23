@@ -55,7 +55,7 @@ To, czy kod jest potrzebny, ustawia się w Alarmo, osobno dla uzbrajania, rozbra
 
 ![Informacja o otwartych czujnikach](open_sensors.webp)
 
-Jeśli otwarte okno lub drzwi uniemożliwiają uzbrojenie, aplikacja wymienia te czujniki. Zamknij je i spróbuj ponownie albo dotknij „Uzbrój mimo to”. Otwarte czujniki nie będą wtedy monitorowane.
+Jeśli otwarte okno lub drzwi uniemożliwiają uzbrojenie, aplikacja wymienia te czujniki. Zamknij je i spróbuj ponownie albo dotknij „Uzbrój mimo to”. Otwarte czujniki nie będą wtedy monitorowane. Alarmo sprawdza czujniki ponownie po upływie opóźnienia wyjścia, więc komunikat może pojawić się dopiero wtedy. Wyświetla się tylko na urządzeniu, z którego uzbrojono alarm.
 
 ### Panel główny i strefy
 
@@ -93,7 +93,7 @@ Nie polegaj wyłącznie na telefonie: bez sieci, przy rozładowanej baterii lub 
 
 ## Widżet
 
-- Jako widżetem panelem można sterować także z ekranu głównego, a na telefonach, które oferują tam widżety, również z ekranu blokady. Dodaj widżet dla każdego wybranego panelu. Przy dodawaniu wybierasz też jego motyw, kolor i krycie karty oraz kolor tekstu.
+- Jako widżetem panelem można sterować także z ekranu głównego, a na telefonach, które oferują tam widżety, również z ekranu blokady. Dodaj widżet dla każdego wybranego panelu. Przy dodawaniu wybierasz też jego motyw, kolor i krycie karty oraz kolor tekstu. Telefony Samsung nie oferują go na ekranie blokady.
 - Aby go dodać, przytrzymaj puste miejsce na ekranie głównym, wybierz „Widżety”, a następnie Alarmstrong.
 - Jeśli kod nie jest potrzebny, a telefon jest zablokowany, trzeba go odblokować, zanim widżet rozbroi panel lub zmieni tryb. Uzbrajanie działa od razu.
 - Jeśli otwarte czujniki uniemożliwiają uzbrojenie, widżet to zgłasza. Dotknij komunikatu, aby je zobaczyć i w razie potrzeby uzbroić mimo to.

@@ -55,7 +55,7 @@ Si hace falta un código se define en Alarmo, por separado para armar, desarmar 
 
 ![Aviso de sensores abiertos](open_sensors.webp)
 
-Si una ventana o una puerta abierta impide armar, la aplicación indica los sensores. Ciérralos e inténtalo de nuevo, o toca «Armar igualmente». En ese caso, los sensores abiertos no se vigilan.
+Si una ventana o una puerta abierta impide armar, la aplicación indica los sensores. Ciérralos e inténtalo de nuevo, o toca «Armar igualmente». En ese caso, los sensores abiertos no se vigilan. Alarmo vuelve a comprobar los sensores al final del retardo de salida, así que el mensaje también puede aparecer solo entonces. Aparece únicamente en el dispositivo desde el que has armado.
 
 ### Panel maestro y áreas
 
@@ -93,7 +93,7 @@ No confíes solo en el teléfono: sin red, con la batería agotada o apagado, no
 
 ## Widget
 
-- Como widget, un panel también se puede controlar desde la pantalla de inicio y, en los teléfonos que permiten widgets allí, desde la pantalla de bloqueo. Añade un widget para cada panel que quieras. Al añadirlo eliges también su tema, el color y la opacidad de la tarjeta y el color del texto.
+- Como widget, un panel también se puede controlar desde la pantalla de inicio y, en los teléfonos que permiten widgets allí, desde la pantalla de bloqueo. Añade un widget para cada panel que quieras. Al añadirlo eliges también su tema, el color y la opacidad de la tarjeta y el color del texto. Los teléfonos Samsung no lo ofrecen en la pantalla de bloqueo.
 - Para añadirlo, mantén pulsado un hueco libre de la pantalla de inicio, elige «Widgets» y después Alarmstrong.
 - Si no hace falta código y el teléfono está bloqueado, el widget pide desbloquearlo antes de desarmar o cambiar de modo. Armar funciona al instante.
 - Si hay sensores abiertos que impiden armar, el widget lo indica. Toca el mensaje para verlos y, si quieres, armar igualmente.

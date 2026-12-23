@@ -2,9 +2,12 @@ package de.robnice.alarmstrong.wear.data
 
 import de.robnice.alarmstrong.core.alarmo.AlarmPanel
 import de.robnice.alarmstrong.core.alarmo.AlarmoRepository
+import de.robnice.alarmstrong.core.alarmo.ArmMode
 import de.robnice.alarmstrong.core.alarmo.CommandResult
 import de.robnice.alarmstrong.core.alarmo.PanelCommand
 import de.robnice.alarmstrong.core.alarmo.execute
+import de.robnice.alarmstrong.core.alarmo.lateOpenSensors
+import de.robnice.alarmstrong.core.alarmo.nameFromEntityId
 import de.robnice.alarmstrong.core.ha.HaException
 import de.robnice.alarmstrong.core.ha.HaWebSocketClient
 import de.robnice.alarmstrong.wear.sync.PhoneLink
@@ -17,6 +20,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
@@ -128,6 +132,13 @@ class PanelRemote(
             if (result != CommandResult.Failed(HaException.NOT_CONNECTED)) return result
         }
         return phone.execute(command)
+    }
+
+    /** Names of the sensors that ended arming, started on this watch, after the exit delay; null if it did not fail. */
+    suspend fun lateOpenSensors(panelId: String, mode: ArmMode): List<String>? {
+        val open = lateOpenSensors(state.map { all -> all.panels.find { it.entityId == panelId } }, mode) ?: return null
+        // Without an own connection only the ids are known
+        return alarmo.namesOf(open).mapIndexed { i, name -> if (name == open[i]) nameFromEntityId(name) else name }
     }
 
     /** Seconds left of arming or the entry delay; null if there is no countdown. */

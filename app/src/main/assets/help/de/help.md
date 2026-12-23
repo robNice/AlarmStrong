@@ -55,7 +55,7 @@ Ob ein Code nötig ist, legst du in Alarmo fest, getrennt für Scharfschalten, E
 
 ![Hinweis auf offene Sensoren](open_sensors.webp)
 
-Verhindert ein offenes Fenster oder eine offene Tür das Scharfschalten, nennt dir die App die Sensoren. Schließe sie und versuche es noch einmal, oder tippe auf „Trotzdem scharf schalten“. Offene Sensoren werden dann nicht überwacht.
+Verhindert ein offenes Fenster oder eine offene Tür das Scharfschalten, nennt dir die App die Sensoren. Schließe sie und versuche es noch einmal, oder tippe auf „Trotzdem scharf schalten“. Offene Sensoren werden dann nicht überwacht. Alarmo prüft die Sensoren am Ende der Ausgangsverzögerung noch einmal, die Meldung kann also auch erst dann kommen. Sie erscheint nur auf dem Gerät, auf dem du scharf geschaltet hast.
 
 ### Master und Bereiche
 
@@ -93,7 +93,7 @@ Verlasse dich nicht allein auf das Handy: Ohne Netz, mit leerem Akku oder ausges
 
 ## Widget
 
-- Als Widget lässt sich ein Panel auch vom Startbildschirm aus schalten und, wenn dein Handy dort Widgets anbietet, vom Sperrbildschirm. Füge für jedes gewünschte Panel ein Widget hinzu. Dabei wählst du auch sein Design, Farbe und Deckkraft der Karte und die Schriftfarbe.
+- Als Widget lässt sich ein Panel auch vom Startbildschirm aus schalten und, wenn dein Handy dort Widgets anbietet, vom Sperrbildschirm. Füge für jedes gewünschte Panel ein Widget hinzu. Dabei wählst du auch sein Design, Farbe und Deckkraft der Karte und die Schriftfarbe. Samsung-Handys bieten es auf dem Sperrbildschirm nicht an.
 - Zum Hinzufügen hältst du eine freie Stelle des Startbildschirms gedrückt, wählst „Widgets“ und dann Alarmstrong.
 - Ist kein Code nötig und das Handy gesperrt, musst du es beim Widget erst entsperren, bevor es entschärft oder den Modus wechselt. Scharf schalten geht sofort.
 - Verhindern offene Sensoren das Scharfschalten, meldet das Widget das. Tippe auf die Meldung, um sie zu sehen und auf Wunsch trotzdem scharf zu schalten.

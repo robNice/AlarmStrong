@@ -55,7 +55,7 @@ Koodin tarve määritetään Alarmossa erikseen virittämiselle, virityksen pois
 
 ![Ilmoitus avoimista antureista](open_sensors.webp)
 
-Jos avoin ikkuna tai ovi estää virittämisen, sovellus näyttää, mistä antureista on kyse. Sulje ne ja yritä uudelleen tai napauta ”Viritä silti”. Avoimia antureita ei silloin valvota.
+Jos avoin ikkuna tai ovi estää virittämisen, sovellus näyttää, mistä antureista on kyse. Sulje ne ja yritä uudelleen tai napauta ”Viritä silti”. Avoimia antureita ei silloin valvota. Alarmo tarkistaa anturit uudelleen poistumisviiveen lopussa, joten ilmoitus voi tulla myös vasta silloin. Se näkyy vain laitteessa, jolla viritit.
 
 ### Pääpaneeli ja alueet
 
@@ -93,7 +93,7 @@ Jotta varoitukset ja hälytykset tulevat perille sovelluksen ollessa suljettuna,
 
 ## Widget
 
-- Widgetinä paneelia voi ohjata myös aloitusnäytöltä ja lukitusnäytöltä, jos puhelin tarjoaa siellä widgetejä. Lisää oma widget jokaiselle haluamallesi paneelille. Lisätessäsi valitset myös sen teeman, kortin värin ja peittävyyden sekä tekstin värin.
+- Widgetinä paneelia voi ohjata myös aloitusnäytöltä ja lukitusnäytöltä, jos puhelin tarjoaa siellä widgetejä. Lisää oma widget jokaiselle haluamallesi paneelille. Lisätessäsi valitset myös sen teeman, kortin värin ja peittävyyden sekä tekstin värin. Samsung-puhelimet eivät tarjoa sitä lukitusnäytöllä.
 - Lisää widget painamalla pitkään aloitusnäytön tyhjää kohtaa, valitsemalla ”Widgetit” ja sitten Alarmstrong.
 - Jos koodia ei tarvita ja puhelin on lukittu, widget pyytää avaamaan lukituksen ennen virityksen poistamista tai tilan vaihtamista. Virittäminen onnistuu heti.
 - Jos avoimet anturit estävät virittämisen, widget kertoo siitä. Napauta viestiä, niin näet ne ja voit halutessasi virittää silti.

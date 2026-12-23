@@ -55,7 +55,7 @@ C'est dans Alarmo que vous définissez si un code est nécessaire, séparément 
 
 ![Message sur les capteurs ouverts](open_sensors.webp)
 
-Si une fenêtre ou une porte ouverte empêche l'armement, l'application indique les capteurs concernés. Fermez-les et réessayez, ou appuyez sur « Armer quand même ». Les capteurs ouverts ne sont alors pas surveillés.
+Si une fenêtre ou une porte ouverte empêche l'armement, l'application indique les capteurs concernés. Fermez-les et réessayez, ou appuyez sur « Armer quand même ». Les capteurs ouverts ne sont alors pas surveillés. Alarmo vérifie de nouveau les capteurs à la fin du délai de sortie ; le message peut donc aussi n'apparaître qu'à ce moment-là. Il s'affiche uniquement sur l'appareil depuis lequel vous avez armé.
 
 ### Maître et zones
 
@@ -93,7 +93,7 @@ Ne comptez pas uniquement sur le téléphone : sans réseau, avec une batterie 
 
 ## Widget
 
-- Sous forme de widget, un panneau se commande aussi depuis l'écran d'accueil et, sur les téléphones qui y proposent des widgets, depuis l'écran de verrouillage. Ajoutez un widget pour chaque panneau souhaité. En l'ajoutant, vous choisissez aussi son thème, la couleur et l'opacité de la carte ainsi que la couleur du texte.
+- Sous forme de widget, un panneau se commande aussi depuis l'écran d'accueil et, sur les téléphones qui y proposent des widgets, depuis l'écran de verrouillage. Ajoutez un widget pour chaque panneau souhaité. En l'ajoutant, vous choisissez aussi son thème, la couleur et l'opacité de la carte ainsi que la couleur du texte. Les téléphones Samsung ne le proposent pas sur l'écran de verrouillage.
 - Pour l'ajouter, appuyez longuement sur un emplacement libre de l'écran d'accueil, choisissez « Widgets », puis Alarmstrong.
 - Si aucun code n'est nécessaire et que le téléphone est verrouillé, le widget demande de le déverrouiller avant de désarmer ou de changer de mode. L'armement est immédiat.
 - Si des capteurs ouverts empêchent l'armement, le widget le signale. Touchez le message pour les voir et, si vous le souhaitez, armer quand même.

@@ -55,7 +55,7 @@ Alarmstrong (borið fram „Al Armstrong“) stjórnar Alarmo-öryggiskerfinu þ
 
 ![Tilkynning um opna skynjara](open_sensors.webp)
 
-Ef opinn gluggi eða opnar dyr koma í veg fyrir að hægt sé að setja kerfið á vörð sýnir appið hvaða skynjarar það eru. Lokaðu þeim og reyndu aftur eða ýttu á „Setja samt á vörð“. Opnir skynjarar eru þá ekki vaktaðir.
+Ef opinn gluggi eða opnar dyr koma í veg fyrir að hægt sé að setja kerfið á vörð sýnir appið hvaða skynjarar það eru. Lokaðu þeim og reyndu aftur eða ýttu á „Setja samt á vörð“. Opnir skynjarar eru þá ekki vaktaðir. Alarmo athugar skynjarana aftur í lok útgangstafarinnar, svo skilaboðin geta líka birst fyrst þá. Þau birtast aðeins í tækinu sem þú notaðir til að setja kerfið á vörð.
 
 ### Aðalstjórnborð og svæði
 
@@ -93,7 +93,7 @@ Ekki treysta eingöngu á símann: Án nettengingar, með tóma rafhlöðu eða 
 
 ## Græja
 
-- Sem græju má líka stjórna stjórnborði af heimaskjánum og, í símum sem bjóða upp á græjur þar, af lásskjánum. Bættu við einni græju fyrir hvert stjórnborð sem þú vilt. Þegar þú bætir henni við velurðu líka þema hennar, lit og ógagnsæi spjaldsins og lit textans.
+- Sem græju má líka stjórna stjórnborði af heimaskjánum og, í símum sem bjóða upp á græjur þar, af lásskjánum. Bættu við einni græju fyrir hvert stjórnborð sem þú vilt. Þegar þú bætir henni við velurðu líka þema hennar, lit og ógagnsæi spjaldsins og lit textans. Samsung-símar bjóða ekki upp á hana á lásskjánum.
 - Til að bæta við græju heldurðu fingri á auðum stað á heimaskjánum, velur „Græjur“ og síðan Alarmstrong.
 - Ef ekki þarf kóða og síminn er læstur þarf að aflæsa honum áður en græjan tekur af verði eða skiptir um ham. Að setja á vörð virkar strax.
 - Ef opnir skynjarar koma í veg fyrir að hægt sé að setja á vörð lætur græjan vita. Ýttu á skilaboðin til að sjá þá og setja samt á vörð ef þú vilt.

@@ -3,7 +3,7 @@ package de.robnice.alarmstrong.core
 /**
  * Names shared by the phone and the watch app for the Wear OS Data Layer.
  * The phone publishes the connection (URL, token, chosen panels) and running signals (entry delay,
- * alarm) as DataItems. The watch asks for the connection with a message when it is missing, and
+ * alarm) as DataItems. The watch asks for the connection with a message when it is opened, and
  * sends requests to the phone while it cannot reach Home Assistant itself.
  */
 object WatchSyncContract {
@@ -15,7 +15,7 @@ object WatchSyncContract {
     /** DataItem: what the phone signals right now ([WatchSignal]). */
     const val PATH_SIGNALS = "/alarmstrong/signals"
 
-    /** Message: the watch has no connection data. */
+    /** Message: the app on the watch was opened and wants current connection data. */
     const val PATH_REQUEST_STATE = "/alarmstrong/request_state"
     /** Message: the signal was muted on the watch. */
     const val PATH_MUTE = "/alarmstrong/mute"

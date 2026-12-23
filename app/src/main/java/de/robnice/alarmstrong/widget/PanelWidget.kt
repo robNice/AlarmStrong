@@ -173,7 +173,7 @@ private fun WidgetBody(
         val statusStyle = TextStyle(if (notice == null || notice == WidgetNotice.Busy) colors.secondary else colors.text, 12.sp)
         // Opens the list of the open sensors, with the choice to arm anyway
         val statusModifier = if (notice is WidgetNotice.OpenSensors) {
-            GlanceModifier.clickable(actionStartActivity(WidgetActionActivity.intent(context, panelId, notice.mode)))
+            GlanceModifier.clickable(actionStartActivity(WidgetActionActivity.intent(context, panelId, notice.mode, notice.names)))
         } else {
             GlanceModifier
         }

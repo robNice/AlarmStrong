@@ -55,7 +55,7 @@ Om en kod behövs bestämmer du i Alarmo, separat för tillkoppling, frånkoppli
 
 ![Meddelande om öppna sensorer](open_sensors.webp)
 
-Om ett öppet fönster eller en öppen dörr hindrar tillkopplingen visar appen vilka sensorer det gäller. Stäng dem och försök igen, eller tryck på ”Koppla till ändå”. Öppna sensorer övervakas då inte.
+Om ett öppet fönster eller en öppen dörr hindrar tillkopplingen visar appen vilka sensorer det gäller. Stäng dem och försök igen, eller tryck på ”Koppla till ändå”. Öppna sensorer övervakas då inte. Alarmo kontrollerar sensorerna igen när utpasseringsfördröjningen är slut, så meddelandet kan också komma först då. Det visas bara på den enhet du kopplade till från.
 
 ### Master och områden
 
@@ -93,7 +93,7 @@ Lita inte enbart på telefonen: Utan nätverk, med tomt batteri eller när den �
 
 ## Widget
 
-- Som widget kan en panel även styras från startskärmen och, på telefoner som erbjuder widgetar där, från låsskärmen. Lägg till en widget för varje panel du vill ha. När du lägger till den väljer du också dess tema, kortets färg och opacitet samt textfärgen.
+- Som widget kan en panel även styras från startskärmen och, på telefoner som erbjuder widgetar där, från låsskärmen. Lägg till en widget för varje panel du vill ha. När du lägger till den väljer du också dess tema, kortets färg och opacitet samt textfärgen. Samsung-telefoner erbjuder den inte på låsskärmen.
 - För att lägga till en widget håller du fingret på en tom plats på startskärmen, väljer ”Widgetar” och sedan Alarmstrong.
 - Om ingen kod behövs och telefonen är låst måste du låsa upp den innan widgeten kopplar från eller byter läge. Tillkoppling fungerar direkt.
 - Om öppna sensorer hindrar tillkoppling visar widgeten det. Tryck på meddelandet för att se dem och, om du vill, koppla till ändå.

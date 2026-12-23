@@ -18,7 +18,9 @@ Sensors (Alarmo areas "house" and "garage"; the master watches both):
 Arming takes ARMING_SECONDS and passes through "arming". Arming "away" on the master with the
 front door open fails with alarmo_failed_to_arm. Console commands (+ Enter): "t" triggers the
 master alarm, "d" disarms it, "c" clears the open sensors, "o" toggles the front door,
-"m" toggles the hall motion, "p" starts the entry delay of the master (ENTRY_SECONDS, then
+"m" toggles the hall motion, "l" switches between failing at once and after the delay,
+"h" arms the master as Home Assistant does, "n" adds or removes a third panel,
+"p" starts the entry delay of the master (ENTRY_SECONDS, then
 triggered unless disarmed).
 """
 import base64
@@ -37,6 +39,7 @@ WS_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
 TOKEN = "test"
 CODE = "1234"
 ARMING_SECONDS = 5
+fail_late = False
 ENTRY_SECONDS = 30
 
 STATES = {
@@ -200,9 +203,11 @@ def call_service(service, entity_id, code, force=False):
         set_state(entity_id, "disarmed", arm_mode=None, next_state=None, changed_by="Alarmstrong")
         return None, None
     mode = "armed_" + service.removeprefix("alarm_arm_")
-    if entity_id == "alarm_control_panel.alarmo" and mode == "armed_away" and attrs.get("open_sensors") and not force:
+    blocked = attrs.get("open_sensors")
+    if entity_id == "alarm_control_panel.alarmo" and mode == "armed_away" and blocked and not force and not fail_late:
         broadcast_event("alarmo_failed_to_arm", {"entity_id": entity_id, "reason": "open_sensors",
-                                                 "sensors": attrs["open_sensors"], "command": "arm"})
+                                                 "sensors": list(blocked), "command": "arm_away",
+                                                 "area_id": None})
         return None, None
     set_state(entity_id, "arming", arm_mode=mode, next_state=mode, changed_by="Alarmstrong")
     arming_started[entity_id] = time.time()
@@ -210,7 +215,12 @@ def call_service(service, entity_id, code, force=False):
     def finish():
         time.sleep(ARMING_SECONDS)
         if STATES[entity_id]["state"] == "arming":
-            set_state(entity_id, mode, next_state=None)
+            if blocked and mode == "armed_away" and not force:
+                broadcast_event("alarmo_failed_to_arm", {"entity_id": entity_id, "reason": "open_sensors",
+                                                         "sensors": list(blocked), "command": "arm_away", "area_id": None})
+                set_state(entity_id, "disarmed", arm_mode=None, next_state=None)
+            else:
+                set_state(entity_id, mode, next_state=None)
 
     threading.Thread(target=finish, daemon=True).start()
     return None, None
@@ -327,6 +337,7 @@ def handle(conn):
 
 
 def console():
+    global fail_late
     for line in sys.stdin:
         command = line.strip()
         if command == "t":
@@ -344,6 +355,21 @@ def console():
                     set_state(entity, "triggered", next_state=None)
 
             threading.Thread(target=trigger, daemon=True).start()
+        elif command == "l":
+            fail_late = not fail_late
+            print("fails after the delay" if fail_late else "fails at once")
+        elif command == "h":
+            call_service("alarm_arm_away", "alarm_control_panel.alarmo", CODE)
+        elif command == "n":
+            extra = "alarm_control_panel.alarmo_attic"
+            if extra in STATES:
+                for table in (STATES, AREAS, PLATFORMS):
+                    table.pop(extra)
+            else:
+                STATES[extra] = json.loads(json.dumps(STATES["alarm_control_panel.alarmo_garage"]))
+                STATES[extra]["attributes"]["friendly_name"] = "Attic"
+                AREAS[extra], PLATFORMS[extra] = "attic", "alarmo"
+            broadcast_event("entity_registry_updated", {"entity_id": extra})
         elif command == "o":
             door = "off" if STATES["binary_sensor.front_door"]["state"] == "on" else "on"
             STATES["alarm_control_panel.alarmo"]["attributes"]["open_sensors"] = (

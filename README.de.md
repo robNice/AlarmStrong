@@ -31,7 +31,7 @@ Alarmstrong (ausgesprochen "Al Armstrong") spricht direkt mit deinem eigenen Hom
 - Offene Sensoren werden genannt, auf Wunsch wird trotzdem scharf geschaltet
 - Sensoren und Ereignisse der letzten 7 Tage zu jedem Panel
 - Warnung bei Eingangsverzögerung und Klingeln bei Alarm, jeweils mit eigenem Ton, auch im Lautlos-Modus und über dem Sperrbildschirm
-- Widget für den Startbildschirm und, wo das Gerät es anbietet, den Sperrbildschirm
+- Widget für den Startbildschirm und, wo das Gerät es anbietet, den Sperrbildschirm (nicht auf Samsung-Handys)
 - Uhr-App für Wear OS mit Vibration am Handgelenk
 - Verschlüsselte Konfigurationsdatei, um weitere Geräte einzurichten
 - Helles und dunkles Design, Hilfe mit Screenshots in der App

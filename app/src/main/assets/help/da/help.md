@@ -55,7 +55,7 @@ Om der skal bruges en kode, bestemmer du i Alarmo, separat for tilkobling, frako
 
 ![Besked om åbne sensorer](open_sensors.webp)
 
-Hvis et åbent vindue eller en åben dør forhindrer tilkobling, viser appen, hvilke sensorer det drejer sig om. Luk dem, og prøv igen, eller tryk på ”Tilkobl alligevel”. Åbne sensorer overvåges så ikke.
+Hvis et åbent vindue eller en åben dør forhindrer tilkobling, viser appen, hvilke sensorer det drejer sig om. Luk dem, og prøv igen, eller tryk på ”Tilkobl alligevel”. Åbne sensorer overvåges så ikke. Alarmo kontrollerer sensorerne igen, når udgangsforsinkelsen slutter, så beskeden kan også først komme dér. Den vises kun på den enhed, du tilkoblede fra.
 
 ### Master og områder
 
@@ -93,7 +93,7 @@ Stol ikke kun på telefonen: Uden netværk, med tomt batteri eller når den er s
 
 ## Widget
 
-- Som widget kan et panel også styres fra startskærmen og, på telefoner der tilbyder widgets dér, fra låseskærmen. Tilføj en widget for hvert panel, du ønsker. Når du tilføjer den, vælger du også dens tema, kortets farve og dækkevne samt tekstfarven.
+- Som widget kan et panel også styres fra startskærmen og, på telefoner der tilbyder widgets dér, fra låseskærmen. Tilføj en widget for hvert panel, du ønsker. Når du tilføjer den, vælger du også dens tema, kortets farve og dækkevne samt tekstfarven. Samsung-telefoner tilbyder den ikke på låseskærmen.
 - For at tilføje en widget holder du fingeren på et tomt sted på startskærmen, vælger “Widgets” og derefter Alarmstrong.
 - Hvis der ikke skal bruges en kode, og telefonen er låst, skal du låse den op, før widgetten frakobler eller skifter tilstand. Tilkobling virker med det samme.
 - Hvis åbne sensorer forhindrer tilkobling, viser widgetten det. Tryk på beskeden for at se dem og eventuelt tilkoble alligevel.

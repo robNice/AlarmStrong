@@ -55,7 +55,7 @@ Se serve un codice si stabilisce in Alarmo, separatamente per inserire, disinser
 
 ![Avviso sui sensori aperti](open_sensors.webp)
 
-Se una finestra o una porta aperta impedisce l'inserimento, l'app indica i sensori. Chiudili e riprova, oppure tocca «Inserisci comunque». In questo caso i sensori aperti non vengono sorvegliati.
+Se una finestra o una porta aperta impedisce l'inserimento, l'app indica i sensori. Chiudili e riprova, oppure tocca «Inserisci comunque». In questo caso i sensori aperti non vengono sorvegliati. Alarmo controlla di nuovo i sensori alla fine del ritardo d'uscita, quindi il messaggio può comparire anche solo in quel momento. Compare solo sul dispositivo da cui hai inserito l'allarme.
 
 ### Pannello master e aree
 
@@ -93,7 +93,7 @@ Non affidarti solo al telefono: senza rete, con la batteria scarica o da spento,
 
 ## Widget
 
-- Come widget, un pannello si può controllare anche dalla schermata Home e, sui telefoni che lì offrono i widget, dalla schermata di blocco. Aggiungi un widget per ogni pannello che vuoi. Quando lo aggiungi scegli anche il tema, il colore e l'opacità della scheda e il colore del testo.
+- Come widget, un pannello si può controllare anche dalla schermata Home e, sui telefoni che lì offrono i widget, dalla schermata di blocco. Aggiungi un widget per ogni pannello che vuoi. Quando lo aggiungi scegli anche il tema, il colore e l'opacità della scheda e il colore del testo. I telefoni Samsung non lo offrono nella schermata di blocco.
 - Per aggiungerlo, tieni premuto un punto libero della schermata Home, scegli “Widget” e poi Alarmstrong.
 - Se non serve un codice e il telefono è bloccato, il widget chiede di sbloccarlo prima di disinserire o cambiare modalità. L'inserimento è immediato.
 - Se dei sensori aperti impediscono l'inserimento, il widget lo segnala. Tocca il messaggio per vederli e, se vuoi, inserire comunque.

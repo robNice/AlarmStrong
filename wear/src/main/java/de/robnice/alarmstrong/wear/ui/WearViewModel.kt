@@ -46,6 +46,7 @@ class WearViewModel(private val container: WearContainer) : ViewModel() {
     val ui: StateFlow<WearUi> = _ui.asStateFlow()
 
     private var errorJob: Job? = null
+    private var armingJob: Job? = null
 
     suspend fun countdown(panelId: String): Double? = container.remote.countdown(panelId)
 
@@ -88,12 +89,13 @@ class WearViewModel(private val container: WearContainer) : ViewModel() {
     private fun run(command: PanelCommand) {
         if (_ui.value.busy != null) return
         errorJob?.cancel()
+        armingJob?.cancel()
         _ui.update { it.copy(busy = command.panelId, error = null) }
         viewModelScope.launch {
             val result = container.remote.execute(command)
             _ui.update { it.copy(busy = null) }
             when (result) {
-                CommandResult.Done -> Unit
+                CommandResult.Done -> if (command.mode != null && !command.force) followArming(command, command.mode!!)
                 is CommandResult.OpenSensors -> _ui.update { it.copy(openSensors = OpenSensors(command, result.names)) }
                 is CommandResult.Failed -> showError(
                     when (result.reason) {
@@ -105,6 +107,14 @@ class WearViewModel(private val container: WearContainer) : ViewModel() {
                     }
                 )
             }
+        }
+    }
+
+    /** It can still fail after the exit delay. */
+    private fun followArming(command: PanelCommand, mode: ArmMode) {
+        armingJob = viewModelScope.launch {
+            val names = container.remote.lateOpenSensors(command.panelId, mode) ?: return@launch
+            _ui.update { if (it.code == null) it.copy(openSensors = OpenSensors(command, names)) else it }
         }
     }
 

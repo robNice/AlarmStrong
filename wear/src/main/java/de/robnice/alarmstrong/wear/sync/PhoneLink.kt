@@ -52,7 +52,7 @@ class PhoneLink(context: Context, private val store: ConnectionStore) {
 
     /**
      * Data that arrived before the app was installed raises no event, so it is read when the app
-     * opens. Without any, the phone is asked to publish it.
+     * opens. The phone is asked too: it then looks for panels that changed in Home Assistant.
      */
     suspend fun refresh() {
         attempt("refresh") {
@@ -65,7 +65,7 @@ class PhoneLink(context: Context, private val store: ConnectionStore) {
                 items.release()
             }
             if (data != null) take(data)
-            else phone()?.let { messageClient.sendMessage(it, WatchSyncContract.PATH_REQUEST_STATE, null).await() }
+            phone()?.let { messageClient.sendMessage(it, WatchSyncContract.PATH_REQUEST_STATE, null).await() }
         }
     }
 

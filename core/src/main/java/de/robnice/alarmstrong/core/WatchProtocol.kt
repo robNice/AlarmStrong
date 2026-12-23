@@ -40,7 +40,12 @@ object WatchProtocol {
         )
     }
 
-    fun encodePanels(panels: List<AlarmPanel>): String = JSONArray(panels.map { it.toState() }).toString()
+    /** With the open sensors: from them the watch sees why arming ended without being armed. */
+    fun encodePanels(panels: List<AlarmPanel>): String = JSONArray(
+        panels.map { panel ->
+            panel.toState().apply { getJSONObject("attributes").put("open_sensors", JSONArray(panel.openSensors)) }
+        }
+    ).toString()
 
     fun decodePanels(json: String?): List<AlarmPanel> = objects(json, AlarmPanel::fromState)
 

@@ -12,6 +12,7 @@ import de.robnice.alarmstrong.core.alarmo.ArmMode
 import de.robnice.alarmstrong.core.alarmo.CommandResult
 import de.robnice.alarmstrong.core.alarmo.PanelCommand
 import de.robnice.alarmstrong.core.alarmo.execute
+import de.robnice.alarmstrong.core.alarmo.lateOpenSensors
 import de.robnice.alarmstrong.core.ha.HaException
 import de.robnice.alarmstrong.core.ha.HaWebSocketClient
 import de.robnice.alarmstrong.data.Settings
@@ -25,6 +26,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.flow.update
@@ -35,7 +37,8 @@ import org.json.JSONObject
 /** Message in place of the state, until it changes or some time has passed. */
 sealed interface WidgetNotice {
     data object Busy : WidgetNotice
-    data class OpenSensors(val mode: ArmMode, val count: Int) : WidgetNotice
+    /** [names]: those that ended arming after the exit delay. Without them a tap tries again and asks Alarmo. */
+    data class OpenSensors(val mode: ArmMode, val count: Int, val names: List<String> = emptyList()) : WidgetNotice
     data class Failed(val text: Int) : WidgetNotice
 }
 
@@ -148,7 +151,7 @@ class PanelWidgets(
         // Not allowed: the widget now shows the current state, whose buttons ask for what is needed
         if (!allowed) return@whileBusy null
         when (val result = alarmo.execute(PanelCommand(panelId, mode))) {
-            CommandResult.Done -> null
+            CommandResult.Done -> null.also { followArming(panelId, mode) }
             is CommandResult.OpenSensors -> WidgetNotice.OpenSensors(mode, result.names.size)
             is CommandResult.Failed -> WidgetNotice.Failed(
                 when (result.reason) {
@@ -158,6 +161,17 @@ class PanelWidgets(
                     else -> R.string.widget_no_answer
                 }
             )
+        }
+    }
+
+    /** Arming was started from a widget and can still fail after the exit delay: then the widget says so. */
+    fun followArming(panelId: String, mode: ArmMode) {
+        scope.launch {
+            val open = lateOpenSensors(alarmo.panels.map { it[panelId] }, mode) ?: return@launch
+            val names = alarmo.namesOf(open)
+            // The new state clears the messages: comes after it
+            delay(AFTER_STATE_MILLIS)
+            show(panelId, WidgetNotice.OpenSensors(mode, names.size, names))
         }
     }
 
@@ -176,10 +190,18 @@ class PanelWidgets(
             val shown = notice
             notices.update { if (shown == null) it - panelId else it + (panelId to shown) }
         }
-        val shown = notice ?: return
+        notice?.let { expire(panelId, it) }
+    }
+
+    private fun show(panelId: String, notice: WidgetNotice) {
+        notices.update { it + (panelId to notice) }
+        expire(panelId, notice)
+    }
+
+    private fun expire(panelId: String, notice: WidgetNotice) {
         scope.launch {
             delay(NOTICE_MILLIS)
-            notices.update { if (it[panelId] === shown) it - panelId else it }
+            notices.update { if (it[panelId] === notice) it - panelId else it }
         }
     }
 
@@ -228,5 +250,6 @@ class PanelWidgets(
         const val OFFLINE_MILLIS = 5_000L
         const val CONNECT_MILLIS = 10_000L
         const val NOTICE_MILLIS = 60_000L
+        const val AFTER_STATE_MILLIS = 500L
     }
 }

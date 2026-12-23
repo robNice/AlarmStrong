@@ -4,8 +4,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -20,8 +23,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -30,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
@@ -99,20 +106,28 @@ private fun routeHint(route: Route): Int? = when (route) {
 /** One page per panel. */
 @Composable
 private fun Panels(remote: RemoteState, ui: WearUi, viewModel: WearViewModel) {
-    val pager = rememberPagerState { remote.panels.size }
-    LaunchedEffect(ui.show, remote.panels.size) {
-        val index = remote.panels.indexOfFirst { it.entityId == ui.show }
-        if (index >= 0) {
-            pager.scrollToPage(index)
-            viewModel.shown()
+    val ids = remote.panels.map { it.entityId }
+    var current by rememberSaveable { mutableStateOf<String?>(null) }
+    // Starts anew when the panels change: the page indicator crashes if the last page is shown and goes away
+    key(ids) {
+        val pager = rememberPagerState(initialPage = ids.indexOf(current).coerceAtLeast(0)) { ids.size }
+        LaunchedEffect(ui.show) {
+            val index = ids.indexOf(ui.show)
+            if (index >= 0) {
+                pager.scrollToPage(index)
+                viewModel.shown()
+            }
         }
-    }
-    if (remote.panels.size == 1) {
-        PanelPage(remote.panels.first(), remote, ui, viewModel)
-    } else {
-        HorizontalPagerScaffold(pagerState = pager) {
-            HorizontalPager(state = pager) { page ->
-                remote.panels.getOrNull(page)?.let { PanelPage(it, remote, ui, viewModel) }
+        LaunchedEffect(pager) {
+            snapshotFlow { pager.currentPage }.collect { current = ids.getOrNull(it) }
+        }
+        if (ids.size == 1) {
+            PanelPage(remote.panels.first(), remote, ui, viewModel)
+        } else {
+            HorizontalPagerScaffold(pagerState = pager) {
+                HorizontalPager(state = pager) { page ->
+                    remote.panels.getOrNull(page)?.let { PanelPage(it, remote, ui, viewModel) }
+                }
             }
         }
     }
@@ -120,14 +135,21 @@ private fun Panels(remote: RemoteState, ui: WearUi, viewModel: WearViewModel) {
 
 @Composable
 private fun PanelPage(panel: AlarmPanel, remote: RemoteState, ui: WearUi, viewModel: WearViewModel) {
-    // Starts at the state card, with title and name above it
-    val listState = rememberScalingLazyListState(initialCenterItemIndex = 2)
+    val listState = rememberScalingLazyListState(initialCenterItemIndex = 0)
     val enabled = remote.usable && ui.busy == null
     val state = panel.state
     ScreenScaffold(scrollState = listState) { padding ->
         ScalingLazyColumn(
             state = listState,
-            contentPadding = padding,
+            // Starts right below the time; centering would leave the upper half of the screen empty
+            autoCentering = null,
+            contentPadding = PaddingValues(
+                start = padding.calculateStartPadding(LayoutDirection.Ltr),
+                end = padding.calculateEndPadding(LayoutDirection.Ltr),
+                top = 34.dp,
+                // Lets the last button scroll up to where the round screen is wide enough
+                bottom = 56.dp
+            ),
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.fillMaxSize()
         ) {
