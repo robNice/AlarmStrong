@@ -6,6 +6,8 @@ A small web page to switch the test sensors of a Home Assistant with [Alarmo](ht
 
 It is meant for developers and testers with a **test system**. An alarm triggered here is a real one for Alarmo, including sirens and notifications.
 
+<p align="center"><img src="screenshot.webp" alt="Sensor-Web with the test sensors of three panels" width="320"></p>
+
 ## Table of Contents
 
 - [What it does](#what-it-does)

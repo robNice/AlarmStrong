@@ -6,6 +6,8 @@ Eine kleine Webseite, mit der du die Testsensoren eines Home Assistant mit [Alar
 
 Gedacht ist das Tool für Entwickler und Tester mit einem **Testsystem**. Ein hier ausgelöster Alarm ist für Alarmo ein echter, mit Sirenen und Benachrichtigungen. Die Oberfläche ist Englisch.
 
+<p align="center"><img src="screenshot.webp" alt="Sensor-Web mit den Testsensoren von drei Panels" width="320"></p>
+
 ## Inhaltsverzeichnis
 
 - [Was es kann](#was-es-kann)

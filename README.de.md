@@ -115,6 +115,8 @@ Zum Entwickeln ohne Alarmanlage ahmt `store/tools/mock_alarmo.py` einen Home Ass
 
 Sensor-Web ist eine kleine Webseite, mit der du Testsensoren in Home Assistant schaltest: mit einem Klick eine Tür öffnen, Bewegung melden oder einen Rauchmelder auslösen. Gedacht ist sie für Entwickler und Tester, die sehen wollen, wie Alarmo und Alarmstrong reagieren, ohne echte Sensoren auszulösen. Sie liest die Sensoren aus Alarmo aus und zeigt sie nach Panels getrennt. Für die Nutzung der App brauchst du sie nicht, und sie gehört auf ein Testsystem.
 
+<p align="center"><img src="tools/sensor-web/screenshot.webp" alt="Sensor-Web mit den Testsensoren von drei Panels" width="320"></p>
+
 Einrichtung, Konfiguration, Starten und Stoppen: [tools/sensor-web/README.de.md](tools/sensor-web/README.de.md).
 
 ## Projekt foerdern

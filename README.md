@@ -115,6 +115,8 @@ For development without an alarm system, `store/tools/mock_alarmo.py` imitates a
 
 Sensor-Web is a small web page to switch test sensors in Home Assistant: open a door, report motion or set off a smoke detector with one click. It is for developers and testers who want to see how Alarmo and Alarmstrong react without triggering real sensors. It reads the sensors from Alarmo and shows them by panel. You do not need it to use the app, and it belongs on a test system.
 
+<p align="center"><img src="tools/sensor-web/screenshot.webp" alt="Sensor-Web with the test sensors of three panels" width="320"></p>
+
 Setup, configuration, starting and stopping: [tools/sensor-web/README.md](tools/sensor-web/README.md).
 
 ## Support
