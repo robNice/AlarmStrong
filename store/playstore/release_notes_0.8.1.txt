@@ -1,0 +1,14 @@
+<en-US>
+• Fixed: 0.8.0 closed right at the start
+• New widget: see a panel and arm or disarm it from the home screen, and from the lock screen where your device offers widgets there
+• Choose theme, colors and opacity for every widget
+• Panels added, renamed or removed in Home Assistant are taken over on their own
+• Fixed: the alarm of a panel did not reach the phone after its entity ID had changed
+</en-US>
+<de-DE>
+• Behoben: 0.8.0 stürzte beim Start ab
+• Neues Widget: Panel sehen, scharf schalten und entschärfen, direkt vom Startbildschirm und, wo dein Gerät es anbietet, vom Sperrbildschirm
+• Design, Farben und Deckkraft für jedes Widget wählbar
+• In Home Assistant hinzugefügte, umbenannte oder entfernte Panels werden von selbst übernommen
+• Behoben: Nach geänderter Entitäts-ID kam der Alarm eines Panels nicht auf dem Handy an
+</de-DE>
