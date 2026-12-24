@@ -4,7 +4,7 @@
     feature_graphic.png           1024 x 500, icon, wordmark, "feature_tagline" and a tilted phone
 
 The raw screenshots come from store/help_raw/<language>/ (store/tools/capture_help.py); English if a language has
-none. The bars of the emulator are replaced by a plain status bar and a gesture handle.
+none. The buttons of the emulator are replaced by a gesture handle.
 The pages are rendered with headless Chrome or Edge; set CHROME to the browser executable if it is not found.
 
 Usage: python store/tools/make_store_graphics.py [language ...]
@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 STORE, RAW = ROOT / "store/playstore", ROOT / "store/help_raw"
 WORDMARK = ROOT / "app/src/main/res/drawable-nodpi"
 SHOTS = ["main", "detail", "alarm", "code", "open_sensors", "settings_behavior"]
-STATUS_BAR, NAVIGATION_BAR = 78, 2256  # end and start of the bars in the 1080 x 2400 screenshots
+NAVIGATION_BAR = 2256  # start of the bar in the 1080 x 2400 screenshots
 
 STYLE = """
   html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; }
@@ -68,11 +68,10 @@ def find_browser():
 
 
 def clean(source, target):
-    """Plain bars in the color of the screen instead of the clock, notifications and buttons of the emulator."""
+    """A gesture handle instead of the buttons of the emulator; capture_help.py hides the clock and the icons."""
     image = Image.open(source).convert("RGB")
     draw = ImageDraw.Draw(image)
-    top, bottom = image.getpixel((4, STATUS_BAR)), image.getpixel((4, NAVIGATION_BAR - 8))
-    draw.rectangle((0, 0, image.width, STATUS_BAR), fill=top)
+    bottom = image.getpixel((4, NAVIGATION_BAR - 8))
     draw.rectangle((0, NAVIGATION_BAR - 4, image.width, image.height), fill=bottom)
     ink = (40, 40, 45) if sum(bottom) > 380 else (255, 255, 255)
     draw.rounded_rectangle((400, 2352, 680, 2362), 5, fill=ink)

@@ -9,6 +9,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
 import kotlinx.coroutines.launch
 import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
@@ -82,6 +83,9 @@ import de.robnice.alarmstrong.core.alarmo.Countdown
 import de.robnice.alarmstrong.core.alarmo.HistoryEntry
 import de.robnice.alarmstrong.core.alarmo.SensorType
 import de.robnice.alarmstrong.ui.theme.StateColors
+import de.robnice.alarmstrong.ui.theme.fadingEdges
+import de.robnice.alarmstrong.ui.theme.litState
+import de.robnice.alarmstrong.ui.theme.tintedBox
 import kotlinx.coroutines.delay
 
 /** Detail page of one panel: state, actions, its sensors and the recent events. */
@@ -116,7 +120,7 @@ fun PanelDetail(
 
     LazyColumn(
         state = listState,
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().fadingEdges(),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -128,12 +132,7 @@ fun PanelDetail(
                 if (panel.state == AlarmState.TRIGGERED && signal != null && !signal.muted) MuteAlarmButton(onMute)
             }
         }
-        item {
-            // On the page there is no card behind the toggle
-            Surface(color = MaterialTheme.colorScheme.surfaceContainerHighest, shape = RoundedCornerShape(24.dp)) {
-                Box(Modifier.padding(4.dp)) { ModeToggle(panel, enabled, onAction) }
-            }
-        }
+        item { Box(Modifier.padding(top = 4.dp)) { ModeToggle(panel, enabled, onAction) } }
 
         if (sensors == null) {
             item { SectionTitle(stringResource(R.string.detail_sensors)) }
@@ -203,10 +202,9 @@ fun rememberRemainingSeconds(
 private fun StateHeader(panel: AlarmPanel, busy: Boolean, remaining: Double?) {
     val state = panel.state
     Surface(
-        color = stateColor(state),
+        color = Color.Transparent,
         contentColor = Color.White,
-        shape = RoundedCornerShape(24.dp),
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth().litState(RoundedCornerShape(24.dp), stateColor(state), 14.dp)
     ) {
         Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(stateIcon(state), contentDescription = null, modifier = Modifier.size(48.dp))
@@ -304,24 +302,30 @@ private fun SensorRow(sensor: AlarmoSensor, bypassed: Boolean, now: Long) {
             sensor.modes.mapNotNull { ArmMode.fromState(it) }.map { stringResource(modeLabel(it)) }.joinToString(", ")
         )
     }
-    ListItem(
-        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-        leadingContent = { Icon(sensorIcon(sensor.type), contentDescription = null, tint = color) },
-        headlineContent = { Text(sensor.name) },
-        supportingContent = {
-            Column {
-                Text(
-                    if (since != null) stringResource(R.string.sensor_state_since, stateText, since) else stateText,
-                    color = color,
-                    fontWeight = if (sensor.isActive) FontWeight.SemiBold else null
-                )
-                Text(watched, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        },
-        trailingContent = if (bypassed) {
-            { AssistChip(onClick = {}, label = { Text(stringResource(R.string.sensor_bypassed)) }) }
-        } else null
-    )
+    // Sensors at rest have the color of the app, the others that of their state
+    val iconColor = if (sensor.isActive || sensor.isUnavailable) color else MaterialTheme.colorScheme.primary
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .semantics(mergeDescendants = true) {}
+            .padding(vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Box(Modifier.size(52.dp).tintedBox(RoundedCornerShape(16.dp), iconColor), contentAlignment = Alignment.Center) {
+            Icon(sensorIcon(sensor.type), contentDescription = null, tint = iconColor, modifier = Modifier.size(26.dp))
+        }
+        Column(Modifier.weight(1f)) {
+            Text(sensor.name, style = MaterialTheme.typography.bodyLarge)
+            Text(
+                if (since != null) stringResource(R.string.sensor_state_since, stateText, since) else stateText,
+                style = MaterialTheme.typography.bodyMedium,
+                color = color,
+                fontWeight = if (sensor.isActive) FontWeight.SemiBold else null
+            )
+            Text(watched, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        if (bypassed) AssistChip(onClick = {}, label = { Text(stringResource(R.string.sensor_bypassed)) })
+    }
 }
 
 @Composable

@@ -1,0 +1,12 @@
+<en-US>
+• New look for the overview and the panel pages, in the light and the dark theme
+• Slow waves move in the background; they stand still if animations are turned off in Android
+• The clock and the icons in the status bar stay readable if the app uses a different theme than the phone
+• The help and the explanations in the settings are now easier to read
+</en-US>
+<de-DE>
+• Neues Aussehen für die Übersicht und die Panel-Seiten im hellen und dunklen Design
+• Im Hintergrund bewegen sich langsame Wellen, die stillstehen, wenn Animationen in Android ausgeschaltet sind
+• Uhrzeit und Symbole in der Statusleiste bleiben lesbar, wenn die App ein anderes Design als das Handy verwendet
+• Die Hilfe und die Erklärungen in den Einstellungen sind jetzt verständlicher formuliert
+</de-DE>

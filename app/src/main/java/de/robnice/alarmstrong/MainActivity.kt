@@ -24,6 +24,7 @@ import de.robnice.alarmstrong.ui.main.MainViewModel
 import de.robnice.alarmstrong.ui.settings.SettingsScreen
 import de.robnice.alarmstrong.ui.settings.SettingsViewModel
 import de.robnice.alarmstrong.ui.theme.AlarmstrongTheme
+import de.robnice.alarmstrong.ui.theme.SystemBarsLikeTheme
 import de.robnice.alarmstrong.ui.theme.ThemeMode
 
 class MainActivity : ComponentActivity() {
@@ -39,6 +40,7 @@ class MainActivity : ComponentActivity() {
             // A new key for each opening, so the settings start from the stored values again
             var settingsSession by rememberSaveable { mutableIntStateOf(0) }
             AlarmstrongTheme(themeMode = settings?.themeMode ?: ThemeMode.SYSTEM) {
+                SystemBarsLikeTheme()
                 if (showSettings) {
                     val viewModel: SettingsViewModel = viewModel(key = "settings-$settingsSession") { SettingsViewModel(container) }
                     SettingsScreen(viewModel, openImport, onClose = { showSettings = false })

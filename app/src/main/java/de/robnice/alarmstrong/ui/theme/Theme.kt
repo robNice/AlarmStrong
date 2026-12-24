@@ -1,10 +1,15 @@
 package de.robnice.alarmstrong.ui.theme
 
+import android.graphics.Color as AndroidColor
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.graphics.Color
 
 /** Theme setting in "Display": follow the system, or always light / dark. */
@@ -97,4 +102,17 @@ fun AlarmstrongTheme(
         ThemeMode.DARK -> true
     }
     MaterialTheme(colorScheme = if (dark) DarkColors else LightColors, content = content)
+}
+
+/**
+ * Colors the icons of the status and navigation bar for the theme of the app. By default they follow the
+ * system: with a different theme in the app they would be light on light or dark on dark.
+ */
+@Composable
+fun ComponentActivity.SystemBarsLikeTheme() {
+    val dark = isDarkTheme
+    LaunchedEffect(dark) {
+        val style = SystemBarStyle.auto(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT) { dark }
+        enableEdgeToEdge(style, style)
+    }
 }

@@ -50,6 +50,7 @@ import de.robnice.alarmstrong.alarm.MonitorService
 import de.robnice.alarmstrong.container
 import de.robnice.alarmstrong.data.Settings
 import de.robnice.alarmstrong.ui.theme.AlarmstrongTheme
+import de.robnice.alarmstrong.ui.theme.SystemBarsLikeTheme
 import de.robnice.alarmstrong.ui.theme.ThemeMode
 import kotlin.math.roundToInt
 
@@ -74,6 +75,7 @@ class WidgetConfigActivity : ComponentActivity() {
             val current by container.settings.collectAsStateWithLifecycle()
             val settings = current ?: return@setContent
             AlarmstrongTheme(themeMode = settings.themeMode) {
+                SystemBarsLikeTheme()
                 Surface(Modifier.fillMaxSize()) {
                     if (settings.panels.isEmpty()) NotSetUp(settings) else Options(settings)
                 }

@@ -58,6 +58,7 @@ import de.robnice.alarmstrong.core.alarmo.ArmMode
 import de.robnice.alarmstrong.core.alarmo.Countdown
 import de.robnice.alarmstrong.alarm.PanelSignal
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -65,13 +66,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -84,6 +85,10 @@ import de.robnice.alarmstrong.core.alarmo.AlarmState
 import de.robnice.alarmstrong.core.ha.HaWebSocketClient
 import de.robnice.alarmstrong.ui.PanelIcon
 import de.robnice.alarmstrong.ui.theme.StateColors
+import de.robnice.alarmstrong.ui.theme.WaveBackground
+import de.robnice.alarmstrong.ui.theme.fadingEdges
+import de.robnice.alarmstrong.ui.theme.isDarkTheme
+import de.robnice.alarmstrong.ui.theme.litCard
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -123,10 +128,14 @@ fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings
         }
     }
 
+    WaveBackground(Modifier.fillMaxSize())
     Scaffold(
+        containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground,
         snackbarHost = { SnackbarHost(snackbar) },
         topBar = {
             TopAppBar(
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
                 title = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         AppIcon(Modifier.size(40.dp))
@@ -327,9 +336,9 @@ private fun Overview(
 ) {
     LazyColumn(
         state = listState,
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().fadingEdges(),
         contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         itemsIndexed(panelIds, key = { _, id -> id }) { index, id ->
             PanelCard(
@@ -430,7 +439,6 @@ private fun AppHeader(states: List<AlarmState>) {
 @Composable
 private fun Wordmark(modifier: Modifier = Modifier) {
     val name = stringResource(R.string.app_name)
-    val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     Box(modifier) {
         Image(
             painterResource(R.drawable.wordmark_alarm),
@@ -440,7 +448,7 @@ private fun Wordmark(modifier: Modifier = Modifier) {
         Image(
             painterResource(R.drawable.wordmark_strong),
             contentDescription = null,
-            colorFilter = ColorFilter.tint(if (dark) Color(0xFF00E8D6) else Color(0xFF00807A))
+            colorFilter = ColorFilter.tint(if (isDarkTheme) Color(0xFF00E8D6) else Color(0xFF00807A))
         )
     }
 }
@@ -497,7 +505,13 @@ private fun PanelCard(
     onMute: () -> Unit,
     onOpen: () -> Unit
 ) {
-    Card(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
+    val shape = RoundedCornerShape(24.dp)
+    Card(
+        onClick = onOpen,
+        shape = shape,
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent, contentColor = MaterialTheme.colorScheme.onSurface),
+        modifier = Modifier.fillMaxWidth().litCard(shape)
+    ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (icon != null) {

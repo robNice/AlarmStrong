@@ -2,7 +2,6 @@ package de.robnice.alarmstrong.ui.main
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -33,6 +32,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
@@ -45,6 +46,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.robnice.alarmstrong.R
@@ -52,6 +54,8 @@ import de.robnice.alarmstrong.core.alarmo.AlarmPanel
 import de.robnice.alarmstrong.core.alarmo.AlarmState
 import de.robnice.alarmstrong.core.alarmo.ArmMode
 import de.robnice.alarmstrong.ui.theme.StateColors
+import de.robnice.alarmstrong.ui.theme.litState
+import de.robnice.alarmstrong.ui.theme.litTrack
 
 /** [mode] null = disarmed. */
 private data class Segment(val mode: ArmMode?, val icon: ImageVector, val label: Int, val description: Int)
@@ -98,9 +102,8 @@ fun ModeToggle(panel: AlarmPanel, enabled: Boolean, onAction: (PanelAction) -> U
     BoxWithConstraints(
         Modifier
             .fillMaxWidth()
-            .clip(TrackShape)
-            .background(MaterialTheme.colorScheme.surface)
-            .padding(4.dp)
+            .litTrack(TrackShape)
+            .padding(6.dp)
     ) {
         // More than four segments always take two rows, so that the toggle looks the same on every page;
         // four only if a label is too long for one row (language, large font)
@@ -117,12 +120,15 @@ fun ModeToggle(panel: AlarmPanel, enabled: Boolean, onAction: (PanelAction) -> U
         val x by animateDpAsState(width * (selected.coerceAtLeast(0) % columns), label = "segment x")
         val y by animateDpAsState(SegmentHeight * (selected.coerceAtLeast(0) / columns), label = "segment y")
         if (selected >= 0) {
-            Box(Modifier.offset(x = x, y = y).size(width, SegmentHeight).background(color, SegmentShape))
+            Box(Modifier.offset(x = x, y = y).size(width, SegmentHeight).litState(SegmentShape, color, 8.dp))
         }
+        val line = MaterialTheme.colorScheme.outlineVariant
         Column(Modifier.selectableGroup()) {
             segments.indices.chunked(columns).forEach { row ->
                 Row(Modifier.height(SegmentHeight)) {
                     row.forEach { index ->
+                        // A line between two segments, but not next to the highlighted one
+                        val divided = index != row.last() && index != selected && index + 1 != selected
                         val segment = segments[index]
                         SegmentCell(
                             segment = segment,
@@ -131,7 +137,12 @@ fun ModeToggle(panel: AlarmPanel, enabled: Boolean, onAction: (PanelAction) -> U
                             selected = index == selected,
                             // While arming, Alarmo only accepts disarming
                             enabled = enabled && (segment.mode == null || state != AlarmState.ARMING),
-                            modifier = Modifier.width(width).fillMaxHeight()
+                            modifier = Modifier.width(width).fillMaxHeight().drawBehind {
+                                if (!divided) return@drawBehind
+                                val end = if (layoutDirection == LayoutDirection.Ltr) size.width else 0f
+                                val inset = size.height * 0.18f
+                                drawLine(line, Offset(end, inset), Offset(end, size.height - inset), 1.dp.toPx())
+                            }
                         ) {
                             onAction(
                                 if (segment.mode == null) PanelAction.Disarm(panel.entityId)
@@ -188,5 +199,5 @@ private fun SegmentCell(
 private val SegmentHeight = 56.dp
 private val LabelPadding = 2.dp
 private val LabelSize = 12.sp
-private val TrackShape = RoundedCornerShape(20.dp)
+private val TrackShape = RoundedCornerShape(22.dp)
 private val SegmentShape = RoundedCornerShape(16.dp)

@@ -4,7 +4,8 @@ Only the languages with names in help_demo/ have pictures of their own (default:
 the app shows the English ones for the others.
 
 Usage (project root): python store/tools/capture_help.py PHONE WATCH PACKAGE [language ...]
-PHONE, WATCH: adb serials of two paired emulators (1080 px wide phone, Wear OS large round); ADB: env variable.
+PHONE, WATCH: adb serials of two paired emulators (1080 px wide phone with three buttons, Wear OS large round); ADB: env variable.
+WATCH can be "-": the two pictures of the watch then stay as they are.
 PACKAGE: the app, set up once with the server http://10.0.2.2:8123 (token "test"), both panels, light theme.
 Port 8123 has to be free: the script runs mock_alarmo.py itself, with the names of help_demo/<language>.json.
 Raw screenshots go to store/help_raw (not in the repository); --convert only redoes the pictures from there.
@@ -28,7 +29,7 @@ ADB = os.environ.get("ADB", "adb")
 WIDTH, QUALITY = 540, 80
 # Part of the 1080 x 2400 screenshot that matters (top, bottom), without the status bar. The bottom is
 # the limit: it moves up to the next gap, so that no line of text is cut and no empty space remains
-CROPS = {"main": (100, 2100), "detail": (100, 1800), "code": (655, 2250), "open_sensors": (560, 1760),
+CROPS = {"main": (82, 2100), "detail": (82, 1800), "code": (655, 2250), "open_sensors": (560, 1760),
          "settings_connection": (100, 1900), "settings_display": (100, 1900), "settings_behavior": (100, 1900),
          "settings_share": (100, 1900), "alarm": (100, 1950)}
 FIXED = {"code", "open_sensors"}
@@ -99,10 +100,14 @@ def capture(phone, watch, package, language):
     try:
         for device, activity in ((watch, "de.robnice.alarmstrong.wear.WearMainActivity"),
                                  (phone, "de.robnice.alarmstrong.MainActivity")):
+            if not device:
+                continue
             device.shell(f"am force-stop {package}")
             device.shell(f"cmd locale set-app-locales {package} --user 0 --locales {language}")
             device.shell("input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard")
             device.shell(f"am start -W -n {package}/{activity}")
+        # Only the background of the app remains in the status bar
+        phone.shell("cmd statusbar send-disable-flag clock system-icons notification-icons")
         phone.find(demo["garage"])
         time.sleep(1.5)
         phone.shot(out / "main.png")
@@ -145,20 +150,23 @@ def capture(phone, watch, package, language):
         phone.shell(f"am force-stop {package}; am start -W -n {package}/de.robnice.alarmstrong.MainActivity")
         phone.find(demo["garage"])
 
-        watch.find(demo["house"])
-        time.sleep(1)
-        watch.shot(out / "watch_panel.png")
+        if watch:
+            watch.find(demo["house"])
+            time.sleep(1)
+            watch.shot(out / "watch_panel.png")
         phone.shell("input keyevent KEYCODE_SLEEP")
         time.sleep(1.5)
         console("t")
-        wear = strings("wear", language)
-        watch.find(wear["state_triggered"].replace("\u00ad", ""))
-        time.sleep(1.5)
+        if watch:
+            watch.find(strings("wear", language)["state_triggered"].replace("\u00ad", ""))
+        time.sleep(1.5 if watch else 4)
         phone.shot(out / "alarm.png")
-        watch.shot(out / "watch_alarm.png")
+        if watch:
+            watch.shot(out / "watch_alarm.png")
         console("d")
         time.sleep(1)
     finally:
+        phone.shell("cmd statusbar send-disable-flag none")
         server.kill()
 
 
@@ -218,7 +226,7 @@ if __name__ == "__main__":
         started = time.time()
         try:
             if "--convert" not in sys.argv:
-                capture(Device(phone_serial), Device(watch_serial), app, lang)
+                capture(Device(phone_serial), Device(watch_serial) if watch_serial != "-" else None, app, lang)
             print(f"{lang}: {convert(lang) // 1024} KB, {time.time() - started:.0f} s", flush=True)
         except Exception as e:  # go on with the other languages
             failed.append(lang)
