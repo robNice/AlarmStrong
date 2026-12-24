@@ -13,7 +13,7 @@ Alarmo 통합구성요소가 설정된 Home Assistant가 필요합니다. 나머
 ![연결 탭](settings_connection.webp)
 
 - Home Assistant URL: 웹브라우저에서 여는 주소와 같습니다. http:// 또는 https://를 포함하고, 필요하면 포트도 입력하세요.
-- 장기 액세스 토큰: Home Assistant 프로필의 “보안”에서 만듭니다. Home Assistant는 토큰을 한 번만 보여 주므로 바로 복사해 두세요.
+- 장기 액세스 토큰: Home Assistant 프로필의 “보안”에서 만듭니다. Home Assistant는 토큰을 한 번만 보여 주므로 바로 복사해 두세요. 사용자에게 관리자 권한은 필요하지 않습니다.
 - “연결 테스트”를 탭하면 두 항목을 확인하고 찾은 Alarmo 패널의 수를 알려 줍니다.
 - 각 입력란에 대한 자세한 설명은 옆에 있는 (i)를 탭하면 볼 수 있습니다.
 

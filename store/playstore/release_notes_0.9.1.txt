@@ -1,0 +1,8 @@
+<en-US>
+• Fixed: if the access token belonged to a Home Assistant user without administrator rights, the panels did not update and the sensors were missing
+• The help now mentions that the user of the token does not need administrator rights
+</en-US>
+<de-DE>
+• Behoben: Gehörte der Zugriffstoken einem Home-Assistant-Benutzer ohne Administratorrechte, aktualisierten sich die Panels nicht und die Sensoren fehlten
+• In der Hilfe steht jetzt, dass der Benutzer des Tokens keine Administratorrechte braucht
+</de-DE>

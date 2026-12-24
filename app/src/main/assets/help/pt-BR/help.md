@@ -13,7 +13,7 @@ Você precisa de um Home Assistant com a integração Alarmo configurada. Todo o
 ![Aba Conexão](settings_connection.webp)
 
 - URL do Home Assistant: o endereço que você também abre no navegador, com http:// ou https:// e a porta, se necessário.
-- Token de acesso de longa duração: crie-o no Home Assistant, no seu perfil, em “Segurança”. Copie-o na hora, porque o Home Assistant o mostra apenas uma vez.
+- Token de acesso de longa duração: crie-o no Home Assistant, no seu perfil, em “Segurança”. Copie-o na hora, porque o Home Assistant o mostra apenas uma vez. O usuário não precisa de direitos de administrador para isso.
 - “Testar conexão” verifica os dois e informa quantos painéis do Alarmo foram encontrados.
 - Você encontra uma explicação detalhada dos campos no (i) ao lado de cada um.
 

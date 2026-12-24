@@ -13,7 +13,7 @@ Du skal bruge en Home Assistant, hvor Alarmo-integrationen er sat op. Alt andet 
 ![Fanen Forbindelse](settings_connection.webp)
 
 - Home Assistant-URL: den adresse, du også åbner i webbrowseren, med http:// eller https:// og eventuelt porten.
-- Langlivet adgangstoken: Opret det i Home Assistant i din profil under ”Sikkerhed”. Kopiér det med det samme, for Home Assistant viser det kun én gang.
+- Langlivet adgangstoken: Opret det i Home Assistant i din profil under ”Sikkerhed”. Kopiér det med det samme, for Home Assistant viser det kun én gang. Brugeren behøver ikke administratorrettigheder til det.
 - ”Test forbindelsen” tjekker begge dele og fortæller, hvor mange Alarmo-paneler der blev fundet.
 - Du finder en nærmere forklaring på felterne bag (i) ved siden af dem.
 

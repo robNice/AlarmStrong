@@ -13,7 +13,7 @@ Alarmstrong (borið fram „Al Armstrong“) stjórnar Alarmo-öryggiskerfinu þ
 ![Flipinn Tenging](settings_connection.webp)
 
 - Vefslóð Home Assistant: slóðin sem þú opnar líka í vafranum, með http:// eða https:// og gátt ef þarf.
-- Langlíft aðgangsteikn: Búðu það til í Home Assistant í prófílnum þínum undir „Öryggi“. Afritaðu það strax því að Home Assistant sýnir það aðeins einu sinni.
+- Langlíft aðgangsteikn: Búðu það til í Home Assistant í prófílnum þínum undir „Öryggi“. Afritaðu það strax því að Home Assistant sýnir það aðeins einu sinni. Notandinn þarf ekki stjórnandaréttindi til þess.
 - „Prófa tengingu“ athugar hvort tveggja og segir þér hve mörg Alarmo-stjórnborð fundust.
 - Þú finnur nánari útskýringu á reitunum á bak við (i) við hliðina á þeim.
 

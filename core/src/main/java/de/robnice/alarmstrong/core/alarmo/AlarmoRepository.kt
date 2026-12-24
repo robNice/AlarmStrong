@@ -8,11 +8,13 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -26,6 +28,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.Duration
 import java.time.Instant
+import java.util.concurrent.ConcurrentHashMap
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -52,7 +55,7 @@ class FoundPanels(val url: String, val token: String, val panels: List<FoundPane
  */
 class AlarmoRepository(
     private val client: HaWebSocketClient,
-    scope: CoroutineScope,
+    private val scope: CoroutineScope,
     private val knownPanels: (() -> List<String>)? = null
 ) {
     private val _panels = MutableStateFlow<Map<String, AlarmPanel>>(emptyMap())
@@ -88,7 +91,15 @@ class AlarmoRepository(
     val stateChanges: SharedFlow<HistoryEntry> = _stateChanges.asSharedFlow()
 
     private val _failedToArm = MutableSharedFlow<FailedToArm>(extraBufferCapacity = 8)
+    /**
+     * Failures as Alarmo reports them to everybody. Home Assistant tells them only to admins: for other
+     * users, these are the failures of the commands sent here, concluded from the panel.
+     */
     val failedToArm: SharedFlow<FailedToArm> = _failedToArm.asSharedFlow()
+
+    /** Home Assistant refused Alarmo's event: the user of the token is no admin. */
+    @Volatile private var failuresRefused = false
+    private val watchedCommands = ConcurrentHashMap<String, Job>()
 
     @Volatile private var stateSubscription = -1
     @Volatile private var sensorSubscription = -1
@@ -149,7 +160,7 @@ class AlarmoRepository(
                 rawStates.clear()
                 _panels.value = emptyMap()
             }
-            client.subscribeEvents(EVENT_FAILED_TO_ARM) { failedSubscription = it }
+            subscribeFailures()
             // Loaded once the first event with the current states is there
             val ids = knownPanels.invoke()
             if (ids.isNotEmpty()) subscribeEntities(ids) { stateSubscription = it }
@@ -176,7 +187,7 @@ class AlarmoRepository(
         _found.value = FoundPanels(url, token, snapshot.found)
         _loaded.value = true
         if (!again) {
-            client.subscribeEvents(EVENT_FAILED_TO_ARM) { failedSubscription = it }
+            subscribeFailures()
             try {
                 client.subscribeEvents(EVENT_REGISTRY_UPDATED) { registrySubscription = it }
             } catch (e: HaException) {
@@ -206,6 +217,16 @@ class AlarmoRepository(
             before?.let { unsubscribe(it) }
         }
         _sensorsLoaded.value = true
+    }
+
+    private suspend fun subscribeFailures() {
+        failuresRefused = try {
+            client.subscribeEvents(EVENT_FAILED_TO_ARM) { failedSubscription = it }
+            false
+        } catch (e: HaException) {
+            if (e.code == HaException.NOT_CONNECTED) throw e
+            true
+        }
     }
 
     private suspend fun unsubscribe(subscription: Int) {
@@ -404,10 +425,21 @@ class AlarmoRepository(
     private fun CompletableDeferred<Int>.getCompletedOrNull(): Int? = if (isCompleted) getCompleted() else null
 
     suspend fun arm(entityId: String, mode: ArmMode, code: String?) =
-        callService(mode.service, entityId, code)
+        watchingFailures(entityId, mode, code) { callService(mode.service, entityId, code) }
 
     suspend fun disarm(entityId: String, code: String?) =
-        callService("alarm_disarm", entityId, code)
+        watchingFailures(entityId, null, code) { callService("alarm_disarm", entityId, code) }
+
+    /** Sends a command; without Alarmo's event, follows the panel afterwards to notice a failure. */
+    private suspend fun watchingFailures(entityId: String, mode: ArmMode?, code: String?, send: suspend () -> Unit) {
+        watchedCommands.remove(entityId)?.cancel()
+        val before = panels.value[entityId]
+        send()
+        if (!failuresRefused) return
+        watchedCommands[entityId] = scope.launch {
+            commandFailure(panels.map { it[entityId] }, before, mode, code)?.let { _failedToArm.emit(it) }
+        }
+    }
 
     /** Arms despite open sensors, with Alarmo's own service (alarmo.arm, force). */
     suspend fun forceArm(entityId: String, mode: ArmMode, code: String?) {
@@ -416,13 +448,15 @@ class AlarmoRepository(
             .put("mode", mode.alarmoMode)
             .put("force", true)
         if (!code.isNullOrEmpty()) data.put("code", code)
-        client.request(
-            JSONObject()
-                .put("type", "call_service")
-                .put("domain", "alarmo")
-                .put("service", "arm")
-                .put("service_data", data)
-        )
+        watchingFailures(entityId, mode, code) {
+            client.request(
+                JSONObject()
+                    .put("type", "call_service")
+                    .put("domain", "alarmo")
+                    .put("service", "arm")
+                    .put("service_data", data)
+            )
+        }
     }
 
     private suspend fun callService(service: String, entityId: String, code: String?) {

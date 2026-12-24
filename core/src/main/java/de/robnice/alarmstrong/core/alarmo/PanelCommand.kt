@@ -25,6 +25,7 @@ sealed interface CommandResult {
     data class Failed(val reason: String) : CommandResult
 
     companion object {
+        const val OPEN_SENSORS = "open_sensors"
         const val INVALID_CODE = "invalid_code"
         const val NOT_ALLOWED = "not_allowed"
         /** The command was sent, but the state did not change in time. */
@@ -62,7 +63,7 @@ suspend fun AlarmoRepository.execute(command: PanelCommand): CommandResult = cor
         }
         when {
             failure == null -> CommandResult.Done
-            failure.reason == "open_sensors" -> CommandResult.OpenSensors(namesOf(failure.sensors))
+            failure.reason == CommandResult.OPEN_SENSORS -> CommandResult.OpenSensors(namesOf(failure.sensors))
             else -> CommandResult.Failed(failure.reason)
         }
     } catch (e: HaException) {
@@ -85,6 +86,33 @@ suspend fun lateOpenSensors(panel: Flow<AlarmPanel?>, mode: ArmMode): List<Strin
     return withTimeoutOrNull(SETTLE_MILLIS) { panel.first { it?.openSensors?.isNotEmpty() == true } }?.openSensors
 }
 
+/**
+ * Why a command that was just sent failed, told by the panel alone; null if it worked. For users who do
+ * not get Alarmo's event. [mode]: null = disarm, [before]: the panel before the command.
+ */
+internal suspend fun commandFailure(panel: Flow<AlarmPanel?>, before: AlarmPanel?, mode: ArmMode?, code: String?): FailedToArm? {
+    fun AlarmPanel.reached() = if (mode == null) state == AlarmState.DISARMED else state == mode.state || state == AlarmState.ARMING
+    // Alarmo keeps the sensors that prevented arming in the panel. While triggered, they are the ones that caused it
+    fun AlarmPanel.blocked() =
+        mode != null && (state == AlarmState.DISARMED || state.isArmed) && !reached() && openSensors.isNotEmpty()
+
+    // The same sensors as before are no news: then only the end of the time tells that nothing happens
+    val answer = withTimeoutOrNull(REFUSED_MILLIS) {
+        panel.first { it != null && (it.reached() || it.blocked() && it.openSensors != before?.openSensors) }
+    } ?: panel.first()
+    return when {
+        answer == null || answer.state == AlarmState.UNAVAILABLE || answer.state == AlarmState.UNKNOWN -> null
+        answer.reached() -> {
+            val late = if (mode != null && answer.state == AlarmState.ARMING) lateOpenSensors(panel, mode) else null
+            late?.let { FailedToArm(answer.entityId, CommandResult.OPEN_SENSORS, it) }
+        }
+        answer.blocked() -> FailedToArm(answer.entityId, CommandResult.OPEN_SENSORS, answer.openSensors)
+        mode == null || (answer.state == AlarmState.DISARMED || answer.state.isArmed) && (code != null || answer.codeNeededToArm) ->
+            FailedToArm(answer.entityId, CommandResult.INVALID_CODE, emptyList())
+        else -> FailedToArm(answer.entityId, CommandResult.NOT_ALLOWED, emptyList())
+    }
+}
+
 /** The panel once it is no longer arming; null if it does not start to. */
 suspend fun awaitArmingEnd(panel: Flow<AlarmPanel?>): AlarmPanel? {
     withTimeoutOrNull(ANSWER_MILLIS) { panel.first { it?.state == AlarmState.ARMING } } ?: return null
@@ -94,3 +122,5 @@ suspend fun awaitArmingEnd(panel: Flow<AlarmPanel?>): AlarmPanel? {
 
 private const val ANSWER_MILLIS = 5_000L
 private const val SETTLE_MILLIS = 2_000L
+/** Shorter than [ANSWER_MILLIS]: whoever waits for the answer still hears of it. */
+private const val REFUSED_MILLIS = 3_000L

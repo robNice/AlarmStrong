@@ -13,7 +13,7 @@ Potrzebujesz Home Assistant ze skonfigurowaną integracją Alarmo. Całą reszt�
 ![Karta Połączenie](settings_connection.webp)
 
 - Adres URL Home Assistant: adres, który otwierasz też w przeglądarce, z http:// lub https:// oraz portem, jeśli jest potrzebny.
-- Długotrwały token dostępu: utworzysz go w Home Assistant w swoim profilu, na karcie „Bezpieczeństwo”. Skopiuj go od razu, ponieważ Home Assistant pokazuje go tylko raz.
+- Długotrwały token dostępu: utworzysz go w Home Assistant w swoim profilu, na karcie „Bezpieczeństwo”. Skopiuj go od razu, ponieważ Home Assistant pokazuje go tylko raz. Użytkownik nie potrzebuje do tego uprawnień administratora.
 - „Sprawdź połączenie” sprawdza oba pola i podaje, ile paneli Alarmo znaleziono.
 - Szczegółowe objaśnienie pól znajdziesz pod symbolem (i) obok nich.
 

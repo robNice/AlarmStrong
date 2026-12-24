@@ -13,7 +13,7 @@ Je hebt een Home Assistant nodig waarin de Alarmo-integratie is ingesteld. Al he
 ![Tabblad Verbinding](settings_connection.webp)
 
 - Home Assistant-URL: het adres dat je ook in de webbrowser opent, met http:// of https:// en zo nodig de poort.
-- Toegangstoken met lange levensduur: maak het in Home Assistant aan in je profiel onder “Beveiliging”. Kopieer het meteen, want Home Assistant toont het maar één keer.
+- Toegangstoken met lange levensduur: maak het in Home Assistant aan in je profiel onder “Beveiliging”. Kopieer het meteen, want Home Assistant toont het maar één keer. De gebruiker heeft daarvoor geen beheerdersrechten nodig.
 - “Verbinding testen” controleert beide en vertelt je hoeveel Alarmo-panelen er zijn gevonden.
 - Een uitgebreide uitleg van de velden vind je achter de (i) ernaast.
 

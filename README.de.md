@@ -66,7 +66,7 @@ Die Uhr-App ist eine eigene APK (`alarmstrong-wear-…`) und wird mit `adb` inst
 
 ## Einrichtung
 
-1. Öffne in Home Assistant dein Profil und dort den Reiter **Sicherheit**. Erstelle unter **Langlebige Zugriffstoken** einen Token und kopiere ihn sofort, denn er wird nur einmal angezeigt.
+1. Öffne in Home Assistant dein Profil und dort den Reiter **Sicherheit**. Erstelle unter **Langlebige Zugriffstoken** einen Token und kopiere ihn sofort, denn er wird nur einmal angezeigt. Der Benutzer braucht dafür keine Administratorrechte.
 2. Öffne in Alarmstrong die Einstellungen und trage die Adresse deines Home Assistant und den Token ein.
 3. Tippe auf **Verbindung prüfen** und wähle danach unter **Anzeige** deine Panels.
 4. Tippe auf **Speichern**.

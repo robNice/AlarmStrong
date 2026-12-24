@@ -13,7 +13,7 @@ You need a Home Assistant with the Alarmo integration set up. Everything else is
 ![Connection tab](settings_connection.webp)
 
 - Home Assistant URL: the address you also open in the web browser, with http:// or https:// and the port, if needed.
-- Long-lived access token: create it in Home Assistant in your profile under “Security”. Copy it right away, because Home Assistant shows it only once.
+- Long-lived access token: create it in Home Assistant in your profile under “Security”. Copy it right away, because Home Assistant shows it only once. The user does not need administrator rights for this.
 - “Test connection” checks both and tells you how many Alarmo panels were found.
 - You can find a detailed explanation of the fields behind the (i) next to them.
 

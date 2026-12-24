@@ -66,7 +66,7 @@ The watch app is a separate APK (`alarmstrong-wear-…`) and is installed with `
 
 ## Setup
 
-1. In Home Assistant, open your profile and then the **Security** tab. Create a token under **Long-lived access tokens** and copy it right away, because it is shown only once.
+1. In Home Assistant, open your profile and then the **Security** tab. Create a token under **Long-lived access tokens** and copy it right away, because it is shown only once. The user does not need administrator rights for this.
 2. Open the settings in Alarmstrong and enter the address of your Home Assistant and the token.
 3. Tap **Test connection**, then choose your panels under **Display**.
 4. Tap **Save**.

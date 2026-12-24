@@ -13,7 +13,7 @@ Du brauchst einen Home Assistant mit eingerichteter Alarmo-Integration. Alles We
 ![Reiter Verbindung](settings_connection.webp)
 
 - Home-Assistant-URL: die Adresse, die du auch im Browser öffnest, mit http:// oder https:// und bei Bedarf dem Port.
-- Langlebiger Zugriffstoken: Du erstellst ihn in Home Assistant in deinem Profil unter „Sicherheit“. Kopiere ihn am besten sofort, denn Home Assistant zeigt ihn nur einmal an.
+- Langlebiger Zugriffstoken: Du erstellst ihn in Home Assistant in deinem Profil unter „Sicherheit“. Kopiere ihn am besten sofort, denn Home Assistant zeigt ihn nur einmal an. Der Benutzer braucht dafür keine Administratorrechte.
 - „Verbindung prüfen“ testet beides und sagt dir, wie viele Alarmo-Panels gefunden wurden.
 - Eine ausführliche Erklärung zu den Feldern bekommst du über das (i) daneben.
 
