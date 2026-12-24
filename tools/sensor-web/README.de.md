@@ -2,9 +2,9 @@
 
 [English](README.md) | **Deutsch**
 
-Eine kleine Webseite, mit der du Testsensoren in Home Assistant schaltest. Mit einem Klick öffnest du eine Tür oder löst einen Rauchmelder aus und siehst, wie die Alarmanlage [Alarmo](https://github.com/nielsfaber/alarmo) und die App Alarmstrong reagieren, ohne durchs Haus zu laufen.
+Eine kleine Webseite, mit der du Testsensoren in Home Assistant schaltest. So kannst du zum Beispiel ausprobieren, wie die Alarmanlage [Alarmo](https://github.com/nielsfaber/alarmo) und die App Alarmstrong auf eine offene Tür oder einen Rauchmelder reagieren, ohne die echten Sensoren auszulösen.
 
-Gedacht ist das Tool für Entwickler und Tester mit einem **Testsystem**. Ein hier ausgelöster Alarm ist für Alarmo ein echter, mit Sirenen und Benachrichtigungen. Die Oberfläche ist Englisch.
+Gedacht ist das Tool für Entwickler und Tester mit einem **Testsystem**. Wenn du hier einen Alarm auslöst, schaltet Alarmo auch angeschlossene Sirenen ein und verschickt Benachrichtigungen. Die Oberfläche ist Englisch.
 
 <p align="center"><img src="screenshot.webp" alt="Sensor-Web mit den Testsensoren von drei Panels" width="320"></p>
 
@@ -23,10 +23,10 @@ Gedacht ist das Tool für Entwickler und Tester mit einem **Testsystem**. Ein hi
 
 ## Was es kann
 
-- Liest Panels und Sensoren selbst aus Alarmo aus und zeigt sie nach Panels getrennt. Neue Sensoren und Panels erscheinen innerhalb einer halben Minute.
-- Ein Sensor, der zu mehreren Panels gehört, zum Beispiel zu einem Bereich und zum Master, steht bei jedem davon. Schaltest du ihn an einer Stelle, schaltet er überall mit.
-- Zeigt den Zustand der Panels. Scharf und unscharf schaltest du sie in der App.
-- Fragt nach einem Passwort. Der Home-Assistant-Token bleibt auf dem Server. Nach 10 falschen Passwörtern ist eine Adresse 10 Minuten gesperrt.
+- Die Seite liest die Panels und Sensoren automatisch aus Alarmo aus und zeigt sie nach Panels getrennt an. Wenn du in Alarmo etwas hinzufügst, erscheint es nach spätestens einer halben Minute.
+- Manche Sensoren gehören zu mehreren Panels, zum Beispiel zu einem Bereich und zum Master. Sie werden bei jedem dieser Panels angezeigt und ändern sich überall, wenn du sie an einer Stelle schaltest.
+- Du siehst auch den Zustand der Panels. Scharf schalten und entschärfen kannst du sie aber nur in der App.
+- Die Seite ist mit einem Passwort geschützt. Wer es zehnmal falsch eingibt, wird für 10 Minuten gesperrt. Der Home-Assistant-Token wird nicht an den Browser übertragen.
 
 ## Voraussetzungen
 
@@ -36,7 +36,7 @@ Gedacht ist das Tool für Entwickler und Tester mit einem **Testsystem**. Ein hi
 
 ### Testsensoren
 
-Einen echten Türkontakt kann Home Assistant nicht schalten. Schaltbar ist ein Sensor hier, wenn ein `input_boolean` mit gleichem Namen dahintersteht: Zu `binary_sensor.test_front_door` gehört `input_boolean.test_front_door`. Zum Beispiel in der `configuration.yaml` von Home Assistant:
+Einen echten Türkontakt kann Home Assistant nicht schalten. Deshalb brauchst du Testsensoren, hinter denen jeweils ein `input_boolean` mit dem gleichen Namen steht. Zu `binary_sensor.test_front_door` gehört also `input_boolean.test_front_door`. In der `configuration.yaml` von Home Assistant sieht das zum Beispiel so aus:
 
 ```yaml
 input_boolean:
@@ -87,13 +87,13 @@ cp config.env.example config.env
 | `HA_TOKEN` | Langlebiger Zugangstoken. In Home Assistant das Profil öffnen, dann den Reiter **Sicherheit** |
 | `PASSWORD` | Passwort der Webseite, frei wählbar |
 | `PORT` | Port der Webseite, vorgegeben ist `8090` |
-| `HOST` | Optional: Adresse, auf der der Server lauscht. Ohne Angabe alle; `127.0.0.1` erlaubt nur diesen Rechner |
+| `HOST` | Optional: Adresse, auf der der Server lauscht. Ohne Angabe sind es alle. Mit `127.0.0.1` ist die Seite nur auf diesem Rechner erreichbar |
 
 Setze Werte mit Sonderzeichen wie `$` oder `#` in einfache Anführungszeichen. `config.env` enthält Geheimnisse und wird von Git ignoriert. Starte den Server nach jeder Änderung neu.
 
 ## Starten und stoppen
 
-Führe die Befehle im Ordner des Tools (`sensor-web`) aus. Öffne danach `http://<server>:8090/`; für den Zugriff von anderen Geräten muss der Port eventuell in der Firewall freigegeben werden.
+Führe die Befehle im Ordner des Tools (`sensor-web`) aus. Danach erreichst du die Seite unter `http://<server>:8090/`. Für den Zugriff von anderen Geräten musst du den Port eventuell in der Firewall freigeben.
 
 ### Direkt mit Python
 
@@ -110,7 +110,7 @@ Führe die Befehle im Ordner des Tools (`sensor-web`) aus. Öffne danach `http:/
 | Stoppen | `docker compose down` |
 | Protokoll | `docker compose logs -f` |
 
-Der Container startet nach einem Neustart des Rechners von selbst wieder, bis du ihn stoppst. Mit Docker stellst du den Port nicht in `config.env` ein, sondern in `docker-compose.yml`: die erste Zahl unter `ports`. `localhost` in `HA_URL` wäre der Container selbst, nimm deshalb die Adresse in deinem Netzwerk.
+Der Container startet nach einem Neustart des Rechners von selbst wieder, bis du ihn stoppst. Den Port stellst du mit Docker nicht in `config.env` ein, sondern in `docker-compose.yml`. Ändere dort die erste Zahl unter `ports`. Trage als `HA_URL` nicht `localhost` ein, weil damit der Container selbst gemeint wäre, sondern die Adresse von Home Assistant in deinem Netzwerk.
 
 ### Als Dienst unter Linux (systemd)
 
@@ -135,4 +135,4 @@ Der Dienst nutzt die Konfiguration in `/opt/sensor-web/config.env`.
 
 ## Sicherheit
 
-Die Seite läuft ohne HTTPS, das Passwort geht also unverschlüsselt durchs Netz. Nutze sie nur im eigenen Netzwerk und mit einem Passwort, das du nirgends sonst verwendest.
+Die Seite verwendet kein HTTPS, daher wird das Passwort unverschlüsselt übertragen. Nutze sie nur im eigenen Netzwerk und wähle ein Passwort, das du sonst nirgends verwendest.

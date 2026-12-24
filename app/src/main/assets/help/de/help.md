@@ -1,21 +1,21 @@
 # Hilfe
 
-Alarmstrong (ausgesprochen „Al Armstrong“) steuert deine Alarmo-Alarmanlage in Home Assistant: Zustand sehen, scharf schalten, entschärfen und bei Eingangsverzögerung oder Alarm gewarnt werden. Die App spricht direkt mit deinem Home Assistant, ohne Umweg über andere Server.
+Alarmstrong (ausgesprochen „Al Armstrong“) steuert deine Alarmo-Alarmanlage in Home Assistant. Du siehst in der App, in welchem Zustand die Anlage ist, und kannst sie scharf schalten oder entschärfen. Bei einer Eingangsverzögerung oder einem Alarm warnt dich dein Handy. Die App verbindet sich dafür direkt mit deinem Home Assistant und nutzt keine anderen Server.
 
 [toc] Inhalt
 
 ## Einrichtung
 
-Du brauchst einen Home Assistant mit eingerichteter Alarmo-Integration. Alles Weitere stellst du in den Einstellungen ein; du öffnest sie mit dem Zahnrad oben rechts. Änderungen gelten erst, wenn du auf „Speichern“ tippst.
+Du brauchst einen Home Assistant mit eingerichteter Alarmo-Integration. Alles Weitere stellst du in den Einstellungen ein, die du über das Zahnrad oben rechts öffnest. Änderungen gelten erst, wenn du auf „Speichern“ tippst.
 
 ### Verbindung zu Home Assistant
 
 ![Reiter Verbindung](settings_connection.webp)
 
 - Home-Assistant-URL: die Adresse, die du auch im Browser öffnest, mit http:// oder https:// und bei Bedarf dem Port.
-- Langlebiger Zugriffstoken: Du erstellst ihn in Home Assistant in deinem Profil unter „Sicherheit“. Home Assistant zeigt ihn nur einmal an, kopiere ihn also sofort.
+- Langlebiger Zugriffstoken: Du erstellst ihn in Home Assistant in deinem Profil unter „Sicherheit“. Kopiere ihn am besten sofort, denn Home Assistant zeigt ihn nur einmal an.
 - „Verbindung prüfen“ testet beides und sagt dir, wie viele Alarmo-Panels gefunden wurden.
-- Das (i) neben den Feldern erklärt sie ausführlich.
+- Eine ausführliche Erklärung zu den Feldern bekommst du über das (i) daneben.
 
 ### Panels und Design
 
@@ -24,7 +24,7 @@ Du brauchst einen Home Assistant mit eingerichteter Alarmo-Integration. Alles We
 - Im Reiter „Anzeige“ wählst du zwischen hellem und dunklem Design oder folgst dem System.
 - Darunter stehen die Alarmo-Panels. Ein Panel ist entweder ein einzelner Bereich oder der Master, der alle Bereiche zusammenfasst. Setze einen Haken bei jedem Panel, das du steuern möchtest.
 - Ziehe ein Panel am Griff, um die Reihenfolge zu ändern.
-- Der Stift gibt einem Panel einen eigenen Namen und ein Icon. Der Name in Home Assistant ändert sich dadurch nicht. Kommen in Home Assistant Panels hinzu, werden umbenannt oder entfernt, übernimmt Alarmstrong das von selbst. Ein Panel ohne Haken bleibt abgewählt.
+- Über den Stift kannst du einem Panel einen eigenen Namen und ein Icon geben. Der Name in Home Assistant ändert sich dadurch nicht. Wenn in Home Assistant Panels hinzukommen, umbenannt oder entfernt werden, übernimmt Alarmstrong das von selbst. Ein Panel ohne Haken bleibt abgewählt.
 
 ## Bedienung
 
@@ -32,91 +32,91 @@ Du brauchst einen Home Assistant mit eingerichteter Alarmo-Integration. Alles We
 
 ![Übersicht](main.webp)
 
-- Jedes Panel hat eine Karte mit seinem Zustand: Grün heißt unscharf, Blau scharf, Orange Verzögerung und Rot Alarm.
-- Mit den Schaltflächen wählst du den Modus. Angeboten werden die Modi, die in Alarmo für das Panel eingerichtet sind.
+- Für jedes Panel gibt es eine Karte, deren Farbe den Zustand zeigt. Grün bedeutet unscharf und Blau scharf, Orange steht für eine Verzögerung und Rot für einen Alarm.
+- Mit den Schaltflächen wählst du einen der Modi, die in Alarmo für das Panel eingerichtet sind.
 - Ist die Anlage scharf, kannst du direkt in einen anderen Modus wechseln. Während eines Countdowns oder Alarms gibt es nur „Entschärfen“.
-- Ein Tipp auf die Karte öffnet die Detailseite. Du kannst auch zur Seite wischen oder auf die Punkte unten tippen; sie zeigen den Zustand jedes Panels in seiner Farbe.
+- Ein Tipp auf die Karte öffnet die Detailseite. Du kannst auch zur Seite wischen oder auf die Punkte unten tippen, die den Zustand der Panels ebenfalls in Farbe anzeigen.
 - Hast du nur ein Panel gewählt, siehst du sofort seine Detailseite.
 
 ### Die Detailseite
 
 ![Detailseite](detail.webp)
 
-- Unter dem Zustand stehen die Sensoren des Panels: ob sie offen oder geschlossen sind und in welchen Modi Alarmo sie überwacht.
-- „Letzte Ereignisse“ klappt den Verlauf der letzten 7 Tage auf, mit dem Namen der Person, soweit Alarmo ihn kennt.
+- Unter dem Zustand stehen die Sensoren des Panels. Du siehst dort, ob sie offen oder geschlossen sind und in welchen Modi Alarmo sie überwacht.
+- „Letzte Ereignisse“ klappt den Verlauf der letzten 7 Tage auf. Wenn Alarmo weiß, wer die Anlage bedient hat, steht der Name dabei.
 
 ### Code eingeben
 
 ![Tastenfeld](code.webp)
 
-Ob ein Code nötig ist, legst du in Alarmo fest, getrennt für Scharfschalten, Entschärfen und Moduswechsel. Alarmstrong fragt nur danach, wenn Alarmo ihn verlangt, und speichert ihn nie.
+In Alarmo legst du fest, ob zum Scharfschalten, zum Entschärfen oder beim Wechseln des Modus ein Code nötig ist. Alarmstrong fragt nur dann danach, wenn Alarmo ihn verlangt. Der Code wird nicht gespeichert.
 
 ### Offene Sensoren
 
 ![Hinweis auf offene Sensoren](open_sensors.webp)
 
-Verhindert ein offenes Fenster oder eine offene Tür das Scharfschalten, nennt dir die App die Sensoren. Schließe sie und versuche es noch einmal, oder tippe auf „Trotzdem scharf schalten“. Offene Sensoren werden dann nicht überwacht. Alarmo prüft die Sensoren am Ende der Ausgangsverzögerung noch einmal, die Meldung kann also auch erst dann kommen. Sie erscheint nur auf dem Gerät, auf dem du scharf geschaltet hast.
+Wenn ein offenes Fenster oder eine offene Tür das Scharfschalten verhindert, zeigt dir die App, welche Sensoren das sind. Du kannst sie schließen und es noch einmal versuchen oder auf „Trotzdem scharf schalten“ tippen. Offene Sensoren werden dann allerdings nicht überwacht. Weil Alarmo die Sensoren am Ende der Ausgangsverzögerung noch einmal prüft, kann die Meldung auch erst zu diesem Zeitpunkt kommen. Sie erscheint nur auf dem Gerät, auf dem du scharf geschaltet hast.
 
 ### Master und Bereiche
 
-Löst ein Bereich aus, löst auch der Alarmo-Master aus. Entschärfst du nur den Bereich, bleibt der Master ausgelöst, solange noch ein anderer Bereich scharf ist. Alarmstrong fragt dich dann, ob der Master mit entschärft werden soll. Im Reiter „Verhalten“ kannst du das automatisch erledigen lassen. Den Master zu entschärfen, entschärft immer alle Bereiche.
+Wenn ein Bereich einen Alarm auslöst, wird immer auch der Alarmo-Master ausgelöst. Entschärfst du danach nur den Bereich, bleibt der Master ausgelöst, solange noch ein anderer Bereich scharf ist. Alarmstrong fragt dich in diesem Fall, ob der Master mit entschärft werden soll. Im Reiter „Verhalten“ kannst du einstellen, dass das automatisch passiert. Wenn du den Master entschärfst, werden dabei immer alle Bereiche entschärft.
 
 ## Eingangsverzögerung und Alarm
 
 ![Alarm im Vollbild](alarm.webp)
 
-- Betritt jemand das Haus, ohne zu entschärfen, startet die Eingangsverzögerung. Das Handy warnt mit Ton, Vibration und Countdown.
-- Löst der Alarm aus, klingelt das Handy mit einem eigenen Ton und zeigt den Alarm auf Wunsch über dem Sperrbildschirm. Das geht auch schon bei der Eingangsverzögerung, mit Countdown.
-- Den Ton kannst du am Handy ausschalten. Die Alarmanlage zu Hause läuft weiter, bis du entschärfst.
+- Wenn jemand das Haus betritt, während die Anlage scharf ist, startet die Eingangsverzögerung. Dein Handy gibt dann einen Warnton ab, vibriert und zeigt einen Countdown an.
+- Bei einem Alarm klingelt das Handy mit einem eigenen Ton. Auf Wunsch wird der Alarm auch über dem Sperrbildschirm angezeigt. Für die Eingangsverzögerung mit ihrem Countdown lässt sich das ebenfalls einschalten.
+- Du kannst den Ton am Handy ausschalten. Der Alarm zu Hause läuft trotzdem weiter, bis du die Anlage entschärfst.
 
 ### Töne und Verhalten
 
 ![Reiter Verhalten](settings_behavior.webp)
 
-- Warnung und Alarm haben je einen eigenen Ton, den du auswählen und testen kannst.
+- Für die Warnung und den Alarm kannst du jeweils einen eigenen Ton auswählen und testen.
 - „Auch im Lautlos-Modus“ spielt den Ton über die Wecker-Lautstärke. Im Modus „Nicht stören“ müssen dafür Wecker erlaubt sein.
-- „Über dem Sperrbildschirm anzeigen“ schaltet bei Eingangsverzögerung oder Alarm den Bildschirm ein, für beides getrennt einstellbar.
+- „Über dem Sperrbildschirm anzeigen“ schaltet bei einer Eingangsverzögerung oder einem Alarm den Bildschirm ein. Du kannst das für beide Fälle getrennt einstellen.
 
 ### Im Hintergrund überwachen
 
-Damit Warnung und Alarm auch bei geschlossener App ankommen, hält Alarmstrong die Verbindung zu Home Assistant offen. Android zeigt dafür eine stille, dauerhafte Benachrichtigung. Erlaube Benachrichtigungen und schalte die Akku-Optimierung für Alarmstrong aus, sonst kann eine Warnung zu spät kommen. Dein Handy muss Home Assistant dabei erreichen können, auch unterwegs.
+Damit Warnung und Alarm auch bei geschlossener App ankommen, hält Alarmstrong die Verbindung zu Home Assistant offen. Android zeigt dafür eine stille, dauerhafte Benachrichtigung. Damit keine Warnung zu spät kommt, solltest du Benachrichtigungen erlauben und die Akku-Optimierung für Alarmstrong ausschalten. Außerdem muss dein Handy Home Assistant auch unterwegs erreichen können.
 
-Verlasse dich nicht allein auf das Handy: Ohne Netz, mit leerem Akku oder ausgeschaltetem Gerät kommt keine Warnung an. Eine Sirene ersetzt die App nicht.
+Verlasse dich bitte nicht allein auf das Handy. Wenn es kein Netz hat, der Akku leer ist oder das Gerät ausgeschaltet ist, kommt keine Warnung an. Die App ist deshalb kein Ersatz für eine Sirene.
 
 ## Konfiguration teilen
 
 ![Reiter Teilen](settings_share.webp)
 
-- „Exportieren“ speichert Adresse, Token und Panels in einer Datei, verschlüsselt mit einem Passwort deiner Wahl.
+- „Exportieren“ speichert die Adresse, den Token und die Panels in einer Datei, die mit einem Passwort deiner Wahl verschlüsselt wird.
 - „Importieren“ liest die Datei auf einem anderen Gerät ein. Tippe danach auf „Speichern“.
-- Gib Datei und Passwort nur Personen, die deine Alarmanlage steuern dürfen. Alarm-Codes sind nie enthalten.
+- Gib die Datei und das Passwort nur an Personen weiter, die deine Alarmanlage steuern dürfen. Deine Alarm-Codes sind nicht in der Datei enthalten.
 
 ## Widget
 
-- Als Widget lässt sich ein Panel auch vom Startbildschirm aus schalten und, wenn dein Handy dort Widgets anbietet, vom Sperrbildschirm. Füge für jedes gewünschte Panel ein Widget hinzu. Dabei wählst du auch sein Design, Farbe und Deckkraft der Karte und die Schriftfarbe. Samsung-Handys bieten es auf dem Sperrbildschirm nicht an.
+- Mit einem Widget kannst du ein Panel direkt vom Startbildschirm aus schalten. Wenn dein Handy Widgets auf dem Sperrbildschirm unterstützt, geht das auch dort. Auf Samsung-Handys ist das nicht möglich. Für jedes Panel fügst du ein eigenes Widget hinzu und kannst dabei das Design, die Schriftfarbe sowie die Farbe und Deckkraft der Karte einstellen.
 - Zum Hinzufügen hältst du eine freie Stelle des Startbildschirms gedrückt, wählst „Widgets“ und dann Alarmstrong.
-- Ist kein Code nötig und das Handy gesperrt, musst du es beim Widget erst entsperren, bevor es entschärft oder den Modus wechselt. Scharf schalten geht sofort.
-- Verhindern offene Sensoren das Scharfschalten, meldet das Widget das. Tippe auf die Meldung, um sie zu sehen und auf Wunsch trotzdem scharf zu schalten.
-- Mit der Überwachung im Hintergrund ist das Widget immer aktuell. Ohne sie zeigt es, von wann der Zustand ist, und lässt sich mit einem Tipp aktualisieren.
+- Wenn kein Code nötig ist und das Handy gesperrt ist, musst du es erst entsperren, bevor du über das Widget entschärfen oder den Modus wechseln kannst. Scharf schalten kannst du auch bei gesperrtem Handy.
+- Wenn offene Sensoren das Scharfschalten verhindern, zeigt das Widget eine Meldung an. Tippst du darauf, siehst du die betroffenen Sensoren und kannst trotzdem scharf schalten.
+- Solange die Überwachung im Hintergrund eingeschaltet ist, bleibt das Widget immer aktuell. Andernfalls zeigt es an, von wann der Zustand ist, und du kannst es durch Antippen aktualisieren.
 
 <!-- Watch app: not on Google Play yet
 ## Uhr
 
 ![Alarmstrong auf der Uhr](watch.webp)
 
-- Alarmstrong gibt es auch für Uhren mit Wear OS. Auf der Uhr musst du nichts einrichten: Verbindung und Panels kommen vom Handy.
-- Du siehst den Zustand, schaltest scharf und entschärfst, bei Bedarf mit Code. Wische zur Seite, um das Panel zu wechseln.
-- Erreicht die Uhr Home Assistant nicht selbst, läuft alles über das Handy. Sie zeigt dann „Über das Handy“.
-- Eingangsverzögerung und Alarm vibrieren am Handgelenk. Diese Warnungen kommen vom Handy, dafür muss dort die Überwachung im Hintergrund eingeschaltet sein. Stummschalten an Uhr oder Handy beendet beides.
+- Alarmstrong gibt es auch für Uhren mit Wear OS. Auf der Uhr musst du nichts einrichten, weil sie die Verbindung und die Panels vom Handy übernimmt.
+- Du siehst auf der Uhr den Zustand der Anlage und kannst sie scharf schalten oder entschärfen. Falls nötig, gibst du dabei den Code ein. Um das Panel zu wechseln, wischst du zur Seite.
+- Wenn die Uhr Home Assistant nicht selbst erreicht, nutzt sie die Verbindung des Handys und zeigt „Über das Handy“ an.
+- Bei einer Eingangsverzögerung oder einem Alarm vibriert die Uhr. Weil diese Warnungen vom Handy kommen, muss dort die Überwachung im Hintergrund eingeschaltet sein. Wenn du eines der beiden Geräte stummschaltest, ist auch das andere still.
 -->
 
 ## Wenn etwas nicht klappt
 
-- Keine Verbindung: Prüfe Adresse und Token mit „Verbindung prüfen“. Klappt es nur zu Hause, ist die Adresse von außen nicht erreichbar.
+- Keine Verbindung: Prüfe Adresse und Token mit „Verbindung prüfen“. Wenn es nur zu Hause klappt, ist die Adresse von außen nicht erreichbar.
 - Kein Panel gefunden: Alarmo muss in Home Assistant installiert sein und mindestens einen eingerichteten Modus haben.
 - Warnungen kommen spät oder gar nicht: Prüfe im Reiter „Verhalten“ die Überwachung im Hintergrund, die Benachrichtigungen und die Akku-Optimierung. Manche Hersteller haben zusätzliche Energiesparfunktionen in den Android-Einstellungen.
 - „Alarmo erlaubt diese Aktion nicht“: Der Code passt nicht zu dieser Aktion, oder der Modus ist für das Panel nicht eingerichtet.
 
 ## Datenschutz
 
-Alarmstrong sammelt keine Daten und enthält keine Werbung. Der Token liegt verschlüsselt auf deinem Gerät, Alarm-Codes werden nie gespeichert. Die vollständige Erklärung öffnest du unten in den Einstellungen mit „Datenschutz“.
+Alarmstrong sammelt keine Daten und enthält keine Werbung. Dein Token wird verschlüsselt auf deinem Gerät gespeichert. Alarm-Codes speichert die App nicht. Die vollständige Erklärung findest du unten in den Einstellungen unter „Datenschutz“.

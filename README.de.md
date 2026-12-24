@@ -4,9 +4,9 @@
 
 [English](README.md) | **Deutsch**
 
-Android- und Wear-OS-App für die Alarmanlage [Alarmo](https://github.com/nielsfaber/alarmo) in [Home Assistant](https://www.home-assistant.io): Zustand sehen, scharf schalten, entschärfen und am Handy wie am Handgelenk gewarnt werden.
+Android- und Wear-OS-App für die Alarmanlage [Alarmo](https://github.com/nielsfaber/alarmo) in [Home Assistant](https://www.home-assistant.io). Du kannst die Anlage damit scharf schalten und entschärfen und wirst bei einem Alarm am Handy und auf der Uhr gewarnt.
 
-Alarmstrong (ausgesprochen "Al Armstrong") spricht direkt mit deinem eigenen Home Assistant. Kein Konto, kein Server dazwischen, keine Analyse-Tools, keine Werbung.
+Alarmstrong (ausgesprochen "Al Armstrong") verbindet sich direkt mit deinem eigenen Home Assistant. Du brauchst dafür kein Konto, und es ist kein weiterer Server beteiligt. Die App enthält weder Werbung noch Analyse-Tools.
 
 ## Inhaltsverzeichnis
 
@@ -27,15 +27,17 @@ Alarmstrong (ausgesprochen "Al Armstrong") spricht direkt mit deinem eigenen Hom
 
 ## Funktionen
 
-- Alle Alarmo-Panels in einer Übersicht: der Master und die einzelnen Bereiche, mit eigenen Namen, Icons und eigener Reihenfolge
-- Alle in Alarmo eingerichteten Modi mit einem Tipp; verlangt Alarmo einen Code, erscheint ein Tastenfeld
-- Offene Sensoren werden genannt, auf Wunsch wird trotzdem scharf geschaltet
+- Übersicht über alle Alarmo-Panels, für die du Namen, Icons und Reihenfolge selbst festlegen kannst
+- Alle in Alarmo eingerichteten Modi lassen sich mit einem Tipp schalten, bei Bedarf mit Code
+- Hinweis auf offene Sensoren mit der Möglichkeit, trotzdem scharf zu schalten
 - Sensoren und Ereignisse der letzten 7 Tage zu jedem Panel
-- Warnung bei Eingangsverzögerung und Klingeln bei Alarm, jeweils mit eigenem Ton, auch im Lautlos-Modus und über dem Sperrbildschirm
+- Eigene Töne für Eingangsverzögerung und Alarm, die auf Wunsch auch im Lautlos-Modus zu hören sind
+- Anzeige von Warnung und Alarm über dem Sperrbildschirm
 - Widget für den Startbildschirm und, wo das Gerät es anbietet, den Sperrbildschirm (nicht auf Samsung-Handys)
 - Uhr-App für Wear OS mit Vibration am Handgelenk
 - Verschlüsselte Konfigurationsdatei, um weitere Geräte einzurichten
-- Helles und dunkles Design, Hilfe mit Screenshots in der App
+- Helles und dunkles Design
+- Hilfe mit Screenshots in der App
 
 ## Screenshots
 
@@ -63,12 +65,12 @@ Die Uhr-App ist eine eigene APK (`alarmstrong-wear-…`) und wird mit `adb` inst
 
 ## Einrichtung
 
-1. Öffne in Home Assistant dein Profil und dort den Reiter **Sicherheit**. Erstelle unter **Langlebige Zugriffstoken** einen Token und kopiere ihn sofort; er wird nur einmal angezeigt.
+1. Öffne in Home Assistant dein Profil und dort den Reiter **Sicherheit**. Erstelle unter **Langlebige Zugriffstoken** einen Token und kopiere ihn sofort, denn er wird nur einmal angezeigt.
 2. Öffne in Alarmstrong die Einstellungen und trage die Adresse deines Home Assistant und den Token ein.
 3. Tippe auf **Verbindung prüfen** und wähle danach unter **Anzeige** deine Panels.
 4. Tippe auf **Speichern**.
 
-Willst du die App unterwegs nutzen, muss dein Home Assistant von außen erreichbar sein, zum Beispiel über ein VPN oder Home Assistant Cloud. Mit einer `http://`-Adresse ist die Verbindung nicht verschlüsselt; nutze sie nur im eigenen Netz.
+Wenn du die App unterwegs nutzen möchtest, muss dein Home Assistant von außen erreichbar sein, zum Beispiel über ein VPN oder Home Assistant Cloud. Mit einer `http://`-Adresse ist die Verbindung nicht verschlüsselt. Nutze sie deshalb nur im eigenen Netz.
 
 Ob für Scharfschalten, Entschärfen oder Moduswechsel ein Code nötig ist, legst du in Alarmo fest.
 
@@ -80,25 +82,25 @@ Alarmstrong hält die Verbindung zu Home Assistant im Hintergrund offen, damit W
 - Schalte die Akku-Optimierung für Alarmstrong aus (die App bietet das unter **Verhalten** an).
 - Achte darauf, dass das Handy Home Assistant erreicht.
 
-> **Wichtig:** Verlasse dich nicht allein auf das Handy. Ohne Netz, mit leerem Akku oder bei ausgeschaltetem Handy kommt keine Warnung an. Alarmstrong ersetzt weder eine Sirene noch eine zertifizierte Alarmanlage.
+> **Wichtig:** Verlasse dich bitte nicht allein auf das Handy. Wenn es kein Netz hat, der Akku leer ist oder das Gerät ausgeschaltet ist, kommt keine Warnung an. Alarmstrong ersetzt weder eine Sirene noch eine zertifizierte Alarmanlage.
 
 ## Uhr-App
 
-Auf der Uhr musst du nichts einrichten: Sie übernimmt Verbindung und Panels vom Handy. Sie steuert Home Assistant direkt und weicht auf das Handy aus, wenn sie es nicht erreicht. Warnungen bei Eingangsverzögerung und Alarm kommen vom Handy.
+Auf der Uhr musst du nichts einrichten, weil sie die Verbindung und die Panels vom Handy übernimmt. Normalerweise steuert sie Home Assistant direkt. Wenn sie es nicht erreicht, nutzt sie die Verbindung des Handys. Die Warnungen bei einer Eingangsverzögerung oder einem Alarm kommen immer vom Handy.
 
 ## Konfiguration teilen
 
-**Teilen** exportiert Adresse, Token und Panels in eine Datei, die mit einem Passwort deiner Wahl verschlüsselt ist. Importiere sie auf einem anderen Gerät, um es genauso einzurichten. Alarm-Codes sind nie enthalten.
+**Teilen** exportiert Adresse, Token und Panels in eine Datei, die mit einem Passwort deiner Wahl verschlüsselt ist. Importiere sie auf einem anderen Gerät, um es genauso einzurichten. Deine Alarm-Codes sind nicht in der Datei enthalten.
 
 ## Sprachen
 
-Arabisch, brasilianisches Portugiesisch, Dänisch, Deutsch, Englisch, Finnisch, Französisch, Griechisch, Isländisch, Italienisch, Japanisch, Koreanisch, Niederländisch, Norwegisch, Polnisch, Portugiesisch, Russisch, Schwedisch, Spanisch, Türkisch und Ukrainisch. Die App folgt der Sprache des Handys; ab Android 13 lässt sie sich auch in den Systemeinstellungen der App wählen.
+Arabisch, brasilianisches Portugiesisch, Dänisch, Deutsch, Englisch, Finnisch, Französisch, Griechisch, Isländisch, Italienisch, Japanisch, Koreanisch, Niederländisch, Norwegisch, Polnisch, Portugiesisch, Russisch, Schwedisch, Spanisch, Türkisch und Ukrainisch. Die App verwendet die Sprache des Handys. Ab Android 13 kannst du die Sprache auch in den Systemeinstellungen der App wählen.
 
 Korrekturen von Muttersprachlern sind als [Issue](https://github.com/robNice/AlarmStrong/issues) willkommen.
 
 ## Datenschutz
 
-Die App kommuniziert nur mit dem Home-Assistant-Server, den du einträgst, und gegebenenfalls mit deiner gekoppelten Uhr. Der Token wird verschlüsselt gespeichert, Alarm-Codes nie. Die vollständige [Datenschutzerklärung](docs/privacy/de.md) steht auch in der App.
+Die App kommuniziert nur mit dem Home-Assistant-Server, den du einträgst, und gegebenenfalls mit deiner gekoppelten Uhr. Dein Token wird verschlüsselt gespeichert. Alarm-Codes speichert die App nicht. Die vollständige [Datenschutzerklärung](docs/privacy/de.md) steht auch in der App.
 
 ## Selbst bauen
 
@@ -113,7 +115,7 @@ Zum Entwickeln ohne Alarmanlage ahmt `store/tools/mock_alarmo.py` einen Home Ass
 
 ## Testwerkzeug: Sensor-Web
 
-Sensor-Web ist eine kleine Webseite, mit der du Testsensoren in Home Assistant schaltest: mit einem Klick eine Tür öffnen, Bewegung melden oder einen Rauchmelder auslösen. Gedacht ist sie für Entwickler und Tester, die sehen wollen, wie Alarmo und Alarmstrong reagieren, ohne echte Sensoren auszulösen. Sie liest die Sensoren aus Alarmo aus und zeigt sie nach Panels getrennt. Für die Nutzung der App brauchst du sie nicht, und sie gehört auf ein Testsystem.
+Sensor-Web ist eine kleine Webseite, mit der du Testsensoren in Home Assistant schaltest. Sie ist für Entwickler und Tester gedacht, die sehen möchten, wie Alarmo und Alarmstrong zum Beispiel auf eine offene Tür oder einen Rauchmelder reagieren, ohne dafür echte Sensoren auslösen zu müssen. Die Seite holt sich die Sensoren aus Alarmo und zeigt sie nach Panels getrennt an. Für die Nutzung der App brauchst du dieses Tool nicht, und du solltest es nur mit einem Testsystem verwenden.
 
 <p align="center"><img src="tools/sensor-web/screenshot.webp" alt="Sensor-Web mit den Testsensoren von drei Panels" width="320"></p>
 

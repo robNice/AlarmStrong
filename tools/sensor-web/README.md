@@ -2,9 +2,9 @@
 
 **English** | [Deutsch](README.de.md)
 
-A small web page to switch test sensors in Home Assistant. Open a door or set off a smoke detector with one click and watch how the alarm system [Alarmo](https://github.com/nielsfaber/alarmo) and the Alarmstrong app react, without walking through the house.
+A small web page to switch test sensors in Home Assistant. You can use it, for example, to try out how the alarm system [Alarmo](https://github.com/nielsfaber/alarmo) and the Alarmstrong app react to an open door or a smoke detector without triggering the real sensors.
 
-It is meant for developers and testers with a **test system**. An alarm triggered here is a real one for Alarmo, including sirens and notifications.
+It is meant for developers and testers with a **test system**. If you trigger an alarm here, Alarmo also turns on connected sirens and sends its notifications.
 
 <p align="center"><img src="screenshot.webp" alt="Sensor-Web with the test sensors of three panels" width="320"></p>
 
@@ -23,10 +23,10 @@ It is meant for developers and testers with a **test system**. An alarm triggere
 
 ## What it does
 
-- Reads the panels and sensors from Alarmo by itself and shows them grouped by panel. New sensors and panels appear within half a minute.
-- A sensor that belongs to several panels, for example to an area and to the master, is listed under each of them. Switching it in one place switches it everywhere.
-- Shows the state of the panels. Arm and disarm them in the app.
-- Asks for a password. The Home Assistant token stays on the server. After 10 wrong passwords an address is blocked for 10 minutes.
+- The page reads the panels and sensors from Alarmo automatically and groups the sensors by panel. If you add something in Alarmo, it appears after half a minute at the latest.
+- Some sensors belong to several panels, for example to an area and to the master. They are listed under each of these panels and change everywhere when you switch them in one place.
+- You can also see the state of the panels, but you can only arm and disarm them in the app.
+- The page is protected by a password. Anyone who enters it incorrectly ten times is blocked for 10 minutes. The Home Assistant token is not sent to the browser.
 
 ## Requirements
 
@@ -36,7 +36,7 @@ It is meant for developers and testers with a **test system**. An alarm triggere
 
 ### Test sensors
 
-Home Assistant cannot switch a real door contact. A sensor can be switched here if there is an `input_boolean` with the same name behind it: `binary_sensor.test_front_door` belongs to `input_boolean.test_front_door`. For example in the `configuration.yaml` of Home Assistant:
+Home Assistant cannot switch a real door contact. That is why you need test sensors, each with an `input_boolean` of the same name behind it. For `binary_sensor.test_front_door`, this is `input_boolean.test_front_door`. In the `configuration.yaml` of Home Assistant, this looks like this, for example:
 
 ```yaml
 input_boolean:
@@ -87,13 +87,13 @@ cp config.env.example config.env
 | `HA_TOKEN` | Long-lived access token. In Home Assistant, open your profile, then the **Security** tab |
 | `PASSWORD` | Password of the web page, choose one |
 | `PORT` | Port of the web page, `8090` by default |
-| `HOST` | Optional: address to listen on. By default all; `127.0.0.1` allows only this computer |
+| `HOST` | Optional: address to listen on. By default, these are all addresses. With `127.0.0.1`, the page can only be reached on this computer |
 
 Put values with special characters such as `$` or `#` in single quotes. `config.env` contains secrets and is ignored by Git. Restart the server after every change.
 
 ## Starting and stopping
 
-Run the commands in the folder of the tool (`sensor-web`). Then open `http://<server>:8090/`; to reach the page from other devices, the port may have to be opened in the firewall.
+Run the commands in the folder of the tool (`sensor-web`). You can then reach the page at `http://<server>:8090/`. To open it from other devices, you may have to allow the port in the firewall.
 
 ### Directly with Python
 
@@ -110,7 +110,7 @@ Run the commands in the folder of the tool (`sensor-web`). Then open `http://<se
 | Stop | `docker compose down` |
 | Log | `docker compose logs -f` |
 
-The container starts again by itself after a reboot until you stop it. With Docker, the port is not set in `config.env` but in `docker-compose.yml`: the first number under `ports`. `localhost` in `HA_URL` would be the container itself, so use the address in your network.
+The container starts again by itself after a reboot until you stop it. With Docker, you set the port in `docker-compose.yml` instead of `config.env`. Change the first number under `ports` there. Do not use `localhost` for `HA_URL`, because that would be the container itself. Enter the address of Home Assistant in your network instead.
 
 ### As a service on Linux (systemd)
 
@@ -135,4 +135,4 @@ The service uses the configuration in `/opt/sensor-web/config.env`.
 
 ## Security
 
-The page runs without HTTPS, so the password is sent unencrypted. Use it only in your own network and choose a password that you use nowhere else.
+The page does not use HTTPS, so the password is sent unencrypted. Use it only in your own network and choose a password that you do not use anywhere else.

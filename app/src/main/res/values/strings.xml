@@ -169,12 +169,12 @@
     <string name="alarm_notification_text">Open Alarmstrong to disarm or to stop the sound on this phone.</string>
     <string name="alarm_mute">Stop the alarm sound on this phone</string>
     <string name="behavior_alarm_title">Alarm</string>
-    <string name="behavior_alarm_text">When the alarm goes off, the phone rings too, with its own sound. The sound can be stopped on the phone; the alarm at home goes on until it is disarmed.</string>
+    <string name="behavior_alarm_text">When the alarm goes off, the phone rings with a separate sound. You can stop the sound on the phone. The alarm at home still continues until you disarm the system.</string>
     <string name="behavior_alarm_enabled">Ring when the alarm goes off</string>
     <string name="entry_warning_notification_title">%1$s: entry delay running</string>
     <string name="entry_warning_notification_text">Disarm now, before the alarm goes off.</string>
     <string name="behavior_entry_title">Warning during the entry delay</string>
-    <string name="behavior_entry_text">If someone enters without disarming first, Alarmo\'s entry delay starts. Alarmstrong then warns with a sound, vibration and a notification with a countdown, so the alarm can be disarmed in time. The sound can be stopped on the phone without disarming.</string>
+    <string name="behavior_entry_text">If someone enters the house while the system is armed, Alarmo starts the entry delay. Alarmstrong then plays a warning sound, vibrates and shows a notification with a countdown, so that you can disarm the system in time. You can stop the sound on the phone without disarming.</string>
     <string name="behavior_entry_enabled">Warn during the entry delay</string>
     <string name="behavior_sound">Sound</string>
     <string name="behavior_sound_default">Default alarm sound</string>
@@ -186,7 +186,7 @@
     <string name="behavior_notifications_allow">Allow notifications</string>
     <string name="behavior_background_title">In the background</string>
     <string name="behavior_background">Watch in the background</string>
-    <string name="behavior_background_hint">Keeps the connection to Home Assistant open while Alarmstrong is closed, so that warning and alarm come at once. Android then shows a quiet notification with the state of the panels.</string>
+    <string name="behavior_background_hint">Keeps the connection to Home Assistant open while Alarmstrong is closed, so that you receive warnings and alarms immediately. Android then shows a quiet notification with the state of the panels.</string>
     <string name="behavior_background_off">Warning and alarm only come while Alarmstrong is open.</string>
     <string name="behavior_battery_hint">Battery optimization may hold back the connection while the phone is idle, so a warning could come late.</string>
     <string name="behavior_battery_allow">Turn off battery optimization</string>
@@ -215,7 +215,7 @@
 
     <!-- Master still triggered after disarming an area -->
     <string name="master_active_title">Master alarm still running</string>
-    <string name="master_active_message">%1$s is disarmed, but the Alarmo master “%2$s” is still at “%3$s”. Alarmo keeps it that way as long as another area is armed. Disarming the master disarms all areas.</string>
+    <string name="master_active_message">%1$s is disarmed, but the Alarmo master “%2$s” is still at “%3$s”. Alarmo keeps it that way as long as another area is armed. If you disarm the master, all areas are disarmed with it.</string>
     <string name="master_active_disarm">Disarm %1$s</string>
     <string name="master_active_later">Not now</string>
     <string name="detail_target_mode">Mode: %1$s</string>
@@ -228,7 +228,7 @@
     <string name="panels_icon_label">Icon</string>
     <string name="panels_icon_none">No icon</string>
     <string name="behavior_master">Disarm the master automatically</string>
-    <string name="behavior_master_hint">If Alarmo\'s master stays triggered after you disarm an area, Alarmstrong disarms it without asking. This also disarms all other areas. If a code is needed that is not known, it still asks.</string>
+    <string name="behavior_master_hint">If Alarmo\'s master stays triggered after you disarm an area, Alarmstrong disarms it without asking. This also disarms all other areas. If a code is needed for this, the app still asks for it.</string>
     <string name="privacy_policy">Privacy policy</string>
     <string name="panel_icon_house">House</string>
     <string name="panel_icon_apartment">Apartment</string>
@@ -269,7 +269,7 @@
     <!-- Watch -->
     <string name="behavior_watch_title">Watch</string>
     <string name="behavior_watch">Vibrate on the watch</string>
-    <string name="behavior_watch_hint">Passes on the entry delay and the alarm, as turned on above. Muting on the watch or on the phone stops both.</string>
+    <string name="behavior_watch_hint">The watch also reports the entry delay and the alarm if they are turned on above. If you mute one of the two devices, the other one goes silent too.</string>
 
     <!-- Explanations behind the "i" buttons -->
     <string name="help_show">Help: %1$s</string>
@@ -277,7 +277,7 @@
     <string name="help_token_field">Token</string>
     <string name="help_url_text">Enter the full address of your Home Assistant, including http:// or https:// and the port, if needed. Example: https://homeassistant.local:8123\n\nIt is the address you also open in the web browser. If you want to use Alarmstrong away from home, it has to be reachable from outside, for example through a VPN or Home Assistant Cloud.</string>
     <string name="help_token_text">1. Open your profile in Home Assistant.\n2. Open the Security tab.\n3. Scroll down to Long-lived access tokens.\n4. Create a new token.\n5. Copy the token right away and paste it here.\n\nHome Assistant shows the token only once. Alarmstrong needs it to read the state of your alarm system and to control it. It is stored encrypted on this device.</string>
-    <string name="help_test_text">Checks the address and the token and looks for Alarmo panels. You then choose the panels under Display.\n\nNothing is saved by the test: tap Save when everything is right.</string>
+    <string name="help_test_text">Checks the address and the token and looks for Alarmo panels. You then choose the panels under Display.\n\nThe test does not save anything. Tap Save when everything is right.</string>
 
     <!-- Widget -->
     <string name="widget_label">Alarm panel</string>

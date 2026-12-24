@@ -1,0 +1,6 @@
+<en-US>
+• The help and the explanations in the settings are now easier to read
+</en-US>
+<de-DE>
+• Die Hilfe und die Erklärungen in den Einstellungen sind jetzt verständlicher formuliert
+</de-DE>
