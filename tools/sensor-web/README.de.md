@@ -62,8 +62,8 @@ Für dieses Tool brauchst du nicht das ganze Repository.
 Mit Git (2.25 oder neuer). Neben diesem Ordner werden nur die Dateien im Hauptordner des Repositorys ausgecheckt. Aktualisieren mit `git pull`:
 
 ```
-git clone --depth 1 --filter=blob:none --sparse https://github.com/robNice/AlarmStrong.git
-cd AlarmStrong
+git clone --depth 1 --filter=blob:none --sparse https://github.com/robNice/AlarmStrong.git alarmstrong-sensor-web
+cd alarmstrong-sensor-web
 git sparse-checkout set tools/sensor-web
 cd tools/sensor-web
 ```

@@ -62,8 +62,8 @@ You do not need the whole repository for this tool.
 With Git (2.25 or later). Besides this folder, only the files in the top folder of the repository are checked out. Update with `git pull`:
 
 ```
-git clone --depth 1 --filter=blob:none --sparse https://github.com/robNice/AlarmStrong.git
-cd AlarmStrong
+git clone --depth 1 --filter=blob:none --sparse https://github.com/robNice/AlarmStrong.git alarmstrong-sensor-web
+cd alarmstrong-sensor-web
 git sparse-checkout set tools/sensor-web
 cd tools/sensor-web
 ```

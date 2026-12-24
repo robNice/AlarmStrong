@@ -42,13 +42,11 @@ You do not need the whole repository for this tool.
 With Git (2.25 or later). Besides this folder, only the files in the top folder of the repository are checked out. Update with `git pull`:
 
 ```
-git clone --depth 1 --filter=blob:none --sparse https://github.com/robNice/AlarmStrong.git
-cd AlarmStrong
+git clone --depth 1 --filter=blob:none --sparse https://github.com/robNice/AlarmStrong.git alarmstrong-mockup-server
+cd alarmstrong-mockup-server
 git sparse-checkout set tools/mockup-server
 cd tools/mockup-server
 ```
-
-If you have already downloaded Sensor-Web this way, run `git sparse-checkout add tools/mockup-server` in the `AlarmStrong` folder instead.
 
 Without Git, on Linux. This creates the folder `mockup-server` in the current directory. To update, run the command there again; your `config.env` is kept:
 
