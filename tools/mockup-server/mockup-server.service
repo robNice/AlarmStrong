@@ -1,0 +1,14 @@
+[Unit]
+Description=Alarmstrong mockup server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/mockup-server
+EnvironmentFile=/opt/mockup-server/config.env
+ExecStart=/usr/bin/python3 /opt/mockup-server/app.py
+DynamicUser=yes
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

@@ -22,6 +22,7 @@ Alarmstrong (pronounced "Al Armstrong") connects directly to your own Home Assis
 - [Privacy](#privacy)
 - [Building from source](#building-from-source)
 - [Test tool: Sensor-Web](#test-tool-sensor-web)
+- [Test tool: Mockup-Server](#test-tool-mockup-server)
 - [Support](#support)
 - [License](#license)
 
@@ -120,6 +121,12 @@ Sensor-Web is a small web page to switch test sensors in Home Assistant. It is m
 <p align="center"><img src="tools/sensor-web/screenshot.webp" alt="Sensor-Web with the test sensors of three panels" width="320"></p>
 
 Setup, configuration, starting and stopping: [tools/sensor-web/README.md](tools/sensor-web/README.md).
+
+## Test tool: Mockup-Server
+
+Mockup-Server imitates a Home Assistant with Alarmo, so that you can try out the app without having an alarm system. It is meant for developers and for groups of testers, because every tester gets an alarm system of their own. The sensors are switched on a web page that the server brings along, or with Sensor-Web. You do not need this tool to use the app.
+
+Setup, configuration, starting and stopping: [tools/mockup-server/README.md](tools/mockup-server/README.md).
 
 ## Support
 

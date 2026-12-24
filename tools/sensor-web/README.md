@@ -34,6 +34,8 @@ It is meant for developers and testers with a **test system**. If you trigger an
 - Home Assistant with Alarmo
 - Test sensors, see below
 
+Without a Home Assistant of your own, you can connect Sensor-Web to the [Mockup-Server](../mockup-server/README.md#with-sensor-web), which already has test sensors.
+
 ### Test sensors
 
 Home Assistant cannot switch a real door contact. That is why you need test sensors, each with an `input_boolean` of the same name behind it. For `binary_sensor.test_front_door`, this is `input_boolean.test_front_door`. In the `configuration.yaml` of Home Assistant, this looks like this, for example:

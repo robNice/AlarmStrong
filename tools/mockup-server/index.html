@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Alarmstrong mockup server</title>
+<style>
+:root { color-scheme: light dark; --bg: #f2f5f5; --card: #fff; --text: #14201f; --dim: #5b6b69; --line: #d9e1e0; --accent: #0b7a70; --open: #b3261e; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0f1716; --card: #1a2524; --text: #e6eeed; --dim: #9db0ad; --line: #2c3a38; --accent: #35b5a7; --open: #ff8a80; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.45 system-ui, sans-serif; }
+main { max-width: 560px; margin: 0 auto; padding: 24px 16px 48px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+h1 { font-size: 1.35rem; margin: 0; }
+h2 { display: flex; justify-content: space-between; gap: 12px; font-size: 1.05rem; margin: 28px 0 8px; }
+h2 span { font-weight: 400; color: var(--dim); }
+h2 .triggered { color: var(--open); font-weight: 600; }
+p { margin: 8px 0; color: var(--dim); }
+b { color: var(--text); overflow-wrap: anywhere; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.info { padding: 8px 16px; margin: 16px 0; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; min-height: 60px; }
+.row + .row { border-top: 1px solid var(--line); }
+.state { display: block; font-size: .875rem; color: var(--dim); }
+.on .state { color: var(--open); font-weight: 600; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.plain { background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+#reset { margin-top: 28px; }
+.switch { flex: none; width: 52px; height: 30px; padding: 3px; border: 0; border-radius: 15px; background: #87938f; }
+.switch::before { content: ""; display: block; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.switch[aria-checked=true] { background: var(--open); }
+.switch[aria-checked=true]::before { transform: translateX(22px); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+form { padding: 16px; margin-top: 20px; }
+form input { display: block; width: 100%; margin: 6px 0 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+form button { width: 100%; padding: 11px; border: 0; border-radius: 8px; background: #0b7a70; color: #fff; font-weight: 600; }
+#error { color: var(--open); min-height: 1.45em; }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Alarmstrong mockup server</h1><button class="plain" id="logout" hidden>Sign out</button></header>
+  <p id="error" role="alert"></p>
+  <form class="card" id="login" hidden>
+    <label for="token">The token that you also use in the app</label>
+    <input id="token" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" required>
+    <button>Sign in</button>
+  </form>
+  <div id="content" hidden>
+    <p>This is your own simulated alarm system. Arm it in the Alarmstrong app, switch a sensor here and watch how the app reacts.</p>
+    <div class="card info">
+      <p>Address for the app: <b id="address"></b></p>
+      <p>Alarm code: <b id="code"></b></p>
+    </div>
+    <div id="panels"></div>
+    <button class="plain" id="reset">Reset my alarm system</button>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const WORDS = { door: ["Open", "Closed"], window: ["Open", "Closed"], garage_door: ["Open", "Closed"], motion: ["Motion detected", "No motion"], smoke: ["Smoke detected", "No smoke"] };
+let token = sessionStorage.getItem("token") || "", timer, busy = false, run = 0;
+
+async function api(path, body) {
+  const headers = { Authorization: "Bearer " + encodeURI(token) };
+  const response = await fetch("page/" + path, body ? { method: "POST", headers, body: JSON.stringify(body) } : { headers });
+  const data = await response.json();
+  if (!response.ok) throw Object.assign(new Error(data.error), { status: response.status });
+  return data;
+}
+function show(signedIn) {
+  $("login").hidden = signedIn; $("content").hidden = !signedIn; $("logout").hidden = !signedIn;
+  clearInterval(timer);
+  if (signedIn) timer = setInterval(() => { if (!busy && !document.hidden) act("state"); }, 1500);
+}
+function element(tag, className, text) {
+  const node = document.createElement(tag); node.className = className; node.textContent = text; return node;
+}
+function sensorRow(id, sensor) {
+  const row = element("div", "row" + (sensor.on ? " on" : ""), ""), text = element("div", "", sensor.name);
+  const state = (WORDS[sensor.type] || ["On", "Off"])[sensor.on ? 0 : 1];
+  text.append(element("span", "state", state + (sensor.always ? " · always active, triggers at once" : "")));
+  const button = element("button", "switch", "");
+  button.dataset.id = id;
+  button.setAttribute("role", "switch"); button.setAttribute("aria-checked", sensor.on); button.setAttribute("aria-label", sensor.name);
+  button.onclick = () => { button.setAttribute("aria-checked", !sensor.on); act("switch", { id, on: !sensor.on }); };
+  row.append(text, button);
+  return row;
+}
+function render(data) {
+  const focus = document.activeElement?.dataset?.id;
+  $("address").textContent = location.origin; $("code").textContent = data.code;
+  $("panels").replaceChildren(...data.panels.map(panel => {
+    const section = element("section", "", ""), title = element("h2", "", panel.name);
+    title.append(element("span", panel.state === "triggered" ? "triggered" : "", panel.state.replace(/_/g, " ")));
+    section.append(title);
+    if (panel.sensors.length) {
+      const card = element("div", "card", "");
+      card.append(...panel.sensors.map(id => sensorRow(id, data.sensors[id])));
+      section.append(card);
+    }
+    return section;
+  }));
+  if (focus) document.querySelector(`[data-id="${CSS.escape(focus)}"]`)?.focus();
+}
+async function act(path, body) {
+  const mine = ++run;
+  busy = true;
+  try {
+    const data = await api(path, body);
+    if (mine === run) { render(data); if ($("content").hidden) show(true); $("error").textContent = ""; }
+    return true;
+  } catch (error) {
+    if (mine === run) {
+      if (error.status === 401) show(false);
+      $("error").textContent = error.status ? error.message : "The server does not answer";
+    }
+    return false;
+  } finally { if (mine === run) busy = false; }
+}
+$("login").onsubmit = async event => {
+  event.preventDefault();
+  token = $("token").value.trim();
+  if (await act("state")) sessionStorage.setItem("token", token);
+};
+$("logout").onclick = () => { run++; busy = false; token = $("token").value = ""; sessionStorage.removeItem("token"); $("error").textContent = ""; show(false); };
+$("reset").onclick = () => act("reset", {});
+show(false);
+if (token) act("state");
+</script>
+</body>
+</html>

@@ -34,6 +34,8 @@ Gedacht ist das Tool für Entwickler und Tester mit einem **Testsystem**. Wenn d
 - Home Assistant mit Alarmo
 - Testsensoren, siehe unten
 
+Ohne eigenen Home Assistant kannst du Sensor-Web mit dem [Mockup-Server](../mockup-server/README.de.md#mit-sensor-web) verbinden, der schon Testsensoren mitbringt.
+
 ### Testsensoren
 
 Einen echten Türkontakt kann Home Assistant nicht schalten. Deshalb brauchst du Testsensoren, hinter denen jeweils ein `input_boolean` mit dem gleichen Namen steht. Zu `binary_sensor.test_front_door` gehört also `input_boolean.test_front_door`. In der `configuration.yaml` von Home Assistant sieht das zum Beispiel so aus:

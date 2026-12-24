@@ -45,6 +45,9 @@ play-service-account*.json
 # ---- Sensor-Web: Zugangsdaten (Vorlage: config.env.example) ----
 /tools/sensor-web/config.env
 
+# ---- Mockup-Server: Zugangsdaten (Vorlage: config.env.example) ----
+/tools/mockup-server/config.env
+
 # ---- Claude / Agenten ----
 .claude/
 /CLAUDE.md

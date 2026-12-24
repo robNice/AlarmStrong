@@ -1,0 +1,18 @@
+services:
+  mockup-server:
+    build: .
+    container_name: mockup-server
+    restart: unless-stopped
+    env_file: config.env
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8124
+    ports:
+      - "8124:8124"  # another port: change the first number
+    # The server is meant to be reachable from the internet, so it gets as little as possible
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 50
