@@ -166,12 +166,12 @@
     <string name="alarm_notification_text">Alarmstrongを開いて、警戒を解除するか、このスマートフォンの音を止めてください。</string>
     <string name="alarm_mute">このスマートフォンのアラーム音を止める</string>
     <string name="behavior_alarm_title">アラーム</string>
-    <string name="behavior_alarm_text">アラームが作動すると、スマートフォンも専用の音で鳴ります。音はスマートフォンで止められますが、自宅のアラームは解除するまで続きます。</string>
+    <string name="behavior_alarm_text">アラームが作動すると、スマートフォンが警告とは別の音で鳴ります。音はスマートフォンで止められます。ただし、自宅のアラームはシステムを解除するまで続きます。</string>
     <string name="behavior_alarm_enabled">アラーム作動時に鳴らす</string>
     <string name="entry_warning_notification_title">%1$s: 入室猶予時間中</string>
     <string name="entry_warning_notification_text">アラームが作動する前に解除してください。</string>
     <string name="behavior_entry_title">入室猶予時間中の警告</string>
-    <string name="behavior_entry_text">警戒を解除せずに誰かが入室すると、Alarmoの入室猶予時間が始まります。Alarmstrongは音、バイブレーション、カウントダウン付きの通知で警告し、時間内に解除できるようにします。警戒を解除しなくても、音はスマートフォンで止められます。</string>
+    <string name="behavior_entry_text">警戒中に誰かが家に入ると、Alarmoの入室猶予時間が始まります。Alarmstrongは警告音とバイブレーションで知らせ、カウントダウン付きの通知を表示するので、時間内に警戒を解除できます。警戒を解除しなくても、音はスマートフォンで止められます。</string>
     <string name="behavior_entry_enabled">入室猶予時間中に警告する</string>
     <string name="behavior_sound">音</string>
     <string name="behavior_sound_default">デフォルトのアラーム音</string>
@@ -183,7 +183,7 @@
     <string name="behavior_notifications_allow">通知を許可</string>
     <string name="behavior_background_title">バックグラウンド</string>
     <string name="behavior_background">バックグラウンドで監視</string>
-    <string name="behavior_background_hint">Alarmstrongを閉じている間もHome Assistantとの接続を維持し、警告とアラームをすぐに受け取れるようにします。その間、Androidにはパネルの状態を示すサイレント通知が表示されます。</string>
+    <string name="behavior_background_hint">Alarmstrongを閉じている間もHome Assistantとの接続を維持するので、警告とアラームをすぐに受け取れます。その間、Androidにはパネルの状態を示すサイレント通知が表示されます。</string>
     <string name="behavior_background_off">警告とアラームは、Alarmstrongを開いている間だけ届きます。</string>
     <string name="behavior_battery_hint">スマートフォンを使っていない間、電池の最適化によって接続が制限され、警告が遅れることがあります。</string>
     <string name="behavior_battery_allow">電池の最適化をオフにする</string>
@@ -212,7 +212,7 @@
 
     <!-- Master still triggered after disarming an area -->
     <string name="master_active_title">マスターのアラームが継続中</string>
-    <string name="master_active_message">「%1$s」は解除されましたが、Alarmoのマスター「%2$s」はまだ「%3$s」の状態です。ほかのエリアが警戒中の間、Alarmoはこの状態を維持します。マスターを解除すると、すべてのエリアが解除されます。</string>
+    <string name="master_active_message">「%1$s」は解除されましたが、Alarmoのマスター「%2$s」はまだ「%3$s」の状態です。ほかのエリアが警戒中の間、Alarmoはこの状態を維持します。マスターを解除すると、すべてのエリアも一緒に解除されます。</string>
     <string name="master_active_disarm">%1$sを解除</string>
     <string name="master_active_later">後で</string>
     <string name="detail_target_mode">モード: %1$s</string>
@@ -225,7 +225,7 @@
     <string name="panels_icon_label">アイコン</string>
     <string name="panels_icon_none">アイコンなし</string>
     <string name="behavior_master">マスターを自動的に解除</string>
-    <string name="behavior_master_hint">エリアを解除した後もAlarmoのマスターが作動したままの場合、Alarmstrongが確認なしで解除します。ほかのすべてのエリアも解除されます。必要なコードが不明な場合は、これまでどおり確認します。</string>
+    <string name="behavior_master_hint">エリアを解除した後もAlarmoのマスターが作動したままの場合、Alarmstrongが確認なしで解除します。このとき、ほかのすべてのエリアも解除されます。解除にコードが必要な場合は、これまでどおり入力を求めます。</string>
     <string name="privacy_policy">プライバシーポリシー</string>
     <string name="panel_icon_house">家</string>
     <string name="panel_icon_apartment">マンション</string>
@@ -266,7 +266,7 @@
     <!-- Watch -->
     <string name="behavior_watch_title">スマートウォッチ</string>
     <string name="behavior_watch">スマートウォッチを振動させる</string>
-    <string name="behavior_watch_hint">上でオンにした入室猶予時間とアラームの警告を転送します。スマートウォッチまたはスマートフォンでミュートすると、両方とも止まります。</string>
+    <string name="behavior_watch_hint">上でオンにしている場合は、入室猶予時間とアラームをスマートウォッチでもお知らせします。どちらか一方のデバイスでミュートすると、もう一方の音や振動も止まります。</string>
 
     <!-- Explanations behind the "i" buttons -->
     <string name="help_show">ヘルプ: %1$s</string>

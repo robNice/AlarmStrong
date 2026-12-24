@@ -166,12 +166,12 @@
     <string name="alarm_notification_text">Open Alarmstrong om het alarm uit te schakelen of het geluid op deze telefoon uit te zetten.</string>
     <string name="alarm_mute">Alarmgeluid op deze telefoon uitzetten</string>
     <string name="behavior_alarm_title">Alarm</string>
-    <string name="behavior_alarm_text">Als het alarm afgaat, gaat ook de telefoon over, met een eigen geluid. Het geluid kun je op de telefoon uitzetten; het alarm thuis gaat door totdat het wordt uitgeschakeld.</string>
+    <string name="behavior_alarm_text">Als het alarm afgaat, gaat de telefoon over met een apart geluid. Je kunt het geluid op de telefoon uitzetten. Het alarm thuis gaat gewoon door totdat je het systeem uitschakelt.</string>
     <string name="behavior_alarm_enabled">Geluid geven als het alarm afgaat</string>
     <string name="entry_warning_notification_title">%1$s: inloopvertraging loopt</string>
     <string name="entry_warning_notification_text">Schakel het alarm nu uit, voordat het afgaat.</string>
     <string name="behavior_entry_title">Waarschuwing bij inloopvertraging</string>
-    <string name="behavior_entry_text">Komt iemand binnen zonder eerst uit te schakelen, dan start in Alarmo de inloopvertraging. Alarmstrong waarschuwt dan met geluid, trillen en een melding met aftelling, zodat het alarm op tijd kan worden uitgeschakeld. Het geluid kun je op de telefoon uitzetten zonder het alarm uit te schakelen.</string>
+    <string name="behavior_entry_text">Als iemand het huis binnenkomt terwijl het systeem is ingeschakeld, start Alarmo de inloopvertraging. Alarmstrong laat dan een waarschuwingsgeluid horen, trilt en toont een melding met aftelling, zodat je het systeem op tijd kunt uitschakelen. Het geluid kun je op de telefoon uitzetten zonder het systeem uit te schakelen.</string>
     <string name="behavior_entry_enabled">Waarschuwen bij inloopvertraging</string>
     <string name="behavior_sound">Geluid</string>
     <string name="behavior_sound_default">Standaard wekkergeluid</string>
@@ -183,7 +183,7 @@
     <string name="behavior_notifications_allow">Meldingen toestaan</string>
     <string name="behavior_background_title">Op de achtergrond</string>
     <string name="behavior_background">Op de achtergrond bewaken</string>
-    <string name="behavior_background_hint">Houdt de verbinding met Home Assistant open terwijl Alarmstrong gesloten is, zodat waarschuwing en alarm meteen binnenkomen. Android toont dan een stille melding met de status van de panelen.</string>
+    <string name="behavior_background_hint">Houdt de verbinding met Home Assistant open terwijl Alarmstrong gesloten is, zodat je waarschuwingen en alarmen meteen ontvangt. Android toont dan een stille melding met de status van de panelen.</string>
     <string name="behavior_background_off">Waarschuwing en alarm komen alleen binnen zolang Alarmstrong geopend is.</string>
     <string name="behavior_battery_hint">Batterijoptimalisatie kan de verbinding tegenhouden terwijl de telefoon in rust is. Een waarschuwing komt dan misschien te laat.</string>
     <string name="behavior_battery_allow">Batterijoptimalisatie uitzetten</string>
@@ -212,7 +212,7 @@
 
     <!-- Master still triggered after disarming an area -->
     <string name="master_active_title">Masteralarm loopt nog</string>
-    <string name="master_active_message">%1$s is uitgeschakeld, maar de Alarmo-master “%2$s” staat nog op “%3$s”. Alarmo houdt dat zo zolang een ander gebied is ingeschakeld. Als je de master uitschakelt, worden alle gebieden uitgeschakeld.</string>
+    <string name="master_active_message">%1$s is uitgeschakeld, maar de Alarmo-master “%2$s” staat nog op “%3$s”. Alarmo houdt dat zo zolang een ander gebied is ingeschakeld. Als je de master uitschakelt, worden alle gebieden mee uitgeschakeld.</string>
     <string name="master_active_disarm">%1$s uitschakelen</string>
     <string name="master_active_later">Niet nu</string>
     <string name="detail_target_mode">Modus: %1$s</string>
@@ -225,7 +225,7 @@
     <string name="panels_icon_label">Pictogram</string>
     <string name="panels_icon_none">Geen pictogram</string>
     <string name="behavior_master">Master automatisch uitschakelen</string>
-    <string name="behavior_master_hint">Blijft het alarm van de Alarmo-master actief nadat je een gebied hebt uitgeschakeld, dan schakelt Alarmstrong de master zonder te vragen mee uit. Daarmee worden ook alle andere gebieden uitgeschakeld. Is er een code nodig die niet bekend is, dan vraagt de app er toch om.</string>
+    <string name="behavior_master_hint">Blijft het alarm van de Alarmo-master actief nadat je een gebied hebt uitgeschakeld, dan schakelt Alarmstrong de master zonder te vragen mee uit. Daarmee worden ook alle andere gebieden uitgeschakeld. Als daarvoor een code nodig is, vraagt de app er nog steeds om.</string>
     <string name="privacy_policy">Privacybeleid</string>
     <string name="panel_icon_house">Huis</string>
     <string name="panel_icon_apartment">Appartement</string>
@@ -266,7 +266,7 @@
     <!-- Watch -->
     <string name="behavior_watch_title">Horloge</string>
     <string name="behavior_watch">Trillen op het horloge</string>
-    <string name="behavior_watch_hint">Geeft de inloopvertraging en het alarm door, voor zover hierboven aangezet. Dempen op het horloge of op de telefoon stopt beide.</string>
+    <string name="behavior_watch_hint">Het horloge meldt de inloopvertraging en het alarm ook, als ze hierboven zijn aangezet. Als je een van de twee apparaten dempt, wordt het andere ook stil.</string>
 
     <!-- Explanations behind the "i" buttons -->
     <string name="help_show">Hulp: %1$s</string>
@@ -274,7 +274,7 @@
     <string name="help_token_field">Token</string>
     <string name="help_url_text">Vul het volledige adres van je Home Assistant in, met http:// of https:// en zo nodig de poort. Voorbeeld: https://homeassistant.local:8123\n\nHet is hetzelfde adres dat je ook in de webbrowser opent. Wil je Alarmstrong onderweg gebruiken, dan moet het van buitenaf bereikbaar zijn, bijvoorbeeld via een VPN of Home Assistant Cloud.</string>
     <string name="help_token_text">1. Open je profiel in Home Assistant.\n2. Open het tabblad “Beveiliging”.\n3. Scrol omlaag naar “Toegangstokens met lange levensduur”.\n4. Maak een nieuw token aan.\n5. Kopieer het token meteen en plak het hier.\n\nHome Assistant toont het token maar één keer. Alarmstrong heeft het nodig om de status van je alarmsysteem te lezen en het te bedienen. Het wordt versleuteld op dit apparaat opgeslagen.</string>
-    <string name="help_test_text">Controleert het adres en het token en zoekt naar Alarmo-panelen. Daarna kies je de panelen onder “Weergave”.\n\nDe test slaat niets op: tik op “Opslaan” als alles klopt.</string>
+    <string name="help_test_text">Controleert het adres en het token en zoekt naar Alarmo-panelen. Daarna kies je de panelen onder “Weergave”.\n\nDe test slaat niets op. Tik op “Opslaan” als alles klopt.</string>
 
     <!-- Widget -->
     <string name="widget_label">Alarmpaneel</string>

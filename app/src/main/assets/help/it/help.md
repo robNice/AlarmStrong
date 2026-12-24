@@ -1,6 +1,6 @@
 # Aiuto
 
-Alarmstrong (si pronuncia “Al Armstrong”) controlla il tuo sistema di allarme Alarmo in Home Assistant: vedi lo stato, lo inserisci, lo disinserisci e ricevi un avviso in caso di ritardo d'ingresso o di allarme. L'app comunica direttamente con il tuo Home Assistant, senza altri server in mezzo.
+Alarmstrong (si pronuncia “Al Armstrong”) controlla il tuo sistema di allarme Alarmo in Home Assistant. L'app ti mostra lo stato del sistema e ti permette di inserirlo o disinserirlo. Il telefono ti avvisa quando parte un ritardo d'ingresso o scatta un allarme. Per farlo, l'app si collega direttamente al tuo Home Assistant e non utilizza altri server.
 
 [toc] Indice
 
@@ -13,9 +13,9 @@ Ti serve un Home Assistant con l'integrazione Alarmo configurata. Tutto il resto
 ![Scheda Connessione](settings_connection.webp)
 
 - URL di Home Assistant: l'indirizzo che apri anche nel browser web, con http:// o https:// e la porta, se serve.
-- Token di accesso a lungo termine: crealo in Home Assistant, nel tuo profilo, in «Sicurezza». Home Assistant lo mostra una sola volta, quindi copialo subito.
+- Token di accesso a lungo termine: crealo in Home Assistant, nel tuo profilo, in «Sicurezza». Copialo subito, perché Home Assistant lo mostra una sola volta.
 - «Prova connessione» controlla entrambi e ti dice quanti pannelli di Alarmo sono stati trovati.
-- La (i) accanto ai campi li spiega in dettaglio.
+- Trovi una spiegazione dettagliata dei campi toccando la (i) accanto a ciascuno.
 
 ### Pannelli e tema
 
@@ -24,7 +24,7 @@ Ti serve un Home Assistant con l'integrazione Alarmo configurata. Tutto il resto
 - Nella scheda «Aspetto» scegli un tema chiaro o scuro, oppure segui quello del sistema.
 - Sotto ci sono i pannelli di Alarmo. Un pannello è una singola area oppure il pannello master, che riunisce tutte le aree. Seleziona tutti i pannelli che vuoi controllare.
 - Trascina un pannello dalla maniglia per cambiare l'ordine.
-- La matita dà a un pannello un nome e un'icona propri. Il suo nome in Home Assistant non cambia. Quando in Home Assistant si aggiungono, rinominano o rimuovono pannelli, Alarmstrong si adegua da solo. Un pannello che non hai selezionato resta tale.
+- Con la matita puoi dare a un pannello un nome e un'icona propri. Il suo nome in Home Assistant non cambia. Quando in Home Assistant si aggiungono, rinominano o rimuovono pannelli, Alarmstrong recepisce la modifica da solo. Un pannello che non hai selezionato resta tale.
 
 ## Usare l'app
 
@@ -32,82 +32,82 @@ Ti serve un Home Assistant con l'integrazione Alarmo configurata. Tutto il resto
 
 ![Panoramica](main.webp)
 
-- Ogni pannello ha una scheda con il suo stato: verde significa disinserito, blu inserito, arancione un ritardo e rosso un allarme.
-- Con i pulsanti scegli la modalità. Vengono proposte le modalità configurate per il pannello in Alarmo.
+- Ogni pannello ha una scheda il cui colore indica lo stato. Il verde significa disinserito e il blu inserito, mentre l'arancione indica un ritardo e il rosso un allarme.
+- Con i pulsanti scegli una delle modalità configurate per il pannello in Alarmo.
 - Quando il sistema è inserito, puoi passare direttamente a un'altra modalità. Durante un conto alla rovescia o un allarme c'è solo «Disinserisci».
-- Tocca la scheda per aprire la pagina dei dettagli. Puoi anche scorrere di lato o toccare i punti in basso, che mostrano lo stato di ogni pannello nel suo colore.
+- Tocca la scheda per aprire la pagina dei dettagli. Puoi anche scorrere di lato o toccare i punti in basso, che con il loro colore mostrano anch'essi lo stato di ogni pannello.
 - Se hai scelto un solo pannello, vedi subito la sua pagina dei dettagli.
 
 ### La pagina dei dettagli
 
 ![Pagina dei dettagli](detail.webp)
 
-- Sotto lo stato ci sono i sensori del pannello: se sono aperti o chiusi e in quali modalità Alarmo li sorveglia.
-- «Eventi recenti» apre la cronologia degli ultimi 7 giorni, con il nome della persona se Alarmo lo conosce.
+- Sotto lo stato trovi i sensori del pannello. Puoi vedere se sono aperti o chiusi e in quali modalità Alarmo li sorveglia.
+- «Eventi recenti» apre la cronologia degli ultimi 7 giorni. Se Alarmo sa chi ha usato il sistema, viene mostrato anche il nome.
 
 ### Digitare un codice
 
 ![Tastierino](code.webp)
 
-Se serve un codice si stabilisce in Alarmo, separatamente per inserire, disinserire e cambiare modalità. Alarmstrong lo chiede solo quando Alarmo lo richiede e non lo salva mai.
+In Alarmo decidi se serve un codice per inserire, per disinserire o per cambiare modalità. Alarmstrong lo chiede solo quando Alarmo lo richiede. Il codice non viene salvato.
 
 ### Sensori aperti
 
 ![Avviso sui sensori aperti](open_sensors.webp)
 
-Se una finestra o una porta aperta impedisce l'inserimento, l'app indica i sensori. Chiudili e riprova, oppure tocca «Inserisci comunque». In questo caso i sensori aperti non vengono sorvegliati. Alarmo controlla di nuovo i sensori alla fine del ritardo d'uscita, quindi il messaggio può comparire anche solo in quel momento. Compare solo sul dispositivo da cui hai inserito l'allarme.
+Se una finestra o una porta aperta impedisce l'inserimento, l'app ti mostra quali sensori sono interessati. Puoi chiuderli e riprovare, oppure toccare «Inserisci comunque». In questo caso i sensori aperti non vengono sorvegliati. Poiché Alarmo controlla di nuovo i sensori alla fine del ritardo d'uscita, è possibile che il messaggio compaia solo in quel momento. Compare soltanto sul dispositivo da cui hai inserito l'allarme.
 
 ### Pannello master e aree
 
-Quando scatta l'allarme di un'area, scatta anche quello del pannello master di Alarmo. Se disinserisci solo l'area, il pannello master resta in allarme finché un'altra area è ancora inserita. Alarmstrong chiede allora se disinserire anche il pannello master. Nella scheda «Comportamento» puoi farlo fare in automatico. Disinserendo il pannello master si disinseriscono sempre tutte le aree.
+Quando un'area fa scattare un allarme, scatta sempre anche quello del pannello master di Alarmo. Se poi disinserisci solo l'area, il pannello master resta in allarme finché un'altra area è ancora inserita. In questo caso Alarmstrong ti chiede se vuoi disinserire anche il pannello master. Con un'impostazione nella scheda «Comportamento» puoi fare in modo che avvenga in automatico. Quando disinserisci il pannello master, vengono disinserite anche tutte le aree.
 
 ## Ritardo d'ingresso e allarme
 
 ![Allarme a schermo intero](alarm.webp)
 
-- Se qualcuno entra senza disinserire, parte il ritardo d'ingresso. Il telefono avvisa con un suono, la vibrazione e un conto alla rovescia.
-- Quando scatta l'allarme, il telefono suona con un suono proprio e, se vuoi, mostra l'allarme sopra la schermata di blocco.
-- Puoi disattivare il suono dal telefono. Il sistema di allarme in casa continua finché non lo disinserisci.
+- Se qualcuno entra in casa mentre il sistema è inserito, parte il ritardo d'ingresso. Il telefono riproduce allora un suono di avviso, vibra e mostra un conto alla rovescia.
+- Quando scatta l'allarme, il telefono suona con un suono diverso. Se vuoi, l'allarme viene mostrato anche sopra la schermata di blocco. Puoi attivare questa funzione anche per il ritardo d'ingresso e il relativo conto alla rovescia.
+- Puoi disattivare il suono dal telefono. L'allarme in casa continua comunque finché non disinserisci il sistema.
 
 ### Suoni e comportamento
 
 ![Scheda Comportamento](settings_behavior.webp)
 
-- L'avviso e l'allarme hanno ciascuno il proprio suono, che puoi scegliere e provare.
+- Puoi scegliere e provare un suono diverso per l'avviso e per l'allarme.
 - «Anche in modalità silenziosa» riproduce il suono al volume della sveglia. In «Non disturbare», per questo devono essere consentite le sveglie.
-- «Mostra sopra la schermata di blocco» accende lo schermo quando scatta l'allarme.
+- «Mostra sopra la schermata di blocco» accende lo schermo durante il ritardo d'ingresso o quando scatta l'allarme. Puoi impostarlo separatamente per ciascun caso.
 
 ### Sorvegliare in background
 
-Perché gli avvisi e gli allarmi arrivino con l'app chiusa, Alarmstrong mantiene aperta la connessione a Home Assistant. Android mostra per questo una notifica silenziosa e permanente. Consenti le notifiche e disattiva l'ottimizzazione della batteria per Alarmstrong, altrimenti un avviso può arrivare troppo tardi. Il telefono deve poter raggiungere Home Assistant, anche quando sei fuori casa.
+Perché gli avvisi e gli allarmi arrivino con l'app chiusa, Alarmstrong mantiene aperta la connessione a Home Assistant. Android mostra per questo una notifica silenziosa e permanente. Per evitare che un avviso arrivi troppo tardi, consenti le notifiche e disattiva l'ottimizzazione della batteria per Alarmstrong. Inoltre, il telefono deve poter raggiungere Home Assistant anche quando sei fuori casa.
 
-Non affidarti solo al telefono: senza rete, con la batteria scarica o da spento, non arriva nessun avviso. L'app non sostituisce una sirena.
+Ti preghiamo di non affidarti solo al telefono. Se non ha rete, ha la batteria scarica o è spento, non riceverai alcun avviso. Per questo l'app non sostituisce una sirena.
 
 ## Condividere la configurazione
 
 ![Scheda Condividi](settings_share.webp)
 
-- «Esporta» salva l'indirizzo, il token e i pannelli in un file, cifrato con una password a tua scelta.
+- «Esporta» salva l'indirizzo, il token e i pannelli in un file che viene cifrato con una password a tua scelta.
 - «Importa» legge il file su un altro dispositivo. Poi tocca «Salva».
-- Dai il file e la password solo a chi può controllare il tuo sistema di allarme. I codici di allarme non sono mai inclusi.
+- Dai il file e la password solo a chi può controllare il tuo sistema di allarme. I tuoi codici di allarme non sono inclusi nel file.
 
 ## Widget
 
-- Come widget, un pannello si può controllare anche dalla schermata Home e, sui telefoni che lì offrono i widget, dalla schermata di blocco. Aggiungi un widget per ogni pannello che vuoi. Quando lo aggiungi scegli anche il tema, il colore e l'opacità della scheda e il colore del testo. I telefoni Samsung non lo offrono nella schermata di blocco.
+- Con un widget puoi controllare un pannello direttamente dalla schermata Home. Se il tuo telefono supporta i widget nella schermata di blocco, puoi usarlo anche lì. Sui telefoni Samsung questo non è possibile. Si aggiunge un widget separato per ogni pannello e per ciascuno puoi impostare il tema, il colore del testo e il colore e l'opacità della scheda.
 - Per aggiungerlo, tieni premuto un punto libero della schermata Home, scegli “Widget” e poi Alarmstrong.
-- Se non serve un codice e il telefono è bloccato, il widget chiede di sbloccarlo prima di disinserire o cambiare modalità. L'inserimento è immediato.
-- Se dei sensori aperti impediscono l'inserimento, il widget lo segnala. Tocca il messaggio per vederli e, se vuoi, inserire comunque.
-- Con la sorveglianza in background attiva, il widget è sempre aggiornato. Senza, mostra quando lo stato era noto l'ultima volta e si aggiorna con un tocco.
+- Se non serve un codice e il telefono è bloccato, devi sbloccarlo prima di poter disinserire o cambiare modalità con il widget. L'inserimento funziona anche con il telefono bloccato.
+- Se dei sensori aperti impediscono l'inserimento, il widget mostra un messaggio. Toccalo per vedere quali sensori sono interessati. Da lì puoi anche inserire comunque.
+- Finché la sorveglianza in background è attiva, il widget è sempre aggiornato. Altrimenti mostra a quando risale lo stato e puoi toccarlo per aggiornarlo.
 
 <!-- Watch app: not on Google Play yet
 ## Orologio
 
 ![Alarmstrong sull'orologio](watch.webp)
 
-- Alarmstrong è disponibile anche per gli orologi con Wear OS. Sull'orologio non c'è nulla da configurare: la connessione e i pannelli arrivano dal telefono.
-- Vedi lo stato, inserisci e disinserisci, con un codice se serve. Scorri di lato per cambiare pannello.
-- Se l'orologio non riesce a raggiungere Home Assistant da solo, tutto passa dal telefono. In quel caso mostra «Tramite telefono».
-- Il ritardo d'ingresso e l'allarme vibrano al polso. Questi avvisi arrivano dal telefono, quindi lì deve essere attiva la sorveglianza in background. Silenziando dall'orologio o dal telefono si fermano entrambi.
+- Alarmstrong è disponibile anche per gli orologi con Wear OS. Non devi configurare nulla sull'orologio, perché riprende la connessione e i pannelli dal telefono.
+- L'orologio mostra lo stato del sistema e ti permette di inserirlo o disinserirlo. Se serve un codice, lo digiti sull'orologio. Scorri di lato per cambiare pannello.
+- Se l'orologio non riesce a raggiungere Home Assistant da solo, usa la connessione del telefono e mostra «Tramite telefono».
+- L'orologio vibra durante un ritardo d'ingresso e quando scatta l'allarme. Poiché questi avvisi arrivano dal telefono, lì deve essere attiva la sorveglianza in background. Se silenzi uno dei due dispositivi, smette di avvisare anche l'altro.
 -->
 
 ## Se qualcosa non funziona
@@ -119,4 +119,4 @@ Non affidarti solo al telefono: senza rete, con la batteria scarica o da spento,
 
 ## Privacy
 
-Alarmstrong non raccoglie dati e non contiene pubblicità. Il token è salvato cifrato sul tuo dispositivo e i codici di allarme non vengono mai salvati. Apri l'informativa completa con «Informativa sulla privacy», in fondo alle impostazioni.
+Alarmstrong non raccoglie dati e non contiene pubblicità. Il tuo token è salvato cifrato sul tuo dispositivo. L'app non salva i codici di allarme. Trovi l'informativa completa in «Informativa sulla privacy», in fondo alle impostazioni.

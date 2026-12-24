@@ -166,12 +166,12 @@
     <string name="alarm_notification_text">Opnaðu Alarmstrong til að taka kerfið af verði eða slökkva á hljóðinu í þessum síma.</string>
     <string name="alarm_mute">Slökkva á viðvörunarhljóðinu í þessum síma</string>
     <string name="behavior_alarm_title">Viðvörun</string>
-    <string name="behavior_alarm_text">Þegar viðvörunin fer í gang hringir síminn líka, með sínu eigin hljóði. Hægt er að slökkva á hljóðinu í símanum; viðvörunin heima heldur áfram þar til kerfið er tekið af verði.</string>
+    <string name="behavior_alarm_text">Þegar viðvörunin fer í gang hringir síminn með sérstöku hljóði. Þú getur slökkt á hljóðinu í símanum. Viðvörunin heima heldur samt áfram þar til þú tekur kerfið af verði.</string>
     <string name="behavior_alarm_enabled">Hringja þegar viðvörun fer í gang</string>
     <string name="entry_warning_notification_title">%1$s: inngangstöf í gangi</string>
     <string name="entry_warning_notification_text">Taktu kerfið af verði núna, áður en viðvörunin fer í gang.</string>
     <string name="behavior_entry_title">Áminning við inngangstöf</string>
-    <string name="behavior_entry_text">Ef einhver kemur inn án þess að taka kerfið fyrst af verði hefst inngangstöfin í Alarmo. Alarmstrong lætur þá vita með hljóði, titringi og tilkynningu með niðurtalningu, svo að hægt sé að taka kerfið af verði í tæka tíð. Hægt er að slökkva á hljóðinu í símanum án þess að taka kerfið af verði.</string>
+    <string name="behavior_entry_text">Ef einhver kemur inn í húsið á meðan kerfið er á verði hefst inngangstöfin í Alarmo. Alarmstrong spilar þá áminningarhljóð, titrar og sýnir tilkynningu með niðurtalningu, svo að þú getir tekið kerfið af verði í tæka tíð. Þú getur slökkt á hljóðinu í símanum án þess að taka kerfið af verði.</string>
     <string name="behavior_entry_enabled">Láta vita við inngangstöf</string>
     <string name="behavior_sound">Hljóð</string>
     <string name="behavior_sound_default">Sjálfgefið vekjarahljóð</string>
@@ -183,7 +183,7 @@
     <string name="behavior_notifications_allow">Leyfa tilkynningar</string>
     <string name="behavior_background_title">Í bakgrunni</string>
     <string name="behavior_background">Vakta í bakgrunni</string>
-    <string name="behavior_background_hint">Heldur tengingunni við Home Assistant opinni þegar Alarmstrong er lokað, svo að áminning og viðvörun berist strax. Android sýnir þá hljóðláta tilkynningu með stöðu stjórnborðanna.</string>
+    <string name="behavior_background_hint">Heldur tengingunni við Home Assistant opinni þegar Alarmstrong er lokað, svo að þú fáir áminningar og viðvaranir strax. Android sýnir þá hljóðláta tilkynningu með stöðu stjórnborðanna.</string>
     <string name="behavior_background_off">Áminning og viðvörun berast aðeins á meðan Alarmstrong er opið.</string>
     <string name="behavior_battery_hint">Rafhlöðusparnaður getur tafið tenginguna á meðan síminn er óvirkur og áminning gæti því borist of seint.</string>
     <string name="behavior_battery_allow">Slökkva á rafhlöðusparnaði</string>
@@ -212,7 +212,7 @@
 
     <!-- Master still triggered after disarming an area -->
     <string name="master_active_title">Viðvörun aðalstjórnborðs enn í gangi</string>
-    <string name="master_active_message">%1$s er ekki lengur á verði en aðalstjórnborð Alarmo, „%2$s“, er enn á „%3$s“. Þannig helst það í Alarmo á meðan annað svæði er á verði. Ef aðalstjórnborðið er tekið af verði fara öll svæði af verði.</string>
+    <string name="master_active_message">%1$s er ekki lengur á verði en aðalstjórnborð Alarmo, „%2$s“, er enn á „%3$s“. Þannig helst það í Alarmo á meðan annað svæði er á verði. Ef þú tekur aðalstjórnborðið af verði fara öll svæði af verði um leið.</string>
     <string name="master_active_disarm">Taka af verði: %1$s</string>
     <string name="master_active_later">Ekki núna</string>
     <string name="detail_target_mode">Hamur: %1$s</string>
@@ -225,7 +225,7 @@
     <string name="panels_icon_label">Tákn</string>
     <string name="panels_icon_none">Ekkert tákn</string>
     <string name="behavior_master">Taka aðalstjórnborðið sjálfkrafa af verði</string>
-    <string name="behavior_master_hint">Ef viðvörun er enn í gangi á aðalstjórnborði Alarmo eftir að þú tekur svæði af verði tekur Alarmstrong það af verði án þess að spyrja. Þá fara líka öll önnur svæði af verði. Ef kóða vantar spyr appið samt.</string>
+    <string name="behavior_master_hint">Ef viðvörun er enn í gangi á aðalstjórnborði Alarmo eftir að þú tekur svæði af verði tekur Alarmstrong það af verði án þess að spyrja. Þá fara líka öll önnur svæði af verði. Ef kóða þarf til þess biður appið samt um hann.</string>
     <string name="privacy_policy">Persónuverndarstefna</string>
     <string name="panel_icon_house">Hús</string>
     <string name="panel_icon_apartment">Íbúð</string>
@@ -266,7 +266,7 @@
     <!-- Watch -->
     <string name="behavior_watch_title">Úr</string>
     <string name="behavior_watch">Titra á úrinu</string>
-    <string name="behavior_watch_hint">Sendir inngangstöf og viðvörun áfram eins og kveikt er á hér að ofan. Þegar þú slekkur á hljóðinu í úrinu eða símanum þagna bæði tækin.</string>
+    <string name="behavior_watch_hint">Úrið lætur líka vita af inngangstöf og viðvörun ef kveikt er á þeim hér að ofan. Ef þú slekkur á hljóðinu í öðru tækinu þagnar hitt líka.</string>
 
     <!-- Explanations behind the "i" buttons -->
     <string name="help_show">Hjálp: %1$s</string>
@@ -274,7 +274,7 @@
     <string name="help_token_field">Teikn</string>
     <string name="help_url_text">Sláðu inn alla slóðina að Home Assistant, með http:// eða https:// og gátt ef þarf. Dæmi: https://homeassistant.local:8123\n\nÞetta er sama slóð og þú opnar í vafranum. Ef þú vilt nota Alarmstrong utan heimilisins þarf hún að vera aðgengileg utan frá, til dæmis um VPN eða Home Assistant Cloud.</string>
     <string name="help_token_text">1. Opnaðu prófílinn þinn í Home Assistant.\n2. Opnaðu flipann „Öryggi“.\n3. Skrunaðu niður að „Langlíf aðgangsteikn“.\n4. Búðu til nýtt teikn.\n5. Afritaðu teiknið strax og límdu það hér.\n\nHome Assistant sýnir teiknið aðeins einu sinni. Alarmstrong þarf það til að lesa stöðu öryggiskerfisins og stjórna því. Það er geymt dulkóðað á þessu tæki.</string>
-    <string name="help_test_text">Athugar slóðina og teiknið og leitar að Alarmo-stjórnborðum. Þú velur síðan stjórnborðin undir „Birting“.\n\nPrófunin vistar ekkert: Ýttu á „Vista“ þegar allt er rétt.</string>
+    <string name="help_test_text">Athugar slóðina og teiknið og leitar að Alarmo-stjórnborðum. Þú velur síðan stjórnborðin undir „Birting“.\n\nPrófunin vistar ekkert. Ýttu á „Vista“ þegar allt er rétt.</string>
 
     <!-- Widget -->
     <string name="widget_label">Viðvörunarstjórnborð</string>

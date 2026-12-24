@@ -166,12 +166,12 @@
     <string name="alarm_notification_text">Åbn Alarmstrong for at frakoble eller slå lyden fra på denne telefon.</string>
     <string name="alarm_mute">Slå alarmlyden fra på denne telefon</string>
     <string name="behavior_alarm_title">Alarm</string>
-    <string name="behavior_alarm_text">Når alarmen går, ringer telefonen også, med sin egen lyd. Lyden kan slås fra på telefonen; alarmen derhjemme fortsætter, indtil den frakobles.</string>
+    <string name="behavior_alarm_text">Når alarmen går, ringer telefonen med en særskilt lyd. Du kan slå lyden fra på telefonen. Alarmen derhjemme fortsætter dog, indtil du frakobler systemet.</string>
     <string name="behavior_alarm_enabled">Ring, når alarmen går</string>
     <string name="entry_warning_notification_title">%1$s: indgangsforsinkelse i gang</string>
     <string name="entry_warning_notification_text">Frakobl nu, før alarmen går.</string>
     <string name="behavior_entry_title">Advarsel ved indgangsforsinkelse</string>
-    <string name="behavior_entry_text">Hvis nogen går ind uden først at frakoble, starter indgangsforsinkelsen i Alarmo. Alarmstrong advarer så med lyd, vibration og en notifikation med nedtælling, så alarmen kan frakobles i tide. Lyden kan slås fra på telefonen uden at frakoble.</string>
+    <string name="behavior_entry_text">Hvis nogen går ind i huset, mens systemet er tilkoblet, starter Alarmo indgangsforsinkelsen. Alarmstrong afspiller så en advarselslyd, vibrerer og viser en notifikation med nedtælling, så du kan nå at frakoble systemet i tide. Du kan slå lyden fra på telefonen uden at frakoble.</string>
     <string name="behavior_entry_enabled">Advar ved indgangsforsinkelse</string>
     <string name="behavior_sound">Lyd</string>
     <string name="behavior_sound_default">Standardalarmlyd</string>
@@ -183,7 +183,7 @@
     <string name="behavior_notifications_allow">Tillad notifikationer</string>
     <string name="behavior_background_title">I baggrunden</string>
     <string name="behavior_background">Overvåg i baggrunden</string>
-    <string name="behavior_background_hint">Holder forbindelsen til Home Assistant åben, mens Alarmstrong er lukket, så advarsel og alarm kommer med det samme. Android viser så en lydløs notifikation med panelernes tilstand.</string>
+    <string name="behavior_background_hint">Holder forbindelsen til Home Assistant åben, mens Alarmstrong er lukket, så du får advarsler og alarmer med det samme. Android viser så en lydløs notifikation med panelernes tilstand.</string>
     <string name="behavior_background_off">Advarsel og alarm kommer kun, mens Alarmstrong er åben.</string>
     <string name="behavior_battery_hint">Batterioptimering kan holde forbindelsen tilbage, mens telefonen er inaktiv, så en advarsel kan komme for sent.</string>
     <string name="behavior_battery_allow">Slå batterioptimering fra</string>
@@ -212,7 +212,7 @@
 
     <!-- Master still triggered after disarming an area -->
     <string name="master_active_title">Masteralarmen er stadig i gang</string>
-    <string name="master_active_message">%1$s er frakoblet, men Alarmo-masteren ”%2$s” står stadig på ”%3$s”. Sådan bliver det i Alarmo, så længe et andet område er tilkoblet. Når du frakobler masteren, frakobles alle områder.</string>
+    <string name="master_active_message">%1$s er frakoblet, men Alarmo-masteren ”%2$s” står stadig på ”%3$s”. Sådan bliver det i Alarmo, så længe et andet område er tilkoblet. Hvis du frakobler masteren, frakobles alle områder samtidig.</string>
     <string name="master_active_disarm">Frakobl %1$s</string>
     <string name="master_active_later">Ikke nu</string>
     <string name="detail_target_mode">Tilstand: %1$s</string>
@@ -225,7 +225,7 @@
     <string name="panels_icon_label">Ikon</string>
     <string name="panels_icon_none">Intet ikon</string>
     <string name="behavior_master">Frakobl masteren automatisk</string>
-    <string name="behavior_master_hint">Hvis Alarmo-masteren stadig er udløst, efter at du har frakoblet et område, frakobler Alarmstrong den uden at spørge. Det frakobler også alle andre områder. Hvis der mangler en kode, spørger appen stadig.</string>
+    <string name="behavior_master_hint">Hvis Alarmo-masteren stadig er udløst, efter at du har frakoblet et område, frakobler Alarmstrong den uden at spørge. Det frakobler også alle andre områder. Hvis der skal bruges en kode til det, spørger appen stadig efter den.</string>
     <string name="privacy_policy">Privatlivspolitik</string>
     <string name="panel_icon_house">Hus</string>
     <string name="panel_icon_apartment">Lejlighed</string>
@@ -266,7 +266,7 @@
     <!-- Watch -->
     <string name="behavior_watch_title">Ur</string>
     <string name="behavior_watch">Vibrer på uret</string>
-    <string name="behavior_watch_hint">Sender indgangsforsinkelse og alarm videre, som slået til ovenfor. Når du slår lyden fra på uret eller telefonen, stopper begge.</string>
+    <string name="behavior_watch_hint">Uret melder også indgangsforsinkelsen og alarmen, hvis de er slået til ovenfor. Hvis du slår lyden fra på den ene af de to enheder, bliver den anden også stille.</string>
 
     <!-- Explanations behind the "i" buttons -->
     <string name="help_show">Hjælp: %1$s</string>
@@ -274,7 +274,7 @@
     <string name="help_token_field">Token</string>
     <string name="help_url_text">Angiv den fulde adresse på din Home Assistant, med http:// eller https:// og eventuelt porten. Eksempel: https://homeassistant.local:8123\n\nDet er den samme adresse, som du åbner i webbrowseren. Hvis du vil bruge Alarmstrong, når du ikke er hjemme, skal den kunne nås udefra, for eksempel via en VPN eller Home Assistant Cloud.</string>
     <string name="help_token_text">1. Åbn din profil i Home Assistant.\n2. Åbn fanen ”Sikkerhed”.\n3. Rul ned til ”Langlivede adgangstokens”.\n4. Opret et nyt token.\n5. Kopiér tokenet med det samme, og indsæt det her.\n\nHome Assistant viser kun tokenet én gang. Alarmstrong skal bruge det til at læse alarmsystemets tilstand og styre det. Det gemmes krypteret på denne enhed.</string>
-    <string name="help_test_text">Tjekker adressen og tokenet og leder efter Alarmo-paneler. Panelerne vælger du bagefter under ”Visning”.\n\nTesten gemmer ikke noget: Tryk på ”Gem”, når alt er rigtigt.</string>
+    <string name="help_test_text">Tjekker adressen og tokenet og leder efter Alarmo-paneler. Panelerne vælger du bagefter under ”Visning”.\n\nTesten gemmer ikke noget. Tryk på ”Gem”, når alt er rigtigt.</string>
 
     <!-- Widget -->
     <string name="widget_label">Alarmpanel</string>

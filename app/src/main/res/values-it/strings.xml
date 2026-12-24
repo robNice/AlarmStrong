@@ -166,12 +166,12 @@
     <string name="alarm_notification_text">Apri Alarmstrong per disinserire o per disattivare il suono su questo telefono.</string>
     <string name="alarm_mute">Disattiva il suono di allarme su questo telefono</string>
     <string name="behavior_alarm_title">Allarme</string>
-    <string name="behavior_alarm_text">Quando scatta l\'allarme suona anche il telefono, con un suono proprio. Il suono si può disattivare dal telefono; l\'allarme in casa continua finché non viene disinserito.</string>
+    <string name="behavior_alarm_text">Quando scatta l\'allarme, il telefono suona con un suono diverso. Puoi disattivare il suono dal telefono. L\'allarme in casa continua comunque finché non disinserisci il sistema.</string>
     <string name="behavior_alarm_enabled">Suona quando scatta l\'allarme</string>
     <string name="entry_warning_notification_title">%1$s: ritardo d\'ingresso in corso</string>
     <string name="entry_warning_notification_text">Disinserisci ora, prima che scatti l\'allarme.</string>
     <string name="behavior_entry_title">Avviso durante il ritardo d\'ingresso</string>
-    <string name="behavior_entry_text">Se qualcuno entra senza prima disinserire, parte il ritardo d\'ingresso di Alarmo. Alarmstrong avvisa allora con un suono, la vibrazione e una notifica con conto alla rovescia, così si può disinserire in tempo. Il suono si può disattivare dal telefono senza disinserire.</string>
+    <string name="behavior_entry_text">Se qualcuno entra in casa mentre il sistema è inserito, Alarmo avvia il ritardo d\'ingresso. Alarmstrong riproduce allora un suono di avviso, vibra e mostra una notifica con un conto alla rovescia, così puoi disinserire il sistema in tempo. Puoi disattivare il suono dal telefono senza disinserire.</string>
     <string name="behavior_entry_enabled">Avvisa durante il ritardo d\'ingresso</string>
     <string name="behavior_sound">Suono</string>
     <string name="behavior_sound_default">Suono sveglia predefinito</string>
@@ -183,7 +183,7 @@
     <string name="behavior_notifications_allow">Consenti notifiche</string>
     <string name="behavior_background_title">In background</string>
     <string name="behavior_background">Sorveglia in background</string>
-    <string name="behavior_background_hint">Mantiene aperta la connessione a Home Assistant mentre Alarmstrong è chiuso, così l\'avviso e l\'allarme arrivano subito. Android mostra allora una notifica silenziosa con lo stato dei pannelli.</string>
+    <string name="behavior_background_hint">Mantiene aperta la connessione a Home Assistant mentre Alarmstrong è chiuso, così ricevi subito gli avvisi e gli allarmi. Android mostra allora una notifica silenziosa con lo stato dei pannelli.</string>
     <string name="behavior_background_off">L\'avviso e l\'allarme arrivano solo mentre Alarmstrong è aperto.</string>
     <string name="behavior_battery_hint">L\'ottimizzazione della batteria può frenare la connessione mentre il telefono è inattivo, e un avviso potrebbe arrivare in ritardo.</string>
     <string name="behavior_battery_allow">Disattiva l\'ottimizzazione della batteria</string>
@@ -212,7 +212,7 @@
 
     <!-- Master still triggered after disarming an area -->
     <string name="master_active_title">Il pannello master è ancora in allarme</string>
-    <string name="master_active_message">%1$s è disinserito, ma il pannello master di Alarmo «%2$s» è ancora su «%3$s». Alarmo lo lascia così finché un\'altra area è inserita. Disinserendo il pannello master si disinseriscono tutte le aree.</string>
+    <string name="master_active_message">%1$s è disinserito, ma il pannello master di Alarmo «%2$s» è ancora su «%3$s». Alarmo lo lascia così finché un\'altra area è inserita. Se disinserisci il pannello master, vengono disinserite anche tutte le aree.</string>
     <string name="master_active_disarm">Disinserisci %1$s</string>
     <string name="master_active_later">Non ora</string>
     <string name="detail_target_mode">Modalità: %1$s</string>
@@ -225,7 +225,7 @@
     <string name="panels_icon_label">Icona</string>
     <string name="panels_icon_none">Nessuna icona</string>
     <string name="behavior_master">Disinserisci automaticamente il pannello master</string>
-    <string name="behavior_master_hint">Se il pannello master di Alarmo resta in allarme dopo che hai disinserito un\'area, Alarmstrong lo disinserisce senza chiedere. Questo disinserisce anche tutte le altre aree. Se serve un codice che non è noto, l\'app lo chiede comunque.</string>
+    <string name="behavior_master_hint">Se il pannello master di Alarmo resta in allarme dopo che hai disinserito un\'area, Alarmstrong lo disinserisce senza chiedere. Questo disinserisce anche tutte le altre aree. Se per farlo serve un codice, l\'app lo chiede comunque.</string>
     <string name="privacy_policy">Informativa sulla privacy</string>
     <string name="panel_icon_house">Casa</string>
     <string name="panel_icon_apartment">Appartamento</string>
@@ -266,7 +266,7 @@
     <!-- Watch -->
     <string name="behavior_watch_title">Orologio</string>
     <string name="behavior_watch">Vibra sull\'orologio</string>
-    <string name="behavior_watch_hint">Inoltra il ritardo d\'ingresso e l\'allarme, se attivati qui sopra. Silenziando dall\'orologio o dal telefono si fermano entrambi.</string>
+    <string name="behavior_watch_hint">Anche l\'orologio segnala il ritardo d\'ingresso e l\'allarme, se sono attivati qui sopra. Se silenzi uno dei due dispositivi, smette di avvisare anche l\'altro.</string>
 
     <!-- Explanations behind the "i" buttons -->
     <string name="help_show">Aiuto: %1$s</string>
@@ -274,7 +274,7 @@
     <string name="help_token_field">Token</string>
     <string name="help_url_text">Scrivi l\'indirizzo completo del tuo Home Assistant, con http:// o https:// e la porta, se serve. Esempio: https://homeassistant.local:8123\n\nÈ lo stesso indirizzo che apri nel browser web. Se vuoi usare Alarmstrong fuori casa, deve essere raggiungibile dall\'esterno, per esempio tramite una VPN o Home Assistant Cloud.</string>
     <string name="help_token_text">1. Apri il tuo profilo in Home Assistant.\n2. Apri la scheda «Sicurezza».\n3. Scorri in basso fino a «Token di accesso a lungo termine».\n4. Crea un nuovo token.\n5. Copia subito il token e incollalo qui.\n\nHome Assistant mostra il token una sola volta. Alarmstrong ne ha bisogno per leggere lo stato del tuo sistema di allarme e per controllarlo. Viene salvato cifrato su questo dispositivo.</string>
-    <string name="help_test_text">Controlla l\'indirizzo e il token e cerca i pannelli di Alarmo. Poi scegli i pannelli in «Aspetto».\n\nLa prova non salva nulla: tocca «Salva» quando è tutto a posto.</string>
+    <string name="help_test_text">Controlla l\'indirizzo e il token e cerca i pannelli di Alarmo. Poi scegli i pannelli in «Aspetto».\n\nLa prova non salva nulla. Tocca «Salva» quando è tutto a posto.</string>
 
     <!-- Widget -->
     <string name="widget_label">Pannello d\'allarme</string>

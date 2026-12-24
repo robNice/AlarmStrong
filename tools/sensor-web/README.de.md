@@ -93,7 +93,7 @@ Setze Werte mit Sonderzeichen wie `$` oder `#` in einfache Anführungszeichen. `
 
 ## Starten und stoppen
 
-Führe die Befehle im Ordner des Tools (`sensor-web`) aus. Danach erreichst du die Seite unter `http://<server>:8090/`. Für den Zugriff von anderen Geräten musst du den Port eventuell in der Firewall freigeben.
+Führe die Befehle im Ordner des Tools (`sensor-web`) aus. Danach erreichst du die Seite unter `http://<server>:8090/`. Greifst du auf die Seite über ein anderes Gerät zu, musst du den Port eventuell in der Firewall freigeben.
 
 ### Direkt mit Python
 

@@ -166,12 +166,12 @@
     <string name="alarm_notification_text">Ouvrez Alarmstrong pour désarmer ou pour couper le son sur ce téléphone.</string>
     <string name="alarm_mute">Couper le son de l\'alarme sur ce téléphone</string>
     <string name="behavior_alarm_title">Alarme</string>
-    <string name="behavior_alarm_text">Quand l\'alarme se déclenche, le téléphone sonne aussi, avec son propre son. Vous pouvez couper le son sur le téléphone ; l\'alarme à la maison continue jusqu\'au désarmement.</string>
+    <string name="behavior_alarm_text">Quand l\'alarme se déclenche, le téléphone sonne avec un son distinct. Vous pouvez couper le son sur le téléphone. L\'alarme à la maison continue malgré tout jusqu\'à ce que vous désarmiez le système.</string>
     <string name="behavior_alarm_enabled">Sonner quand l\'alarme se déclenche</string>
     <string name="entry_warning_notification_title">%1$s : délai d\'entrée en cours</string>
     <string name="entry_warning_notification_text">Désarmez maintenant, avant que l\'alarme ne se déclenche.</string>
     <string name="behavior_entry_title">Avertissement pendant le délai d\'entrée</string>
-    <string name="behavior_entry_text">Si quelqu\'un entre sans désarmer au préalable, le délai d\'entrée d\'Alarmo démarre. Alarmstrong avertit alors par un son, une vibration et une notification avec compte à rebours, pour que l\'alarme puisse être désarmée à temps. Le son peut être coupé sur le téléphone sans désarmer.</string>
+    <string name="behavior_entry_text">Si quelqu\'un entre dans la maison alors que le système est armé, Alarmo démarre le délai d\'entrée. Alarmstrong émet alors un son d\'avertissement, vibre et affiche une notification avec un compte à rebours, afin que vous puissiez désarmer le système à temps. Vous pouvez couper le son sur le téléphone sans désarmer.</string>
     <string name="behavior_entry_enabled">Avertir pendant le délai d\'entrée</string>
     <string name="behavior_sound">Son</string>
     <string name="behavior_sound_default">Son d\'alarme par défaut</string>
@@ -183,7 +183,7 @@
     <string name="behavior_notifications_allow">Autoriser les notifications</string>
     <string name="behavior_background_title">En arrière-plan</string>
     <string name="behavior_background">Surveiller en arrière-plan</string>
-    <string name="behavior_background_hint">Garde la connexion à Home Assistant ouverte quand Alarmstrong est fermé, pour que l\'avertissement et l\'alarme arrivent aussitôt. Android affiche alors une notification silencieuse avec l\'état des panneaux.</string>
+    <string name="behavior_background_hint">Garde la connexion à Home Assistant ouverte quand Alarmstrong est fermé, pour que vous receviez immédiatement les avertissements et les alarmes. Android affiche alors une notification silencieuse avec l\'état des panneaux.</string>
     <string name="behavior_background_off">L\'avertissement et l\'alarme n\'arrivent que lorsqu\'Alarmstrong est ouvert.</string>
     <string name="behavior_battery_hint">L\'optimisation de la batterie peut bloquer la connexion quand le téléphone est en veille ; un avertissement pourrait alors arriver trop tard.</string>
     <string name="behavior_battery_allow">Désactiver l\'optimisation de la batterie</string>
@@ -212,7 +212,7 @@
 
     <!-- Master still triggered after disarming an area -->
     <string name="master_active_title">L\'alarme du maître est toujours active</string>
-    <string name="master_active_message">%1$s : désarmé, mais le maître Alarmo « %2$s » est toujours sur « %3$s ». Alarmo le laisse ainsi tant qu\'une autre zone est armée. Désarmer le maître désarme toutes les zones.</string>
+    <string name="master_active_message">%1$s : désarmé, mais le maître Alarmo « %2$s » est toujours sur « %3$s ». Alarmo le laisse ainsi tant qu\'une autre zone est armée. Si vous désarmez le maître, toutes les zones sont désarmées en même temps.</string>
     <string name="master_active_disarm">Désarmer %1$s</string>
     <string name="master_active_later">Pas maintenant</string>
     <string name="detail_target_mode">Mode : %1$s</string>
@@ -225,7 +225,7 @@
     <string name="panels_icon_label">Icône</string>
     <string name="panels_icon_none">Aucune icône</string>
     <string name="behavior_master">Désarmer le maître automatiquement</string>
-    <string name="behavior_master_hint">Si le maître d\'Alarmo reste déclenché après que vous avez désarmé une zone, Alarmstrong le désarme sans demander. Cela désarme aussi toutes les autres zones. S\'il faut un code que l\'application ne connaît pas, elle le demande quand même.</string>
+    <string name="behavior_master_hint">Si le maître d\'Alarmo reste déclenché après que vous avez désarmé une zone, Alarmstrong le désarme sans demander. Cela désarme aussi toutes les autres zones. Si un code est nécessaire pour cela, l\'application le demande quand même.</string>
     <string name="privacy_policy">Politique de confidentialité</string>
     <string name="panel_icon_house">Maison</string>
     <string name="panel_icon_apartment">Appartement</string>
@@ -266,7 +266,7 @@
     <!-- Watch -->
     <string name="behavior_watch_title">Montre</string>
     <string name="behavior_watch">Vibrer sur la montre</string>
-    <string name="behavior_watch_hint">Transmet le délai d\'entrée et l\'alarme, selon les réglages ci-dessus. Couper le son sur la montre ou sur le téléphone arrête les deux.</string>
+    <string name="behavior_watch_hint">La montre signale aussi le délai d\'entrée et l\'alarme s\'ils sont activés ci-dessus. Si vous coupez le son sur l\'un des deux appareils, l\'autre se tait aussi.</string>
 
     <!-- Explanations behind the "i" buttons -->
     <string name="help_show">Aide : %1$s</string>
@@ -274,7 +274,7 @@
     <string name="help_token_field">Jeton</string>
     <string name="help_url_text">Saisissez l\'adresse complète de votre Home Assistant, avec http:// ou https:// et le port, si nécessaire. Exemple : https://homeassistant.local:8123\n\nC\'est l\'adresse que vous ouvrez aussi dans le navigateur web. Si vous voulez utiliser Alarmstrong en déplacement, elle doit être accessible de l\'extérieur, par exemple via un VPN ou Home Assistant Cloud.</string>
     <string name="help_token_text">1. Ouvrez votre profil dans Home Assistant.\n2. Ouvrez l\'onglet « Sécurité ».\n3. Faites défiler jusqu\'à « Jetons d\'accès longue durée ».\n4. Créez un nouveau jeton.\n5. Copiez le jeton aussitôt et collez-le ici.\n\nHome Assistant n\'affiche le jeton qu\'une seule fois. Alarmstrong en a besoin pour lire l\'état de votre système d\'alarme et le commander. Il est enregistré chiffré sur cet appareil.</string>
-    <string name="help_test_text">Vérifie l\'adresse et le jeton et recherche les panneaux Alarmo. Vous choisissez ensuite les panneaux sous « Affichage ».\n\nLe test n\'enregistre rien : appuyez sur « Enregistrer » quand tout est correct.</string>
+    <string name="help_test_text">Vérifie l\'adresse et le jeton et recherche les panneaux Alarmo. Vous choisissez ensuite les panneaux sous « Affichage ».\n\nLe test n\'enregistre rien. Appuyez sur « Enregistrer » quand tout est correct.</string>
 
     <!-- Widget -->
     <string name="widget_label">Panneau d\'alarme</string>

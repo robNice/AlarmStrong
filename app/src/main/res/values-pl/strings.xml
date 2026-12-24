@@ -166,12 +166,12 @@
     <string name="alarm_notification_text">Otwórz Alarmstrong, aby rozbroić system lub wyłączyć dźwięk na tym telefonie.</string>
     <string name="alarm_mute">Wyłącz dźwięk alarmu na tym telefonie</string>
     <string name="behavior_alarm_title">Alarm</string>
-    <string name="behavior_alarm_text">Gdy włączy się alarm, dzwoni też telefon, z własnym dźwiękiem. Dźwięk można wyłączyć na telefonie; alarm w domu trwa do rozbrojenia.</string>
+    <string name="behavior_alarm_text">Gdy włączy się alarm, telefon dzwoni osobnym dźwiękiem. Dźwięk możesz wyłączyć na telefonie. Alarm w domu trwa jednak dalej, dopóki nie rozbroisz systemu.</string>
     <string name="behavior_alarm_enabled">Dzwoń, gdy włączy się alarm</string>
     <string name="entry_warning_notification_title">%1$s: trwa opóźnienie wejścia</string>
     <string name="entry_warning_notification_text">Rozbrój teraz, zanim włączy się alarm.</string>
     <string name="behavior_entry_title">Ostrzeżenie podczas opóźnienia wejścia</string>
-    <string name="behavior_entry_text">Gdy ktoś wchodzi bez wcześniejszego rozbrojenia, w Alarmo rozpoczyna się opóźnienie wejścia. Alarmstrong ostrzega wtedy dźwiękiem, wibracją i powiadomieniem z odliczaniem, aby można było rozbroić system na czas. Dźwięk można wyłączyć na telefonie bez rozbrajania.</string>
+    <string name="behavior_entry_text">Gdy ktoś wejdzie do domu, a system jest uzbrojony, Alarmo rozpoczyna opóźnienie wejścia. Alarmstrong odtwarza wtedy dźwięk ostrzegawczy, wibruje i pokazuje powiadomienie z odliczaniem, aby można było rozbroić system na czas. Dźwięk możesz wyłączyć na telefonie bez rozbrajania systemu.</string>
     <string name="behavior_entry_enabled">Ostrzegaj podczas opóźnienia wejścia</string>
     <string name="behavior_sound">Dźwięk</string>
     <string name="behavior_sound_default">Domyślny dźwięk budzika</string>
@@ -183,7 +183,7 @@
     <string name="behavior_notifications_allow">Zezwól na powiadomienia</string>
     <string name="behavior_background_title">W tle</string>
     <string name="behavior_background">Monitoruj w tle</string>
-    <string name="behavior_background_hint">Utrzymuje połączenie z Home Assistant, gdy Alarmstrong jest zamknięty, dzięki czemu ostrzeżenie i alarm docierają od razu. Android pokazuje wtedy ciche powiadomienie ze stanem paneli.</string>
+    <string name="behavior_background_hint">Utrzymuje połączenie z Home Assistant, gdy Alarmstrong jest zamknięty, dzięki czemu ostrzeżenia i alarmy docierają do Ciebie od razu. Android pokazuje wtedy ciche powiadomienie ze stanem paneli.</string>
     <string name="behavior_background_off">Ostrzeżenie i alarm docierają tylko wtedy, gdy Alarmstrong jest otwarty.</string>
     <string name="behavior_battery_hint">Optymalizacja baterii może wstrzymywać połączenie, gdy telefon jest nieużywany, więc ostrzeżenie może dotrzeć za późno.</string>
     <string name="behavior_battery_allow">Wyłącz optymalizację baterii</string>
@@ -212,7 +212,7 @@
 
     <!-- Master still triggered after disarming an area -->
     <string name="master_active_title">Alarm panelu głównego nadal trwa</string>
-    <string name="master_active_message">Panel „%1$s” jest rozbrojony, ale panel główny Alarmo „%2$s” nadal ma stan „%3$s”. Alarmo utrzymuje ten stan, dopóki inna strefa jest uzbrojona. Rozbrojenie panelu głównego rozbraja wszystkie strefy.</string>
+    <string name="master_active_message">Panel „%1$s” jest rozbrojony, ale panel główny Alarmo „%2$s” nadal ma stan „%3$s”. Alarmo utrzymuje ten stan, dopóki inna strefa jest uzbrojona. Jeśli rozbroisz panel główny, razem z nim zostaną rozbrojone wszystkie strefy.</string>
     <string name="master_active_disarm">Rozbrój: %1$s</string>
     <string name="master_active_later">Nie teraz</string>
     <string name="detail_target_mode">Tryb: %1$s</string>
@@ -225,7 +225,7 @@
     <string name="panels_icon_label">Ikona</string>
     <string name="panels_icon_none">Bez ikony</string>
     <string name="behavior_master">Automatycznie rozbrajaj panel główny</string>
-    <string name="behavior_master_hint">Jeśli po rozbrojeniu strefy panel główny Alarmo pozostaje w stanie alarmu, Alarmstrong rozbroi go bez pytania. Rozbraja to także wszystkie inne strefy. Jeśli potrzebny jest nieznany kod, aplikacja nadal o niego zapyta.</string>
+    <string name="behavior_master_hint">Jeśli po rozbrojeniu strefy panel główny Alarmo pozostaje w stanie alarmu, Alarmstrong rozbroi go bez pytania. Rozbraja to także wszystkie inne strefy. Jeśli potrzebny jest do tego kod, aplikacja nadal o niego zapyta.</string>
     <string name="privacy_policy">Polityka prywatności</string>
     <string name="panel_icon_house">Dom</string>
     <string name="panel_icon_apartment">Mieszkanie</string>
@@ -266,7 +266,7 @@
     <!-- Watch -->
     <string name="behavior_watch_title">Zegarek</string>
     <string name="behavior_watch">Wibracja na zegarku</string>
-    <string name="behavior_watch_hint">Przekazuje opóźnienie wejścia i alarm, jeśli są włączone powyżej. Wyciszenie na zegarku lub telefonie wyłącza sygnał na obu urządzeniach.</string>
+    <string name="behavior_watch_hint">Zegarek również sygnalizuje opóźnienie wejścia i alarm, jeśli są włączone powyżej. Jeśli wyciszysz jedno z tych urządzeń, drugie również ucichnie.</string>
 
     <!-- Explanations behind the "i" buttons -->
     <string name="help_show">Pomoc: %1$s</string>
@@ -274,7 +274,7 @@
     <string name="help_token_field">Token</string>
     <string name="help_url_text">Wpisz pełny adres swojego Home Assistant, z http:// lub https:// oraz portem, jeśli jest potrzebny. Przykład: https://homeassistant.local:8123\n\nTo ten sam adres, który otwierasz w przeglądarce. Jeśli chcesz używać Alarmstrong poza domem, adres musi być osiągalny z zewnątrz, na przykład przez VPN lub Home Assistant Cloud.</string>
     <string name="help_token_text">1. Otwórz swój profil w Home Assistant.\n2. Otwórz kartę „Bezpieczeństwo”.\n3. Przewiń w dół do sekcji „Długotrwałe tokeny dostępu”.\n4. Utwórz nowy token.\n5. Od razu skopiuj token i wklej go tutaj.\n\nHome Assistant pokazuje token tylko raz. Alarmstrong potrzebuje go, aby odczytywać stan systemu alarmowego i nim sterować. Token jest przechowywany na tym urządzeniu w postaci zaszyfrowanej.</string>
-    <string name="help_test_text">Sprawdza adres i token oraz wyszukuje panele Alarmo. Panele wybierzesz potem na karcie „Wygląd”.\n\nSprawdzenie niczego nie zapisuje: gdy wszystko się zgadza, dotknij „Zapisz”.</string>
+    <string name="help_test_text">Sprawdza adres i token oraz wyszukuje panele Alarmo. Panele wybierzesz potem na karcie „Wygląd”.\n\nSprawdzenie niczego nie zapisuje. Gdy wszystko się zgadza, dotknij „Zapisz”.</string>
 
     <!-- Widget -->
     <string name="widget_label">Panel alarmowy</string>

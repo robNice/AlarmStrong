@@ -1,6 +1,6 @@
 # Ayuda
 
-Alarmstrong (se pronuncia «Al Armstrong») controla tu sistema de alarma Alarmo en Home Assistant: ver su estado, armarlo, desarmarlo y recibir avisos de un retardo de entrada o de una alarma. La aplicación habla directamente con tu Home Assistant, sin ningún otro servidor de por medio.
+Alarmstrong (se pronuncia «Al Armstrong») controla tu sistema de alarma Alarmo en Home Assistant. La aplicación te muestra el estado del sistema y te permite armarlo o desarmarlo. El teléfono te avisa cuando empieza un retardo de entrada o se dispara una alarma. Para ello, la aplicación se conecta directamente con tu Home Assistant y no utiliza ningún otro servidor.
 
 [toc] Contenido
 
@@ -13,9 +13,9 @@ Necesitas un Home Assistant con la integración Alarmo configurada. Todo lo dem�
 ![Pestaña Conexión](settings_connection.webp)
 
 - URL de Home Assistant: la dirección que también abres en el navegador web, con http:// o https:// y el puerto, si hace falta.
-- Token de acceso de larga duración: créalo en Home Assistant, en tu perfil, en «Seguridad». Home Assistant lo muestra una sola vez, así que cópialo enseguida.
+- Token de acceso de larga duración: créalo en Home Assistant, en tu perfil, en «Seguridad». Cópialo enseguida, porque Home Assistant lo muestra una sola vez.
 - «Probar conexión» comprueba ambos y te dice cuántos paneles de Alarmo se han encontrado.
-- La (i) junto a los campos los explica en detalle.
+- Encontrarás una explicación detallada de los campos en la (i) que hay junto a ellos.
 
 ### Paneles y tema
 
@@ -24,7 +24,7 @@ Necesitas un Home Assistant con la integración Alarmo configurada. Todo lo dem�
 - En la pestaña «Apariencia» eliges un tema claro u oscuro, o sigues el del sistema.
 - Debajo están los paneles de Alarmo. Un panel es o bien un área concreta o bien el panel maestro, que reúne todas las áreas. Marca todos los paneles que quieras controlar.
 - Arrastra un panel por su tirador para cambiar el orden.
-- El lápiz da a un panel un nombre y un icono propios. Su nombre en Home Assistant no cambia. Cuando se añaden, renombran o eliminan paneles en Home Assistant, Alarmstrong se adapta por sí solo. Un panel que no has marcado sigue sin marcar.
+- Con el lápiz puedes dar a un panel un nombre y un icono propios. Su nombre en Home Assistant no cambia. Cuando se añaden, renombran o eliminan paneles en Home Assistant, Alarmstrong aplica el cambio por sí solo. Un panel que no has marcado sigue sin marcar.
 
 ## Uso de la aplicación
 
@@ -32,82 +32,82 @@ Necesitas un Home Assistant con la integración Alarmo configurada. Todo lo dem�
 
 ![Resumen](main.webp)
 
-- Cada panel tiene una tarjeta con su estado: verde significa desarmado; azul, armado; naranja, un retardo, y rojo, una alarma.
-- Con los botones eliges el modo. Se ofrecen los modos configurados para el panel en Alarmo.
+- Cada panel tiene una tarjeta cuyo color indica el estado. El verde significa desarmado y el azul, armado, mientras que el naranja indica un retardo y el rojo, una alarma.
+- Con los botones eliges uno de los modos que están configurados para el panel en Alarmo.
 - Con el sistema armado, puedes cambiar directamente a otro modo. Durante una cuenta atrás o una alarma solo aparece «Desarmar».
-- Toca la tarjeta para abrir la página de detalles. También puedes deslizar hacia los lados o tocar los puntos de abajo, que muestran el estado de cada panel en su color.
+- Toca la tarjeta para abrir la página de detalles. También puedes deslizar hacia los lados o tocar los puntos de abajo, que además muestran con su color el estado de cada panel.
 - Si has elegido un solo panel, ves directamente su página de detalles.
 
 ### La página de detalles
 
 ![Página de detalles](detail.webp)
 
-- Debajo del estado están los sensores del panel: si están abiertos o cerrados y en qué modos los vigila Alarmo.
-- «Eventos recientes» despliega el historial de los últimos 7 días, con el nombre de la persona si Alarmo lo conoce.
+- Debajo del estado encontrarás los sensores del panel. Ahí puedes ver si están abiertos o cerrados y en qué modos los vigila Alarmo.
+- «Eventos recientes» despliega el historial de los últimos 7 días. Si Alarmo sabe quién ha manejado el sistema, también se muestra su nombre.
 
 ### Introducir un código
 
 ![Teclado numérico](code.webp)
 
-Si hace falta un código se define en Alarmo, por separado para armar, desarmar y cambiar de modo. Alarmstrong solo lo pide cuando Alarmo lo exige y nunca lo guarda.
+En Alarmo decides si hace falta un código para armar, para desarmar o para cambiar de modo. Alarmstrong solo lo pide cuando Alarmo lo exige. El código no se guarda.
 
 ### Sensores abiertos
 
 ![Aviso de sensores abiertos](open_sensors.webp)
 
-Si una ventana o una puerta abierta impide armar, la aplicación indica los sensores. Ciérralos e inténtalo de nuevo, o toca «Armar igualmente». En ese caso, los sensores abiertos no se vigilan. Alarmo vuelve a comprobar los sensores al final del retardo de salida, así que el mensaje también puede aparecer solo entonces. Aparece únicamente en el dispositivo desde el que has armado.
+Si una ventana o una puerta abierta impide armar, la aplicación te muestra qué sensores están afectados. Puedes cerrarlos e intentarlo de nuevo, o tocar «Armar igualmente». En ese caso, los sensores abiertos no se vigilan. Como Alarmo vuelve a comprobar los sensores al final del retardo de salida, es posible que el mensaje no aparezca hasta entonces. Solo aparece en el dispositivo desde el que has armado.
 
 ### Panel maestro y áreas
 
-Cuando se dispara un área, también se dispara el panel maestro de Alarmo. Si solo desarmas el área, el panel maestro sigue disparado mientras haya otra área armada. Alarmstrong pregunta entonces si quieres desarmar también el panel maestro. En la pestaña «Comportamiento» puedes hacer que ocurra automáticamente. Desarmar el panel maestro siempre desarma todas las áreas.
+Cuando un área dispara una alarma, siempre se dispara también el panel maestro de Alarmo. Si después desarmas solo el área, el panel maestro sigue disparado mientras haya otra área armada. En ese caso, Alarmstrong te pregunta si quieres desarmar también el panel maestro. Con un ajuste de la pestaña «Comportamiento» puedes hacer que ocurra automáticamente. Al desarmar el panel maestro se desarman también todas las áreas.
 
 ## Retardo de entrada y alarma
 
 ![Alarma a pantalla completa](alarm.webp)
 
-- Si alguien entra sin desarmar, empieza el retardo de entrada. El teléfono avisa con un sonido, vibración y una cuenta atrás.
-- Cuando se dispara la alarma, el teléfono suena con su propio sonido y, si quieres, muestra la alarma sobre la pantalla de bloqueo.
-- Puedes detener el sonido en el teléfono. El sistema de alarma de casa sigue hasta que lo desarmes.
+- Si alguien entra en casa mientras el sistema está armado, empieza el retardo de entrada. El teléfono reproduce entonces un sonido de aviso, vibra y muestra una cuenta atrás.
+- Cuando se dispara la alarma, el teléfono suena con un sonido distinto. Si quieres, la alarma se muestra también sobre la pantalla de bloqueo. Puedes activar lo mismo para el retardo de entrada y su cuenta atrás.
+- Puedes detener el sonido en el teléfono. Aun así, la alarma de casa continúa hasta que desarmes el sistema.
 
 ### Sonidos y comportamiento
 
 ![Pestaña Comportamiento](settings_behavior.webp)
 
-- El aviso y la alarma tienen cada uno su propio sonido, que puedes elegir y probar.
+- Puedes elegir y probar un sonido distinto para el aviso y para la alarma.
 - «También en modo silencio» reproduce el sonido con el volumen de alarma (despertador). En «No molestar», las alarmas deben estar permitidas para ello.
-- «Mostrar sobre la pantalla de bloqueo» enciende la pantalla cuando se dispara la alarma.
+- «Mostrar sobre la pantalla de bloqueo» enciende la pantalla durante el retardo de entrada o cuando se dispara la alarma. Puedes ajustarlo por separado para cada caso.
 
 ### Vigilar en segundo plano
 
-Para que los avisos y las alarmas lleguen con la aplicación cerrada, Alarmstrong mantiene abierta la conexión con Home Assistant. Android muestra para ello una notificación silenciosa y permanente. Permite las notificaciones y desactiva la optimización de batería para Alarmstrong; de lo contrario, un aviso puede llegar demasiado tarde. Tu teléfono tiene que poder acceder a Home Assistant, también cuando estás fuera.
+Para que los avisos y las alarmas lleguen con la aplicación cerrada, Alarmstrong mantiene abierta la conexión con Home Assistant. Android muestra para ello una notificación silenciosa y permanente. Para que ningún aviso llegue demasiado tarde, permite las notificaciones y desactiva la optimización de batería para Alarmstrong. Además, tu teléfono tiene que poder acceder a Home Assistant cuando estás fuera de casa.
 
-No confíes solo en el teléfono: sin red, con la batería agotada o apagado, no llega ningún aviso. La aplicación no sustituye a una sirena.
+Por favor, no confíes solo en el teléfono. Si no tiene red, se ha quedado sin batería o está apagado, no recibirás ningún aviso. Por eso, la aplicación no sustituye a una sirena.
 
 ## Compartir la configuración
 
 ![Pestaña Compartir](settings_share.webp)
 
-- «Exportar» guarda la dirección, el token y los paneles en un archivo, cifrado con una contraseña que tú eliges.
+- «Exportar» guarda la dirección, el token y los paneles en un archivo que se cifra con una contraseña que tú eliges.
 - «Importar» lee el archivo en otro dispositivo. Después, toca «Guardar».
-- Da el archivo y la contraseña solo a quienes puedan controlar tu sistema de alarma. Los códigos de alarma nunca se incluyen.
+- Da el archivo y la contraseña solo a quienes puedan controlar tu sistema de alarma. Tus códigos de alarma no se incluyen en el archivo.
 
 ## Widget
 
-- Como widget, un panel también se puede controlar desde la pantalla de inicio y, en los teléfonos que permiten widgets allí, desde la pantalla de bloqueo. Añade un widget para cada panel que quieras. Al añadirlo eliges también su tema, el color y la opacidad de la tarjeta y el color del texto. Los teléfonos Samsung no lo ofrecen en la pantalla de bloqueo.
+- Con un widget puedes controlar un panel directamente desde la pantalla de inicio. Si tu teléfono admite widgets en la pantalla de bloqueo, también puedes usarlo allí. En los teléfonos Samsung esto no es posible. Se añade un widget distinto para cada panel, y en cada uno puedes ajustar el tema, el color del texto y el color y la opacidad de la tarjeta.
 - Para añadirlo, mantén pulsado un hueco libre de la pantalla de inicio, elige «Widgets» y después Alarmstrong.
-- Si no hace falta código y el teléfono está bloqueado, el widget pide desbloquearlo antes de desarmar o cambiar de modo. Armar funciona al instante.
-- Si hay sensores abiertos que impiden armar, el widget lo indica. Toca el mensaje para verlos y, si quieres, armar igualmente.
-- Con la vigilancia en segundo plano activada, el widget está siempre al día. Sin ella, muestra cuándo se conoció el estado por última vez y se actualiza con un toque.
+- Si no hace falta código y el teléfono está bloqueado, tienes que desbloquearlo antes de poder desarmar o cambiar de modo con el widget. Armar también funciona con el teléfono bloqueado.
+- Si hay sensores abiertos que impiden armar, el widget muestra un mensaje. Tócalo para ver qué sensores están afectados. Desde ahí también puedes armar igualmente.
+- Mientras la vigilancia en segundo plano esté activada, el widget está siempre al día. Si no lo está, muestra de cuándo es el estado y puedes tocarlo para actualizarlo.
 
 <!-- Watch app: not on Google Play yet
 ## Reloj
 
 ![Alarmstrong en el reloj](watch.webp)
 
-- Alarmstrong también está disponible para relojes con Wear OS. En el reloj no hay nada que configurar: la conexión y los paneles vienen del teléfono.
-- Ves el estado, armas y desarmas, con código si hace falta. Desliza hacia los lados para cambiar de panel.
-- Si el reloj no puede acceder a Home Assistant por sí mismo, todo pasa por el teléfono. Entonces muestra «Vía teléfono».
-- El retardo de entrada y la alarma vibran en tu muñeca. Estos avisos vienen del teléfono, así que la vigilancia en segundo plano tiene que estar activada allí. Al silenciar en el reloj o en el teléfono se detienen ambos.
+- Alarmstrong también está disponible para relojes con Wear OS. No tienes que configurar nada en el reloj, porque toma la conexión y los paneles del teléfono.
+- El reloj muestra el estado del sistema y te permite armarlo o desarmarlo. Si hace falta un código, lo introduces en el reloj. Desliza hacia los lados para cambiar de panel.
+- Si el reloj no puede acceder a Home Assistant por sí mismo, utiliza la conexión del teléfono y muestra «Vía teléfono».
+- El reloj vibra durante un retardo de entrada y cuando se dispara la alarma. Como estos avisos vienen del teléfono, la vigilancia en segundo plano tiene que estar activada allí. Si silencias uno de los dos dispositivos, el otro también deja de avisar.
 -->
 
 ## Si algo no funciona
@@ -119,4 +119,4 @@ No confíes solo en el teléfono: sin red, con la batería agotada o apagado, no
 
 ## Privacidad
 
-Alarmstrong no recopila datos ni contiene publicidad. El token se guarda cifrado en tu dispositivo y los códigos de alarma nunca se guardan. Abre la política completa con «Política de privacidad», al final de los ajustes.
+Alarmstrong no recopila datos ni contiene publicidad. Tu token se guarda cifrado en tu dispositivo. La aplicación no guarda los códigos de alarma. Encontrarás la política completa en «Política de privacidad», al final de los ajustes.

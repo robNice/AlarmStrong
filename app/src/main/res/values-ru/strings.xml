@@ -166,12 +166,12 @@
     <string name="alarm_notification_text">Откройте Alarmstrong, чтобы снять с охраны или выключить звук на этом телефоне.</string>
     <string name="alarm_mute">Выключить звук тревоги на этом телефоне</string>
     <string name="behavior_alarm_title">Тревога</string>
-    <string name="behavior_alarm_text">Когда срабатывает тревога, телефон тоже звонит, со своим звуком. Звук можно выключить на телефоне; тревога дома продолжается до снятия с охраны.</string>
+    <string name="behavior_alarm_text">Когда срабатывает тревога, телефон звонит с отдельным звуком. Звук можно выключить на телефоне. Тревога дома всё равно продолжается, пока вы не снимете дом с охраны.</string>
     <string name="behavior_alarm_enabled">Звонить при тревоге</string>
     <string name="entry_warning_notification_title">%1$s: идёт задержка на вход</string>
     <string name="entry_warning_notification_text">Снимите с охраны сейчас, пока не сработала тревога.</string>
     <string name="behavior_entry_title">Предупреждение при задержке на вход</string>
-    <string name="behavior_entry_text">Если кто-то входит, не сняв дом с охраны, в Alarmo начинается задержка на вход. Alarmstrong предупреждает звуком, вибрацией и уведомлением с обратным отсчётом, чтобы можно было вовремя снять дом с охраны. Звук можно выключить на телефоне, не снимая с охраны.</string>
+    <string name="behavior_entry_text">Если кто-то входит в дом, пока он под охраной, Alarmo запускает задержку на вход. Alarmstrong при этом подаёт предупреждающий сигнал, вибрирует и показывает уведомление с обратным отсчётом, чтобы вы могли вовремя снять дом с охраны. Звук можно выключить на телефоне, не снимая дом с охраны.</string>
     <string name="behavior_entry_enabled">Предупреждать при задержке на вход</string>
     <string name="behavior_sound">Звук</string>
     <string name="behavior_sound_default">Стандартный звук будильника</string>
@@ -183,7 +183,7 @@
     <string name="behavior_notifications_allow">Разрешить уведомления</string>
     <string name="behavior_background_title">В фоновом режиме</string>
     <string name="behavior_background">Отслеживать в фоновом режиме</string>
-    <string name="behavior_background_hint">Поддерживает соединение с Home Assistant, когда Alarmstrong закрыт, чтобы предупреждение и тревога приходили сразу. При этом Android показывает беззвучное уведомление с состоянием панелей.</string>
+    <string name="behavior_background_hint">Поддерживает соединение с Home Assistant, когда Alarmstrong закрыт, чтобы вы сразу получали предупреждения и тревоги. При этом Android показывает беззвучное уведомление с состоянием панелей.</string>
     <string name="behavior_background_off">Предупреждение и тревога приходят, только пока Alarmstrong открыт.</string>
     <string name="behavior_battery_hint">Оптимизация батареи может приостанавливать соединение, пока телефон не используется, и предупреждение придёт с опозданием.</string>
     <string name="behavior_battery_allow">Отключить оптимизацию батареи</string>
@@ -212,7 +212,7 @@
 
     <!-- Master still triggered after disarming an area -->
     <string name="master_active_title">Тревога главной панели продолжается</string>
-    <string name="master_active_message">Панель «%1$s» снята с охраны, но главная панель Alarmo «%2$s» всё ещё в состоянии «%3$s». Alarmo сохраняет его, пока под охраной другая зона. Снятие главной панели с охраны снимает с охраны все зоны.</string>
+    <string name="master_active_message">Панель «%1$s» снята с охраны, но главная панель Alarmo «%2$s» всё ещё в состоянии «%3$s». Alarmo сохраняет его, пока под охраной другая зона. Если снять с охраны главную панель, вместе с ней с охраны снимутся все зоны.</string>
     <string name="master_active_disarm">Снять с охраны: %1$s</string>
     <string name="master_active_later">Не сейчас</string>
     <string name="detail_target_mode">Режим: %1$s</string>
@@ -225,7 +225,7 @@
     <string name="panels_icon_label">Значок</string>
     <string name="panels_icon_none">Без значка</string>
     <string name="behavior_master">Автоматически снимать главную панель с охраны</string>
-    <string name="behavior_master_hint">Если после снятия зоны с охраны на главной панели Alarmo продолжается тревога, Alarmstrong снимет её с охраны без запроса. При этом с охраны снимаются и все остальные зоны. Если нужен неизвестный код, приложение всё равно его запросит.</string>
+    <string name="behavior_master_hint">Если после снятия зоны с охраны на главной панели Alarmo продолжается тревога, Alarmstrong снимет её с охраны без запроса. При этом с охраны снимаются и все остальные зоны. Если для этого нужен код, приложение всё равно его запросит.</string>
     <string name="privacy_policy">Политика конфиденциальности</string>
     <string name="panel_icon_house">Дом</string>
     <string name="panel_icon_apartment">Квартира</string>
@@ -266,7 +266,7 @@
     <!-- Watch -->
     <string name="behavior_watch_title">Часы</string>
     <string name="behavior_watch">Вибрация на часах</string>
-    <string name="behavior_watch_hint">Передаёт задержку на вход и тревогу, если они включены выше. Отключение звука на часах или телефоне прекращает сигнал на обоих устройствах.</string>
+    <string name="behavior_watch_hint">Часы тоже сообщают о задержке на вход и тревоге, если они включены выше. Если отключить звук на одном из двух устройств, замолчит и другое.</string>
 
     <!-- Explanations behind the "i" buttons -->
     <string name="help_show">Справка: %1$s</string>
@@ -274,7 +274,7 @@
     <string name="help_token_field">Токен</string>
     <string name="help_url_text">Введите полный адрес своего Home Assistant, с http:// или https:// и портом, если он нужен. Пример: https://homeassistant.local:8123\n\nЭто тот же адрес, который вы открываете в браузере. Чтобы пользоваться Alarmstrong вне дома, адрес должен быть доступен извне, например через VPN или Home Assistant Cloud.</string>
     <string name="help_token_text">1. Откройте свой профиль в Home Assistant.\n2. Откройте вкладку «Безопасность».\n3. Прокрутите вниз до раздела «Долгосрочные токены доступа».\n4. Создайте новый токен.\n5. Сразу скопируйте токен и вставьте его сюда.\n\nHome Assistant показывает токен только один раз. Он нужен Alarmstrong, чтобы считывать состояние сигнализации и управлять ею. Токен хранится на этом устройстве в зашифрованном виде.</string>
-    <string name="help_test_text">Проверяет адрес и токен и ищет панели Alarmo. Затем выберите панели на вкладке «Оформление».\n\nПроверка ничего не сохраняет: если всё верно, нажмите «Сохранить».</string>
+    <string name="help_test_text">Проверяет адрес и токен и ищет панели Alarmo. Затем выберите панели на вкладке «Оформление».\n\nПроверка ничего не сохраняет. Если всё верно, нажмите «Сохранить».</string>
 
     <!-- Widget -->
     <string name="widget_label">Панель охраны</string>

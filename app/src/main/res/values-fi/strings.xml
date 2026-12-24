@@ -166,12 +166,12 @@
     <string name="alarm_notification_text">Avaa Alarmstrong, niin voit poistaa virityksen tai sammuttaa äänen tästä puhelimesta.</string>
     <string name="alarm_mute">Sammuta hälytysääni tästä puhelimesta</string>
     <string name="behavior_alarm_title">Hälytys</string>
-    <string name="behavior_alarm_text">Kun hälytys laukeaa, myös puhelin soi omalla äänellään. Äänen voi sammuttaa puhelimesta; hälytys kotona jatkuu, kunnes viritys poistetaan.</string>
+    <string name="behavior_alarm_text">Kun hälytys laukeaa, puhelin soi erillisellä äänellä. Voit sammuttaa äänen puhelimesta. Hälytys kotona jatkuu silti, kunnes poistat järjestelmän virityksen.</string>
     <string name="behavior_alarm_enabled">Soi hälytyksen lauetessa</string>
     <string name="entry_warning_notification_title">%1$s: sisääntuloviive käynnissä</string>
     <string name="entry_warning_notification_text">Poista viritys nyt, ennen kuin hälytys laukeaa.</string>
     <string name="behavior_entry_title">Varoitus sisääntuloviiveestä</string>
-    <string name="behavior_entry_text">Jos joku tulee sisään poistamatta ensin viritystä, Alarmon sisääntuloviive käynnistyy. Alarmstrong varoittaa silloin äänellä, värinällä ja ilmoituksella, jossa on ajanlasku, jotta virityksen ehtii poistaa ajoissa. Äänen voi sammuttaa puhelimesta poistamatta viritystä.</string>
+    <string name="behavior_entry_text">Jos joku tulee taloon järjestelmän ollessa viritettynä, Alarmo käynnistää sisääntuloviiveen. Alarmstrong soittaa silloin varoitusäänen, värisee ja näyttää ilmoituksen, jossa on ajanlasku, jotta ehdit poistaa virityksen ajoissa. Voit sammuttaa äänen puhelimesta poistamatta viritystä.</string>
     <string name="behavior_entry_enabled">Varoita sisääntuloviiveestä</string>
     <string name="behavior_sound">Ääni</string>
     <string name="behavior_sound_default">Oletusherätysääni</string>
@@ -183,7 +183,7 @@
     <string name="behavior_notifications_allow">Salli ilmoitukset</string>
     <string name="behavior_background_title">Taustalla</string>
     <string name="behavior_background">Valvo taustalla</string>
-    <string name="behavior_background_hint">Pitää yhteyden Home Assistantiin auki, kun Alarmstrong on suljettu, jotta varoitus ja hälytys tulevat heti. Android näyttää silloin äänettömän ilmoituksen, jossa on paneelien tila.</string>
+    <string name="behavior_background_hint">Pitää yhteyden Home Assistantiin auki, kun Alarmstrong on suljettu, jotta saat varoitukset ja hälytykset heti. Android näyttää silloin äänettömän ilmoituksen, jossa on paneelien tila.</string>
     <string name="behavior_background_off">Varoitus ja hälytys tulevat vain, kun Alarmstrong on auki.</string>
     <string name="behavior_battery_hint">Akun optimointi voi viivästyttää yhteyttä, kun puhelin on käyttämättömänä, jolloin varoitus voi tulla myöhässä.</string>
     <string name="behavior_battery_allow">Poista akun optimointi käytöstä</string>
@@ -212,7 +212,7 @@
 
     <!-- Master still triggered after disarming an area -->
     <string name="master_active_title">Pääpaneelin hälytys on yhä käynnissä</string>
-    <string name="master_active_message">Paneelin %1$s viritys on poistettu, mutta Alarmon pääpaneelin ”%2$s” tila on yhä ”%3$s”. Alarmo pitää sen siinä niin kauan kuin jokin toinen alue on viritetty. Pääpaneelin virityksen poistaminen poistaa kaikkien alueiden virityksen.</string>
+    <string name="master_active_message">Paneelin %1$s viritys on poistettu, mutta Alarmon pääpaneelin ”%2$s” tila on yhä ”%3$s”. Alarmo pitää sen siinä niin kauan kuin jokin toinen alue on viritetty. Jos poistat pääpaneelin virityksen, samalla poistuu kaikkien alueiden viritys.</string>
     <string name="master_active_disarm">Poista viritys: %1$s</string>
     <string name="master_active_later">Ei nyt</string>
     <string name="detail_target_mode">Tila: %1$s</string>
@@ -225,7 +225,7 @@
     <string name="panels_icon_label">Kuvake</string>
     <string name="panels_icon_none">Ei kuvaketta</string>
     <string name="behavior_master">Poista pääpaneelin viritys automaattisesti</string>
-    <string name="behavior_master_hint">Jos Alarmon pääpaneeli jää hälytystilaan, kun olet poistanut alueen virityksen, Alarmstrong poistaa sen virityksen kysymättä. Tämä poistaa myös kaikkien muiden alueiden virityksen. Jos tarvittava koodi puuttuu, sovellus kysyy sitä silti.</string>
+    <string name="behavior_master_hint">Jos Alarmon pääpaneeli jää hälytystilaan, kun olet poistanut alueen virityksen, Alarmstrong poistaa sen virityksen kysymättä. Tämä poistaa myös kaikkien muiden alueiden virityksen. Jos tähän tarvitaan koodi, sovellus kysyy sitä silti.</string>
     <string name="privacy_policy">Tietosuojaseloste</string>
     <string name="panel_icon_house">Talo</string>
     <string name="panel_icon_apartment">Asunto</string>
@@ -266,7 +266,7 @@
     <!-- Watch -->
     <string name="behavior_watch_title">Kello</string>
     <string name="behavior_watch">Värinä kellossa</string>
-    <string name="behavior_watch_hint">Välittää sisääntuloviiveen ja hälytyksen yllä olevien valintojen mukaan. Kun mykistät kellon tai puhelimen, molemmat hiljenevät.</string>
+    <string name="behavior_watch_hint">Myös kello ilmoittaa sisääntuloviiveestä ja hälytyksestä, jos ne on otettu käyttöön yllä. Jos mykistät toisen laitteista, myös toinen hiljenee.</string>
 
     <!-- Explanations behind the "i" buttons -->
     <string name="help_show">Ohje: %1$s</string>
@@ -274,7 +274,7 @@
     <string name="help_token_field">Tunnus</string>
     <string name="help_url_text">Anna Home Assistantisi koko osoite, mukaan http:// tai https:// ja tarvittaessa portti. Esimerkki: https://homeassistant.local:8123\n\nSe on sama osoite, jonka avaat verkkoselaimessa. Jos haluat käyttää Alarmstrongia kodin ulkopuolella, osoitteeseen on päästävä myös ulkoverkosta, esimerkiksi VPN:n tai Home Assistant Cloudin kautta.</string>
     <string name="help_token_text">1. Avaa profiilisi Home Assistantissa.\n2. Avaa välilehti ”Turvallisuus”.\n3. Vieritä alas kohtaan ”Pitkäaikaiset käyttötunnukset”.\n4. Luo uusi tunnus.\n5. Kopioi tunnus heti ja liitä se tähän.\n\nHome Assistant näyttää tunnuksen vain kerran. Alarmstrong tarvitsee sitä hälytysjärjestelmän tilan lukemiseen ja ohjaamiseen. Se tallennetaan salattuna tähän laitteeseen.</string>
-    <string name="help_test_text">Tarkistaa osoitteen ja tunnuksen ja etsii Alarmo-paneelit. Valitse paneelit sen jälkeen välilehdellä ”Näyttö”.\n\nTesti ei tallenna mitään: napauta ”Tallenna”, kun kaikki on kunnossa.</string>
+    <string name="help_test_text">Tarkistaa osoitteen ja tunnuksen ja etsii Alarmo-paneelit. Valitse paneelit sen jälkeen välilehdellä ”Näyttö”.\n\nTesti ei tallenna mitään. Napauta ”Tallenna”, kun kaikki on kunnossa.</string>
 
     <!-- Widget -->
     <string name="widget_label">Hälytyspaneeli</string>

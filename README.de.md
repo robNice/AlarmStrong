@@ -6,7 +6,7 @@
 
 Android- und Wear-OS-App für die Alarmanlage [Alarmo](https://github.com/nielsfaber/alarmo) in [Home Assistant](https://www.home-assistant.io). Du kannst die Anlage damit scharf schalten und entschärfen und wirst bei einem Alarm am Handy und auf der Uhr gewarnt.
 
-Alarmstrong (ausgesprochen "Al Armstrong") verbindet sich direkt mit deinem eigenen Home Assistant. Du brauchst dafür kein Konto, und es ist kein weiterer Server beteiligt. Die App enthält weder Werbung noch Analyse-Tools.
+Alarmstrong (ausgesprochen "Al Armstrong") verbindet sich direkt mit deinem eigenen Home Assistant. Du brauchst dafür kein Konto und es ist kein weiterer Server beteiligt. Die App enthält weder Werbung noch Analyse-Tools.
 
 ## Inhaltsverzeichnis
 
@@ -115,7 +115,7 @@ Zum Entwickeln ohne Alarmanlage ahmt `store/tools/mock_alarmo.py` einen Home Ass
 
 ## Testwerkzeug: Sensor-Web
 
-Sensor-Web ist eine kleine Webseite, mit der du Testsensoren in Home Assistant schaltest. Sie ist für Entwickler und Tester gedacht, die sehen möchten, wie Alarmo und Alarmstrong zum Beispiel auf eine offene Tür oder einen Rauchmelder reagieren, ohne dafür echte Sensoren auslösen zu müssen. Die Seite holt sich die Sensoren aus Alarmo und zeigt sie nach Panels getrennt an. Für die Nutzung der App brauchst du dieses Tool nicht, und du solltest es nur mit einem Testsystem verwenden.
+Sensor-Web ist eine kleine Webseite, mit der du Testsensoren in Home Assistant schaltest. Sie ist für Entwickler und Tester gedacht, die sehen möchten, wie Alarmo und Alarmstrong zum Beispiel auf eine offene Tür oder einen Rauchmelder reagieren, ohne dafür echte Sensoren auslösen zu müssen. Die Seite holt sich die Sensoren aus Alarmo und zeigt sie nach Panels getrennt an. Für die Nutzung der App brauchst du dieses Tool nicht und du solltest es nur mit einem Testsystem verwenden.
 
 <p align="center"><img src="tools/sensor-web/screenshot.webp" alt="Sensor-Web mit den Testsensoren von drei Panels" width="320"></p>
 

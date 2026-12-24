@@ -115,7 +115,7 @@ Verlasse dich bitte nicht allein auf das Handy. Wenn es kein Netz hat, der Akku 
 - Keine Verbindung: Prüfe Adresse und Token mit „Verbindung prüfen“. Wenn es nur zu Hause klappt, ist die Adresse von außen nicht erreichbar.
 - Kein Panel gefunden: Alarmo muss in Home Assistant installiert sein und mindestens einen eingerichteten Modus haben.
 - Warnungen kommen spät oder gar nicht: Prüfe im Reiter „Verhalten“ die Überwachung im Hintergrund, die Benachrichtigungen und die Akku-Optimierung. Manche Hersteller haben zusätzliche Energiesparfunktionen in den Android-Einstellungen.
-- „Alarmo erlaubt diese Aktion nicht“: Der Code passt nicht zu dieser Aktion, oder der Modus ist für das Panel nicht eingerichtet.
+- „Alarmo erlaubt diese Aktion nicht“: Der Code passt nicht zu dieser Aktion oder der Modus ist für das Panel nicht eingerichtet.
 
 ## Datenschutz
 

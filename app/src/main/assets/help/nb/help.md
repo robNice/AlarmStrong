@@ -1,6 +1,6 @@
 # Hjelp
 
-Alarmstrong (uttales «Al Armstrong») styrer Alarmo-alarmsystemet ditt i Home Assistant: Se tilstanden, koble til, koble fra og bli varslet ved inngangsforsinkelse eller alarm. Appen snakker direkte med Home Assistant, uten andre servere imellom.
+Alarmstrong (uttales «Al Armstrong») styrer Alarmo-alarmsystemet ditt i Home Assistant. Appen viser deg tilstanden til systemet og lar deg koble det til eller fra. Telefonen varsler deg når en inngangsforsinkelse starter eller alarmen går. Til dette kobler appen seg direkte til Home Assistant og bruker ingen andre servere.
 
 [toc] Innhold
 
@@ -13,9 +13,9 @@ Du trenger Home Assistant med Alarmo-integrasjonen satt opp. Alt annet gjør du 
 ![Fanen Forbindelse](settings_connection.webp)
 
 - Home Assistant-URL: adressen du også åpner i nettleseren, med http:// eller https:// og eventuelt porten.
-- Langvarig tilgangstoken: Opprett det i Home Assistant i profilen din under «Sikkerhet». Home Assistant viser det bare én gang, så kopier det med en gang.
+- Langvarig tilgangstoken: Opprett det i Home Assistant i profilen din under «Sikkerhet». Kopier det med en gang, for Home Assistant viser det bare én gang.
 - «Test forbindelsen» sjekker begge deler og forteller deg hvor mange Alarmo-paneler som ble funnet.
-- (i) ved siden av feltene forklarer dem nærmere.
+- Du finner en nærmere forklaring av feltene bak (i) ved siden av dem.
 
 ### Paneler og tema
 
@@ -24,7 +24,7 @@ Du trenger Home Assistant med Alarmo-integrasjonen satt opp. Alt annet gjør du 
 - I fanen «Visning» velger du lyst eller mørkt tema, eller følger systemet.
 - Nedenfor står Alarmo-panelene. Et panel er enten et enkelt område eller masteren, som samler alle områder. Kryss av for hvert panel du vil styre.
 - Dra et panel i håndtaket for å endre rekkefølgen.
-- Med blyanten gir du et panel sitt eget navn og ikon. Navnet i Home Assistant endres ikke. Når paneler legges til, gis nytt navn eller fjernes i Home Assistant, følger Alarmstrong med av seg selv. Et panel du ikke har krysset av, forblir slik.
+- Med blyanten kan du gi et panel sitt eget navn og ikon. Navnet i Home Assistant endres ikke. Når paneler legges til, får nytt navn eller fjernes i Home Assistant, får Alarmstrong med seg endringen av seg selv. Et panel du ikke har krysset av, forblir slik.
 
 ## Bruk av appen
 
@@ -32,82 +32,82 @@ Du trenger Home Assistant med Alarmo-integrasjonen satt opp. Alt annet gjør du 
 
 ![Oversikt](main.webp)
 
-- Hvert panel har et kort med tilstanden sin: Grønt betyr frakoblet, blått tilkoblet, oransje en forsinkelse og rødt en alarm.
-- Med knappene velger du modus. Du får velge mellom de modusene som er satt opp for panelet i Alarmo.
+- Hvert panel har et kort der fargen viser tilstanden. Grønt betyr frakoblet og blått tilkoblet, mens oransje står for en forsinkelse og rødt for en alarm.
+- Bruk knappene til å velge en av modusene som er satt opp for panelet i Alarmo.
 - Når systemet er tilkoblet, kan du bytte direkte til en annen modus. Under en nedtelling eller en alarm finnes bare «Koble fra».
-- Trykk på kortet for å åpne detaljsiden. Du kan også sveipe sidelengs eller trykke på prikkene nederst; fargen viser tilstanden til hvert panel.
+- Trykk på kortet for å åpne detaljsiden. Du kan også sveipe sidelengs eller trykke på prikkene nederst, som også viser tilstanden til hvert panel med en farge.
 - Hvis du bare har valgt ett panel, ser du detaljsiden med en gang.
 
 ### Detaljsiden
 
 ![Detaljside](detail.webp)
 
-- Under tilstanden står sensorene til panelet: om de er åpne eller lukket, og i hvilke moduser Alarmo overvåker dem.
-- «Siste hendelser» folder ut historikken for de siste 7 dagene, med navnet på personen hvis Alarmo kjenner det.
+- Under tilstanden finner du sensorene til panelet. Du kan se om de er åpne eller lukket, og i hvilke moduser Alarmo overvåker dem.
+- «Siste hendelser» folder ut historikken for de siste 7 dagene. Hvis Alarmo vet hvem som har betjent systemet, vises også navnet.
 
 ### Skrive inn kode
 
 ![Tastatur](code.webp)
 
-Om det trengs en kode, bestemmer du i Alarmo, hver for seg for tilkobling, frakobling og bytte av modus. Alarmstrong spør bare etter den når Alarmo krever det, og lagrer den aldri.
+I Alarmo bestemmer du om det trengs en kode for å koble til, koble fra eller bytte modus. Alarmstrong spør bare etter den når Alarmo krever det. Koden lagres ikke.
 
 ### Åpne sensorer
 
 ![Melding om åpne sensorer](open_sensors.webp)
 
-Hvis et åpent vindu eller en åpen dør hindrer tilkobling, viser appen hvilke sensorer det gjelder. Lukk dem og prøv igjen, eller trykk på «Koble til likevel». Åpne sensorer overvåkes da ikke. Alarmo sjekker sensorene på nytt når utgangsforsinkelsen er over, så meldingen kan også komme først da. Den vises bare på enheten du koblet til fra.
+Hvis et åpent vindu eller en åpen dør hindrer tilkobling, viser appen deg hvilke sensorer det gjelder. Du kan lukke dem og prøve igjen, eller trykke på «Koble til likevel». I så fall overvåkes ikke de åpne sensorene. Fordi Alarmo sjekker sensorene på nytt når utgangsforsinkelsen er over, kan det hende at meldingen først kommer da. Den vises bare på enheten du koblet til fra.
 
 ### Master og områder
 
-Når et område utløser alarm, utløses også Alarmo-masteren. Hvis du bare kobler fra området, forblir masteren utløst så lenge et annet område fortsatt er tilkoblet. Alarmstrong spør da om masteren også skal kobles fra. I fanen «Oppførsel» kan du få dette gjort automatisk. Når du kobler fra masteren, kobles alltid alle områder fra.
+Når et område utløser en alarm, utløses alltid Alarmo-masteren også. Hvis du deretter bare kobler fra området, forblir masteren utløst så lenge et annet område fortsatt er tilkoblet. Da spør Alarmstrong om du vil koble fra masteren også. Med en innstilling i fanen «Oppførsel» kan du få dette gjort automatisk. Når du kobler fra masteren, kobles alle områder fra samtidig.
 
 ## Inngangsforsinkelse og alarm
 
 ![Alarm i fullskjerm](alarm.webp)
 
-- Hvis noen går inn uten å koble fra, starter inngangsforsinkelsen. Telefonen varsler med lyd, vibrasjon og nedtelling.
-- Når alarmen går, ringer telefonen med sin egen lyd og viser alarmen over låseskjermen hvis du vil.
-- Du kan slå av lyden på telefonen. Alarmsystemet hjemme fortsetter til du kobler det fra.
+- Hvis noen går inn i huset mens systemet er tilkoblet, starter inngangsforsinkelsen. Telefonen spiller da av en varsellyd, vibrerer og viser en nedtelling.
+- Når alarmen går, ringer telefonen med en egen lyd. Hvis du vil, vises alarmen også over låseskjermen. Du kan slå på dette for inngangsforsinkelsen og nedtellingen også.
+- Du kan slå av lyden på telefonen. Alarmen hjemme fortsetter likevel til du kobler fra systemet.
 
 ### Lyder og oppførsel
 
 ![Fanen Oppførsel](settings_behavior.webp)
 
-- Varsel og alarm har hver sin lyd, som du kan velge og teste.
+- Du kan velge og teste hver sin lyd for varselet og alarmen.
 - «Også i lydløs modus» spiller av lyden med alarmvolumet. I «Ikke forstyrr» må alarmer være tillatt for at dette skal virke.
-- «Vis over låseskjermen» slår på skjermen når alarmen går.
+- «Vis over låseskjermen» slår på skjermen under inngangsforsinkelsen eller når alarmen går. Du kan stille inn dette separat for hvert av de to tilfellene.
 
 ### Overvåking i bakgrunnen
 
-For at varsler og alarmer skal komme frem mens appen er lukket, holder Alarmstrong forbindelsen til Home Assistant åpen. Android viser et stille, permanent varsel for dette. Tillat varsler og slå av batterioptimalisering for Alarmstrong, ellers kan et varsel komme for sent. Telefonen må kunne nå Home Assistant, også når du ikke er hjemme.
+For at varsler og alarmer skal komme frem mens appen er lukket, holder Alarmstrong forbindelsen til Home Assistant åpen. Android viser et stille, permanent varsel for dette. For at ingen varsler skal komme for sent, bør du tillate varsler og slå av batterioptimalisering for Alarmstrong. Telefonen må også kunne nå Home Assistant når du ikke er hjemme.
 
-Ikke stol på telefonen alene: Uten nettverk, med tomt batteri eller når den er slått av, kommer det ikke noe varsel. Appen erstatter ikke en sirene.
+Ikke stol på telefonen alene. Hvis den ikke har nettverk, batteriet er tomt eller den er slått av, får du ikke noe varsel. Appen kan derfor ikke erstatte en sirene.
 
 ## Deling av konfigurasjonen
 
 ![Fanen Del](settings_share.webp)
 
-- «Eksporter» lagrer adressen, tokenet og panelene i en fil, kryptert med et passord du velger selv.
+- «Eksporter» lagrer adressen, tokenet og panelene i en fil som er kryptert med et passord du velger selv.
 - «Importer» leser inn filen på en annen enhet. Trykk på «Lagre» etterpå.
-- Gi bare filen og passordet til personer som får styre alarmsystemet ditt. Alarmkoder er aldri med.
+- Gi bare filen og passordet til personer som får styre alarmsystemet ditt. Alarmkodene dine er ikke med i filen.
 
 ## Widget
 
-- Som widget kan et panel også styres fra startskjermen og, på telefoner som tilbyr widgeter der, fra låseskjermen. Legg til en widget for hvert panel du vil ha. Når du legger den til, velger du også tema, fargen og dekkevnen til kortet og tekstfargen. Samsung-telefoner tilbyr den ikke på låseskjermen.
+- Med en widget kan du styre et panel direkte fra startskjermen. Hvis telefonen din støtter widgeter på låseskjermen, kan du bruke den der også. Dette er ikke mulig på Samsung-telefoner. Du legger til en egen widget for hvert panel og kan velge tema, tekstfarge og fargen og dekkevnen til kortet.
 - For å legge til en widget holder du fingeren på et tomt sted på startskjermen, velger «Widgeter» og deretter Alarmstrong.
-- Hvis det ikke trengs en kode og telefonen er låst, må du låse den opp før widgeten kobler fra eller bytter modus. Tilkobling virker med en gang.
-- Hvis åpne sensorer hindrer tilkobling, viser widgeten det. Trykk på meldingen for å se dem og eventuelt koble til likevel.
-- Når overvåking i bakgrunnen er på, er widgeten alltid oppdatert. Uten den viser den når tilstanden sist var kjent, og kan oppdateres med et trykk.
+- Hvis det ikke trengs en kode og telefonen er låst, må du låse den opp før du kan koble fra eller bytte modus med widgeten. Tilkobling virker også mens telefonen er låst.
+- Hvis åpne sensorer hindrer tilkobling, viser widgeten en melding. Trykk på den for å se hvilke sensorer det gjelder. Derfra kan du også koble til likevel.
+- Så lenge overvåking i bakgrunnen er på, er widgeten alltid oppdatert. Ellers viser den hvor gammel tilstanden er, og du kan trykke på den for å oppdatere.
 
 <!-- Watch app: not on Google Play yet
 ## Klokke
 
 ![Alarmstrong på klokken](watch.webp)
 
-- Alarmstrong finnes også for klokker med Wear OS. Det er ingenting å sette opp på klokken: Forbindelsen og panelene kommer fra telefonen.
-- Du ser tilstanden og kan koble til og fra, med kode om nødvendig. Sveip sidelengs for å bytte panel.
-- Hvis klokken ikke selv kan nå Home Assistant, går alt gjennom telefonen. Da viser den «Via telefonen».
-- Inngangsforsinkelse og alarm vibrerer på håndleddet. Disse varslene kommer fra telefonen, så overvåking i bakgrunnen må være slått på der. Når du slår av lyden på klokken eller telefonen, stopper begge.
+- Alarmstrong finnes også for klokker med Wear OS. Du trenger ikke å sette opp noe på klokken, fordi den overtar forbindelsen og panelene fra telefonen.
+- Klokken viser tilstanden til systemet og lar deg koble det til eller fra. Hvis det trengs en kode, skriver du den inn på klokken. Sveip sidelengs for å bytte panel.
+- Hvis klokken ikke selv kan nå Home Assistant, bruker den forbindelsen til telefonen og viser «Via telefonen».
+- Klokken vibrerer under en inngangsforsinkelse og når alarmen går. Fordi disse varslene kommer fra telefonen, må overvåking i bakgrunnen være slått på der. Hvis du slår av lyden på en av de to enhetene, blir den andre også stille.
 -->
 
 ## Hvis noe ikke virker
@@ -119,4 +119,4 @@ Ikke stol på telefonen alene: Uten nettverk, med tomt batteri eller når den er
 
 ## Personvern
 
-Alarmstrong samler ikke inn data og inneholder ingen reklame. Tokenet lagres kryptert på enheten din, og alarmkoder lagres aldri. Åpne hele erklæringen med «Personvernerklæring» nederst i innstillingene.
+Alarmstrong samler ikke inn data og inneholder ingen reklame. Tokenet ditt lagres kryptert på enheten din. Appen lagrer ikke alarmkoder. Du finner hele erklæringen under «Personvernerklæring» nederst i innstillingene.

@@ -1,6 +1,6 @@
 # Yardım
 
-Alarmstrong (“Al Armstrong” diye okunur), Home Assistant'taki Alarmo alarm sisteminizi kontrol eder: durumunu görün, kurun, devre dışı bırakın ve giriş gecikmesinde veya alarmda uyarı alın. Uygulama, arada başka bir sunucu olmadan doğrudan Home Assistant'ınızla iletişim kurar.
+Alarmstrong (“Al Armstrong” diye okunur) ile Home Assistant'taki Alarmo alarm sisteminizi kontrol edersiniz. Uygulama size sistemin durumunu gösterir ve sistemi kurmanızı veya devre dışı bırakmanızı sağlar. Giriş gecikmesi başladığında veya alarm tetiklendiğinde telefonunuz sizi uyarır. Uygulama bunun için doğrudan Home Assistant'ınıza bağlanır ve başka bir sunucu kullanmaz.
 
 [toc] İçindekiler
 
@@ -13,9 +13,9 @@ Alarmo entegrasyonu ayarlanmış bir Home Assistant'a ihtiyacınız var. Geri ka
 ![Bağlantı sekmesi](settings_connection.webp)
 
 - Home Assistant URL'si: web tarayıcısında da açtığınız adres; http:// veya https:// ve gerekiyorsa bağlantı noktası ile.
-- Uzun ömürlü erişim anahtarı: Home Assistant'ta profilinizde “Güvenlik” altında oluşturun. Home Assistant anahtarı yalnızca bir kez gösterir, bu yüzden hemen kopyalayın.
+- Uzun ömürlü erişim anahtarı: Home Assistant'ta profilinizde “Güvenlik” altında oluşturun. Home Assistant anahtarı yalnızca bir kez gösterdiği için onu hemen kopyalayın.
 - “Bağlantıyı test et” ikisini de kontrol eder ve kaç Alarmo paneli bulunduğunu söyler.
-- Alanların yanındaki (i) bunları ayrıntılı olarak açıklar.
+- Alanların ayrıntılı açıklamasını yanlarındaki (i) simgesine dokunarak bulabilirsiniz.
 
 ### Paneller ve tema
 
@@ -24,7 +24,7 @@ Alarmo entegrasyonu ayarlanmış bir Home Assistant'a ihtiyacınız var. Geri ka
 - “Görünüm” sekmesinde açık veya koyu temayı seçer ya da sistem ayarını kullanırsınız.
 - Alarmo panelleri bunun altındadır. Bir panel ya tek bir bölgedir ya da tüm bölgeleri birleştiren ana paneldir (master). Kontrol etmek istediğiniz her paneli işaretleyin.
 - Sırayı değiştirmek için paneli tutamacından sürükleyin.
-- Kalem simgesiyle bir panele kendi adını ve simgesini verirsiniz. Home Assistant'taki adı değişmez. Home Assistant'ta panel eklendiğinde, yeniden adlandırıldığında veya kaldırıldığında Alarmstrong bunu kendiliğinden uygular. İşaretlemediğiniz bir panel öyle kalır.
+- Kalem simgesiyle bir panele kendi adını ve simgesini verebilirsiniz. Home Assistant'taki adı değişmez. Home Assistant'ta panel eklendiğinde, yeniden adlandırıldığında veya kaldırıldığında Alarmstrong bu değişikliği kendiliğinden alır. İşaretlemediğiniz bir panel öyle kalır.
 
 ## Uygulamanın kullanımı
 
@@ -32,82 +32,82 @@ Alarmo entegrasyonu ayarlanmış bir Home Assistant'a ihtiyacınız var. Geri ka
 
 ![Genel bakış](main.webp)
 
-- Her panelin, durumunu gösteren bir kartı vardır: yeşil devre dışı, mavi kurulu, turuncu gecikme, kırmızı alarm anlamına gelir.
-- Düğmelerle modu seçersiniz. Alarmo'da o panel için ayarlanmış modlar sunulur.
+- Her panelin, rengiyle durumu gösteren bir kartı vardır. Yeşil devre dışı, mavi ise kurulu anlamına gelir; turuncu bir gecikmeyi, kırmızı da alarmı gösterir.
+- Düğmelerle, Alarmo'da o panel için ayarlanmış modlardan birini seçersiniz.
 - Sistem kuruluyken doğrudan başka bir moda geçebilirsiniz. Geri sayım veya alarm sırasında yalnızca “Devre dışı bırak” vardır.
-- Ayrıntı sayfasını açmak için karta dokunun. Yana kaydırabilir veya alttaki noktalara da dokunabilirsiniz; noktalar her panelin durumunu kendi rengiyle gösterir.
+- Ayrıntı sayfasını açmak için karta dokunun. Yana kaydırabilir veya her panelin durumunu yine renkle gösteren alttaki noktalara da dokunabilirsiniz.
 - Yalnızca bir panel seçtiyseniz doğrudan onun ayrıntı sayfasını görürsünüz.
 
 ### Ayrıntı sayfası
 
 ![Ayrıntı sayfası](detail.webp)
 
-- Durumun altında panelin sensörleri yer alır: açık mı kapalı mı oldukları ve Alarmo'nun onları hangi modlarda izlediği.
-- “Son olaylar” son 7 günün geçmişini açar; Alarmo biliyorsa kişinin adı da görünür.
+- Durumun altında panelin sensörlerini bulursunuz. Burada sensörlerin açık mı kapalı mı olduğunu ve Alarmo'nun onları hangi modlarda izlediğini görebilirsiniz.
+- “Son olaylar” son 7 günün geçmişini açar. Alarmo sistemi kimin kullandığını biliyorsa kişinin adı da gösterilir.
 
 ### Kod girme
 
 ![Tuş takımı](code.webp)
 
-Kod gerekip gerekmediği Alarmo'da kurma, devre dışı bırakma ve mod değiştirme için ayrı ayrı ayarlanır. Alarmstrong kodu yalnızca Alarmo istediğinde sorar ve hiçbir zaman saklamaz.
+Kurmak, devre dışı bırakmak veya mod değiştirmek için kod gerekip gerekmediğini Alarmo'da belirlersiniz. Alarmstrong kodu yalnızca Alarmo istediğinde sorar. Kod saklanmaz.
 
 ### Açık sensörler
 
 ![Açık sensör uyarısı](open_sensors.webp)
 
-Açık bir pencere veya kapı alarmın kurulmasını engelliyorsa uygulama ilgili sensörleri gösterir. Bunları kapatıp yeniden deneyin veya “Yine de kur” seçeneğine dokunun. Açık sensörler bu durumda izlenmez. Alarmo, çıkış gecikmesinin sonunda sensörleri yeniden kontrol eder; bu nedenle mesaj ancak o zaman da görünebilir. Mesaj yalnızca alarmı kurduğunuz cihazda görünür.
+Açık bir pencere veya kapı alarmın kurulmasını engelliyorsa uygulama size bunun hangi sensörlerden kaynaklandığını gösterir. Bunları kapatıp yeniden deneyebilir veya “Yine de kur” seçeneğine dokunabilirsiniz. Bu durumda açık sensörler izlenmez. Alarmo, çıkış gecikmesinin sonunda sensörleri yeniden kontrol ettiği için mesaj ancak o zaman da görünebilir. Mesaj yalnızca alarmı kurduğunuz cihazda görünür.
 
 ### Ana panel ve bölgeler
 
-Bir bölge tetiklendiğinde Alarmo'nun ana paneli de tetiklenir. Yalnızca bölgeyi devre dışı bırakırsanız, başka bir bölge kurulu olduğu sürece ana panel tetiklenmiş kalır. Alarmstrong bu durumda ana panelin de devre dışı bırakılıp bırakılmayacağını sorar. “Davranış” sekmesinde bunun otomatik yapılmasını sağlayabilirsiniz. Ana paneli devre dışı bırakmak her zaman tüm bölgeleri devre dışı bırakır.
+Bir bölge alarm verdiğinde Alarmo'nun ana paneli de her zaman tetiklenir. Ardından yalnızca bölgeyi devre dışı bırakırsanız, başka bir bölge hâlâ kurulu olduğu sürece ana panel tetiklenmiş kalır. Alarmstrong bu durumda ana paneli de devre dışı bırakmak isteyip istemediğinizi sorar. “Davranış” sekmesindeki bir ayarla bunun otomatik yapılmasını sağlayabilirsiniz. Ana paneli devre dışı bıraktığınızda onunla birlikte tüm bölgeler de devre dışı kalır.
 
 ## Giriş gecikmesi ve alarm
 
 ![Tam ekran alarm](alarm.webp)
 
-- Biri alarmı devre dışı bırakmadan içeri girerse giriş gecikmesi başlar. Telefon ses, titreşim ve geri sayımla uyarır.
-- Alarm tetiklendiğinde telefon kendi sesiyle çalar ve isterseniz alarmı kilit ekranında gösterir.
-- Sesi telefondan kapatabilirsiniz. Evdeki alarm sistemi, siz devre dışı bırakana kadar çalmaya devam eder.
+- Sistem kuruluyken biri eve girerse giriş gecikmesi başlar. Telefonunuz bu durumda bir uyarı sesi çalar, titreşir ve geri sayım gösterir.
+- Alarm tetiklendiğinde telefon ayrı bir sesle çalar. İsterseniz alarm kilit ekranında da gösterilir. Bunu giriş gecikmesi ve geri sayımı için de açabilirsiniz.
+- Sesi telefondan kapatabilirsiniz. Evdeki alarm ise siz sistemi devre dışı bırakana kadar devam eder.
 
 ### Sesler ve davranış
 
 ![Davranış sekmesi](settings_behavior.webp)
 
-- Uyarının ve alarmın, seçip test edebileceğiniz ayrı sesleri vardır.
+- Uyarı ve alarm için ayrı birer ses seçip test edebilirsiniz.
 - “Sessiz modda da çal” sesi alarm ses düzeyinde çalar. “Rahatsız Etmeyin” modunda bunun için alarmlara izin verilmiş olmalıdır.
-- “Kilit ekranında göster” alarm tetiklendiğinde ekranı açar.
+- “Kilit ekranında göster” giriş gecikmesi sırasında veya alarm tetiklendiğinde ekranı açar. Bunu her iki durum için ayrı ayrı ayarlayabilirsiniz.
 
 ### Arka planda izleme
 
-Uyarılar ve alarmlar uygulama kapalıyken de gelsin diye Alarmstrong, Home Assistant bağlantısını açık tutar. Android bunun için sessiz ve kalıcı bir bildirim gösterir. Bildirimlere izin verin ve Alarmstrong için pil optimizasyonunu kapatın; aksi hâlde bir uyarı çok geç gelebilir. Telefonunuz, siz dışarıdayken de Home Assistant'a ulaşabilmelidir.
+Uyarılar ve alarmlar uygulama kapalıyken de gelsin diye Alarmstrong, Home Assistant bağlantısını açık tutar. Android bunun için sessiz ve kalıcı bir bildirim gösterir. Hiçbir uyarının geç kalmaması için bildirimlere izin verin ve Alarmstrong için pil optimizasyonunu kapatın. Telefonunuz, siz evden uzaktayken de Home Assistant'a ulaşabilmelidir.
 
-Yalnızca telefona güvenmeyin: ağ yoksa, pil bittiyse veya telefon kapalıysa uyarı gelmez. Uygulama bir sirenin yerini tutmaz.
+Lütfen yalnızca telefona güvenmeyin. Telefonun ağ bağlantısı yoksa, pili bittiyse veya telefon kapalıysa uyarı almazsınız. Bu nedenle uygulama bir sirenin yerini tutmaz.
 
 ## Yapılandırmayı paylaşma
 
 ![Paylaş sekmesi](settings_share.webp)
 
-- “Dışa aktar” adresi, anahtarı ve panelleri, seçtiğiniz bir parolayla şifrelenmiş bir dosyaya kaydeder.
+- “Dışa aktar” adresi, anahtarı ve panelleri, seçtiğiniz bir parolayla şifrelenen bir dosyaya kaydeder.
 - “İçe aktar” dosyayı başka bir cihazda okur. Ardından “Kaydet” seçeneğine dokunun.
-- Dosyayı ve parolayı yalnızca alarm sisteminizi kontrol etmesine izin verdiğiniz kişilere verin. Alarm kodları hiçbir zaman dosyada yer almaz.
+- Dosyayı ve parolayı yalnızca alarm sisteminizi kontrol etmesine izin verdiğiniz kişilere verin. Alarm kodlarınız dosyada yer almaz.
 
 ## Widget
 
-- Bir panel, widget olarak ana ekrandan ve kilit ekranında widget sunan telefonlarda kilit ekranından da kontrol edilebilir. İstediğiniz her panel için bir widget ekleyin. Eklerken temasını, kartın rengini ve opaklığını ve metin rengini de seçersiniz. Samsung telefonlar bunu kilit ekranında sunmaz.
+- Bir widget ile paneli doğrudan ana ekrandan kontrol edebilirsiniz. Telefonunuz kilit ekranında widget destekliyorsa onu orada da kullanabilirsiniz. Samsung telefonlarda bu mümkün değildir. Her panel için ayrı bir widget ekler ve widget'ın temasını, metin rengini, kartın rengini ve opaklığını ayarlayabilirsiniz.
 - Eklemek için ana ekranda boş bir yere basılı tutun, “Widget'lar”ı ve ardından Alarmstrong'u seçin.
-- Kod gerekmiyorsa ve telefon kilitliyse, widget devre dışı bırakmadan veya modu değiştirmeden önce telefonun kilidini açmanızı ister. Kurma hemen çalışır.
-- Açık sensörler kurmayı engelliyorsa widget bunu bildirir. Sensörleri görmek ve isterseniz yine de kurmak için mesaja dokunun.
-- Arka planda izleme açıkken widget her zaman günceldir. Kapalıyken durumun en son ne zaman bilindiğini gösterir ve dokunarak yenilenebilir.
+- Kod gerekmiyorsa ve telefon kilitliyse, widget ile devre dışı bırakmadan veya modu değiştirmeden önce telefonun kilidini açmanız gerekir. Kurma, telefon kilitliyken de çalışır.
+- Açık sensörler kurmayı engelliyorsa widget bir mesaj gösterir. Hangi sensörlerin açık olduğunu görmek için mesaja dokunun. Oradan isterseniz yine de kurabilirsiniz.
+- Arka planda izleme açık olduğu sürece widget her zaman günceldir. Aksi hâlde durumun ne zamana ait olduğunu gösterir ve dokunarak onu yenileyebilirsiniz.
 
 <!-- Watch app: not on Google Play yet
 ## Saat
 
 ![Saatte Alarmstrong](watch.webp)
 
-- Alarmstrong, Wear OS saatler için de vardır. Saatte ayarlanacak bir şey yoktur: bağlantı ve paneller telefondan gelir.
-- Durumu görür, alarmı kurar ve gerekirse kodla devre dışı bırakırsınız. Paneli değiştirmek için yana kaydırın.
-- Saat Home Assistant'a kendisi ulaşamıyorsa her şey telefon üzerinden yürür. Bu durumda “Telefon üzerinden” yazısını gösterir.
-- Giriş gecikmesinde ve alarmda saat bileğinizde titreşir. Bu uyarılar telefondan gelir; bu yüzden telefonda arka planda izleme açık olmalıdır. Saatte veya telefonda sessize almak ikisini de durdurur.
+- Alarmstrong, Wear OS saatler için de vardır. Saat, bağlantıyı ve panelleri telefondan aldığı için saatte hiçbir şey ayarlamanız gerekmez.
+- Saat, sistemin durumunu gösterir ve sistemi kurmanızı veya devre dışı bırakmanızı sağlar. Kod gerekiyorsa bunu saatte girersiniz. Paneli değiştirmek için yana kaydırın.
+- Saat Home Assistant'a kendisi ulaşamıyorsa telefonun bağlantısını kullanır ve “Telefon üzerinden” yazısını gösterir.
+- Saat, giriş gecikmesi sırasında ve alarm tetiklendiğinde titreşir. Bu uyarılar telefondan geldiği için telefonda arka planda izleme açık olmalıdır. İki cihazdan birini sessize alırsanız diğeri de susar.
 -->
 
 ## Bir şey çalışmıyorsa
@@ -119,4 +119,4 @@ Yalnızca telefona güvenmeyin: ağ yoksa, pil bittiyse veya telefon kapalıysa 
 
 ## Gizlilik
 
-Alarmstrong veri toplamaz ve reklam içermez. Anahtar cihazınızda şifrelenmiş olarak saklanır, alarm kodları ise hiçbir zaman saklanmaz. Metnin tamamını ayarların en altındaki “Gizlilik politikası” ile açabilirsiniz.
+Alarmstrong veri toplamaz ve reklam içermez. Anahtarınız cihazınızda şifrelenmiş olarak saklanır. Uygulama alarm kodlarını saklamaz. Metnin tamamını ayarların en altındaki “Gizlilik politikası” bölümünde bulabilirsiniz.

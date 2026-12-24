@@ -166,12 +166,12 @@
     <string name="alarm_notification_text">Öppna Alarmstrong för att koppla från eller stänga av ljudet på den här telefonen.</string>
     <string name="alarm_mute">Stäng av larmljudet på den här telefonen</string>
     <string name="behavior_alarm_title">Larm</string>
-    <string name="behavior_alarm_text">När larmet går ringer även telefonen, med ett eget ljud. Ljudet kan stängas av på telefonen; larmet hemma fortsätter tills det kopplas från.</string>
+    <string name="behavior_alarm_text">När larmet går ringer telefonen med ett separat ljud. Du kan stänga av ljudet på telefonen. Larmet hemma fortsätter ändå tills du kopplar från systemet.</string>
     <string name="behavior_alarm_enabled">Ring när larmet går</string>
     <string name="entry_warning_notification_title">%1$s: inpasseringsfördröjning pågår</string>
     <string name="entry_warning_notification_text">Koppla från nu, innan larmet går.</string>
     <string name="behavior_entry_title">Varning vid inpasseringsfördröjning</string>
-    <string name="behavior_entry_text">Om någon går in utan att först koppla från startar inpasseringsfördröjningen i Alarmo. Alarmstrong varnar då med ljud, vibration och en avisering med nedräkning, så att larmet kan kopplas från i tid. Ljudet kan stängas av på telefonen utan att larmet kopplas från.</string>
+    <string name="behavior_entry_text">Om någon går in i huset medan systemet är tillkopplat startar Alarmo inpasseringsfördröjningen. Alarmstrong spelar då upp ett varningsljud, vibrerar och visar en avisering med nedräkning, så att du hinner koppla från systemet i tid. Du kan stänga av ljudet på telefonen utan att koppla från.</string>
     <string name="behavior_entry_enabled">Varna vid inpasseringsfördröjning</string>
     <string name="behavior_sound">Ljud</string>
     <string name="behavior_sound_default">Standardljud för alarm</string>
@@ -183,7 +183,7 @@
     <string name="behavior_notifications_allow">Tillåt aviseringar</string>
     <string name="behavior_background_title">I bakgrunden</string>
     <string name="behavior_background">Övervaka i bakgrunden</string>
-    <string name="behavior_background_hint">Håller anslutningen till Home Assistant öppen medan Alarmstrong är stängt, så att varning och larm kommer direkt. Android visar då en tyst avisering med panelernas status.</string>
+    <string name="behavior_background_hint">Håller anslutningen till Home Assistant öppen medan Alarmstrong är stängt, så att du får varningar och larm direkt. Android visar då en tyst avisering med panelernas status.</string>
     <string name="behavior_background_off">Varning och larm kommer bara medan Alarmstrong är öppet.</string>
     <string name="behavior_battery_hint">Batterioptimeringen kan hålla tillbaka anslutningen medan telefonen är inaktiv, så att en varning kommer för sent.</string>
     <string name="behavior_battery_allow">Stäng av batterioptimering</string>
@@ -212,7 +212,7 @@
 
     <!-- Master still triggered after disarming an area -->
     <string name="master_active_title">Masterlarmet pågår fortfarande</string>
-    <string name="master_active_message">%1$s är frånkopplat, men Alarmo-mastern ”%2$s” står fortfarande på ”%3$s”. Så förblir det i Alarmo så länge ett annat område är tillkopplat. När du kopplar från mastern kopplas alla områden från.</string>
+    <string name="master_active_message">%1$s är frånkopplat, men Alarmo-mastern ”%2$s” står fortfarande på ”%3$s”. Så förblir det i Alarmo så länge ett annat område är tillkopplat. Om du kopplar från mastern kopplas alla områden från samtidigt.</string>
     <string name="master_active_disarm">Koppla från %1$s</string>
     <string name="master_active_later">Inte nu</string>
     <string name="detail_target_mode">Läge: %1$s</string>
@@ -225,7 +225,7 @@
     <string name="panels_icon_label">Ikon</string>
     <string name="panels_icon_none">Ingen ikon</string>
     <string name="behavior_master">Koppla från mastern automatiskt</string>
-    <string name="behavior_master_hint">Om Alarmo-mastern fortfarande är utlöst efter att du har kopplat från ett område kopplar Alarmstrong från den utan att fråga. Då kopplas även alla andra områden från. Om en kod saknas frågar appen ändå.</string>
+    <string name="behavior_master_hint">Om Alarmo-mastern fortfarande är utlöst efter att du har kopplat från ett område kopplar Alarmstrong från den utan att fråga. Då kopplas även alla andra områden från. Om det behövs en kod för detta frågar appen fortfarande efter den.</string>
     <string name="privacy_policy">Integritetspolicy</string>
     <string name="panel_icon_house">Hus</string>
     <string name="panel_icon_apartment">Lägenhet</string>
@@ -266,7 +266,7 @@
     <!-- Watch -->
     <string name="behavior_watch_title">Klocka</string>
     <string name="behavior_watch">Vibrera på klockan</string>
-    <string name="behavior_watch_hint">Skickar vidare inpasseringsfördröjning och larm enligt valen ovan. När du stänger av ljudet på klockan eller telefonen tystnar båda.</string>
+    <string name="behavior_watch_hint">Klockan meddelar också inpasseringsfördröjningen och larmet om de är aktiverade ovan. Om du stänger av ljudet på en av de två enheterna tystnar även den andra.</string>
 
     <!-- Explanations behind the "i" buttons -->
     <string name="help_show">Hjälp: %1$s</string>
@@ -274,7 +274,7 @@
     <string name="help_token_field">Token</string>
     <string name="help_url_text">Ange hela adressen till din Home Assistant, med http:// eller https:// och porten om det behövs. Exempel: https://homeassistant.local:8123\n\nDet är samma adress som du öppnar i webbläsaren. Om du vill använda Alarmstrong när du inte är hemma måste den gå att nå utifrån, till exempel via en VPN eller Home Assistant Cloud.</string>
     <string name="help_token_text">1. Öppna din profil i Home Assistant.\n2. Öppna fliken ”Säkerhet”.\n3. Rulla ned till ”Långlivade åtkomsttokens”.\n4. Skapa en ny token.\n5. Kopiera den direkt och klistra in den här.\n\nHome Assistant visar din token bara en gång. Alarmstrong behöver den för att läsa larmsystemets status och styra det. Den lagras krypterad på den här enheten.</string>
-    <string name="help_test_text">Kontrollerar adressen och token och söker efter Alarmo-paneler. Panelerna väljer du sedan under ”Visning”.\n\nTestet sparar ingenting: Tryck på ”Spara” när allt stämmer.</string>
+    <string name="help_test_text">Kontrollerar adressen och token och söker efter Alarmo-paneler. Panelerna väljer du sedan under ”Visning”.\n\nTestet sparar ingenting. Tryck på ”Spara” när allt stämmer.</string>
 
     <!-- Widget -->
     <string name="widget_label">Larmpanel</string>

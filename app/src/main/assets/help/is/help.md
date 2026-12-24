@@ -1,6 +1,6 @@
 # Hjálp
 
-Alarmstrong (borið fram „Al Armstrong“) stjórnar Alarmo-öryggiskerfinu þínu í Home Assistant: Sjáðu stöðuna, settu kerfið á vörð, taktu það af verði og fáðu að vita af inngangstöf eða viðvörun. Appið talar beint við Home Assistant, án annarra þjóna á milli.
+Alarmstrong (borið fram „Al Armstrong“) stjórnar Alarmo-öryggiskerfinu þínu í Home Assistant. Appið sýnir þér stöðu kerfisins og með því geturðu sett kerfið á vörð eða tekið það af verði. Síminn lætur þig vita þegar inngangstöf hefst eða viðvörun fer í gang. Til þess tengist appið beint við Home Assistant og notar enga aðra þjóna.
 
 [toc] Efnisyfirlit
 
@@ -13,9 +13,9 @@ Alarmstrong (borið fram „Al Armstrong“) stjórnar Alarmo-öryggiskerfinu þ
 ![Flipinn Tenging](settings_connection.webp)
 
 - Vefslóð Home Assistant: slóðin sem þú opnar líka í vafranum, með http:// eða https:// og gátt ef þarf.
-- Langlíft aðgangsteikn: Búðu það til í Home Assistant í prófílnum þínum undir „Öryggi“. Home Assistant sýnir það aðeins einu sinni, svo að þú skalt afrita það strax.
+- Langlíft aðgangsteikn: Búðu það til í Home Assistant í prófílnum þínum undir „Öryggi“. Afritaðu það strax því að Home Assistant sýnir það aðeins einu sinni.
 - „Prófa tengingu“ athugar hvort tveggja og segir þér hve mörg Alarmo-stjórnborð fundust.
-- (i) við hliðina á reitunum útskýrir þá nánar.
+- Þú finnur nánari útskýringu á reitunum á bak við (i) við hliðina á þeim.
 
 ### Stjórnborð og þema
 
@@ -24,7 +24,7 @@ Alarmstrong (borið fram „Al Armstrong“) stjórnar Alarmo-öryggiskerfinu þ
 - Á flipanum „Birting“ velurðu ljóst eða dökkt þema eða fylgir kerfinu.
 - Þar fyrir neðan eru Alarmo-stjórnborðin. Stjórnborð er annaðhvort eitt svæði eða aðalstjórnborðið (master), sem sameinar öll svæði. Hakaðu við hvert stjórnborð sem þú vilt stjórna.
 - Dragðu stjórnborð á handfanginu til að breyta röðinni.
-- Með blýantinum gefurðu stjórnborði eigið heiti og tákn. Heitið í Home Assistant breytist ekki. Þegar stjórnborðum er bætt við, þau endurnefnd eða fjarlægð í Home Assistant fylgir Alarmstrong því sjálfkrafa. Stjórnborð sem þú hefur ekki hakað við helst þannig.
+- Með blýantinum geturðu gefið stjórnborði eigið heiti og tákn. Heitið í Home Assistant breytist ekki. Þegar stjórnborðum er bætt við, þau endurnefnd eða fjarlægð í Home Assistant uppfærist það sjálfkrafa í Alarmstrong. Stjórnborð sem þú hefur ekki hakað við helst þannig.
 
 ## Notkun appsins
 
@@ -32,82 +32,82 @@ Alarmstrong (borið fram „Al Armstrong“) stjórnar Alarmo-öryggiskerfinu þ
 
 ![Yfirlit](main.webp)
 
-- Hvert stjórnborð er með spjald sem sýnir stöðuna: Grænt þýðir ekki á verði, blátt á verði, appelsínugult töf og rautt viðvörun.
-- Með hnöppunum velurðu ham. Í boði eru þeir hamir sem eru uppsettir fyrir stjórnborðið í Alarmo.
+- Hvert stjórnborð er með spjald og liturinn á því sýnir stöðuna. Grænt þýðir að kerfið er ekki á verði og blátt að það er á verði, en appelsínugult táknar töf og rautt viðvörun.
+- Notaðu hnappana til að velja einn af þeim hömum sem eru uppsettir fyrir stjórnborðið í Alarmo.
 - Á meðan kerfið er á verði geturðu skipt beint í annan ham. Í niðurtalningu eða viðvörun er aðeins „Taka af verði“ í boði.
-- Ýttu á spjaldið til að opna upplýsingasíðuna. Þú getur líka strokið til hliðar eða ýtt á punktana neðst; liturinn sýnir stöðu hvers stjórnborðs.
+- Ýttu á spjaldið til að opna upplýsingasíðuna. Þú getur líka strokið til hliðar eða ýtt á punktana neðst, en þeir sýna einnig stöðu hvers stjórnborðs með lit.
 - Ef þú valdir aðeins eitt stjórnborð sérðu upplýsingasíðu þess strax.
 
 ### Upplýsingasíðan
 
 ![Upplýsingasíða](detail.webp)
 
-- Undir stöðunni eru skynjarar stjórnborðsins: hvort þeir eru opnir eða lokaðir og í hvaða hömum Alarmo vaktar þá.
-- „Nýlegir atburðir“ opnar feril síðustu 7 daga, með nafni viðkomandi ef Alarmo þekkir það.
+- Undir stöðunni finnurðu skynjara stjórnborðsins. Þar sérðu hvort þeir eru opnir eða lokaðir og í hvaða hömum Alarmo vaktar þá.
+- „Nýlegir atburðir“ opnar feril síðustu 7 daga. Ef Alarmo veit hver stjórnaði kerfinu birtist nafnið líka.
 
 ### Kóði sleginn inn
 
 ![Talnaborð](code.webp)
 
-Þú stillir í Alarmo hvort kóða þarf, sérstaklega fyrir að setja á vörð, taka af verði og skipta um ham. Alarmstrong biður aðeins um hann þegar Alarmo krefst þess og geymir hann aldrei.
+Í Alarmo ákveður þú hvort kóða þarf til að setja á vörð, taka af verði eða skipta um ham. Alarmstrong biður aðeins um hann þegar Alarmo krefst þess. Kóðinn er ekki geymdur.
 
 ### Opnir skynjarar
 
 ![Tilkynning um opna skynjara](open_sensors.webp)
 
-Ef opinn gluggi eða opnar dyr koma í veg fyrir að hægt sé að setja kerfið á vörð sýnir appið hvaða skynjarar það eru. Lokaðu þeim og reyndu aftur eða ýttu á „Setja samt á vörð“. Opnir skynjarar eru þá ekki vaktaðir. Alarmo athugar skynjarana aftur í lok útgangstafarinnar, svo skilaboðin geta líka birst fyrst þá. Þau birtast aðeins í tækinu sem þú notaðir til að setja kerfið á vörð.
+Ef opinn gluggi eða opnar dyr koma í veg fyrir að hægt sé að setja kerfið á vörð sýnir appið þér hvaða skynjara er um að ræða. Þú getur lokað þeim og reynt aftur eða ýtt á „Setja samt á vörð“. Þá eru opnu skynjararnir ekki vaktaðir. Þar sem Alarmo athugar skynjarana aftur í lok útgangstafarinnar getur verið að skilaboðin birtist ekki fyrr en þá. Þau birtast aðeins í tækinu sem þú notaðir til að setja kerfið á vörð.
 
 ### Aðalstjórnborð og svæði
 
-Þegar viðvörun fer í gang á svæði fer hún líka í gang á aðalstjórnborði Alarmo. Ef þú tekur aðeins svæðið af verði er viðvörunin áfram í gangi á aðalstjórnborðinu á meðan annað svæði er enn á verði. Alarmstrong spyr þá hvort einnig eigi að taka aðalstjórnborðið af verði. Á flipanum „Hegðun“ geturðu látið gera þetta sjálfkrafa. Þegar aðalstjórnborðið er tekið af verði fara alltaf öll svæði af verði.
+Þegar viðvörun fer í gang á svæði fer hún alltaf líka í gang á aðalstjórnborði Alarmo. Ef þú tekur síðan aðeins svæðið af verði er viðvörunin áfram í gangi á aðalstjórnborðinu á meðan annað svæði er enn á verði. Þá spyr Alarmstrong hvort þú viljir líka taka aðalstjórnborðið af verði. Með stillingu á flipanum „Hegðun“ geturðu látið gera þetta sjálfkrafa. Þegar þú tekur aðalstjórnborðið af verði fara öll svæði af verði um leið.
 
 ## Inngangstöf og viðvörun
 
 ![Viðvörun á öllum skjánum](alarm.webp)
 
-- Ef einhver kemur inn án þess að taka kerfið af verði hefst inngangstöfin. Síminn lætur vita með hljóði, titringi og niðurtalningu.
-- Þegar viðvörunin fer í gang hringir síminn með sínu eigin hljóði og sýnir viðvörunina yfir lásskjánum ef þú vilt.
-- Þú getur slökkt á hljóðinu í símanum. Öryggiskerfið heima heldur áfram þar til þú tekur það af verði.
+- Ef einhver kemur inn í húsið á meðan kerfið er á verði hefst inngangstöfin. Síminn spilar þá áminningarhljóð, titrar og sýnir niðurtalningu.
+- Þegar viðvörunin fer í gang hringir síminn með sérstöku hljóði. Ef þú vilt birtist viðvörunin líka yfir lásskjánum. Þú getur einnig kveikt á þessu fyrir inngangstöfina og niðurtalningu hennar.
+- Þú getur slökkt á hljóðinu í símanum. Viðvörunin heima heldur samt áfram þar til þú tekur kerfið af verði.
 
 ### Hljóð og hegðun
 
 ![Flipinn Hegðun](settings_behavior.webp)
 
-- Áminning og viðvörun hafa hvor sitt hljóð sem þú getur valið og prófað.
+- Þú getur valið og prófað sérstakt hljóð fyrir áminninguna og annað fyrir viðvörunina.
 - „Líka í hljóðlausri stillingu“ spilar hljóðið á hljóðstyrk vekjarans. Í „Ekki trufla“ þurfa vekjarar að vera leyfðir til að þetta virki.
-- „Sýna yfir lásskjánum“ kveikir á skjánum þegar viðvörun fer í gang.
+- „Sýna yfir lásskjánum“ kveikir á skjánum meðan á inngangstöf stendur eða þegar viðvörun fer í gang. Þú getur stillt þetta sérstaklega fyrir hvort tilvik.
 
 ### Vöktun í bakgrunni
 
-Til að áminningar og viðvaranir berist þegar appið er lokað heldur Alarmstrong tengingunni við Home Assistant opinni. Android sýnir hljóðláta, varanlega tilkynningu um það. Leyfðu tilkynningar og slökktu á rafhlöðusparnaði fyrir Alarmstrong, annars gæti áminning borist of seint. Síminn þarf að ná sambandi við Home Assistant, líka þegar þú ert að heiman.
+Til að áminningar og viðvaranir berist þegar appið er lokað heldur Alarmstrong tengingunni við Home Assistant opinni. Android sýnir hljóðláta, varanlega tilkynningu um það. Til að engin áminning berist of seint skaltu leyfa tilkynningar og slökkva á rafhlöðusparnaði fyrir Alarmstrong. Síminn þarf líka að ná sambandi við Home Assistant þegar þú ert að heiman.
 
-Ekki treysta eingöngu á símann: Án nettengingar, með tóma rafhlöðu eða þegar slökkt er á honum berst engin viðvörun. Appið kemur ekki í stað sírenu.
+Ekki treysta eingöngu á símann. Ef hann er ekki nettengdur, rafhlaðan er tóm eða slökkt er á honum færðu enga viðvörun. Appið kemur því ekki í stað sírenu.
 
 ## Uppsetningu deilt
 
 ![Flipinn Deila](settings_share.webp)
 
-- „Flytja út“ vistar slóðina, teiknið og stjórnborðin í skrá, dulkóðaðri með lykilorði að eigin vali.
+- „Flytja út“ vistar slóðina, teiknið og stjórnborðin í skrá sem er dulkóðuð með lykilorði að eigin vali.
 - „Flytja inn“ les skrána á öðru tæki. Ýttu á „Vista“ á eftir.
-- Láttu aðeins þá fá skrána og lykilorðið sem mega stjórna öryggiskerfinu þínu. Öryggiskóðar fylgja aldrei með.
+- Láttu aðeins þá fá skrána og lykilorðið sem mega stjórna öryggiskerfinu þínu. Öryggiskóðarnir þínir eru ekki í skránni.
 
 ## Græja
 
-- Sem græju má líka stjórna stjórnborði af heimaskjánum og, í símum sem bjóða upp á græjur þar, af lásskjánum. Bættu við einni græju fyrir hvert stjórnborð sem þú vilt. Þegar þú bætir henni við velurðu líka þema hennar, lit og ógagnsæi spjaldsins og lit textans. Samsung-símar bjóða ekki upp á hana á lásskjánum.
+- Með græju geturðu stjórnað stjórnborði beint af heimaskjánum. Ef síminn þinn styður græjur á lásskjánum geturðu líka notað hana þar. Það er ekki hægt í Samsung-símum. Þú bætir við sérstakri græju fyrir hvert stjórnborð og getur valið þema hennar, lit textans og lit og ógagnsæi spjaldsins.
 - Til að bæta við græju heldurðu fingri á auðum stað á heimaskjánum, velur „Græjur“ og síðan Alarmstrong.
-- Ef ekki þarf kóða og síminn er læstur þarf að aflæsa honum áður en græjan tekur af verði eða skiptir um ham. Að setja á vörð virkar strax.
-- Ef opnir skynjarar koma í veg fyrir að hægt sé að setja á vörð lætur græjan vita. Ýttu á skilaboðin til að sjá þá og setja samt á vörð ef þú vilt.
-- Þegar kveikt er á vöktun í bakgrunni er græjan alltaf uppfærð. Án hennar sýnir hún hvenær staðan var síðast þekkt og uppfærist þegar ýtt er á hana.
+- Ef ekki þarf kóða og síminn er læstur þarftu að aflæsa honum áður en þú getur tekið af verði eða skipt um ham með græjunni. Hægt er að setja á vörð þótt síminn sé læstur.
+- Ef opnir skynjarar koma í veg fyrir að hægt sé að setja á vörð sýnir græjan skilaboð. Ýttu á þau til að sjá hvaða skynjara er um að ræða. Þaðan geturðu líka sett samt á vörð.
+- Á meðan kveikt er á vöktun í bakgrunni er græjan alltaf uppfærð. Annars sýnir hún hversu gömul staðan er og þú getur ýtt á hana til að uppfæra.
 
 <!-- Watch app: not on Google Play yet
 ## Úr
 
 ![Alarmstrong á úrinu](watch.webp)
 
-- Alarmstrong er líka til fyrir úr með Wear OS. Ekkert þarf að setja upp á úrinu: Tengingin og stjórnborðin koma úr símanum.
-- Þú sérð stöðuna, setur á vörð og tekur af verði, með kóða ef þarf. Strjúktu til hliðar til að skipta um stjórnborð.
-- Ef úrið nær ekki sjálft sambandi við Home Assistant fer allt í gegnum símann. Þá sýnir það „Í gegnum símann“.
-- Úrið titrar á úlnliðnum við inngangstöf og viðvörun. Þessi boð koma úr símanum og því þarf að vera kveikt á vöktun í bakgrunni þar. Þegar þú slekkur á hljóðinu í úrinu eða símanum þagna bæði tækin.
+- Alarmstrong er líka til fyrir úr með Wear OS. Þú þarft ekki að setja neitt upp á úrinu því að það fær tenginguna og stjórnborðin úr símanum.
+- Úrið sýnir stöðu kerfisins og með því geturðu sett kerfið á vörð eða tekið það af verði. Ef kóða þarf slærðu hann inn á úrinu. Strjúktu til hliðar til að skipta um stjórnborð.
+- Ef úrið nær ekki sjálft sambandi við Home Assistant notar það tengingu símans og sýnir „Í gegnum símann“.
+- Úrið titrar meðan á inngangstöf stendur og þegar viðvörun fer í gang. Þar sem þessi boð koma úr símanum þarf að vera kveikt á vöktun í bakgrunni þar. Ef þú slekkur á hljóðinu í öðru tækinu þagnar hitt líka.
 -->
 
 ## Ef eitthvað virkar ekki
@@ -119,4 +119,4 @@ Ekki treysta eingöngu á símann: Án nettengingar, með tóma rafhlöðu eða 
 
 ## Persónuvernd
 
-Alarmstrong safnar engum gögnum og inniheldur engar auglýsingar. Teiknið er geymt dulkóðað á tækinu þínu og öryggiskóðar eru aldrei geymdir. Opnaðu stefnuna í heild með „Persónuverndarstefna“ neðst í stillingunum.
+Alarmstrong safnar engum gögnum og inniheldur engar auglýsingar. Teiknið þitt er geymt dulkóðað á tækinu þínu. Appið geymir ekki öryggiskóða. Þú finnur stefnuna í heild undir „Persónuverndarstefna“ neðst í stillingunum.

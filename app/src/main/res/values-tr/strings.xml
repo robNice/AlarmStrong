@@ -166,12 +166,12 @@
     <string name="alarm_notification_text">Alarmı devre dışı bırakmak veya bu telefonda sesi kapatmak için Alarmstrong\'u açın.</string>
     <string name="alarm_mute">Bu telefonda alarm sesini kapat</string>
     <string name="behavior_alarm_title">Alarm</string>
-    <string name="behavior_alarm_text">Alarm tetiklendiğinde telefon da kendi sesiyle çalar. Sesi telefondan kapatabilirsiniz; evdeki alarm devre dışı bırakılana kadar sürer.</string>
+    <string name="behavior_alarm_text">Alarm tetiklendiğinde telefon ayrı bir sesle çalar. Sesi telefondan kapatabilirsiniz. Evdeki alarm ise siz sistemi devre dışı bırakana kadar devam eder.</string>
     <string name="behavior_alarm_enabled">Alarm tetiklendiğinde çal</string>
     <string name="entry_warning_notification_title">%1$s: giriş gecikmesi sürüyor</string>
     <string name="entry_warning_notification_text">Alarm çalmadan önce şimdi devre dışı bırakın.</string>
     <string name="behavior_entry_title">Giriş gecikmesinde uyarı</string>
-    <string name="behavior_entry_text">Biri önce alarmı devre dışı bırakmadan içeri girerse Alarmo\'nun giriş gecikmesi başlar. Alarmın zamanında devre dışı bırakılabilmesi için Alarmstrong ses, titreşim ve geri sayımlı bir bildirimle uyarır. Alarmı devre dışı bırakmadan da sesi telefondan kapatabilirsiniz.</string>
+    <string name="behavior_entry_text">Sistem kuruluyken biri eve girerse Alarmo giriş gecikmesini başlatır. Alarmstrong bu durumda bir uyarı sesi çalar, titreşir ve sistemi zamanında devre dışı bırakabilmeniz için geri sayımlı bir bildirim gösterir. Sistemi devre dışı bırakmadan da sesi telefondan kapatabilirsiniz.</string>
     <string name="behavior_entry_enabled">Giriş gecikmesinde uyar</string>
     <string name="behavior_sound">Ses</string>
     <string name="behavior_sound_default">Varsayılan alarm sesi</string>
@@ -183,7 +183,7 @@
     <string name="behavior_notifications_allow">Bildirimlere izin ver</string>
     <string name="behavior_background_title">Arka planda</string>
     <string name="behavior_background">Arka planda izle</string>
-    <string name="behavior_background_hint">Uyarı ve alarm hemen gelsin diye Alarmstrong kapalıyken de Home Assistant bağlantısını açık tutar. Android bu sırada panellerin durumunu gösteren sessiz bir bildirim görüntüler.</string>
+    <string name="behavior_background_hint">Uyarıları ve alarmları hemen alabilmeniz için Alarmstrong kapalıyken de Home Assistant bağlantısını açık tutar. Android bu sırada panellerin durumunu gösteren sessiz bir bildirim görüntüler.</string>
     <string name="behavior_background_off">Uyarı ve alarm yalnızca Alarmstrong açıkken gelir.</string>
     <string name="behavior_battery_hint">Pil optimizasyonu, telefon boştayken bağlantıyı engelleyebilir; bu yüzden bir uyarı geç gelebilir.</string>
     <string name="behavior_battery_allow">Pil optimizasyonunu kapat</string>
@@ -212,7 +212,7 @@
 
     <!-- Master still triggered after disarming an area -->
     <string name="master_active_title">Ana panelin alarmı sürüyor</string>
-    <string name="master_active_message">%1$s devre dışı, ancak Alarmo ana paneli “%2$s” hâlâ “%3$s” durumunda. Başka bir bölge kurulu olduğu sürece Alarmo bunu değiştirmez. Ana paneli devre dışı bırakmak tüm bölgeleri devre dışı bırakır.</string>
+    <string name="master_active_message">%1$s devre dışı, ancak Alarmo ana paneli “%2$s” hâlâ “%3$s” durumunda. Başka bir bölge kurulu olduğu sürece Alarmo bunu değiştirmez. Ana paneli devre dışı bırakırsanız onunla birlikte tüm bölgeler de devre dışı kalır.</string>
     <string name="master_active_disarm">Devre dışı bırak: %1$s</string>
     <string name="master_active_later">Şimdi değil</string>
     <string name="detail_target_mode">Mod: %1$s</string>
@@ -225,7 +225,7 @@
     <string name="panels_icon_label">Simge</string>
     <string name="panels_icon_none">Simge yok</string>
     <string name="behavior_master">Ana paneli otomatik devre dışı bırak</string>
-    <string name="behavior_master_hint">Bir bölgeyi devre dışı bıraktıktan sonra Alarmo ana paneli tetiklenmiş kalırsa Alarmstrong onu sormadan devre dışı bırakır. Bu, diğer tüm bölgeleri de devre dışı bırakır. Bilinmeyen bir kod gerekiyorsa uygulama yine de sorar.</string>
+    <string name="behavior_master_hint">Bir bölgeyi devre dışı bıraktıktan sonra Alarmo ana paneli tetiklenmiş kalırsa Alarmstrong onu sormadan devre dışı bırakır. Bu, diğer tüm bölgeleri de devre dışı bırakır. Bunun için kod gerekiyorsa uygulama kodu yine de sorar.</string>
     <string name="privacy_policy">Gizlilik politikası</string>
     <string name="panel_icon_house">Ev</string>
     <string name="panel_icon_apartment">Daire</string>
@@ -266,7 +266,7 @@
     <!-- Watch -->
     <string name="behavior_watch_title">Saat</string>
     <string name="behavior_watch">Saatte titreşim</string>
-    <string name="behavior_watch_hint">Yukarıda açık olan giriş gecikmesi ve alarm uyarılarını saate iletir. Saatte veya telefonda sessize almak ikisini de durdurur.</string>
+    <string name="behavior_watch_hint">Yukarıda açıksa giriş gecikmesini ve alarmı saat de bildirir. İki cihazdan birini sessize alırsanız diğeri de susar.</string>
 
     <!-- Explanations behind the "i" buttons -->
     <string name="help_show">Yardım: %1$s</string>
@@ -274,7 +274,7 @@
     <string name="help_token_field">Anahtar</string>
     <string name="help_url_text">Home Assistant\'ınızın tam adresini http:// veya https:// ve gerekiyorsa bağlantı noktası ile birlikte girin. Örnek: https://homeassistant.local:8123\n\nBu, web tarayıcısında da açtığınız adrestir. Alarmstrong\'u ev dışında kullanmak istiyorsanız adrese dışarıdan, örneğin bir VPN veya Home Assistant Cloud üzerinden ulaşılabilmelidir.</string>
     <string name="help_token_text">1. Home Assistant\'ta profilinizi açın.\n2. “Güvenlik” sekmesini açın.\n3. “Uzun ömürlü erişim anahtarları” bölümüne kadar aşağı kaydırın.\n4. Yeni bir anahtar oluşturun.\n5. Anahtarı hemen kopyalayıp buraya yapıştırın.\n\nHome Assistant anahtarı yalnızca bir kez gösterir. Alarmstrong, alarm sisteminizin durumunu okumak ve sistemi kontrol etmek için bu anahtara ihtiyaç duyar. Anahtar bu cihazda şifrelenmiş olarak saklanır.</string>
-    <string name="help_test_text">Adresi ve anahtarı kontrol eder, Alarmo panellerini arar. Ardından panelleri “Görünüm” sekmesinde seçersiniz.\n\nTest hiçbir şeyi kaydetmez: her şey doğruysa “Kaydet” seçeneğine dokunun.</string>
+    <string name="help_test_text">Adresi ve anahtarı kontrol eder ve Alarmo panellerini arar. Ardından panelleri “Görünüm” sekmesinde seçersiniz.\n\nTest hiçbir şeyi kaydetmez. Her şey doğruysa “Kaydet” seçeneğine dokunun.</string>
 
     <!-- Widget -->
     <string name="widget_label">Alarm paneli</string>

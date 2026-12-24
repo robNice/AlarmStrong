@@ -1,6 +1,6 @@
 # Aide
 
-Alarmstrong (prononcé « Al Armstrong ») commande votre système d'alarme Alarmo dans Home Assistant : voir son état, l'armer, le désarmer et être averti d'un délai d'entrée ou d'une alarme. L'application communique directement avec votre Home Assistant, sans passer par un autre serveur.
+Avec Alarmstrong (prononcé « Al Armstrong »), vous commandez votre système d'alarme Alarmo dans Home Assistant. L'application vous montre l'état du système et vous permet de l'armer ou de le désarmer. Votre téléphone vous avertit quand un délai d'entrée démarre ou qu'une alarme se déclenche. Pour cela, l'application se connecte directement à votre Home Assistant et n'utilise aucun autre serveur.
 
 [toc] Sommaire
 
@@ -13,9 +13,9 @@ Il vous faut un Home Assistant avec l'intégration Alarmo configurée. Tout le r
 ![Onglet Connexion](settings_connection.webp)
 
 - URL de Home Assistant : l'adresse que vous ouvrez aussi dans le navigateur web, avec http:// ou https:// et le port, si nécessaire.
-- Jeton d'accès longue durée : créez-le dans Home Assistant, dans votre profil, sous « Sécurité ». Home Assistant ne l'affiche qu'une seule fois, copiez-le donc aussitôt.
+- Jeton d'accès longue durée : créez-le dans Home Assistant, dans votre profil, sous « Sécurité ». Copiez-le aussitôt, car Home Assistant ne l'affiche qu'une seule fois.
 - « Tester la connexion » vérifie les deux et vous indique combien de panneaux Alarmo ont été trouvés.
-- Le (i) à côté des champs les explique en détail.
+- Vous trouverez une explication détaillée des champs en appuyant sur le (i) situé à côté.
 
 ### Panneaux et thème
 
@@ -24,7 +24,7 @@ Il vous faut un Home Assistant avec l'intégration Alarmo configurée. Tout le r
 - Dans l'onglet « Affichage », vous choisissez un thème clair ou sombre, ou suivez celui du système.
 - Les panneaux Alarmo se trouvent en dessous. Un panneau est soit une zone individuelle, soit le maître, qui regroupe toutes les zones. Cochez chaque panneau que vous souhaitez commander.
 - Faites glisser un panneau par sa poignée pour changer l'ordre.
-- Le crayon permet de donner à un panneau son propre nom et une icône. Son nom dans Home Assistant ne change pas. Quand des panneaux sont ajoutés, renommés ou supprimés dans Home Assistant, Alarmstrong s'adapte tout seul. Un panneau que vous n'avez pas coché le reste.
+- Avec le crayon, vous pouvez donner à un panneau son propre nom et une icône. Son nom dans Home Assistant ne change pas. Quand des panneaux sont ajoutés, renommés ou supprimés dans Home Assistant, Alarmstrong reprend ces changements automatiquement. Un panneau que vous n'avez pas coché le reste.
 
 ## Utilisation
 
@@ -32,82 +32,82 @@ Il vous faut un Home Assistant avec l'intégration Alarmo configurée. Tout le r
 
 ![Vue d'ensemble](main.webp)
 
-- Chaque panneau a une carte avec son état : vert signifie désarmé, bleu armé, orange un délai et rouge une alarme.
-- Les boutons permettent de choisir le mode. Les modes proposés sont ceux configurés dans Alarmo pour le panneau.
+- Chaque panneau a une carte dont la couleur indique l'état. Le vert signifie désarmé et le bleu armé, tandis que l'orange correspond à un délai et le rouge à une alarme.
+- Les boutons vous permettent de choisir l'un des modes configurés dans Alarmo pour le panneau.
 - Quand le système est armé, vous pouvez passer directement à un autre mode. Pendant un compte à rebours ou une alarme, il n'y a que « Désarmer ».
-- Appuyez sur la carte pour ouvrir la page de détail. Vous pouvez aussi balayer vers le côté ou appuyer sur les points en bas ; ils montrent l'état de chaque panneau dans sa couleur.
+- Appuyez sur la carte pour ouvrir la page de détail. Vous pouvez aussi balayer vers le côté ou appuyer sur les points en bas, qui indiquent eux aussi l'état de chaque panneau par leur couleur.
 - Si vous n'avez choisi qu'un seul panneau, vous voyez directement sa page de détail.
 
 ### La page de détail
 
 ![Page de détail](detail.webp)
 
-- Sous l'état se trouvent les capteurs du panneau : s'ils sont ouverts ou fermés, et dans quels modes Alarmo les surveille.
-- « Événements récents » déplie l'historique des 7 derniers jours, avec le nom de la personne si Alarmo le connaît.
+- Sous l'état se trouvent les capteurs du panneau. Vous y voyez s'ils sont ouverts ou fermés et dans quels modes Alarmo les surveille.
+- « Événements récents » déplie l'historique des 7 derniers jours. Si Alarmo sait qui a commandé le système, le nom de la personne est également affiché.
 
 ### Saisir un code
 
 ![Clavier](code.webp)
 
-C'est dans Alarmo que vous définissez si un code est nécessaire, séparément pour armer, désarmer et changer de mode. Alarmstrong ne le demande que si Alarmo l'exige, et ne l'enregistre jamais.
+C'est dans Alarmo que vous définissez si un code est nécessaire pour armer, pour désarmer ou pour changer de mode. Alarmstrong ne le demande que si Alarmo l'exige. Le code n'est pas enregistré.
 
 ### Capteurs ouverts
 
 ![Message sur les capteurs ouverts](open_sensors.webp)
 
-Si une fenêtre ou une porte ouverte empêche l'armement, l'application indique les capteurs concernés. Fermez-les et réessayez, ou appuyez sur « Armer quand même ». Les capteurs ouverts ne sont alors pas surveillés. Alarmo vérifie de nouveau les capteurs à la fin du délai de sortie ; le message peut donc aussi n'apparaître qu'à ce moment-là. Il s'affiche uniquement sur l'appareil depuis lequel vous avez armé.
+Si une fenêtre ou une porte ouverte empêche l'armement, l'application vous montre quels capteurs sont concernés. Vous pouvez les fermer et réessayer, ou appuyer sur « Armer quand même ». Dans ce cas, les capteurs ouverts ne sont pas surveillés. Comme Alarmo vérifie de nouveau les capteurs à la fin du délai de sortie, il se peut que le message n'apparaisse qu'à ce moment-là. Il s'affiche uniquement sur l'appareil depuis lequel vous avez armé.
 
 ### Maître et zones
 
-Quand une zone se déclenche, le maître d'Alarmo se déclenche aussi. Si vous ne désarmez que la zone, le maître reste déclenché tant qu'une autre zone est encore armée. Alarmstrong vous demande alors s'il faut désarmer aussi le maître. Dans l'onglet « Comportement », vous pouvez automatiser cela. Désarmer le maître désarme toujours toutes les zones.
+Quand une zone déclenche une alarme, le maître d'Alarmo est toujours déclenché lui aussi. Si vous ne désarmez ensuite que la zone, le maître reste déclenché tant qu'une autre zone est encore armée. Dans ce cas, Alarmstrong vous demande si vous voulez aussi désarmer le maître. Un réglage de l'onglet « Comportement » permet de le faire automatiquement. Quand vous désarmez le maître, toutes les zones sont désarmées en même temps.
 
 ## Délai d'entrée et alarme
 
 ![Alarme en plein écran](alarm.webp)
 
-- Si quelqu'un entre sans désarmer, le délai d'entrée démarre. Le téléphone avertit par un son, une vibration et un compte à rebours.
-- Quand l'alarme se déclenche, le téléphone sonne avec son propre son et, si vous le souhaitez, affiche l'alarme sur l'écran de verrouillage.
-- Vous pouvez couper le son sur le téléphone. Le système d'alarme à la maison continue jusqu'à ce que vous désarmiez.
+- Si quelqu'un entre dans la maison alors que le système est armé, le délai d'entrée démarre. Votre téléphone émet alors un son d'avertissement, vibre et affiche un compte à rebours.
+- Quand l'alarme se déclenche, le téléphone sonne avec un son distinct. Si vous le souhaitez, l'alarme s'affiche aussi sur l'écran de verrouillage. Vous pouvez également activer cet affichage pour le délai d'entrée et son compte à rebours.
+- Vous pouvez couper le son sur le téléphone. L'alarme à la maison continue malgré tout jusqu'à ce que vous désarmiez le système.
 
 ### Sons et comportement
 
 ![Onglet Comportement](settings_behavior.webp)
 
-- L'avertissement et l'alarme ont chacun leur propre son, que vous pouvez choisir et tester.
+- Vous pouvez choisir et tester un son différent pour l'avertissement et pour l'alarme.
 - « Même en mode silencieux » joue le son au volume des alarmes. En mode « Ne pas déranger », les alarmes doivent être autorisées pour cela.
-- « Afficher sur l'écran de verrouillage » allume l'écran quand l'alarme se déclenche.
+- « Afficher sur l'écran de verrouillage » allume l'écran pendant le délai d'entrée ou quand l'alarme se déclenche. Vous pouvez régler cela séparément pour chacun des deux cas.
 
 ### Surveiller en arrière-plan
 
-Pour que les avertissements et les alarmes arrivent même quand l'application est fermée, Alarmstrong garde la connexion à Home Assistant ouverte. Android affiche pour cela une notification silencieuse et permanente. Autorisez les notifications et désactivez l'optimisation de la batterie pour Alarmstrong, sinon un avertissement peut arriver trop tard. Votre téléphone doit pouvoir joindre Home Assistant, même en déplacement.
+Pour que les avertissements et les alarmes arrivent même quand l'application est fermée, Alarmstrong garde la connexion à Home Assistant ouverte. Android affiche pour cela une notification silencieuse et permanente. Pour qu'aucun avertissement n'arrive trop tard, autorisez les notifications et désactivez l'optimisation de la batterie pour Alarmstrong. Votre téléphone doit aussi pouvoir joindre Home Assistant quand vous n'êtes pas chez vous.
 
-Ne comptez pas uniquement sur le téléphone : sans réseau, avec une batterie vide ou un appareil éteint, aucun avertissement n'arrive. L'application ne remplace pas une sirène.
+Ne comptez pas uniquement sur le téléphone. S'il n'a pas de réseau, si sa batterie est vide ou s'il est éteint, vous ne recevrez aucun avertissement. L'application ne remplace donc pas une sirène.
 
 ## Partager la configuration
 
 ![Onglet Partage](settings_share.webp)
 
-- « Exporter » enregistre l'adresse, le jeton et les panneaux dans un fichier, chiffré avec un mot de passe de votre choix.
+- « Exporter » enregistre l'adresse, le jeton et les panneaux dans un fichier chiffré avec un mot de passe de votre choix.
 - « Importer » lit le fichier sur un autre appareil. Appuyez ensuite sur « Enregistrer ».
-- Ne donnez le fichier et le mot de passe qu'à des personnes autorisées à commander votre système d'alarme. Les codes d'alarme n'y figurent jamais.
+- Ne donnez le fichier et le mot de passe qu'à des personnes autorisées à commander votre système d'alarme. Vos codes d'alarme ne figurent pas dans le fichier.
 
 ## Widget
 
-- Sous forme de widget, un panneau se commande aussi depuis l'écran d'accueil et, sur les téléphones qui y proposent des widgets, depuis l'écran de verrouillage. Ajoutez un widget pour chaque panneau souhaité. En l'ajoutant, vous choisissez aussi son thème, la couleur et l'opacité de la carte ainsi que la couleur du texte. Les téléphones Samsung ne le proposent pas sur l'écran de verrouillage.
+- Avec un widget, vous pouvez commander un panneau directement depuis l'écran d'accueil. Si votre téléphone prend en charge les widgets sur l'écran de verrouillage, vous pouvez aussi l'utiliser à cet endroit. Ce n'est pas possible sur les téléphones Samsung. Vous ajoutez un widget distinct pour chaque panneau et pouvez en régler le thème, la couleur du texte ainsi que la couleur et l'opacité de la carte.
 - Pour l'ajouter, appuyez longuement sur un emplacement libre de l'écran d'accueil, choisissez « Widgets », puis Alarmstrong.
-- Si aucun code n'est nécessaire et que le téléphone est verrouillé, le widget demande de le déverrouiller avant de désarmer ou de changer de mode. L'armement est immédiat.
-- Si des capteurs ouverts empêchent l'armement, le widget le signale. Touchez le message pour les voir et, si vous le souhaitez, armer quand même.
-- Avec la surveillance en arrière-plan, le widget est toujours à jour. Sans elle, il indique quand l'état a été connu pour la dernière fois et s'actualise d'une simple pression.
+- Si aucun code n'est nécessaire et que le téléphone est verrouillé, vous devez le déverrouiller avant de pouvoir désarmer ou changer de mode avec le widget. L'armement fonctionne aussi quand le téléphone est verrouillé.
+- Si des capteurs ouverts empêchent l'armement, le widget affiche un message. Appuyez dessus pour voir quels capteurs sont concernés. De là, vous pouvez aussi armer quand même.
+- Tant que la surveillance en arrière-plan est activée, le widget est toujours à jour. Sinon, il indique de quand date l'état affiché, et vous pouvez l'actualiser en appuyant dessus.
 
 <!-- Watch app: not on Google Play yet
 ## Montre
 
 ![Alarmstrong sur la montre](watch.webp)
 
-- Alarmstrong existe aussi pour les montres Wear OS. Il n'y a rien à configurer sur la montre : la connexion et les panneaux viennent du téléphone.
-- Vous voyez l'état, vous armez et désarmez, avec un code si nécessaire. Balayez vers le côté pour changer de panneau.
-- Si la montre ne peut pas joindre Home Assistant elle-même, tout passe par le téléphone. Elle affiche alors « Via le téléphone ».
-- Le délai d'entrée et l'alarme font vibrer votre poignet. Ces avertissements viennent du téléphone ; la surveillance en arrière-plan doit donc y être activée. Couper le son sur la montre ou sur le téléphone arrête les deux.
+- Alarmstrong existe aussi pour les montres Wear OS. Vous n'avez rien à configurer sur la montre, car elle reprend la connexion et les panneaux du téléphone.
+- La montre affiche l'état du système et vous permet de l'armer ou de le désarmer. Si un code est nécessaire, vous le saisissez sur la montre. Balayez vers le côté pour changer de panneau.
+- Si la montre ne peut pas joindre Home Assistant elle-même, elle utilise la connexion du téléphone et affiche « Via le téléphone ».
+- La montre vibre pendant un délai d'entrée et quand l'alarme se déclenche. Comme ces avertissements viennent du téléphone, la surveillance en arrière-plan doit y être activée. Si vous coupez le son sur l'un des deux appareils, l'autre se tait aussi.
 -->
 
 ## Si quelque chose ne fonctionne pas
@@ -119,4 +119,4 @@ Ne comptez pas uniquement sur le téléphone : sans réseau, avec une batterie 
 
 ## Confidentialité
 
-Alarmstrong ne collecte aucune donnée et ne contient aucune publicité. Le jeton est enregistré chiffré sur votre appareil, et les codes d'alarme ne sont jamais enregistrés. Pour lire le texte complet, ouvrez « Politique de confidentialité » en bas des paramètres.
+Alarmstrong ne collecte aucune donnée et ne contient aucune publicité. Votre jeton est enregistré chiffré sur votre appareil. L'application n'enregistre pas les codes d'alarme. Vous trouverez le texte complet sous « Politique de confidentialité », en bas des paramètres.

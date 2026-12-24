@@ -93,7 +93,7 @@ Put values with special characters such as `$` or `#` in single quotes. `config.
 
 ## Starting and stopping
 
-Run the commands in the folder of the tool (`sensor-web`). You can then reach the page at `http://<server>:8090/`. To open it from other devices, you may have to allow the port in the firewall.
+Run the commands in the folder of the tool (`sensor-web`). You can then reach the page at `http://<server>:8090/`. If you access the page from another device, you may have to allow the port in the firewall.
 
 ### Directly with Python
 
