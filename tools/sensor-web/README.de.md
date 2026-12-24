@@ -88,7 +88,7 @@ cp config.env.example config.env
 | `HA_URL` | Adresse von Home Assistant, zum Beispiel `http://192.168.1.10:8123` |
 | `HA_TOKEN` | Langlebiger Zugangstoken. In Home Assistant das Profil öffnen, dann den Reiter **Sicherheit** |
 | `PASSWORD` | Passwort der Webseite, frei wählbar |
-| `PORT` | Port der Webseite, vorgegeben ist `8090` |
+| `PORT` | Port der Webseite, vorgegeben ist `8090`. Gilt **nicht mit Docker**, dort änderst du den Port in `docker-compose.yml`, siehe [Mit Docker](#mit-docker) |
 | `HOST` | Optional: Adresse, auf der der Server lauscht. Ohne Angabe sind es alle. Mit `127.0.0.1` ist die Seite nur auf diesem Rechner erreichbar |
 
 Setze Werte mit Sonderzeichen wie `$` oder `#` in einfache Anführungszeichen. `config.env` enthält Geheimnisse und wird von Git ignoriert. Starte den Server nach jeder Änderung neu.
@@ -112,7 +112,7 @@ Führe die Befehle im Ordner des Tools (`sensor-web`) aus. Danach erreichst du d
 | Stoppen | `docker compose down` |
 | Protokoll | `docker compose logs -f` |
 
-Der Container startet nach einem Neustart des Rechners von selbst wieder, bis du ihn stoppst. Den Port stellst du mit Docker nicht in `config.env` ein, sondern in `docker-compose.yml`. Ändere dort die erste Zahl unter `ports`. Trage als `HA_URL` nicht `localhost` ein, weil damit der Container selbst gemeint wäre, sondern die Adresse von Home Assistant in deinem Netzwerk.
+Der Container startet nach einem Neustart des Rechners von selbst wieder, bis du ihn stoppst. Den Port stellst du mit Docker nicht in `config.env` ein, sondern in `docker-compose.yml`. Ändere dort die erste Zahl unter `ports`, für den Port 9000 zum Beispiel in `"9000:8090"`, und führe den Befehl zum Starten noch einmal aus. Trage als `HA_URL` nicht `localhost` ein, weil damit der Container selbst gemeint wäre, sondern die Adresse von Home Assistant in deinem Netzwerk.
 
 ### Als Dienst unter Linux (systemd)
 

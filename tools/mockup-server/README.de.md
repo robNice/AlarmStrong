@@ -67,7 +67,7 @@ cp config.env.example config.env
 |---|---|
 | `ACCESS_KEY` | Gemeinsamer Schlüssel für alle Tester, den du dir selbst ausdenkst. Jeder Tester hängt einen Bindestrich und einen eigenen Namen an und erhält so seinen Token. Aus dem Schlüssel `sommer24` werden zum Beispiel die Token `sommer24-anna` und `sommer24-bernd`, und zu jedem gehört eine eigene Alarmanlage. Ohne den Schlüssel kann niemand den Server benutzen |
 | `ALARM_CODE` | Code zum Entschärfen der Alarmanlagen, nur Ziffern |
-| `PORT` | Port des Servers, normalerweise `8124` |
+| `PORT` | Port des Servers, normalerweise `8124`. Gilt **nicht mit Docker**, dort änderst du den Port in `docker-compose.yml`, siehe [Mit Docker](#mit-docker) |
 | `HOST` | Optional: Adresse, auf der der Server erreichbar ist. Ohne Angabe sind das alle Adressen. Mit `127.0.0.1` ist er nur auf diesem Rechner erreichbar |
 
 Setze Werte mit Sonderzeichen wie `$` oder `#` in einfache Anführungszeichen. `config.env` wird von Git ignoriert. Starte den Server nach jeder Änderung neu.
@@ -91,7 +91,7 @@ Führe die Befehle im Ordner des Tools (`mockup-server`) aus. Greifst du auf den
 | Stoppen | `docker compose down` |
 | Protokoll | `docker compose logs -f` |
 
-Der Container startet nach einem Neustart des Rechners von selbst wieder, bis du ihn stoppst. Den Port stellst du mit Docker nicht in `config.env` ein, sondern in `docker-compose.yml`. Ändere dort die erste Zahl unter `ports`.
+Der Container startet nach einem Neustart des Rechners von selbst wieder, bis du ihn stoppst. Den Port stellst du mit Docker nicht in `config.env` ein, sondern in `docker-compose.yml`. Ändere dort die erste Zahl unter `ports`, für den Port 9000 zum Beispiel in `"9000:8124"`, und führe den Befehl zum Starten noch einmal aus.
 
 ### Als Dienst unter Linux (systemd)
 

@@ -67,7 +67,7 @@ cp config.env.example config.env
 |---|---|
 | `ACCESS_KEY` | Shared key for all testers, which you make up yourself. Each tester adds a hyphen and a name of their own to get their token. The key `summer24`, for example, leads to the tokens `summer24-anna` and `summer24-ben`, and each of them has its own alarm system. Nobody can use the server without the key |
 | `ALARM_CODE` | Code to disarm the alarm systems, only digits |
-| `PORT` | Port of the server, `8124` by default |
+| `PORT` | Port of the server, `8124` by default. **Not used with Docker**, where you change the port in `docker-compose.yml`, see [With Docker](#with-docker) |
 | `HOST` | Optional: address to listen on. By default, these are all addresses. With `127.0.0.1`, the server can only be reached on this computer |
 
 Put values with special characters such as `$` or `#` in single quotes. `config.env` is ignored by Git. Restart the server after every change.
@@ -91,7 +91,7 @@ Run the commands in the folder of the tool (`mockup-server`). If you access the 
 | Stop | `docker compose down` |
 | Log | `docker compose logs -f` |
 
-The container starts again by itself after a reboot until you stop it. With Docker, you set the port in `docker-compose.yml` instead of `config.env`. Change the first number under `ports` there.
+The container starts again by itself after a reboot until you stop it. With Docker, you set the port in `docker-compose.yml` instead of `config.env`. Change the first number under `ports` there, for example to `"9000:8124"` for port 9000, and run the start command again.
 
 ### As a service on Linux (systemd)
 

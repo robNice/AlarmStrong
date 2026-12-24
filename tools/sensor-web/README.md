@@ -88,7 +88,7 @@ cp config.env.example config.env
 | `HA_URL` | Address of Home Assistant, for example `http://192.168.1.10:8123` |
 | `HA_TOKEN` | Long-lived access token. In Home Assistant, open your profile, then the **Security** tab |
 | `PASSWORD` | Password of the web page, choose one |
-| `PORT` | Port of the web page, `8090` by default |
+| `PORT` | Port of the web page, `8090` by default. **Not used with Docker**, where you change the port in `docker-compose.yml`, see [With Docker](#with-docker) |
 | `HOST` | Optional: address to listen on. By default, these are all addresses. With `127.0.0.1`, the page can only be reached on this computer |
 
 Put values with special characters such as `$` or `#` in single quotes. `config.env` contains secrets and is ignored by Git. Restart the server after every change.
@@ -112,7 +112,7 @@ Run the commands in the folder of the tool (`sensor-web`). You can then reach th
 | Stop | `docker compose down` |
 | Log | `docker compose logs -f` |
 
-The container starts again by itself after a reboot until you stop it. With Docker, you set the port in `docker-compose.yml` instead of `config.env`. Change the first number under `ports` there. Do not use `localhost` for `HA_URL`, because that would be the container itself. Enter the address of Home Assistant in your network instead.
+The container starts again by itself after a reboot until you stop it. With Docker, you set the port in `docker-compose.yml` instead of `config.env`. Change the first number under `ports` there, for example to `"9000:8090"` for port 9000, and run the start command again. Do not use `localhost` for `HA_URL`, because that would be the container itself. Enter the address of Home Assistant in your network instead.
 
 ### As a service on Linux (systemd)
 
