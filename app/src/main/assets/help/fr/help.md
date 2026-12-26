@@ -14,7 +14,7 @@ Il vous faut un Home Assistant avec l'intégration Alarmo configurée. Tout le r
 
 - URL de Home Assistant : l'adresse que vous ouvrez aussi dans le navigateur web, avec http:// ou https:// et le port, si nécessaire.
 - Jeton d'accès longue durée : créez-le dans Home Assistant, dans votre profil, sous « Sécurité ». Copiez-le aussitôt, car Home Assistant ne l'affiche qu'une seule fois. L'utilisateur n'a pas besoin de droits d'administrateur pour cela.
-- « Tester la connexion » vérifie les deux et vous indique combien de panneaux Alarmo ont été trouvés.
+- « Tester la connexion » vérifie les deux et vous indique combien de panneaux Alarmo ont été trouvés. Si vous avez modifié l'un des deux, l'application vérifie aussi la connexion lorsque vous appuyez sur « Enregistrer » et n'enregistre que si elle fonctionne.
 - Vous trouverez une explication détaillée des champs en appuyant sur le (i) situé à côté.
 
 ### Panneaux et thème

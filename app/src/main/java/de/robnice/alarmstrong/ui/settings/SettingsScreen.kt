@@ -32,6 +32,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -59,11 +61,12 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.Timer
-import androidx.compose.material.icons.filled.Watch
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.filled.Watch
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -108,6 +111,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -148,6 +152,9 @@ fun SettingsScreen(viewModel: SettingsViewModel, openImport: Boolean, onClose: (
     val livePanels by viewModel.livePanels.collectAsStateWithLifecycle()
     val transfer by viewModel.transfer.collectAsStateWithLifecycle()
     val watchKnown by viewModel.watchKnown.collectAsStateWithLifecycle()
+    val checking by viewModel.checking.collectAsStateWithLifecycle()
+    val focusManager = LocalFocusManager.current
+    val testResultPosition = remember { BringIntoViewRequester() }
 
     // Opens on the tab shown last; without a connection on the first one, where it is entered
     val pager = rememberPagerState(
@@ -179,15 +186,29 @@ fun SettingsScreen(viewModel: SettingsViewModel, openImport: Boolean, onClose: (
     }
 
     fun leave() {
+        viewModel.cancelSave()
         if (viewModel.hasChanges) showDiscardDialog = true else onClose()
     }
 
+    /** Stays here and shows the reason if a changed connection does not work. */
+    fun checkAndSave() {
+        viewModel.save(onDone = onClose, onRejected = {
+            scope.launch {
+                pager.animateScrollToPage(SettingsTab.CONNECTION.ordinal)
+                testResultPosition.bringIntoView()
+            }
+        })
+    }
+
     fun save() {
+        // The keyboard would cover the result of the test. Before the http check, because the URL field
+        // asks as well when it loses focus
+        focusManager.clearFocus()
         if (isUnconfirmedHttpUrl()) {
             saveAfterHttpDialog = true
             showInsecureUrlDialog = true
         } else {
-            viewModel.save(onClose)
+            checkAndSave()
         }
     }
 
@@ -228,8 +249,14 @@ fun SettingsScreen(viewModel: SettingsViewModel, openImport: Boolean, onClose: (
                             ButtonIconLabel(Icons.Filled.Close, stringResource(R.string.action_cancel))
                         }
                         Spacer(Modifier.width(8.dp))
-                        Button(onClick = ::save, enabled = saved != null) {
-                            ButtonIconLabel(Icons.Filled.Check, stringResource(R.string.action_save))
+                        Button(onClick = ::save, enabled = saved != null && !checking) {
+                            if (checking) {
+                                CircularProgressIndicator(Modifier.size(ButtonDefaults.IconSize), strokeWidth = 2.dp)
+                                Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                                Text(stringResource(R.string.action_save))
+                            } else {
+                                ButtonIconLabel(Icons.Filled.Check, stringResource(R.string.action_save))
+                            }
                         }
                     }
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -269,6 +296,7 @@ fun SettingsScreen(viewModel: SettingsViewModel, openImport: Boolean, onClose: (
                     SettingsTab.CONNECTION -> ConnectionTab(
                         draft = draft,
                         test = test,
+                        resultPosition = testResultPosition,
                         onUrlChange = { url ->
                             urlEditedByUser = true
                             viewModel.edit { it.copy(haUrl = url) }
@@ -320,7 +348,7 @@ fun SettingsScreen(viewModel: SettingsViewModel, openImport: Boolean, onClose: (
                     showInsecureUrlDialog = false
                     if (saveAfterHttpDialog) {
                         saveAfterHttpDialog = false
-                        viewModel.save(onClose)
+                        checkAndSave()
                     }
                 }) { Text(stringResource(R.string.insecure_url_keep_http)) }
             },
@@ -330,7 +358,7 @@ fun SettingsScreen(viewModel: SettingsViewModel, openImport: Boolean, onClose: (
                     showInsecureUrlDialog = false
                     if (saveAfterHttpDialog) {
                         saveAfterHttpDialog = false
-                        viewModel.save(onClose)
+                        checkAndSave()
                     }
                 }) { Text(stringResource(R.string.insecure_url_use_https)) }
             }
@@ -376,6 +404,7 @@ private data class PanelChoice(val entityId: String, val name: String?)
 private fun ConnectionTab(
     draft: Settings,
     test: ConnectionTest,
+    resultPosition: BringIntoViewRequester,
     onUrlChange: (String) -> Unit,
     onUrlFocusLost: () -> Unit,
     onTokenChange: (String) -> Unit,
@@ -434,7 +463,7 @@ private fun ConnectionTab(
             Spacer(Modifier.weight(1f))
             HelpIconButton(stringResource(R.string.connection_test)) { help = ConnectionHelp.TEST }
         }
-        TestResultText(test)
+        Box(Modifier.bringIntoViewRequester(resultPosition)) { TestResultText(test) }
     }
 
     help?.let { topic ->

@@ -2,6 +2,8 @@ package de.robnice.alarmstrong
 
 import android.app.Application
 import android.content.Context
+import androidx.compose.foundation.ComposeFoundationFlags
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.core.content.edit
 import de.robnice.alarmstrong.alarm.AlarmSignaler
 import de.robnice.alarmstrong.alarm.MonitorService
@@ -29,8 +31,13 @@ class AlarmstrongApp : Application() {
     lateinit var container: AppContainer
         private set
 
+    @OptIn(ExperimentalFoundationApi::class)
     override fun onCreate() {
         super.onCreate()
+        // Compose crashes if the text of a field gets shorter during a long press: it then asks Android for a
+        // better selection with positions beyond the end of the text (still the case in foundation 1.13.1).
+        // This also keeps the token away from the text classifier of Android.
+        ComposeFoundationFlags.isSmartSelectionEnabled = false
         container = AppContainer(this)
     }
 }

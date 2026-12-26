@@ -80,7 +80,7 @@ fun Modifier.litTrack(shape: Shape): Modifier =
     if (isDarkTheme) lit(shape, Color(0xFF12232F), Color(0xFF0B1822), NightLight, 2.dp, 10.dp, 0.4f)
     else lit(shape, Color(0xFFF7FBFD), Color(0xFFEAF2F7), DayLight, 3.dp, 12.dp, 0.32f)
 
-/** Area in the color of a state, for white text: the edge is a brighter tone of the color, with a fine white line around it. */
+/** Area in the color of a state, for white text: the upper edge is a slightly brighter tone of the color, with a faint white line around the area. */
 @Composable
 fun Modifier.litState(shape: Shape, color: Color, depth: Dp): Modifier {
     val dark = isDarkTheme
@@ -99,9 +99,11 @@ fun Modifier.litState(shape: Shape, color: Color, depth: Dp): Modifier {
     )
     val top = tone(up, 1.2f, 1.32f, 0.85f)
     val bottom = tone(down, 1.48f, 0.69f, 0.85f)
-    val light = Light(tone(up, 1.0f, 1.75f, 1f), bottom, if (dark) Color.Black else DayLight.shade)
-    val line = Shadow(radius = 0.dp, spread = 1.dp, color = Color.White, alpha = if (dark) 0.14f else 0.7f)
-    return lit(shape, top, bottom, light, 3.5.dp, depth, if (dark) 0.5f else 0.36f, line, slope = 0.67f)
+    // The edge fades out downwards: a darker lower edge would make the area look like an old 3D button
+    val shine = tone(up, 1.05f, 1.6f, 0.95f)
+    val light = Light(shine.copy(alpha = 0.7f), shine.copy(alpha = 0f), if (dark) Color.Black else DayLight.shade)
+    val line = Shadow(radius = 0.dp, spread = 1.dp, color = Color.White, alpha = if (dark) 0.08f else 0.35f)
+    return lit(shape, top, bottom, light, 2.5.dp, depth, if (dark) 0.42f else 0.28f, line, slope = 0.67f)
 }
 
 /** From one corner to the other, also on wide and flat areas. [slope] is the part of the change that goes downwards. */

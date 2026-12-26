@@ -14,7 +14,7 @@ Potrzebujesz Home Assistant ze skonfigurowaną integracją Alarmo. Całą reszt�
 
 - Adres URL Home Assistant: adres, który otwierasz też w przeglądarce, z http:// lub https:// oraz portem, jeśli jest potrzebny.
 - Długotrwały token dostępu: utworzysz go w Home Assistant w swoim profilu, na karcie „Bezpieczeństwo”. Skopiuj go od razu, ponieważ Home Assistant pokazuje go tylko raz. Użytkownik nie potrzebuje do tego uprawnień administratora.
-- „Sprawdź połączenie” sprawdza oba pola i podaje, ile paneli Alarmo znaleziono.
+- „Sprawdź połączenie” sprawdza oba pola i podaje, ile paneli Alarmo znaleziono. Jeśli któreś z nich zostało zmienione, aplikacja sprawdza połączenie także po dotknięciu „Zapisz” i zapisuje dopiero wtedy, gdy ono działa.
 - Szczegółowe objaśnienie pól znajdziesz pod symbolem (i) obok nich.
 
 ### Panele i motyw

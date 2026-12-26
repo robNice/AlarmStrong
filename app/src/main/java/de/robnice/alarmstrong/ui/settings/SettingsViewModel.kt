@@ -70,6 +70,10 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
 
     private var testJob: Job? = null
 
+    private val _checking = MutableStateFlow(false)
+    /** "Save" was tapped and the new connection is being checked. */
+    val checking: StateFlow<Boolean> = _checking.asStateFlow()
+
     private val _transfer = MutableStateFlow<Transfer>(Transfer.Idle)
     val transfer: StateFlow<Transfer> = _transfer.asStateFlow()
 
@@ -171,9 +175,15 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         _draft.update(change)
         val after = _draft.value
         if (before.haUrl != after.haUrl || before.haToken != after.haToken) {
-            testJob?.cancel()
-            _test.value = ConnectionTest.Idle
+            stopTest()
         }
+    }
+
+    /** Also gives up saving, if it was waiting for the test. */
+    private fun stopTest() {
+        testJob?.cancel()
+        _test.value = ConnectionTest.Idle
+        _checking.value = false
     }
 
     fun togglePanel(entityId: String) = edit { s ->
@@ -213,7 +223,10 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     val hasChanges: Boolean get() = _saved.value != null && _saved.value != _draft.value
 
     /** Connects with the entered URL and token on a separate connection and lists the Alarmo panels. */
-    fun testConnection() {
+    fun testConnection() = startTest()
+
+    /** [onResult] runs with the result, but not if the test is cancelled. */
+    private fun startTest(onResult: (ConnectionTest) -> Unit = {}) {
         val url = normalizeHaUrl(_draft.value.haUrl)
         val token = _draft.value.haToken.trim()
         testJob?.cancel()
@@ -255,13 +268,39 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
                 client.disconnect()
                 scope.cancel()
             }
+            onResult(_test.value)
         }
     }
 
-    fun save(onDone: () -> Unit) {
-        val cleaned = _draft.value.let {
-            it.copy(haUrl = normalizeHaUrl(it.haUrl), haToken = it.haToken.trim())
+    private fun Settings.cleaned() = copy(haUrl = normalizeHaUrl(haUrl), haToken = haToken.trim())
+
+    /**
+     * Saves the draft. A changed URL or token is tested first; if the connection does not work, nothing is
+     * saved and [onRejected] runs, with the reason in [test]. Both fields may be emptied to remove the connection.
+     */
+    fun save(onDone: () -> Unit, onRejected: () -> Unit) {
+        val now = _draft.value.cleaned()
+        val changed = now.haUrl != _saved.value?.haUrl || now.haToken != _saved.value?.haToken
+        val removed = now.haUrl.isEmpty() && now.haToken.isEmpty()
+        // A successful test counts as long as URL and token stay the same, see edit()
+        if (!changed || removed || _test.value is ConnectionTest.Success) {
+            store(onDone)
+            return
         }
+        _checking.value = true
+        startTest { result ->
+            _checking.value = false
+            if (result is ConnectionTest.Success) store(onDone) else onRejected()
+        }
+    }
+
+    /** Stops the check started by [save], so that nothing is saved anymore. */
+    fun cancelSave() {
+        if (_checking.value) stopTest()
+    }
+
+    private fun store(onDone: () -> Unit) {
+        val cleaned = _draft.value.cleaned()
         viewModelScope.launch {
             container.settingsRepository.save(cleaned)
             _saved.value = cleaned

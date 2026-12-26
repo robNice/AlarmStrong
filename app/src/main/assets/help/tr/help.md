@@ -14,7 +14,7 @@ Alarmo entegrasyonu ayarlanmış bir Home Assistant'a ihtiyacınız var. Geri ka
 
 - Home Assistant URL'si: web tarayıcısında da açtığınız adres; http:// veya https:// ve gerekiyorsa bağlantı noktası ile.
 - Uzun ömürlü erişim anahtarı: Home Assistant'ta profilinizde “Güvenlik” altında oluşturun. Home Assistant anahtarı yalnızca bir kez gösterdiği için onu hemen kopyalayın. Kullanıcının bunun için yönetici haklarına ihtiyacı yoktur.
-- “Bağlantıyı test et” ikisini de kontrol eder ve kaç Alarmo paneli bulunduğunu söyler.
+- “Bağlantıyı test et” ikisini de kontrol eder ve kaç Alarmo paneli bulunduğunu söyler. Bunlardan birini değiştirdiyseniz uygulama “Kaydet” seçeneğine dokunduğunuzda da bağlantıyı kontrol eder ve yalnızca bağlantı çalışıyorsa kaydeder.
 - Alanların ayrıntılı açıklamasını yanlarındaki (i) simgesine dokunarak bulabilirsiniz.
 
 ### Paneller ve tema

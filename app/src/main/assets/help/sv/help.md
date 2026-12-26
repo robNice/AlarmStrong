@@ -14,7 +14,7 @@ Du behöver en Home Assistant där Alarmo-integrationen är konfigurerad. Allt a
 
 - Home Assistant-URL: adressen som du även öppnar i webbläsaren, med http:// eller https:// och porten om det behövs.
 - Långlivad åtkomsttoken: Skapa den i Home Assistant i din profil under ”Säkerhet”. Kopiera den direkt, eftersom Home Assistant bara visar den en gång. Användaren behöver inte administratörsrättigheter för detta.
-- ”Testa anslutningen” kontrollerar båda och talar om hur många Alarmo-paneler som hittades.
+- ”Testa anslutningen” kontrollerar båda och talar om hur många Alarmo-paneler som hittades. Om du har ändrat något av dem kontrollerar appen även anslutningen när du trycker på ”Spara” och sparar först när den fungerar.
 - Du hittar en närmare förklaring av fälten bakom (i) bredvid dem.
 
 ### Paneler och tema

@@ -14,7 +14,7 @@ Tarvitset Home Assistantin, jossa Alarmo-integraatio on määritetty. Kaikki muu
 
 - Home Assistantin URL-osoite: osoite, jonka avaat myös verkkoselaimessa, mukaan http:// tai https:// ja tarvittaessa portti.
 - Pitkäaikainen käyttötunnus: luo se Home Assistantissa profiilisi kohdassa ”Turvallisuus”. Kopioi se heti, koska Home Assistant näyttää sen vain kerran. Käyttäjä ei tarvitse siihen järjestelmänvalvojan oikeuksia.
-- ”Testaa yhteys” tarkistaa molemmat ja kertoo, montako Alarmo-paneelia löytyi.
+- ”Testaa yhteys” tarkistaa molemmat ja kertoo, montako Alarmo-paneelia löytyi. Jos muutit jompaakumpaa, sovellus tarkistaa yhteyden myös, kun napautat ”Tallenna”, ja tallentaa vasta, kun yhteys toimii.
 - Kenttien vieressä olevasta (i)-kuvakkeesta löydät niille tarkemman selityksen.
 
 ### Paneelit ja teema

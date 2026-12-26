@@ -1,0 +1,10 @@
+<en-US>
+• The colored buttons look calmer and flatter, with a softer edge and shadow
+• After a change of the address or the token, the app checks the connection when you save, and tells you right in the settings if something is wrong
+• Fixed: rare crash when selecting text in an input field
+</en-US>
+<de-DE>
+• Die farbigen Buttons wirken ruhiger und flacher, weil Rand und Schatten jetzt weicher sind
+• Nach einer Änderung der Adresse oder des Tokens prüft die App beim Speichern die Verbindung und meldet Fehler direkt in den Einstellungen
+• Behoben: seltener Absturz beim Markieren von Text in einem Eingabefeld
+</de-DE>
