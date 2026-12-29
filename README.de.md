@@ -15,6 +15,7 @@ Alarmstrong (ausgesprochen "Al Armstrong") verbindet sich direkt mit deinem eige
 - [Voraussetzungen](#voraussetzungen)
 - [Installation](#installation)
 - [Einrichtung](#einrichtung)
+- [Genauer Verlauf der Sensoren](#genauer-verlauf-der-sensoren)
 - [Warnungen am Handy](#warnungen-am-handy)
 - [Uhr-App](#uhr-app)
 - [Konfiguration teilen](#konfiguration-teilen)
@@ -31,7 +32,7 @@ Alarmstrong (ausgesprochen "Al Armstrong") verbindet sich direkt mit deinem eige
 - Übersicht über alle Alarmo-Panels, für die du Namen, Icons und Reihenfolge selbst festlegen kannst
 - Alle in Alarmo eingerichteten Modi lassen sich mit einem Tipp schalten, bei Bedarf mit Code
 - Hinweis auf offene Sensoren mit der Möglichkeit, trotzdem scharf zu schalten
-- Sensoren und Ereignisse der letzten 7 Tage zu jedem Panel
+- Sensoren und Ereignisse der letzten 7 Tage zu jedem Panel. Der genaue Verlauf einzelner Sensoren lässt sich mit einem Label in Home Assistant einschalten, siehe [unten](#genauer-verlauf-der-sensoren)
 - Eigene Töne für Eingangsverzögerung und Alarm, die auf Wunsch auch im Lautlos-Modus zu hören sind
 - Anzeige von Warnung und Alarm über dem Sperrbildschirm
 - Widget für den Startbildschirm und, wo das Gerät es anbietet, den Sperrbildschirm (nicht auf Samsung-Handys)
@@ -74,6 +75,15 @@ Die Uhr-App ist eine eigene APK (`alarmstrong-wear-…`) und wird mit `adb` inst
 Wenn du die App unterwegs nutzen möchtest, muss dein Home Assistant von außen erreichbar sein, zum Beispiel über ein VPN oder Home Assistant Cloud. Mit einer `http://`-Adresse ist die Verbindung nicht verschlüsselt. Nutze sie deshalb nur im eigenen Netz.
 
 Ob für Scharfschalten, Entschärfen oder Moduswechsel ein Code nötig ist, legst du in Alarmo fest.
+
+## Genauer Verlauf der Sensoren
+
+Auf der Seite eines Panels zeigt **Letzte Ereignisse**, wann es scharf oder unscharf geschaltet wurde und wann es einen Alarm gab. Dabei steht auch der Sensor, der den Alarm ausgelöst hat. Zusätzlich kannst du den genauen Verlauf einzelner Sensoren einschalten, um zum Beispiel zu sehen, wann eine Tür geöffnet und geschlossen wurde. Standardmäßig ist das ausgeschaltet. Gesteuert wird es in Home Assistant:
+
+1. Öffne in Home Assistant **Einstellungen > Bereiche, Labels & Zonen** und lege ein Label an, das genau `Alarmstrong History` heißt.
+2. Öffne den Sensor und füge das Label in seinen Einstellungen hinzu. Es muss an der Entität selbst hängen, weil ein Label am Gerät nicht zählt.
+
+Die App übernimmt die Änderung sofort, und sie gilt für alle Handys, die diesen Home Assistant nutzen. Sensoren, die du in YAML angelegt hast, brauchen eine `unique_id`, weil Home Assistant ihnen sonst kein Label geben kann.
 
 ## Warnungen am Handy
 

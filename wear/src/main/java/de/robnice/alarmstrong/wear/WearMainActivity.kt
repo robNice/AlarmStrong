@@ -40,7 +40,7 @@ class WearMainActivity : ComponentActivity() {
         if (savedInstanceState == null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             lifecycleScope.launch {
                 container.connection.value.filterNotNull().first()
-                // Without the result API: it wants a newer Fragment library than Play services brings
+                // Without the result API: the answer is not needed here
                 requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 0)
             }
         }

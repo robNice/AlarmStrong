@@ -27,6 +27,7 @@ Jeder Tester bekommt eine **eigene Alarmanlage**, sodass niemand den anderen in 
 - Jede Alarmanlage hat die Panels House und Garage, ein Master-Panel für beide und sechs Sensoren. Sie wird angelegt, sobald jemand einen neuen Token benutzt.
 - Die Panels verhalten sich weitgehend wie die von Alarmo. Das Scharfschalten im Modus „Abwesend“ dauert 15 Sekunden. Wird danach die Haustür geöffnet, bleiben 20 Sekunden zum Entschärfen, bevor der Alarm losgeht. Ein offenes Fenster verhindert das Scharfschalten, und der Rauchmelder löst jederzeit Alarm aus. Ein Alarm endet spätestens nach 10 Minuten.
 - Die Sensoren schaltest du auf einer Webseite, die der Server mitbringt. Dort können Tester ihre Alarmanlage auch zurücksetzen.
+- Mit einem zweiten Schalter auf der Webseite bekommt ein Sensor das Label „Alarmstrong History“ oder verliert es wieder. Die App zeigt nur Sensoren mit diesem Label im Verlauf eines Panels an. Am Anfang hat es nur die Haustür.
 - Alles wird nur im Arbeitsspeicher gehalten. Nach einem Neustart des Servers beginnen alle Alarmanlagen von vorn, die Token bleiben aber gültig. Alarmanlagen, die 14 Tage lang nicht benutzt wurden, werden entfernt.
 
 Der Server kennt nur den Teil von Home Assistant, den die App braucht. Einen Test mit einem echten Home Assistant ersetzt er deshalb nicht.
@@ -126,6 +127,8 @@ Der Name braucht 3 bis 40 Zeichen. Erlaubt sind Buchstaben ohne Umlaute und Akze
 ## Sensoren auslösen
 
 Öffne `http://<server>:8124/` im Browser und melde dich mit demselben Token an wie in der App. Dort kannst du Türen und Fenster öffnen, Bewegungsmelder und Rauchmelder auslösen und die Alarmanlage zurücksetzen.
+
+Mit dem kleinen Schalter „In history“ legst du fest, ob ein Sensor in der App unter „Letzte Ereignisse“ erscheint. Er setzt das Label „Alarmstrong History“, das du in einem echten Home Assistant der Entität geben würdest. Eine verbundene App übernimmt die Änderung sofort.
 
 ### Mit Sensor-Web
 

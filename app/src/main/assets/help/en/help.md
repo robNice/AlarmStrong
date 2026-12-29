@@ -45,6 +45,16 @@ You need a Home Assistant with the Alarmo integration set up. Everything else is
 - Below the state you find the sensors of the panel. You can see whether they are open or closed and in which modes Alarmo watches them.
 - “Recent events” unfolds the history of the last 7 days. If Alarmo knows who operated the system, the name is shown as well.
 
+### Sensors in the history
+
+“Recent events” shows when a panel was armed or disarmed and when an alarm went off. For an alarm, the sensor that triggered it is shown as well. You can also turn on the detailed history of individual sensors. It then shows, for example, when a door was opened and closed or when motion was detected. This is off by default. You turn it on for each sensor you want with a label in Home Assistant:
+
+- In Home Assistant, open “Settings > Areas, labels & zones” and create a label with exactly the name “Alarmstrong History”.
+- Open the sensor, go to its settings and add the label there. It has to be on the entity itself, because a label on the device does not count.
+- The app takes over the change right away and shows the sensor on every phone that uses this Home Assistant. If you remove the label, the sensor disappears from the history again.
+- If a sensor was set up in YAML without a “unique_id”, Home Assistant cannot give it a label. Add a “unique_id” first.
+- Home Assistant itself still records all sensors, no matter what the app shows. If you do not want that, exclude them from recording in Home Assistant.
+
 ### Entering a code
 
 ![Keypad](code.webp)

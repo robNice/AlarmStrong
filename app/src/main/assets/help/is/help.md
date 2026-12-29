@@ -45,6 +45,16 @@ Alarmstrong (borið fram „Al Armstrong“) stjórnar Alarmo-öryggiskerfinu þ
 - Undir stöðunni finnurðu skynjara stjórnborðsins. Þar sérðu hvort þeir eru opnir eða lokaðir og í hvaða hömum Alarmo vaktar þá.
 - „Nýlegir atburðir“ opnar feril síðustu 7 daga. Ef Alarmo veit hver stjórnaði kerfinu birtist nafnið líka.
 
+### Skynjarar í ferlinum
+
+„Nýlegir atburðir“ sýnir hvenær stjórnborð var sett á vörð eða tekið af verði og hvenær viðvörun fór í gang. Við viðvörun birtist líka skynjarinn sem setti hana af stað. Þú getur líka kveikt á ítarlegum ferli einstakra skynjara. Þá sérðu til dæmis einnig hvenær dyr voru opnaðar og þeim lokað eða hvenær hreyfing greindist. Sjálfgefið er slökkt á þessu. Þú kveikir á því fyrir hvern skynjara sem þú vilt með merki (Label) í Home Assistant:
+
+- Opnaðu stillingarnar í Home Assistant og þar síðuna fyrir svæði og merki (Labels). Búðu til merki sem heitir nákvæmlega „Alarmstrong History“.
+- Opnaðu skynjarann og bættu merkinu við í stillingum hans. Það verður að vera á einingunni sjálfri (Entity) því að merki á tækinu gildir ekki.
+- Appið tekur breytinguna strax upp og sýnir skynjarann í öllum símum sem nota þetta Home Assistant. Ef þú fjarlægir merkið hverfur skynjarinn aftur úr ferlinum.
+- Ef skynjari var settur upp í YAML án „unique_id“ getur Home Assistant ekki gefið honum merki. Bættu þá fyrst við „unique_id“.
+- Home Assistant skráir sjálft áfram alla skynjara, sama hvað appið sýnir. Ef þú vilt það ekki skaltu undanskilja þá frá skráningu í Home Assistant.
+
 ### Kóði sleginn inn
 
 ![Talnaborð](code.webp)

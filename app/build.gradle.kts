@@ -16,8 +16,8 @@ android {
         minSdk = 29
         targetSdk = 36
         // versionCode = major * 1000000 + minor * 1000 + patch; the watch app adds 100000000
-        versionCode = 9002
-        versionName = "0.9.2-mobile"
+        versionCode = 9003
+        versionName = "0.9.3-mobile"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -99,6 +99,11 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.play.services.wearable)
+    constraints {
+        implementation(libs.androidx.fragment) {
+            because("Play services bring Fragment 1.1.0, which Google Play reports as outdated")
+        }
+    }
     implementation(libs.wear.remote.interactions)
     implementation(libs.kotlinx.coroutines.play.services)
     testImplementation(libs.junit)

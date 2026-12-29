@@ -17,8 +17,8 @@ android {
         minSdk = 30
         targetSdk = 36
         // versionCode = 100000000 + versionCode of the phone app with the same version
-        versionCode = 100009002
-        versionName = "0.9.2-wear"
+        versionCode = 100009003
+        versionName = "0.9.3-wear"
     }
 
     compileOptions {
@@ -77,6 +77,11 @@ dependencies {
     implementation(libs.wear.compose.foundation)
     implementation(libs.wear.compose.material3)
     implementation(libs.play.services.wearable)
+    constraints {
+        implementation(libs.androidx.fragment) {
+            because("Play services bring Fragment 1.1.0, which Google Play reports as outdated")
+        }
+    }
     implementation(libs.kotlinx.coroutines.play.services)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }

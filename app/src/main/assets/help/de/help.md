@@ -45,6 +45,16 @@ Du brauchst einen Home Assistant mit eingerichteter Alarmo-Integration. Alles We
 - Unter dem Zustand stehen die Sensoren des Panels. Du siehst dort, ob sie offen oder geschlossen sind und in welchen Modi Alarmo sie überwacht.
 - „Letzte Ereignisse“ klappt den Verlauf der letzten 7 Tage auf. Wenn Alarmo weiß, wer die Anlage bedient hat, steht der Name dabei.
 
+### Sensoren im Verlauf
+
+„Letzte Ereignisse“ zeigt, wann ein Panel scharf oder unscharf geschaltet wurde und wann es einen Alarm gab. Bei einem Alarm steht auch der Sensor dabei, der ihn ausgelöst hat. Zusätzlich kannst du den genauen Verlauf einzelner Sensoren einschalten. Dann siehst du dort zum Beispiel auch, wann eine Tür geöffnet und geschlossen oder eine Bewegung erkannt wurde. Standardmäßig ist das ausgeschaltet. Du aktivierst es für jeden gewünschten Sensor mit einem Label in Home Assistant:
+
+- Öffne in Home Assistant „Einstellungen > Bereiche, Labels & Zonen“ und lege ein Label an, das genau „Alarmstrong History“ heißt.
+- Öffne den Sensor und füge das Label in seinen Einstellungen hinzu. Es muss an der Entität selbst hängen, weil ein Label am Gerät nicht zählt.
+- Die App übernimmt die Änderung sofort und zeigt den Sensor auf allen Handys an, die diesen Home Assistant nutzen. Wenn du das Label entfernst, verschwindet der Sensor wieder aus dem Verlauf.
+- Wurde ein Sensor in YAML ohne „unique_id“ angelegt, kann Home Assistant ihm kein Label geben. Ergänze in diesem Fall zuerst eine „unique_id“.
+- Home Assistant selbst zeichnet weiterhin alle Sensoren auf, egal was die App anzeigt. Wenn du das nicht möchtest, schließe sie dort von der Aufzeichnung aus.
+
 ### Code eingeben
 
 ![Tastenfeld](code.webp)

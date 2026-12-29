@@ -107,14 +107,16 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
     /** Stops the sound on this phone; Alarmo stays as it is. */
     fun muteSignal(panelId: String) = signaler.mute(panelId)
     val sensorsLoaded: StateFlow<Boolean> = alarmo.sensorsLoaded
+    /** Entities labelled for the history in Home Assistant. */
+    val labelledForHistory: StateFlow<Set<String>> = alarmo.historyEntities
 
     private val _history = MutableStateFlow<Map<String, PanelHistory>>(emptyMap())
     val history: StateFlow<Map<String, PanelHistory>> = _history.asStateFlow()
 
-    // Entities whose changes belong to the history of a panel (the panel and its sensors)
+    // Entities whose changes belong to the history of a panel (the panel and its labelled sensors)
     private val historyEntities = mutableMapOf<String, Set<String>>()
     // Panels whose history is loaded for the current connection, with the entities it covers;
-    // live changes keep it up to date, so it is only loaded again after a reconnect
+    // live changes keep it up to date, so it is only loaded again after a reconnect or with other labels
     private val historyLoaded = mutableMapOf<String, Set<String>>()
 
     private val _messages = MutableSharedFlow<UserMessage>(extraBufferCapacity = 4)
@@ -131,6 +133,19 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch {
             // New connection: load the history again (changes while offline are missing)
             container.haClient.session.collect { historyLoaded.clear() }
+        }
+        viewModelScope.launch {
+            // Label removed: take the sensor out at once, also on the pages that are not open
+            alarmo.historyEntities.collect { labelled ->
+                historyEntities.replaceAll { panelId, entities ->
+                    entities.filter { it == panelId || it in labelled }.toSet()
+                }
+                _history.update { all ->
+                    all.mapValues { (panelId, history) ->
+                        history.copy(entries = history.entries?.filter { it.entityId == panelId || it.entityId in labelled })
+                    }
+                }
+            }
         }
         viewModelScope.launch {
             alarmo.stateChanges.collect { change ->
@@ -173,9 +188,9 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
     fun sensorsFor(panelId: String, all: Map<String, AlarmoSensor>): List<AlarmoSensor> =
         alarmo.sensorsFor(panelId, all)
 
-    /** Loads the recent state changes of a panel and its sensors; live changes are added on top. */
+    /** Loads the recent state changes of a panel and its labelled sensors; live changes are added on top. */
     fun loadHistory(panelId: String) {
-        val sensorIds = alarmo.sensorsFor(panelId).map { it.entityId }
+        val sensorIds = alarmo.sensorsFor(panelId).map { it.entityId }.filter { it in alarmo.historyEntities.value }
         val entities = (listOf(panelId) + sensorIds).toSet()
         if (historyLoaded[panelId] == entities) return
         historyLoaded[panelId] = entities
@@ -189,9 +204,11 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                historyLoaded.remove(panelId)
+                if (historyLoaded[panelId] == entities) historyLoaded.remove(panelId)
                 PanelHistory(emptyList(), failed = true)
             }
+            // The labels changed meanwhile: another request is on its way or follows with the page
+            if (historyEntities[panelId] != entities) return@launch
             _history.update { it + (panelId to loaded) }
         }
     }

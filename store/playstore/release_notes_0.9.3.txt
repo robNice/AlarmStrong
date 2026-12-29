@@ -1,0 +1,10 @@
+<en-US>
+• The history of a panel now focuses on what matters: when it was armed or disarmed and when an alarm went off
+• For an alarm, it also shows which sensor triggered it
+• You can turn on the detailed history of individual sensors with a label in Home Assistant. The help explains how
+</en-US>
+<de-DE>
+• Der Verlauf eines Panels zeigt jetzt das Wesentliche: wann es scharf oder unscharf geschaltet wurde und wann es einen Alarm gab
+• Bei einem Alarm steht auch dabei, welcher Sensor ihn ausgelöst hat
+• Den genauen Verlauf einzelner Sensoren kannst du mit einem Label in Home Assistant einschalten. Wie das geht, steht in der Hilfe
+</de-DE>

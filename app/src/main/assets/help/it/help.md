@@ -45,6 +45,16 @@ Ti serve un Home Assistant con l'integrazione Alarmo configurata. Tutto il resto
 - Sotto lo stato trovi i sensori del pannello. Puoi vedere se sono aperti o chiusi e in quali modalità Alarmo li sorveglia.
 - «Eventi recenti» apre la cronologia degli ultimi 7 giorni. Se Alarmo sa chi ha usato il sistema, viene mostrato anche il nome.
 
+### Sensori nella cronologia
+
+«Eventi recenti» mostra quando un pannello è stato inserito o disinserito e quando è scattato un allarme. In caso di allarme compare anche il sensore che lo ha fatto scattare. Puoi inoltre attivare la cronologia dettagliata di singoli sensori. In questo modo vedi, per esempio, anche quando una porta è stata aperta e chiusa o quando è stato rilevato un movimento. Per impostazione predefinita questa funzione è disattivata. La attivi per ogni sensore che desideri con un'etichetta in Home Assistant:
+
+- In Home Assistant apri «Impostazioni > Aree, etichette e zone» e crea un'etichetta che si chiami esattamente «Alarmstrong History».
+- Apri il sensore e aggiungi l'etichetta nelle sue impostazioni. Deve essere assegnata all'entità stessa, perché un'etichetta sul dispositivo non conta.
+- L'app applica subito la modifica e mostra il sensore su tutti i telefoni che usano questo Home Assistant. Se togli l'etichetta, il sensore scompare di nuovo dalla cronologia.
+- Se un sensore è stato configurato in YAML senza «unique_id», Home Assistant non può assegnargli un'etichetta. In questo caso aggiungi prima un «unique_id».
+- Home Assistant continua comunque a registrare tutti i sensori, qualunque cosa mostri l'app. Se non lo desideri, escludili dalla registrazione in Home Assistant.
+
 ### Digitare un codice
 
 ![Tastierino](code.webp)

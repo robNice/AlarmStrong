@@ -45,6 +45,16 @@ Potrzebujesz Home Assistant ze skonfigurowaną integracją Alarmo. Całą reszt�
 - Pod stanem znajdziesz czujniki panelu. Widzisz, czy są otwarte, czy zamknięte i w których trybach Alarmo je monitoruje.
 - „Ostatnie zdarzenia” rozwija historię z ostatnich 7 dni. Jeśli Alarmo wie, kto obsługiwał system, wyświetla się także imię tej osoby.
 
+### Czujniki w historii
+
+„Ostatnie zdarzenia” pokazują, kiedy panel został uzbrojony lub rozbrojony i kiedy wystąpił alarm. Przy alarmie widać także czujnik, który go wywołał. Dodatkowo możesz włączyć szczegółową historię poszczególnych czujników. Zobaczysz wtedy na przykład także, kiedy drzwi zostały otwarte i zamknięte lub kiedy wykryto ruch. Domyślnie ta funkcja jest wyłączona. Włączasz ją dla każdego wybranego czujnika za pomocą etykiety w Home Assistant:
+
+- Otwórz w Home Assistant „Ustawienia > Obszary, etykiety i strefy” i utwórz etykietę o nazwie dokładnie „Alarmstrong History”.
+- Otwórz czujnik i dodaj etykietę w jego ustawieniach. Musi być przypisana do samej encji, ponieważ etykieta na urządzeniu się nie liczy.
+- Aplikacja od razu uwzględnia zmianę i pokazuje czujnik na wszystkich telefonach, które korzystają z tego Home Assistant. Jeśli usuniesz etykietę, czujnik znowu zniknie z historii.
+- Jeśli czujnik skonfigurowano w YAML bez „unique_id”, Home Assistant nie może nadać mu etykiety. W takim przypadku najpierw dodaj „unique_id”.
+- Sam Home Assistant nadal zapisuje dane wszystkich czujników, niezależnie od tego, co pokazuje aplikacja. Jeśli tego nie chcesz, wyklucz je z zapisywania w Home Assistant.
+
 ### Wpisywanie kodu
 
 ![Klawiatura](code.webp)

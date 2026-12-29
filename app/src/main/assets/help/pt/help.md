@@ -45,6 +45,16 @@ Precisa de um Home Assistant com a integração Alarmo configurada. Tudo o resto
 - Por baixo do estado encontra os sensores do painel. Pode ver se estão abertos ou fechados e em que modos o Alarmo os vigia.
 - «Eventos recentes» expande o histórico dos últimos 7 dias. Se o Alarmo souber quem utilizou o sistema, o nome também é apresentado.
 
+### Sensores no histórico
+
+Os «Eventos recentes» mostram quando um painel foi armado ou desarmado e quando houve um alarme. No caso de um alarme, também é apresentado o sensor que o acionou. Também pode ativar o histórico detalhado de sensores individuais. Nesse caso, vê igualmente, por exemplo, quando uma porta foi aberta e fechada ou quando foi detetado movimento. Por predefinição, está desativado. Ative-o para cada sensor pretendido com uma etiqueta no Home Assistant:
+
+- No Home Assistant, abra «Definições > Áreas, etiquetas e zonas» e crie uma etiqueta com o nome exato «Alarmstrong History».
+- Abra o sensor e adicione a etiqueta nas respetivas definições. Tem de estar na própria entidade, porque uma etiqueta no dispositivo não conta.
+- A aplicação assume a alteração de imediato e mostra o sensor em todos os telemóveis que utilizam este Home Assistant. Se remover a etiqueta, o sensor volta a desaparecer do histórico.
+- Se um sensor foi configurado em YAML sem «unique_id», o Home Assistant não lhe pode atribuir uma etiqueta. Nesse caso, adicione primeiro um «unique_id».
+- O próprio Home Assistant continua a registar todos os sensores, independentemente do que a aplicação mostra. Se não quiser isso, exclua-os do registo no Home Assistant.
+
 ### Introduzir um código
 
 ![Teclado numérico](code.webp)

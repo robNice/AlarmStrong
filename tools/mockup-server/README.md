@@ -27,6 +27,7 @@ Every tester gets an **alarm system of their own**, so nobody gets in the way of
 - Every alarm system has the panels House and Garage, a Master panel for both, and six sensors. It is created as soon as someone uses a new token.
 - The panels behave much like those of Alarmo. Arming away takes 15 seconds. If the front door is opened afterwards, there are 20 seconds to disarm before the alarm starts. An open window prevents arming, and the smoke detector triggers the alarm at any time. An alarm ends after 10 minutes at the latest.
 - Sensors are switched on a web page that the server brings along. There, testers can also reset their alarm system.
+- A second switch on the page gives a sensor the label “Alarmstrong History” or takes it away. The app shows only sensors with this label in the history of a panel. At the start, only the front door has it.
 - Everything is only kept in memory. After a restart of the server, all alarm systems start afresh, but the tokens remain valid. Alarm systems that have not been used for 14 days are removed.
 
 The server only knows the part of Home Assistant that the app needs. It therefore does not replace a test with a real Home Assistant.
@@ -126,6 +127,8 @@ The name needs 3 to 40 characters. Letters without accents, digits, `-` and `_` 
 ## Triggering sensors
 
 Open `http://<server>:8124/` in a browser and sign in with the same token as in the app. There you can open doors and windows, trigger the motion and smoke detectors and reset the alarm system.
+
+With the small switch “In history” you decide whether a sensor appears under “Recent events” in the app. It sets the label “Alarmstrong History”, which you would assign to the entity in a real Home Assistant. A connected app takes over the change right away.
 
 ### With Sensor-Web
 

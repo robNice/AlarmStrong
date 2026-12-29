@@ -15,6 +15,7 @@ Alarmstrong (pronounced "Al Armstrong") connects directly to your own Home Assis
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [Setup](#setup)
+- [Detailed history of sensors](#detailed-history-of-sensors)
 - [Warnings on the phone](#warnings-on-the-phone)
 - [Watch app](#watch-app)
 - [Sharing the configuration](#sharing-the-configuration)
@@ -31,7 +32,7 @@ Alarmstrong (pronounced "Al Armstrong") connects directly to your own Home Assis
 - Overview of all Alarmo panels, with names, icons and an order that you can choose yourself
 - All modes set up in Alarmo can be switched with one tap, with a code if Alarmo asks for it
 - Notice about open sensors, with the option to arm anyway
-- Sensors and the events of the last 7 days for each panel
+- Sensors and the events of the last 7 days for each panel. The detailed history of individual sensors can be turned on with a label in Home Assistant, see [below](#detailed-history-of-sensors)
 - Separate sounds for the entry delay and the alarm that can also play in silent mode
 - Warnings and alarms shown over the lock screen
 - Widget for the home screen and, where the device offers it, the lock screen (not on Samsung phones)
@@ -74,6 +75,15 @@ The watch app is a separate APK (`alarmstrong-wear-…`) and is installed with `
 To use the app away from home, your Home Assistant has to be reachable from outside, for example through a VPN or Home Assistant Cloud. With an `http://` address the connection is not encrypted, so use it only in your own network.
 
 Whether a code is needed for arming, disarming or switching the mode is set in Alarmo.
+
+## Detailed history of sensors
+
+On the page of a panel, **Recent events** shows when it was armed or disarmed and when an alarm went off, together with the sensor that triggered it. You can also turn on the detailed history of individual sensors, for example to see when a door was opened and closed. This is off by default and is controlled in Home Assistant:
+
+1. Open **Settings > Areas, labels & zones** in Home Assistant and create a label with exactly the name `Alarmstrong History`.
+2. Open the sensor and add the label in its settings. It has to be on the entity itself, because a label on the device does not count.
+
+The app takes over the change right away, and it applies to every phone that uses this Home Assistant. Sensors that were set up in YAML need a `unique_id`, because otherwise Home Assistant cannot give them a label.
 
 ## Warnings on the phone
 

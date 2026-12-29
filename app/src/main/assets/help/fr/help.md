@@ -45,6 +45,16 @@ Il vous faut un Home Assistant avec l'intégration Alarmo configurée. Tout le r
 - Sous l'état se trouvent les capteurs du panneau. Vous y voyez s'ils sont ouverts ou fermés et dans quels modes Alarmo les surveille.
 - « Événements récents » déplie l'historique des 7 derniers jours. Si Alarmo sait qui a commandé le système, le nom de la personne est également affiché.
 
+### Capteurs dans l'historique
+
+« Événements récents » indique quand un panneau a été armé ou désarmé et quand une alarme s'est déclenchée. En cas d'alarme, le capteur qui l'a déclenchée est également affiché. Vous pouvez aussi activer l'historique détaillé de certains capteurs. Vous voyez alors également, par exemple, quand une porte a été ouverte et fermée ou quand un mouvement a été détecté. Cette fonction est désactivée par défaut. Vous l'activez pour chaque capteur souhaité à l'aide d'une étiquette dans Home Assistant :
+
+- Dans Home Assistant, ouvrez « Paramètres > Pièces, étiquettes et zones » et créez une étiquette portant exactement le nom « Alarmstrong History ».
+- Ouvrez le capteur et ajoutez l'étiquette dans ses paramètres. Elle doit être attribuée à l'entité elle-même, car une étiquette sur l'appareil n'est pas prise en compte.
+- L'application applique aussitôt la modification et affiche le capteur sur tous les téléphones qui utilisent ce Home Assistant. Si vous retirez l'étiquette, le capteur disparaît de l'historique.
+- Si un capteur a été configuré en YAML sans « unique_id », Home Assistant ne peut pas lui attribuer d'étiquette. Dans ce cas, ajoutez d'abord un « unique_id ».
+- Home Assistant continue lui-même d'enregistrer tous les capteurs, quoi qu'affiche l'application. Si vous ne le souhaitez pas, excluez-les de l'enregistrement dans Home Assistant.
+
 ### Saisir un code
 
 ![Clavier](code.webp)

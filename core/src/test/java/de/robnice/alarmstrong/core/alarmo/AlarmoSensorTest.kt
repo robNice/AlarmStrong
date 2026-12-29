@@ -58,6 +58,32 @@ class AlarmoSensorTest {
     }
 
     @Test
+    fun `history tells what triggered an alarm`() {
+        val result = JSONObject(
+            """{"alarm_control_panel.house":[
+                {"s":"armed_away","lu":100.0,"a":{}},
+                {"s":"triggered","lu":200.0,"a":{"open_sensors":{"binary_sensor.door":"on"}}},
+                {"s":"disarmed","lu":300.0,"a":{"open_sensors":null}}
+            ]}"""
+        )
+        val entries = parseHistory(result, limit = 10)
+        assertEquals(emptyList<String>(), entries[0].openSensors)
+        assertEquals(listOf("binary_sensor.door"), entries[1].openSensors)
+    }
+
+    @Test
+    fun `only entities with the label belong in the history`() {
+        val registry = listOf(
+            JSONObject("""{"entity_id":"binary_sensor.door","labels":["other","alarmstrong_history"]}"""),
+            JSONObject("""{"entity_id":"binary_sensor.motion","labels":["other"]}"""),
+            JSONObject("""{"entity_id":"binary_sensor.window","labels":[]}"""),
+            JSONObject("""{"entity_id":"binary_sensor.old_home_assistant"}""")
+        )
+        assertEquals(setOf("binary_sensor.door"), historyEntities(registry))
+        assertEquals(emptySet<String>(), historyEntities(null))
+    }
+
+    @Test
     fun `diff with a new state drops an old last_changed`() {
         val current = JSONObject("""{"s":"off","lc":10.0,"lu":20.0}""")
         AlarmoRepository.applyDiff(current, JSONObject("""{"+":{"s":"on","lu":30.0}}"""))

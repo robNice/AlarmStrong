@@ -45,6 +45,16 @@ Tarvitset Home Assistantin, jossa Alarmo-integraatio on määritetty. Kaikki muu
 - Tilan alta löydät paneelin anturit. Näet, ovatko ne auki vai kiinni ja missä tiloissa Alarmo valvoo niitä.
 - ”Viimeisimmät tapahtumat” avaa viimeisten 7 päivän historian. Jos Alarmo tietää, kuka järjestelmää on käyttänyt, myös henkilön nimi näytetään.
 
+### Anturit historiassa
+
+”Viimeisimmät tapahtumat” näyttää, milloin paneeli viritettiin tai kytkettiin pois ja milloin tuli hälytys. Hälytyksen kohdalla näkyy myös anturi, joka laukaisi sen. Voit lisäksi ottaa käyttöön yksittäisten anturien tarkan historian. Silloin näet esimerkiksi myös, milloin ovi avattiin ja suljettiin tai milloin havaittiin liikettä. Oletuksena tämä ei ole käytössä. Otat sen käyttöön jokaiselle haluamallesi anturille tunnisteella (Label) Home Assistantissa:
+
+- Avaa Home Assistantissa ”Asetukset” ja sieltä alueiden, tunnisteiden (Labels) ja vyöhykkeiden sivu. Luo tunniste, jonka nimi on täsmälleen ”Alarmstrong History”.
+- Avaa anturi ja lisää tunniste sen asetuksissa. Tunnisteen on oltava itse entiteetillä, koska laitteelle annettua tunnistetta ei huomioida.
+- Sovellus ottaa muutoksen heti käyttöön ja näyttää anturin kaikissa puhelimissa, jotka käyttävät tätä Home Assistantia. Jos poistat tunnisteen, anturi katoaa taas historiasta.
+- Jos anturi on määritetty YAML-tiedostossa ilman ”unique_id”-arvoa, Home Assistant ei voi antaa sille tunnistetta. Lisää silloin ensin ”unique_id”.
+- Home Assistant itse tallentaa edelleen kaikkien antureiden tiedot riippumatta siitä, mitä sovellus näyttää. Jos et halua sitä, jätä ne pois tallennuksesta Home Assistantissa.
+
 ### Koodin syöttäminen
 
 ![Näppäimistö](code.webp)

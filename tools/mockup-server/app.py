@@ -65,6 +65,8 @@ SENSORS = {
     "binary_sensor.garage_motion": {"name": "Garage motion", "class": "motion", "type": "motion", "area": "garage",
                                     "modes": ["armed_away"], "delay": True},
 }
+HISTORY_LABEL = "alarmstrong_history"  # Home Assistant's id of the label "Alarmstrong History"
+LABELLED = {"binary_sensor.front_door"}  # sensors that have it at the start
 HELPERS = {"input_boolean." + s.split(".", 1)[1]: s for s in SENSORS}  # Sensor-Web switches the sensors with these
 PANELS = {MASTER: 0, **{entity: area for area, (entity, _, _) in AREAS.items()}}
 
@@ -120,7 +122,8 @@ class System:
         self.code, self.clients, self.used = code, set(), time.monotonic()
         self.areas, self.published = {}, {}
         self.changed = {}  # entity: time of the last state change
-        self.history = deque(maxlen=MAX_HISTORY)  # (time, entity, state, changed_by)
+        self.history = deque(maxlen=MAX_HISTORY)  # (time, entity, state, attributes)
+        self.labelled = set(LABELLED)
         self.reset()
 
     def reset(self):
@@ -138,7 +141,9 @@ class System:
                 (64785, MASTER, "disarmed", "Alex"), (64785, "alarm_control_panel.house", "disarmed", "Alex"),
                 (64785, "alarm_control_panel.garage", "disarmed", "Alex"),
                 (7200, "binary_sensor.garage_door", "on", None), (7100, "binary_sensor.garage_door", "off", None)):
-            self.history.append((now - ago, entity, state, by))
+            self.history.append((now - ago, entity, state, {"changed_by": by} if by else {}))
+        for sensor in SENSORS:
+            self.label(sensor, sensor in LABELLED)
         if not self.published:
             self.published = {entity: self.view(entity) for entity in (*PANELS, *SENSORS)}
             self.changed = {entity: next((t for t, e, _, _ in reversed(self.history) if e == entity), now - 93600)
@@ -202,7 +207,8 @@ class System:
                 diff["a"] = attributes
             if state != old_state:
                 self.changed[entity] = now
-                self.history.append((now, entity, state, attributes.get("changed_by")))
+                self.history.append((now, entity, state, {
+                    k: attributes[k] for k in ("changed_by", "open_sensors") if attributes.get(k)}))
                 diff.update(s=state, lu=now)
             if diff:
                 for client in list(self.clients):
@@ -211,6 +217,16 @@ class System:
     def fire(self, event_type, data):
         for client in list(self.clients):
             client.event_fired(event_type, data)
+
+    def labels(self, entity):
+        return [HISTORY_LABEL] if entity in self.labelled else []
+
+    def label(self, sensor, on):
+        """Adds or removes the label and tells it like Home Assistant, with the old value in "changes"."""
+        before = self.labels(sensor)
+        (self.labelled.add if on else self.labelled.discard)(sensor)
+        if self.labels(sensor) != before:
+            self.fire("entity_registry_updated", {"action": "update", "entity_id": sensor, "changes": {"labels": before}})
 
     # ---- What Alarmo does ----
 
@@ -357,17 +373,18 @@ class System:
             before = [h[2] for h in changes if h[0] < start]
             first = before[-1] if before else "off" if entity in SENSORS else "disarmed"
             result[entity] = [{"s": first, "a": {}, "lu": start}] + [
-                {"s": state, "a": {"changed_by": by} if by else {}, "lu": t} for t, _, state, by in changes if t >= start]
+                {"s": state, "a": attributes, "lu": t} for t, _, state, attributes in changes if t >= start]
         return result
 
     def page(self):
         """What the web page shows."""
         return {"code": self.code,
                 "panels": [{"name": self.published[p][1]["friendly_name"], "state": self.published[p][0],
+                            "master": area == 0,
                             "sensors": [s for s, c in SENSORS.items() if c["area"] == area]}
                            for p, area in PANELS.items()],
                 "sensors": {s: {"name": c["name"], "type": c["class"], "always": bool(c.get("always")),
-                                "on": self.active[s]} for s, c in SENSORS.items()}}
+                                "on": self.active[s], "history": s in self.labelled} for s, c in SENSORS.items()}}
 
 
 class Systems:
@@ -508,7 +525,8 @@ class Client:
         if kind == "get_states":
             return system.states()
         if kind == "config/entity_registry/list":
-            return [{"entity_id": e, "platform": "alarmo" if e in PANELS else "template"} for e in system.published]
+            return [{"entity_id": e, "platform": "alarmo" if e in PANELS else "template", "labels": system.labels(e)}
+                    for e in system.published]
         if kind in ("subscribe_events", "subscribe_entities"):
             if len(self.subscriptions) >= MAX_SUBSCRIPTIONS:
                 raise CommandError("home_assistant_error", "Too many subscriptions")
@@ -595,7 +613,7 @@ class Server:
             return "200 OK", self.page
         service = re.fullmatch(r"/api/services/(\w+)/(\w+)", path) if method == "POST" else None
         if not service and (method, path) not in (("GET", "/page/state"), ("POST", "/page/switch"),
-                                                  ("POST", "/page/reset"), ("GET", "/api/states")):
+                                                  ("POST", "/page/label"), ("POST", "/page/reset"), ("GET", "/api/states")):
             return "404 Not Found", {"error": "Not found"}
         length = int(headers.get("content-length") or 0)
         if not 0 <= length <= MAX_BODY:
@@ -615,7 +633,7 @@ class Server:
             except (AttributeError, CommandError, TypeError, ValueError) as error:
                 return "400 Bad Request", {"message": str(error)}
             return "200 OK", []
-        if path == "/page/switch":
+        if path in ("/page/switch", "/page/label"):
             try:
                 body = json.loads(data)
                 sensor, on = body["id"], body["on"]
@@ -623,7 +641,7 @@ class Server:
                     raise ValueError
             except (KeyError, TypeError, ValueError):
                 return "400 Bad Request", {"error": "Bad request"}
-            system.switch(sensor, on)
+            (system.switch if path == "/page/switch" else system.label)(sensor, on)
         elif path == "/page/reset":
             system.reset()
         return "200 OK", system.page()

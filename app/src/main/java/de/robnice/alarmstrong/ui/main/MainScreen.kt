@@ -104,6 +104,7 @@ fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings
     val history by viewModel.history.collectAsStateWithLifecycle()
     val panelsLoaded by viewModel.panelsLoaded.collectAsStateWithLifecycle()
     val sensorsLoaded by viewModel.sensorsLoaded.collectAsStateWithLifecycle()
+    val labelledForHistory by viewModel.labelledForHistory.collectAsStateWithLifecycle()
     val signals by viewModel.signals.collectAsStateWithLifecycle()
 
     // One page per panel; with more than one panel the overview comes first
@@ -115,8 +116,9 @@ fun MainScreen(container: AppContainer, viewModel: MainViewModel, onOpenSettings
     val currentPanelId = panelIdAt(pager.currentPage)
     val connected = connection == HaWebSocketClient.State.Connected
 
-    // History once the sensors are known, so that one request covers the panel and its sensors
-    LaunchedEffect(currentPanelId, connected, sensorsLoaded) {
+    // History once the sensors are known, so that one request covers the panel and its
+    // sensors; again when a label in Home Assistant puts a sensor in or takes it out
+    LaunchedEffect(currentPanelId, connected, sensorsLoaded, labelledForHistory) {
         if (currentPanelId != null && connected && sensorsLoaded) viewModel.loadHistory(currentPanelId)
     }
 

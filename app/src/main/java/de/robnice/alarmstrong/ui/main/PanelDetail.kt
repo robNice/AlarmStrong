@@ -162,7 +162,7 @@ fun PanelDetail(
             history.failed -> item { Muted(stringResource(R.string.detail_history_failed)) }
             entries.isEmpty() -> item { Muted(stringResource(R.string.detail_no_history)) }
             else -> items(entries, key = { "h:" + it.entityId + it.time + it.state }) { entry ->
-                HistoryRow(entry, panel, sensorNames[entry.entityId])
+                HistoryRow(entry, panel, sensorNames)
             }
         }
     }
@@ -329,14 +329,19 @@ private fun SensorRow(sensor: AlarmoSensor, bypassed: Boolean, now: Long) {
 }
 
 @Composable
-private fun HistoryRow(entry: HistoryEntry, panel: AlarmPanel, sensor: AlarmoSensor?) {
+private fun HistoryRow(entry: HistoryEntry, panel: AlarmPanel, sensors: Map<String, AlarmoSensor>) {
+    val sensor = sensors[entry.entityId]
     val isPanel = entry.entityId == panel.entityId
     val (text, color) = if (isPanel) {
         val state = AlarmState.from(entry.state)
         val label = stringResource(stateLabel(state))
-        (if (entry.changedBy != null && state != AlarmState.TRIGGERED && state != AlarmState.PENDING) {
-            stringResource(R.string.history_panel_by, label, entry.changedBy!!)
-        } else label) to stateColor(state)
+        // Who operated the system, or for an alarm what triggered it
+        val cause = when (state) {
+            AlarmState.TRIGGERED -> entry.openSensors.joinToString { sensors[it]?.name ?: it }.ifEmpty { null }
+            AlarmState.PENDING -> null
+            else -> entry.changedBy
+        }
+        (if (cause != null) stringResource(R.string.history_panel_by, label, cause) else label) to stateColor(state)
     } else {
         val type = sensor?.type ?: SensorType.OTHER
         val active = entry.state in setOf("on", "open", "opening", "unlocked", "detected")

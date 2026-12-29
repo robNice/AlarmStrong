@@ -15,11 +15,13 @@ Sensors (Alarmo areas "house" and "garage"; the master watches both):
   binary_sensor.front_door          open door that blocks arming the master "away"
   binary_sensor.hall_motion, binary_sensor.smoke, binary_sensor.garage_door
   binary_sensor.busy_motion         about 4000 changes in 7 days, to test the history windows
+  The front door has the label "Alarmstrong History", so only this sensor appears in the history.
 Arming takes ARMING_SECONDS and passes through "arming". Arming "away" on the master with the
 front door open fails with alarmo_failed_to_arm. Console commands (+ Enter): "t" triggers the
 master alarm, "d" disarms it, "c" clears the open sensors, "o" toggles the front door,
 "m" toggles the hall motion, "l" switches between failing at once and after the delay,
 "h" arms the master as Home Assistant does, "n" adds or removes a third panel,
+"b" gives the busy corridor the history label or takes it away,
 "p" starts the entry delay of the master (ENTRY_SECONDS, then
 triggered unless disarmed).
 """
@@ -108,6 +110,7 @@ PLATFORMS = {"alarm_control_panel.alarmo": "alarmo", "alarm_control_panel.alarmo
              "alarm_control_panel.other": "manual", "binary_sensor.front_door": "mqtt",
              "binary_sensor.hall_motion": "mqtt", "binary_sensor.smoke": "mqtt", "binary_sensor.garage_door": "mqtt",
              "binary_sensor.busy_motion": "mqtt"}
+LABELS = {"binary_sensor.front_door": ["alarmstrong_history"]}
 
 lock = threading.Lock()
 clients = []  # (connection, {subscription id: (kind, data)})
@@ -279,7 +282,7 @@ def handle(conn):
             if kind == "get_states":
                 result([state_object(e) for e in STATES])
             elif kind == "config/entity_registry/list":
-                result([{"entity_id": e, "platform": p} for e, p in PLATFORMS.items()])
+                result([{"entity_id": e, "platform": p, "labels": LABELS.get(e, [])} for e, p in PLATFORMS.items()])
             elif kind == "subscribe_events":
                 subs[mid] = ("events", msg.get("event_type"))
                 result()
@@ -370,6 +373,12 @@ def console():
                 STATES[extra]["attributes"]["friendly_name"] = "Attic"
                 AREAS[extra], PLATFORMS[extra] = "attic", "alarmo"
             broadcast_event("entity_registry_updated", {"entity_id": extra})
+        elif command == "b":
+            busy = "binary_sensor.busy_motion"
+            before = LABELS.get(busy, [])
+            LABELS[busy] = [] if before else ["alarmstrong_history"]
+            broadcast_event("entity_registry_updated",
+                            {"action": "update", "entity_id": busy, "changes": {"labels": before}})
         elif command == "o":
             door = "off" if STATES["binary_sensor.front_door"]["state"] == "on" else "on"
             STATES["alarm_control_panel.alarmo"]["attributes"]["open_sensors"] = (

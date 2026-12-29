@@ -45,6 +45,16 @@ Du behöver en Home Assistant där Alarmo-integrationen är konfigurerad. Allt a
 - Under statusen hittar du panelens sensorer. Du kan se om de är öppna eller stängda och i vilka lägen Alarmo övervakar dem.
 - ”Senaste händelser” fäller ut historiken för de senaste 7 dagarna. Om Alarmo vet vem som har använt systemet visas även namnet.
 
+### Sensorer i historiken
+
+”Senaste händelser” visar när en panel kopplades till eller från och när det gick ett larm. Vid ett larm visas även sensorn som utlöste det. Du kan även slå på den detaljerade historiken för enskilda sensorer. Då ser du till exempel också när en dörr öppnades och stängdes eller när rörelse upptäcktes. Som standard är detta avstängt. Du slår på det för varje önskad sensor med en etikett i Home Assistant:
+
+- Öppna ”Inställningar > Områden, etiketter och zoner” i Home Assistant och skapa en etikett som heter exakt ”Alarmstrong History”.
+- Öppna sensorn och lägg till etiketten i dess inställningar. Den måste sitta på själva entiteten, eftersom en etikett på enheten inte räknas.
+- Appen tar över ändringen direkt och visar sensorn på alla telefoner som använder denna Home Assistant. Om du tar bort etiketten försvinner sensorn från historiken igen.
+- Om en sensor har skapats i YAML utan ”unique_id” kan Home Assistant inte ge den någon etikett. Lägg i så fall först till ett ”unique_id”.
+- Home Assistant självt fortsätter att registrera alla sensorer, oavsett vad appen visar. Om du inte vill det kan du undanta dem från registreringen i Home Assistant.
+
 ### Ange kod
 
 ![Knappsats](code.webp)

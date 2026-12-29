@@ -45,6 +45,16 @@ Alarmo entegrasyonu ayarlanmış bir Home Assistant'a ihtiyacınız var. Geri ka
 - Durumun altında panelin sensörlerini bulursunuz. Burada sensörlerin açık mı kapalı mı olduğunu ve Alarmo'nun onları hangi modlarda izlediğini görebilirsiniz.
 - “Son olaylar” son 7 günün geçmişini açar. Alarmo sistemi kimin kullandığını biliyorsa kişinin adı da gösterilir.
 
+### Geçmişteki sensörler
+
+“Son olaylar” bir panelin ne zaman kurulduğunu veya devre dışı bırakıldığını ve ne zaman alarm verildiğini gösterir. Alarm durumunda, alarmı tetikleyen sensör de gösterilir. İsterseniz tek tek sensörlerin ayrıntılı geçmişini de açabilirsiniz. Böylece örneğin bir kapının ne zaman açılıp kapandığını veya ne zaman hareket algılandığını da görürsünüz. Bu özellik varsayılan olarak kapalıdır. İstediğiniz her sensör için Home Assistant'ta bir etiketle açabilirsiniz:
+
+- Home Assistant'ta “Ayarlar > Alanlar, etiketler ve bölgeler” sayfasını açın ve adı tam olarak “Alarmstrong History” olan bir etiket oluşturun.
+- Sensörü açın ve etiketi sensörün ayarlarında ekleyin. Cihaza verilen etiket dikkate alınmadığı için etiketin varlığın kendisinde olması gerekir.
+- Uygulama değişikliği hemen uygular ve sensörü bu Home Assistant'ı kullanan tüm telefonlarda gösterir. Etiketi kaldırırsanız sensör geçmişten yeniden kaybolur.
+- Bir sensör YAML'de “unique_id” olmadan tanımlandıysa Home Assistant ona etiket veremez. Bu durumda önce bir “unique_id” ekleyin.
+- Uygulama ne gösterirse göstersin, Home Assistant tüm sensörleri kaydetmeye devam eder. Bunu istemiyorsanız sensörleri Home Assistant'ta kaydın dışında bırakın.
+
 ### Kod girme
 
 ![Tuş takımı](code.webp)
